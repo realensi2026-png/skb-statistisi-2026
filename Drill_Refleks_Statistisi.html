@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d9488" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <title>Drill Refleks Statistisi 2026 — SKB Ahli Pertama</title>
+  <script src="./auth_gate.js"></script>
+  <script src="./auto_tracker.js"></script>
+  <script src="./sfx.js"></script>
+  <script src="./cloud_sync.js"></script>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --bg: #f6f9f9; --surface: #ffffff; --surface-2: #ebf3f3; --border: #dce6e8;
+      --ink: #0f172a; --muted: #5c6b7a; --accent: #0d9488; --accent-ink: #ffffff;
+      --ok: #059669; --warn: #d97706; --bad: #dc2626;
+    }
+    :root.dark {
+      --bg: #071318; --surface: #0f2027; --surface-2: #162b34; --border: #1f3742;
+      --ink: #f0f7f7; --muted: #94a3b8; --accent: #14b8a6; --accent-ink: #042f2e;
+      --ok: #10b981; --warn: #f59e0b; --bad: #f87171;
+    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="antialiased min-h-screen text-[15px] leading-relaxed">
+
+  <header class="sticky top-0 z-30 h-14 bg-[var(--bg)]/88 backdrop-blur-md border-b border-[var(--border)]">
+    <div class="max-w-2xl mx-auto h-full px-4 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <a href="./index.html" aria-label="Beranda" class="w-9 h-9 rounded-xl bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center text-[var(--muted)] hover:text-[var(--ink)] transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </a>
+        <div>
+          <h1 class="font-bold text-sm sm:text-base tracking-tight leading-tight">Drill Refleks Statistisi 2026</h1>
+          <div class="text-[11px] text-[var(--muted)]">Latih Insting &lt;15 Detik · 7 Refleks Inti SKB BPS</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button id="rainToggleBtn" type="button" title="Suara Hujan Fokus (Offline)" class="w-9 h-9 rounded-xl bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center text-xs font-bold text-[var(--muted)] hover:text-[var(--ink)] transition">🌧️</button>
+        <button id="sfxToggleBtn" type="button" title="Suara Efek" class="w-9 h-9 rounded-xl bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center text-xs font-bold text-[var(--muted)] hover:text-[var(--ink)] transition">🔊</button>
+        <button id="themeToggleBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-xs font-semibold text-[var(--muted)] hover:text-[var(--ink)] transition">Gelap</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="max-w-2xl mx-auto px-4 pt-5 pb-24 md:pb-10 space-y-4">
+
+    <section id="sec-setup" class="rounded-2xl bg-[var(--surface)] border border-[var(--border)] p-5 sm:p-6 space-y-5">
+      <div class="flex items-center justify-between gap-2">
+        <div class="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">Pilih Refleks SKB Statistisi</div>
+        <div id="bestRecordBox" class="text-xs font-medium text-[var(--muted)] tabular-nums truncate"></div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-sm" id="catGrid">
+        <button data-cat="MIX" type="button" class="cat-btn p-3 rounded-xl border-[1.5px] border-[var(--accent)] bg-[var(--accent)]/8 text-left font-semibold transition">Campur SKB<div class="text-[11px] font-normal text-[var(--muted)] mt-0.5">Semua 7 refleks</div></button>
+        <button data-cat="SKALA" type="button" class="cat-btn p-3 rounded-xl border border-[var(--border)] bg-[var(--bg)] text-left font-medium transition">Skala NOIR<div class="text-[11px] font-normal text-[var(--muted)] mt-0.5">Nominal–Rasio &amp; Data</div></button>
+        <button data-cat="DESK" type="button" class="cat-btn p-3 rounded-xl border border-[var(--border)] bg-[var(--bg)] text-left font-medium transition">Hitung Deskriptif<div class="text-[11px] font-normal text-[var(--muted)] mt-0.5">Mean, SD, Z-score</div></button>
+        <button data-cat="PELUANG" type="button" class="cat-btn p-3 rounded-xl border border-[var(--border)] bg-[var(--bg)] text-left font-medium transition">Peluang &amp; Dist.<div class="text-[11px] font-normal text-[var(--muted)] mt-0.5">Binomial, Normal, SE</div></button>
+        <button data-cat="UJI" type="button" class="cat-btn p-3 rounded-xl border border-[var(--border)] bg-[var(--bg)] text-left font-medium transition">Pilih Uji &amp; &alpha;/&beta;<div class="text-[11px] font-normal text-[var(--muted)] mt-0.5">t, ANOVA, Non-Param</div></button>
+        <button data-cat="INDIKATOR" type="button" class="cat-btn p-3 rounded-xl border border-[var(--border)] bg-[var(--bg)] text-left font-medium transition">Indikator BPS<div class="text-[11px] font-normal text-[var(--muted)] mt-0.5">IHK, PDB, IPM, TPT</div></button>
+        <button data-cat="GSBPM" type="button" class="cat-btn p-3 rounded-xl border border-[var(--border)] bg-[var(--bg)] text-left font-medium transition">GSBPM &amp; Sampel<div class="text-[11px] font-normal text-[var(--muted)] mt-0.5">8 Fase &amp; Resp. Rate</div></button>
+        <button data-cat="REG" type="button" class="cat-btn p-3 rounded-xl border border-[var(--border)] bg-[var(--bg)] text-left font-medium transition">UU 16, SDI &amp; EPSS<div class="text-[11px] font-normal text-[var(--muted)] mt-0.5">Regulasi &amp; IPS</div></button>
+      </div>
+
+      <div class="space-y-2">
+        <div class="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">Durasi / Mode</div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-sm">
+          <button data-dur="180" type="button" class="dur-btn py-2.5 rounded-xl border-[1.5px] border-[var(--accent)] bg-[var(--accent)]/8 font-semibold text-center transition">3 Menit</button>
+          <button data-dur="300" type="button" class="dur-btn py-2.5 rounded-xl border border-[var(--border)] bg-[var(--bg)] font-medium text-center transition">5 Menit</button>
+          <button data-dur="-3" type="button" class="dur-btn py-2.5 rounded-xl border border-[var(--border)] bg-[var(--bg)] font-medium text-center transition">3 Nyawa ❤️</button>
+          <button data-dur="0" type="button" class="dur-btn py-2.5 rounded-xl border border-[var(--border)] bg-[var(--bg)] font-medium text-center transition">Santai</button>
+        </div>
+      </div>
+
+      <button id="startDrillBtn" type="button" class="w-full py-3.5 rounded-xl bg-[var(--accent)] text-white font-semibold text-base hover:opacity-95 transition">Mulai Sprint Refleks &rarr;</button>
+    </section>
+
+    <section id="sec-play" class="hidden rounded-2xl bg-[var(--surface)] border border-[var(--border)] p-5 sm:p-6 space-y-5">
+      <div class="flex items-center justify-between gap-2 pb-3.5 border-b border-[var(--border)] text-xs">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="playTag" class="font-semibold text-[var(--muted)]">SKB REFLEKS</span>
+          <span id="playStats" class="font-mono font-semibold text-[var(--ok)] tabular-nums">0 / 0</span>
+          <span id="comboBadge" class="hidden px-2 py-0.5 rounded-full bg-[var(--warn)]/15 text-[var(--warn)] font-extrabold text-[11px] tabular-nums">🔥 3x</span>
+          <span id="livesBadge" class="hidden text-xs tracking-tight">❤️❤️❤️</span>
+        </div>
+        <div class="flex items-center gap-2 font-mono">
+          <span id="itemClock" class="px-2 py-1 rounded-lg bg-[var(--bg)] text-xs font-semibold tabular-nums">0d</span>
+          <span id="playClock" class="px-2.5 py-1 rounded-lg bg-[var(--surface-2)] font-bold tabular-nums">03:00</span>
+          <button id="pauseBtn" type="button" class="px-2.5 py-1 rounded-lg border border-[var(--border)] font-sans font-semibold text-[var(--muted)]">Jeda</button>
+          <button id="stopBtn" type="button" class="px-2.5 py-1 rounded-lg border border-[var(--border)] font-sans font-semibold text-[var(--muted)]">Akhiri</button>
+        </div>
+      </div>
+
+      <div id="pauseCover" class="hidden py-12 text-center space-y-4">
+        <div class="text-sm font-semibold text-[var(--muted)]">Latihan dijeda</div>
+        <button id="resumeBtn" type="button" class="px-5 py-2.5 rounded-xl bg-[var(--accent)] text-white font-semibold text-sm">Lanjutkan</button>
+      </div>
+
+      <div id="questionArea" class="space-y-4">
+        <div class="py-5 px-4 rounded-2xl bg-[var(--bg)] text-center space-y-2">
+          <div class="text-xs font-semibold text-[var(--accent)]" id="qInstruction">Refleks Cepat</div>
+          <div id="qDisplay" class="text-lg sm:text-xl font-bold py-1 leading-snug"></div>
+        </div>
+        <div id="choicesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        <div id="feedbackBox" class="hidden space-y-3 pt-2 border-t border-[var(--border)]">
+          <div id="feedbackHeader" class="px-3.5 py-2.5 rounded-xl font-semibold text-sm"></div>
+          <div id="feedbackBoard" class="p-3.5 rounded-xl bg-[var(--bg)] border border-[var(--border)] text-sm"></div>
+          <button id="nextItemBtn" type="button" class="w-full py-3 rounded-xl bg-[var(--accent)] text-white font-semibold text-sm">Soal Berikutnya &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-done" class="hidden rounded-2xl bg-[var(--surface)] border border-[var(--border)] p-5 sm:p-6 space-y-5">
+      <div class="text-center space-y-1">
+        <div class="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">Sprint Refleks SKB Selesai</div>
+        <h2 class="text-2xl font-bold tabular-nums" id="doneHeadline"></h2>
+      </div>
+      <div id="doneDetails" class="grid grid-cols-3 gap-2.5 text-sm text-center"></div>
+      <div class="space-y-2">
+        <div class="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">Kecepatan per Topik (Target &le;15d/soal)</div>
+        <div id="catBreakdown" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm"></div>
+      </div>
+      <a href="./Mini_TO_Harian.html" class="flex items-center justify-between p-3.5 rounded-xl bg-[var(--accent)]/10 border border-[var(--accent)]/35 hover:border-[var(--accent)] text-xs sm:text-sm font-bold text-[var(--accent)] transition">
+        <span>Otak Sudah Panas! Lanjut Mini TO SKB Steril (15–40 Soal)</span>
+        <span>&rarr;</span>
+      </a>
+      <div class="flex flex-wrap gap-2 pt-1">
+        <button id="copyDrillBtn" type="button" class="flex-1 py-3 px-4 rounded-xl bg-[var(--accent)] text-white font-semibold text-sm">Salin Laporan ke AI</button>
+        <button id="againBtn" type="button" class="py-3 px-4 rounded-xl border border-[var(--border)] font-semibold text-sm">Ulang Sprint</button>
+      </div>
+    </section>
+
+  </div>
+
+  <nav id="drillBottomNav" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-[var(--surface)]/95 backdrop-blur-md border-t border-[var(--border)] px-1.5 pt-1.5" style="padding-bottom: max(0.5rem, env(safe-area-inset-bottom));">
+    <div class="grid grid-cols-5 gap-0.5 text-[10.5px] font-medium">
+      <a href="./index.html" class="flex flex-col items-center gap-0.5 py-1 text-[var(--muted)]"><span>Beranda</span></a>
+      <a href="./Perpustakaan_Master_SKB_Statistisi_2026.html" class="flex flex-col items-center gap-0.5 py-1 text-[var(--muted)]"><span>Bab</span></a>
+      <a href="./Mini_TO_Harian.html" class="flex flex-col items-center gap-0.5 py-1 text-[var(--muted)]"><span>Mini TO</span></a>
+      <a href="./Drill_Refleks_Statistisi.html" class="flex flex-col items-center gap-0.5 py-1 text-[var(--accent)] font-semibold"><span>Drill</span></a>
+      <a href="./Tracker_50_Hari.html" class="flex flex-col items-center gap-0.5 py-1 text-[var(--muted)]"><span>Progres</span></a>
+    </div>
+  </nav>
+
+  <script>
+  (function () {
+    const DRILL_KEY = "skb_stat_drill_refleks_v1";
+    function shuffle(a) { const x = a.slice(); for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; }
+    function randInt(lo, hi) { return Math.floor(Math.random() * (hi - lo + 1)) + lo; }
+
+    // Static conceptual rapid-fire bank + procedural numeric generators for infinite fresh drills!
+    const STATIC_BANK = {
+      SKALA: [
+        { q: "Skala pengukuran variabel 'Suhu ruangan dalam derajat Celcius (°C)' adalah...", opts: ["Interval", "Rasio", "Ordinal", "Nominal"], ans: 0, exp: "Celcius punya jarak sama tetapi nol tidak mutlak (0°C bukan tanpa panas) → Interval." },
+        { q: "Skala pengukuran variabel 'Kode KBLI 5 digit lapangan usaha' adalah...", opts: ["Nominal", "Ordinal", "Interval", "Rasio"], ans: 0, exp: "Kode KBLI hanya label klasifikasi tanpa makna urutan besar-kecil → Nominal." },
+        { q: "Skala pengukuran variabel 'Tingkat kepuasan (1=Sangat Tidak Puas s.d. 5=Sangat Puas)' adalah...", opts: ["Ordinal", "Nominal", "Interval", "Rasio"], ans: 0, exp: "Skala Likert memiliki peringkat/urutan tetapi jarak psikologis antartingkat tidak dijamin sama → Ordinal." },
+        { q: "Skala pengukuran variabel 'Pengeluaran per kapita per bulan (Rupiah)' adalah...", opts: ["Rasio", "Interval", "Ordinal", "Nominal"], ans: 0, exp: "Memiliki nol mutlak (Rp0 = tidak ada pengeluaran) dan bisa dibuat rasio 2× → Rasio." },
+        { q: "Mahasiswa mengunduh tabel PDRB dari website bps.go.id untuk skripsi. Bagi mahasiswa itu, data tersebut...", opts: ["Data Sekunder", "Data Primer", "Data Sensus Langsung", "Data Eksperimen"], ans: 0, exp: "Diperoleh dari pihak kedua (publikasi BPS), bukan mencacah sendiri → Sekunder." },
+        { q: "Ukuran ringkas yang dihitung dari seluruh anggota populasi (mis. μ, σ²) disebut...", opts: ["Parameter", "Statistik", "Estimator", "Variabel Diskrit"], ans: 0, exp: "Parameter = karakteristik Populasi (P-P); Statistik = karakteristik Sampel (S-S)." },
+        { q: "Data beberapa provinsi yang diamati berulang dari tahun 2015 sampai 2025 disebut...", opts: ["Data Panel", "Data Cross-Section", "Data Time Series Murni", "Data Nominal"], ans: 0, exp: "Gabungan lintas individu (cross-section) + lintas waktu (time series) = Data Panel." },
+        { q: "Jumlah anak dalam satu rumah tangga (0, 1, 2, 3...) merupakan variabel kuantitatif...", opts: ["Diskrit", "Kontinu", "Ordinal", "Nominal"], ans: 0, exp: "Diperoleh dari membilang (bilangan bulat cacah, bukan desimal hasil ukur) → Diskrit." }
+      ],
+      UJI: [
+        { q: "Menolak H0 padahal kenyataannya H0 benar adalah definisi...", opts: ["Galat Tipe I (α)", "Galat Tipe II (β)", "Kuasa Uji (1 − β)", "p-value"], ans: 0, exp: "Tipe I (α) = False Positive (menghukum yang tidak bersalah / menolak H0 benar)." },
+        { q: "Gagal menolak H0 padahal kenyataannya H0 salah adalah definisi...", opts: ["Galat Tipe II (β)", "Galat Tipe I (α)", "Taraf Kepercayaan (1 − α)", "Derajat Bebas"], ans: 0, exp: "Tipe II (β) = False Negative; Kuasa Uji = 1 − β." },
+        { q: "Membandingkan rata-rata nilai 4 kelas berbeda sekaligus (data normal & homogen) memakai uji...", opts: ["One-Way ANOVA (Uji F)", "Uji t Independen", "Uji Chi-Square", "Wilcoxon Signed-Rank"], ans: 0, exp: "≥3 kelompok independen + parametrik normal/homogen → One-Way ANOVA." },
+        { q: "Padanan uji non-parametrik untuk Uji t dua sampel independen adalah...", opts: ["Mann-Whitney U", "Wilcoxon Signed-Rank", "Kruskal-Wallis", "Friedman"], ans: 0, exp: "2 bebas → Mann-Whitney U; 2 berpasangan → Wilcoxon; ≥3 bebas → Kruskal-Wallis." },
+        { q: "Padanan uji non-parametrik untuk Uji t berpasangan (sebelum vs sesudah) adalah...", opts: ["Wilcoxon Signed-Rank", "Mann-Whitney U", "Kruskal-Wallis", "Chi-Square Goodness"], ans: 0, exp: "2 sampel berpasangan non-parametrik → Wilcoxon Signed-Rank Test." },
+        { q: "Menguji hubungan/independensi antara 2 variabel kategorik (Jenis Kelamin × Status Bekerja) memakai...", opts: ["Chi-Square Independensi", "Regresi Linear", "ANOVA 1 Arah", "Korelasi Pearson"], ans: 0, exp: "Tabel kontingensi dua variabel kategorik diuji dengan Chi-Square (χ²)." },
+        { q: "Jika p-value = 0,018 dan taraf nyata α = 0,05, maka keputusannya adalah...", opts: ["Tolak H0 (Signifikan)", "Gagal menolak H0", "Terima H0 mutlak", "Tidak dapat disimpulkan"], ans: 0, exp: "p-value (0,018) < α (0,05) → Tolak H0!" },
+        { q: "VIF (Variance Inflation Factor) > 10 pada regresi berganda mengindikasikan pelanggaran...", opts: ["Multikolinearitas", "Heteroskedastisitas", "Autokorelasi", "Non-Normalitas"], ans: 0, exp: "VIF mengukur multikolinearitas; Durbin-Watson untuk autokorelasi; Breusch-Pagan/Glejser untuk heteroskedastisitas." }
+      ],
+      INDIKATOR: [
+        { q: "Untuk menghitung Laju Pertumbuhan Ekonomi (PDB/PDRB) riil, BPS menggunakan dasar harga...", opts: ["ADHK (Harga Konstan)", "ADHB (Harga Berlaku)", "IHK Nominal", "Harga Grosir"], ans: 0, exp: "Pertumbuhan riil wajib pakai ADHK agar bebas inflasi; ADHB untuk struktur/distribusi." },
+        { q: "IHK resmi BPS sejak Januari 2024 menggunakan tahun dasar & cakupan wilayah hasil SBH 2022 sebanyak...", opts: ["2022=100 · 150 kab/kota · 11 kelompok", "2018=100 · 90 kota · 11 kelompok", "2022=100 · 90 kota · 7 kelompok", "2018=100 · 150 kab/kota · 10 kelompok"], ans: 0, exp: "SBH 2022 = Tahun Dasar 2022=100, 150 kab/kota, 847 komoditas, 11 kelompok COICOP." },
+        { q: "Agregasi 3 indeks dimensi pada IPM metode baru BPS menggunakan...", opts: ["Rata-rata Geometrik (akar pangkat 3)", "Rata-rata Aritmetika biasa", "Rata-rata Harmonik", "Median tertimbang"], ans: 0, exp: "Geometric Mean mencegah ketertinggalan 1 dimensi ditutupi penuh oleh dimensi lain." },
+        { q: "Garis Kemiskinan Makanan (GKM) BPS disetarakan dengan kebutuhan energi minimum sebesar...", opts: ["2.100 kkal/kapita/hari", "1.800 kkal/kapita/hari", "2.500 kkal/kapita/hari", "2.000 kkal/kapita/hari"], ans: 0, exp: "Standar CBN BPS: GKM setara 2.100 kkal/kapita/hari (52 komoditas) + GKNM." },
+        { q: "Indeks Kemiskinan yang mengukur ketimpangan pengeluaran di antara sesama penduduk miskin adalah...", opts: ["P2 (Indeks Keparahan Kemiskinan)", "P0 (Headcount Index)", "P1 (Indeks Kedalaman Kemiskinan)", "Gini Ratio"], ans: 0, exp: "P0 = % miskin; P1 = kedalaman (jarak ke GK); P2 = keparahan (sebaran antar penduduk miskin)." },
+        { q: "Penyebut resmi pada rumus TPT (Tingkat Pengangguran Terbuka) Sakernas BPS adalah...", opts: ["Jumlah Angkatan Kerja", "Jumlah Penduduk Usia Kerja (15+)", "Total Penduduk Wilayah", "Jumlah Penduduk Bekerja"], ans: 0, exp: "TPT = (Pengangguran ÷ Angkatan Kerja) × 100%! Penduduk 15+ adalah penyebut TPAK." },
+        { q: "Batas usia minimum penduduk usia kerja menurut konsep Sakernas BPS adalah...", opts: ["15 tahun ke atas", "17 tahun ke atas", "18 tahun ke atas", "10 tahun ke atas"], ans: 0, exp: "Sesuai standar ILO dan Sakernas BPS, penduduk usia kerja adalah 15 tahun ke atas." },
+        { q: "Kriteria Bank Dunia untuk ketimpangan TINGGI bila porsi pengeluaran 40% penduduk terbawah sebesar...", opts: ["Kurang dari 12%", "Antara 12% hingga 17%", "Lebih dari 17%", "Lebih dari 40%"], ans: 0, exp: "40% terbawah: <12% = timpang tinggi; 12–17% = sedang; >17% = rendah." }
+      ],
+      GSBPM: [
+        { q: "Editing, coding, validasi mikro, imputasi, dan weighting berada pada GSBPM Fase ke-...", opts: ["Fase 5 · Process", "Fase 4 · Collect", "Fase 6 · Analyse", "Fase 3 · Build"], ans: 0, exp: "Fase 5 (Process) menangani seluruh pengolahan dari integrasi, editing, coding, imputasi hingga weighting." },
+        { q: "Penerapan Statistical Disclosure Control (SDC / kerahasiaan data mikro) di GSBPM berada di fase...", opts: ["Fase 6 · Analyse", "Fase 7 · Disseminate", "Fase 5 · Process", "Fase 8 · Evaluate"], ans: 0, exp: "Jebakan klasik FR! SDC adalah sub-proses 6.4 di Fase 6 (Analyse) sebelum data dirilis di Fase 7." },
+        { q: "Perancangan kuesioner, variabel, dan kerangka sampel di GSBPM berada pada fase...", opts: ["Fase 2 · Design", "Fase 1 · Specify Needs", "Fase 3 · Build", "Fase 4 · Collect"], ans: 0, exp: "Fase 2 (Design) merancang output, variabel, metode, instrumen, dan frame; Fase 3 (Build) membangun fisiknya." },
+        { q: "Populasi dibagi kelompok homogen (mis. desa/kota) lalu SEMUA kelompok diambil sampel acaknya. Ini adalah...", opts: ["Stratified Random Sampling", "Cluster Random Sampling", "Systematic Sampling", "Purposive Sampling"], ans: 0, exp: "Stratified: homogen dalam strata + ambil SEMUA strata; Cluster: pilih SEBAGIAN klaster." },
+        { q: "Pencacahan lapangan menggunakan tablet/smartphone dengan validasi otomatis langsung disebut moda...", opts: ["CAPI (Computer-Assisted Personal Interviewing)", "PAPI", "CATI", "CAWI"], ans: 0, exp: "CAPI = tatap muka pakai gadget; CAWI = web mandiri; CATI = telepon; PAPI = kertas." },
+        { q: "Unit populasi sasaran yang tidak tercatat sama sekali di dalam kerangka sampel menimbulkan...", opts: ["Undercoverage Error", "Overcoverage Error", "Sampling Error", "Measurement Error"], ans: 0, exp: "Tidak tercakup di frame = Undercoverage; unit di luar populasi ikut masuk frame = Overcoverage." }
+      ],
+      REG: [
+        { q: "Pasal 5 UU No. 16 Tahun 1997 menetapkan 4 cara pengumpulan data resmi, KECUALI...", opts: ["Wawancara mendalam", "Sensus", "Survei", "Kompilasi produk administrasi"], ans: 0, exp: "4 cara Pasal 5: Sensus, Survei, Kompilasi Produk Administrasi, cara lain sesuai IPTEK." },
+        { q: "Kewajiban penyelenggara statistik menjamin kerahasiaan keterangan individu responden diatur dalam UU 16/1997...", opts: ["Pasal 21", "Pasal 5", "Pasal 11", "Pasal 38"], ans: 0, exp: "Pasal 21 UU 16/1997 mengunci jaminan kerahasiaan data individu responden." },
+        { q: "Aplikasi BPS untuk pengajuan rekomendasi rancangan kegiatan statistik sektoral (PP 51/1999 Ps. 26) adalah...", opts: ["ROMANTIK", "SIRUSA", "INDAH", "SILASTIK"], ans: 0, exp: "ROMANTIK = Rekomendasi Kegiatan Statistik; SILASTIK = layanan data; SIRUSA = metadata rujukan." },
+        { q: "Menurut Perpres 39/2019 (SDI), peran BPS untuk data statistik nasional adalah...", opts: ["Pembina Data Statistik", "Walidata Utama", "Produsen Data Tunggal", "Sekretariat Forum"], ans: 0, exp: "BPS = Pembina Data Statistik; BIG = Geospasial; Kemenkeu = Keuangan; Diskominfo = Walidata; OPD = Produsen." },
+        { q: "EPSS (PerBPS No. 3 Tahun 2022) terdiri atas berapa Domain, Aspek, dan Indikator?", opts: ["5 Domain · 19 Aspek · 38 Indikator", "4 Domain · 16 Aspek · 32 Indikator", "5 Domain · 15 Aspek · 30 Indikator", "6 Domain · 20 Aspek · 40 Indikator"], ans: 0, exp: "EPSS: 5 Domain, 19 Aspek, 38 Indikator → Nilai IPS 1,00–5,00." },
+        { q: "Menurut PermenPANRB 1/2023, koefisien Angka Kredit tahunan Statistisi Ahli Pertama untuk predikat Baik adalah...", opts: ["12,5", "25,0", "37,5", "5,0"], ans: 0, exp: "Ahli Pertama (III/a–III/b) = 12,5/tahun; Ahli Muda = 25; Ahli Madya = 37,5; Ahli Utama = 50." },
+        { q: "Sensus Ekonomi (SE) oleh BPS dilaksanakan setiap 10 tahun pada tahun berakhiran angka...", opts: ["6 (mis. 2016, 2026)", "0 (mis. 2020, 2030)", "3 (mis. 2013, 2023)", "5 (mis. 2015, 2025)"], ans: 0, exp: "SP = akhir 0; ST (Pertanian) = akhir 3; SE (Ekonomi) = akhir 6." }
+      ]
+    };
+
+    function genDynamic(cat) {
+      if (cat === "DESK") {
+        const mode = randInt(1, 3);
+        if (mode === 1) {
+          const mu = randInt(5, 10) * 10, sd = [4, 5, 8, 10][randInt(0, 3)], z = [-2, -1.5, -1, 1, 1.5, 2, 2.5][randInt(0, 6)];
+          const x = mu + z * sd;
+          const ansStr = (z > 0 ? "+" : "") + String(z).replace(".", ",");
+          const pool = shuffle(["-2", "-1,5", "-1", "+1", "+1,5", "+2", "+2,5"].filter(v => v !== ansStr)).slice(0, 3);
+          return { q: `Hitung Z-score untuk X = ${x}, jika rata-rata μ = ${mu} dan SD σ = ${sd}!`, opts: [ansStr, ...pool], ans: 0, exp: `Z = (X − μ) ÷ σ = (${x} − ${mu}) ÷ ${sd} = ${ansStr}.` };
+        }
+        if (mode === 2) {
+          const base = randInt(4, 15) * 2;
+          const arr = [base - 4, base - 2, base, base + 2, base + 4];
+          const a = randInt(2, 4), b = randInt(3, 10);
+          const newMean = a * base + b;
+          const opts = [String(newMean), String(a * base), String(base + b), String(newMean + a)];
+          return { q: `Rata-rata data lama = ${base}. Jika tiap data ditransformasi Y = ${a}X + ${b}, rata-rata baru adalah...`, opts, ans: 0, exp: `Mean mengikuti transformasi linear penuh: Ȳ = ${a}(${base}) + ${b} = ${newMean}.` };
+        }
+        const sdOld = randInt(3, 9), a = randInt(2, 4), b = randInt(5, 20);
+        const sdNew = a * sdOld;
+        return { q: `Simpangan baku lama = ${sdOld}. Jika tiap data diubah menjadi Y = ${a}X + ${b}, simpangan baku baru adalah...`, opts: [String(sdNew), String(sdNew + b), String(sdOld + b), String(a * a * sdOld)], ans: 0, exp: `Konstanta penambah (+${b}) TIDAK mengubah sebaran! SD baru = |${a}| × ${sdOld} = ${sdNew}.` };
+      }
+      if (cat === "PELUANG") {
+        const mode = randInt(1, 3);
+        if (mode === 1) {
+          const sigma = [12, 16, 20, 24, 30][randInt(0, 4)], rootN = [4, 5, 6, 10][randInt(0, 3)];
+          const n = rootN * rootN;
+          const se = +(sigma / rootN).toFixed(2);
+          const s = String(se).replace(".", ",");
+          return { q: `Diketahui SD populasi σ = ${sigma} dan ukuran sampel n = ${n}. Berapa Standard Error rata-rata (SE)?`, opts: [s, String(+(sigma / n).toFixed(2)).replace(".", ","), String(sigma * rootN), String(+(se * 2).toFixed(2)).replace(".", ",")], ans: 0, exp: `SE = σ ÷ √n = ${sigma} ÷ √${n} = ${sigma} ÷ ${rootN} = ${s}.` };
+        }
+        if (mode === 2) {
+          const n = [10, 20, 40, 50][randInt(0, 3)], p = [0.2, 0.3, 0.4, 0.5][randInt(0, 3)];
+          const ex = Math.round(n * p);
+          return { q: `Variabel X ~ Binomial(n=${n}, p=${String(p).replace(".", ",")}). Nilai harapan E(X) = n·p adalah...`, opts: [String(ex), String(n - ex), String(Math.round(ex * (1 - p))), String(ex + 2)], ans: 0, exp: `Untuk distribusi Binomial, E(X) = n × p = ${n} × ${p} = ${ex}.` };
+        }
+        const pa = [0.2, 0.3, 0.4][randInt(0, 2)], pb = [0.3, 0.4, 0.5][randInt(0, 2)];
+        const pab = +(pa * pb).toFixed(2);
+        const s = String(pab).replace(".", ",");
+        return { q: `Kejadian A dan B saling bebas (independen) dengan P(A)=${String(pa).replace(".", ",")} dan P(B)=${String(pb).replace(".", ",")}. Berapa P(A ∩ B)?`, opts: [s, String(+(pa + pb).toFixed(2)).replace(".", ","), String(+(pa + pb - pab).toFixed(2)).replace(".", ","), String(+(Math.abs(pa - pb)).toFixed(2)).replace(".", ",")], ans: 0, exp: `Saling bebas → P(A ∩ B) = P(A) × P(B) = ${pa} × ${pb} = ${s}.` };
+      }
+      if (cat === "GSBPM" && Math.random() < 0.45) {
+        const elig = [200, 400, 500, 800, 950][randInt(0, 4)];
+        const nonElig = [20, 40, 50][randInt(0, 2)];
+        const tot = elig + nonElig;
+        const rate = [80, 85, 90, 95][randInt(0, 3)];
+        const done = Math.round(elig * rate / 100);
+        const wrongTot = +(done / tot * 100).toFixed(1);
+        return { q: `Sampel ${tot} ruta, ${nonElig} bangunan kosong, ${done} berhasil dicacah. Berapa Response Rate?`, opts: [`${rate}%`, `${String(wrongTot).replace(".", ",")}%`, `${Math.min(99, rate + 5)}%`, `${rate - 5}%`], ans: 0, exp: `Unit layak = ${tot} − ${nonElig} = ${elig}. Response Rate = ${done} ÷ ${elig} × 100% = ${rate}%!` };
+      }
+      if (cat === "INDIKATOR" && Math.random() < 0.4) {
+        const ak = [200, 400, 500, 800][randInt(0, 3)];
+        const bkan = [100, 200][randInt(0, 1)];
+        const rate = [5, 6, 8, 10][randInt(0, 3)];
+        const unemp = Math.round(ak * rate / 100);
+        const wrongTpt = +(unemp / (ak + bkan) * 100).toFixed(1);
+        return { q: `Usia 15+ = ${ak + bkan}, Angkatan Kerja = ${ak}, Pengangguran = ${unemp}. Berapa TPT?`, opts: [`${rate}%`, `${String(wrongTpt).replace(".", ",")}%`, `${rate + 2}%`, `${Math.max(1, rate - 2)}%`], ans: 0, exp: `TPT = Pengangguran ÷ Angkatan Kerja = ${unemp} ÷ ${ak} × 100% = ${rate}% (bukan dibagi ${ak + bkan}!).` };
+      }
+      const arr = STATIC_BANK[cat] || STATIC_BANK.SKALA;
+      return arr[randInt(0, arr.length - 1)];
+    }
+
+    const ALL_CATS = ["SKALA", "DESK", "PELUANG", "UJI", "INDIKATOR", "GSBPM", "REG"];
+    let selCat = "MIX", selDur = 180;
+    let running = false, paused = false, remSec = 180, elapsedSec = 0, itemSec = 0, timer = null;
+    let rightCnt = 0, totalCnt = 0, combo = 0, lives = 3, curItem = null, answered = false, topicStats = {};
+
+    const syncTheme = () => {
+      const dark = document.documentElement.classList.contains("dark");
+      document.getElementById("themeToggleBtn").textContent = dark ? "Terang" : "Gelap";
+    };
+    try { if (localStorage.getItem("skb_stat_theme_pref") === "dark") document.documentElement.classList.add("dark"); } catch {}
+    syncTheme();
+    document.getElementById("themeToggleBtn").addEventListener("click", () => {
+      const d = document.documentElement.classList.toggle("dark");
+      try { localStorage.setItem("skb_stat_theme_pref", d ? "dark" : "light"); } catch {}
+      syncTheme();
+    });
+
+    const sfxBtn = document.getElementById("sfxToggleBtn");
+    const rainBtn = document.getElementById("rainToggleBtn");
+    const syncAudio = () => {
+      if (window.SKB_STAT_SFX) {
+        sfxBtn.textContent = window.SKB_STAT_SFX.isMuted() ? "🔇" : "🔊";
+        rainBtn.classList.toggle("border-[var(--accent)]", window.SKB_STAT_SFX.isRainOn());
+      }
+    };
+    syncAudio();
+    sfxBtn.addEventListener("click", () => { if (window.SKB_STAT_SFX) { window.SKB_STAT_SFX.toggle(); syncAudio(); } });
+    rainBtn.addEventListener("click", () => { if (window.SKB_STAT_SFX) { window.SKB_STAT_SFX.toggleRain(); syncAudio(); } });
+
+    function loadBest() {
+      try {
+        const rec = JSON.parse(localStorage.getItem(DRILL_KEY) || "null");
+        if (rec && rec.right) document.getElementById("bestRecordBox").textContent = `Rekor: ${rec.right} benar (${rec.acc}% · ${rec.spd}d/soal)`;
+      } catch {}
+    }
+    loadBest();
+
+    // URL params (?cat=MIX&min=3)
+    try {
+      const sp = new URLSearchParams(location.search);
+      if (sp.get("cat") && (sp.get("cat") === "MIX" || ALL_CATS.includes(sp.get("cat")))) selCat = sp.get("cat");
+      if (sp.get("min")) selDur = Number(sp.get("min")) * 60;
+    } catch {}
+
+    function paintSetup() {
+      document.querySelectorAll(".cat-btn").forEach(b => {
+        const act = b.dataset.cat === selCat;
+        b.className = act ? "cat-btn p-3 rounded-xl border-[1.5px] border-[var(--accent)] bg-[var(--accent)]/8 text-left font-semibold transition" : "cat-btn p-3 rounded-xl border border-[var(--border)] bg-[var(--bg)] text-left font-medium transition";
+      });
+      document.querySelectorAll(".dur-btn").forEach(b => {
+        const act = Number(b.dataset.dur) === selDur;
+        b.className = act ? "dur-btn py-2.5 rounded-xl border-[1.5px] border-[var(--accent)] bg-[var(--accent)]/8 font-semibold text-center transition" : "dur-btn py-2.5 rounded-xl border border-[var(--border)] bg-[var(--bg)] font-medium text-center transition";
+      });
+    }
+    paintSetup();
+    document.querySelectorAll(".cat-btn").forEach(b => b.addEventListener("click", () => { selCat = b.dataset.cat; paintSetup(); }));
+    document.querySelectorAll(".dur-btn").forEach(b => b.addEventListener("click", () => { selDur = Number(b.dataset.dur); paintSetup(); }));
+
+    function fmtClock(s) { s = Math.max(0, Math.floor(s)); return `${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`; }
+
+    function nextQ() {
+      answered = false; itemSec = 0;
+      const cat = selCat === "MIX" ? ALL_CATS[randInt(0, ALL_CATS.length - 1)] : selCat;
+      const raw = genDynamic(cat);
+      const tagged = raw.opts.map((txt, i) => ({ txt, ok: i === raw.ans }));
+      const shuf = shuffle(tagged);
+      curItem = { cat, q: raw.q, opts: shuf, exp: raw.exp };
+
+      document.getElementById("qInstruction").textContent = `Refleks · ${cat}`;
+      document.getElementById("qDisplay").textContent = curItem.q;
+      document.getElementById("feedbackBox").classList.add("hidden");
+      document.getElementById("choicesGrid").innerHTML = shuf.map((o, i) =>
+        `<button data-oi="${i}" type="button" class="text-left p-3.5 rounded-xl border-[1.5px] border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] font-medium text-sm transition">${o.txt}</button>`
+      ).join("");
+      document.querySelectorAll("[data-oi]").forEach(b => b.addEventListener("click", () => pickOpt(Number(b.dataset.oi))));
+    }
+
+    function pickOpt(oi) {
+      if (answered) return;
+      answered = true;
+      totalCnt++;
+      const ok = curItem.opts[oi].ok;
+      if (!topicStats[curItem.cat]) topicStats[curItem.cat] = { right: 0, total: 0, sec: 0 };
+      topicStats[curItem.cat].total++;
+      topicStats[curItem.cat].sec += itemSec;
+
+      if (ok) {
+        rightCnt++; combo++;
+        topicStats[curItem.cat].right++;
+        if (window.SKB_STAT_SFX) { if (combo >= 3) window.SKB_STAT_SFX.combo(combo); else window.SKB_STAT_SFX.ok(); }
+      } else {
+        combo = 0;
+        if (selDur === -3) lives = Math.max(0, lives - 1);
+        if (window.SKB_STAT_SFX) window.SKB_STAT_SFX.bad();
+      }
+
+      document.getElementById("playStats").textContent = `${rightCnt} / ${totalCnt}`;
+      const cb = document.getElementById("comboBadge");
+      if (combo >= 2) { cb.classList.remove("hidden"); cb.textContent = `${combo >= 6 ? "🚀" : combo >= 4 ? "⚡" : "🔥"} ${combo}x`; }
+      else cb.classList.add("hidden");
+      if (selDur === -3) document.getElementById("livesBadge").textContent = "❤️".repeat(lives) + "🖤".repeat(3 - lives);
+
+      document.querySelectorAll("[data-oi]").forEach(b => {
+        const i = Number(b.dataset.oi);
+        b.disabled = true;
+        if (curItem.opts[i].ok) b.className = "text-left p-3.5 rounded-xl border-2 border-[var(--ok)] bg-[var(--ok)]/12 text-[var(--ok)] font-bold text-sm";
+        else if (i === oi) b.className = "text-left p-3.5 rounded-xl border-2 border-[var(--bad)] bg-[var(--bad)]/10 text-[var(--bad)] text-sm";
+        else b.className = "text-left p-3.5 rounded-xl border border-[var(--border)] bg-[var(--bg)] opacity-55 text-sm";
+      });
+
+      const fh = document.getElementById("feedbackHeader");
+      fh.textContent = ok ? `✓ Tepat! (${itemSec} detik)` : `✗ Meleset (${itemSec} detik)`;
+      fh.className = ok ? "px-3.5 py-2.5 rounded-xl font-semibold text-sm bg-[var(--ok)]/12 text-[var(--ok)]" : "px-3.5 py-2.5 rounded-xl font-semibold text-sm bg-[var(--bad)]/12 text-[var(--bad)]";
+      document.getElementById("feedbackBoard").textContent = curItem.exp;
+      document.getElementById("feedbackBox").classList.remove("hidden");
+
+      if (selDur === -3 && lives <= 0) setTimeout(finishDrill, 900);
+    }
+
+    function startDrill() {
+      running = true; paused = false; rightCnt = 0; totalCnt = 0; combo = 0; lives = 3; elapsedSec = 0; topicStats = {};
+      remSec = selDur > 0 ? selDur : 0;
+      document.getElementById("sec-setup").classList.add("hidden");
+      document.getElementById("sec-done").classList.add("hidden");
+      document.getElementById("sec-play").classList.remove("hidden");
+      document.getElementById("playStats").textContent = "0 / 0";
+      document.getElementById("comboBadge").classList.add("hidden");
+      document.getElementById("livesBadge").classList.toggle("hidden", selDur !== -3);
+      if (selDur === -3) document.getElementById("livesBadge").textContent = "❤️❤️❤️";
+      document.getElementById("playClock").textContent = selDur > 0 ? fmtClock(remSec) : "00:00";
+      clearInterval(timer);
+      timer = setInterval(() => {
+        if (!running || paused) return;
+        elapsedSec++;
+        if (!answered) itemSec++;
+        document.getElementById("itemClock").textContent = `${itemSec}d`;
+        if (selDur > 0) {
+          remSec = Math.max(0, remSec - 1);
+          document.getElementById("playClock").textContent = fmtClock(remSec);
+          if (remSec <= 0) finishDrill();
+        } else {
+          document.getElementById("playClock").textContent = fmtClock(elapsedSec);
+        }
+      }, 1000);
+      nextQ();
+    }
+
+    function finishDrill() {
+      running = false; clearInterval(timer);
+      const acc = totalCnt ? Math.round((rightCnt / totalCnt) * 100) : 0;
+      const avgSec = totalCnt ? Math.round(elapsedSec / totalCnt) : 0;
+      if (window.SKB_STAT_SFX) window.SKB_STAT_SFX.fanfare();
+      if (totalCnt > 0 && window.SKB_STAT_AUTO && window.SKB_STAT_AUTO.recordDrillSession) {
+        window.SKB_STAT_AUTO.recordDrillSession({ cat: selCat, durSec: elapsedSec, right: rightCnt, total: totalCnt, acc, avgSec, topicStats });
+      }
+      document.getElementById("sec-play").classList.add("hidden");
+      document.getElementById("sec-done").classList.remove("hidden");
+      document.getElementById("doneHeadline").textContent = `${rightCnt} / ${totalCnt} Benar (${acc}%)`;
+      document.getElementById("doneDetails").innerHTML = `
+        <div class="p-3 rounded-xl bg-[var(--bg)]"><div class="text-xs text-[var(--muted)]">Akurasi</div><div class="font-bold text-lg text-[var(--ok)]">${acc}%</div></div>
+        <div class="p-3 rounded-xl bg-[var(--bg)]"><div class="text-xs text-[var(--muted)]">Kecepatan</div><div class="font-bold text-lg ${avgSec <= 15 ? "text-[var(--ok)]" : "text-[var(--warn)]"}">${avgSec}d/soal</div></div>
+        <div class="p-3 rounded-xl bg-[var(--bg)]"><div class="text-xs text-[var(--muted)]">Durasi</div><div class="font-bold text-lg">${fmtClock(elapsedSec)}</div></div>`;
+      document.getElementById("catBreakdown").innerHTML = Object.entries(topicStats).map(([k, v]) => {
+        const a = Math.round((v.right / v.total) * 100), sp = Math.round(v.sec / v.total);
+        return `<div class="p-3 rounded-xl bg-[var(--bg)] border border-[var(--border)] flex items-center justify-between"><span class="font-bold">${k}</span><span class="tabular-nums text-xs ${sp > 18 || a < 80 ? "text-[var(--bad)] font-bold" : "text-[var(--ok)]"}">${v.right}/${v.total} (${a}%) · ${sp}d</span></div>`;
+      }).join("");
+      loadBest();
+    }
+
+    document.getElementById("startDrillBtn").addEventListener("click", startDrill);
+    document.getElementById("nextItemBtn").addEventListener("click", nextQ);
+    document.getElementById("stopBtn").addEventListener("click", finishDrill);
+    document.getElementById("pauseBtn").addEventListener("click", () => { paused = true; document.getElementById("questionArea").classList.add("hidden"); document.getElementById("pauseCover").classList.remove("hidden"); });
+    document.getElementById("resumeBtn").addEventListener("click", () => { paused = false; document.getElementById("pauseCover").classList.add("hidden"); document.getElementById("questionArea").classList.remove("hidden"); });
+    document.getElementById("againBtn").addEventListener("click", () => { document.getElementById("sec-done").classList.add("hidden"); document.getElementById("sec-setup").classList.remove("hidden"); });
+    document.getElementById("copyDrillBtn").addEventListener("click", () => {
+      const acc = totalCnt ? Math.round((rightCnt / totalCnt) * 100) : 0;
+      const avg = totalCnt ? Math.round(elapsedSec / totalCnt) : 0;
+      const lines = [`HASIL DRILL REFLEKS SKB STATISTISI 2026 (${selCat})`, `Benar: ${rightCnt}/${totalCnt} (${acc}%) | Rata-rata: ${avg}d/soal | Durasi: ${fmtClock(elapsedSec)}`];
+      Object.entries(topicStats).forEach(([k, v]) => lines.push(`- ${k}: ${v.right}/${v.total} (${Math.round(v.sec/v.total)}d/soal)`));
+      const txt = lines.join("\n");
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => alert("Laporan Drill SKB disalin!"));
+      else prompt("Salin laporan:", txt);
+    });
+  })();
+  </script>
+</body>
+</html>

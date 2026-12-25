@@ -1,0 +1,19 @@
+{
+  "name": "SKB Statistisi Ahli Pertama 2026 — Ruang Belajar Privat",
+  "short_name": "SKB Statistisi",
+  "description": "Sistem belajar SKB CPNS Statistisi Ahli Pertama (BPS / CAT BKN) A–Z: Statistik Dasar, GSBPM, Indikator Resmi BPS, UU 16/1997, SDI & EPSS, Mini TO Steril, Drill Refleks & FSRS.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f9f9",
+  "theme_color": "#0d9488",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

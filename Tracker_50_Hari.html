@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d9488" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <title>Jadwal &amp; Tracker 50 Hari — SKB Statistisi Ahli Pertama 2026</title>
+  <script src="./auth_gate.js"></script>
+  <script src="./auto_tracker.js"></script>
+  <script src="./sfx.js"></script>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <style>
+    :root {
+      --bg: #f6f9f9; --surface: #ffffff; --surface-2: #ebf3f3; --border: #dce6e8;
+      --ink: #0f172a; --muted: #5c6b7a; --accent: #0d9488; --accent-ink: #ffffff;
+      --ok: #059669; --warn: #d97706; --bad: #dc2626;
+    }
+    :root.dark {
+      --bg: #071318; --surface: #0f2027; --surface-2: #162b34; --border: #1f3742;
+      --ink: #f0f7f7; --muted: #94a3b8; --accent: #14b8a6; --accent-ink: #042f2e;
+      --ok: #10b981; --warn: #f59e0b; --bad: #f87171;
+    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="antialiased min-h-screen text-[15px] leading-relaxed pb-24 md:pb-12">
+
+  <header class="sticky top-0 z-30 h-14 bg-[var(--bg)]/88 backdrop-blur-md border-b border-[var(--border)]">
+    <div class="max-w-5xl mx-auto h-full px-3 sm:px-6 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a href="./index.html" aria-label="Beranda" class="w-9 h-9 rounded-xl bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center text-[var(--muted)] hover:text-[var(--ink)] shrink-0 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </a>
+        <div class="min-w-0">
+          <h1 class="font-bold text-sm sm:text-base tracking-tight truncate">Jadwal &amp; Tracker 50 Hari SKB Statistisi</h1>
+          <div class="text-[11px] text-[var(--muted)] truncate">Auto-Checklist 16 Bab · Buku Salah FSRS · Monitor TO /500</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="exportJsonBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--accent)]">Backup</button>
+        <button id="themeBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-xs font-semibold">Gelap</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-3 sm:px-6 pt-5 space-y-5">
+
+    <!-- KPI SUMMARY -->
+    <section class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center tabular-nums">
+      <div class="rounded-2xl bg-[var(--surface)] border border-[var(--border)] p-4">
+        <div class="text-xs text-[var(--muted)]">Progres 50 Hari</div>
+        <div id="kpiDays" class="text-xl font-extrabold text-[var(--accent)] mt-1">0%</div>
+        <div id="kpiTasks" class="text-[11px] text-[var(--muted)]">0 / 0 tugas</div>
+      </div>
+      <div class="rounded-2xl bg-[var(--surface)] border border-[var(--border)] p-4">
+        <div class="text-xs text-[var(--muted)]">Waktu Terverifikasi</div>
+        <div id="kpiTime" class="text-xl font-extrabold mt-1">0 mnt</div>
+        <div class="text-[11px] text-[var(--muted)]">Auto-sync Bab/Drill/TO</div>
+      </div>
+      <div class="rounded-2xl bg-[var(--surface)] border border-[var(--border)] p-4">
+        <div class="text-xs text-[var(--muted)]">Buku Salah Aktif</div>
+        <div id="kpiErr" class="text-xl font-extrabold text-[var(--warn)] mt-1">0</div>
+        <div id="kpiGrad" class="text-[11px] text-[var(--ok)]">0 lulus otomatis</div>
+      </div>
+      <div class="rounded-2xl bg-[var(--surface)] border border-[var(--border)] p-4">
+        <div class="text-xs text-[var(--muted)]">Skor TO Tertinggi</div>
+        <div id="kpiTo" class="text-xl font-extrabold text-[var(--ok)] mt-1">—</div>
+        <div class="text-[11px] text-[var(--muted)]">Target Aman 400+/500</div>
+      </div>
+    </section>
+
+    <!-- TABS -->
+    <div class="inline-flex flex-wrap p-1 rounded-xl bg-[var(--surface-2)] text-xs sm:text-sm font-semibold gap-1">
+      <button data-tab="plan" type="button" class="tab-btn px-3.5 py-2 rounded-lg bg-[var(--surface)] text-[var(--ink)] shadow-xs">Rencana 50 Hari</button>
+      <button data-tab="errors" type="button" class="tab-btn px-3.5 py-2 rounded-lg text-[var(--muted)]">Buku Salah FSRS</button>
+      <button data-tab="tryouts" type="button" class="tab-btn px-3.5 py-2 rounded-lg text-[var(--muted)]">Monitor Try Out</button>
+      <button data-tab="gates" type="button" class="tab-btn px-3.5 py-2 rounded-lg text-[var(--muted)]">4 Stage Gate &amp; Handoff AI</button>
+    </div>
+
+    <!-- TAB 1: 50-DAY PLAN -->
+    <section id="sec-plan" class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="inline-flex p-1 rounded-xl bg-[var(--surface-2)] text-xs font-semibold gap-1" id="phaseFilterBar">
+          <button data-ph="1" type="button" class="ph-btn px-3 py-1.5 rounded-lg bg-[var(--surface)] text-[var(--ink)]">Fase 1: KU Dasar (H1–15)</button>
+          <button data-ph="2" type="button" class="ph-btn px-3 py-1.5 rounded-lg text-[var(--muted)]">Fase 2: Proses &amp; Sampling (H16–27)</button>
+          <button data-ph="3" type="button" class="ph-btn px-3 py-1.5 rounded-lg text-[var(--muted)]">Fase 3: Indikator &amp; Analisis (H28–39)</button>
+          <button data-ph="4" type="button" class="ph-btn px-3 py-1.5 rounded-lg text-[var(--muted)]">Fase 4: Regulasi &amp; Tajam TO (H40–50)</button>
+        </div>
+      </div>
+      <div id="daysContainer" class="space-y-3"></div>
+    </section>
+
+    <!-- TAB 2: BUKU SALAH FSRS -->
+    <section id="sec-errors" class="hidden space-y-4">
+      <div class="rounded-2xl bg-[var(--surface)] border border-[var(--border)] p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-bold text-base">Buku Salah Otomatis &amp; Remedial FSRS</h2>
+            <p class="text-xs text-[var(--muted)]">Soal yang salah, ragu, atau &gt;75d di Perpustakaan/Mini TO/Drill masuk otomatis di sini dan <strong>lulus otomatis</strong> saat Anda menjawab Benar &amp; Yakin &le;75d!</p>
+          </div>
+          <div class="inline-flex p-0.5 rounded-lg bg-[var(--surface-2)] text-xs font-semibold">
+            <button data-ef="active" type="button" class="ef-btn px-3 py-1 rounded-md bg-[var(--surface)] text-[var(--ink)]">Aktif</button>
+            <button data-ef="grad" type="button" class="ef-btn px-3 py-1 rounded-md text-[var(--muted)]">Sudah Lulus</button>
+          </div>
+        </div>
+        <div id="errorsList" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: MONITOR TRY OUT -->
+    <section id="sec-tryouts" class="hidden space-y-4">
+      <div class="rounded-2xl bg-[var(--surface)] border border-[var(--border)] p-4 sm:p-5 space-y-4">
+        <div>
+          <h2 class="font-bold text-base">Grafik Skor Try Out SKB Statistisi (/500)</h2>
+          <p class="text-xs text-[var(--muted)]">Mini TO &ge;20 soal tercatat otomatis, atau tambahkan skor Try Out CAT eksternal secara manual di bawah.</p>
+        </div>
+        <div id="toChartEl" class="w-full h-64"></div>
+        <form id="addToForm" class="grid grid-cols-2 sm:grid-cols-6 gap-2 pt-2 border-t border-[var(--border)] text-xs">
+          <input id="toName" type="text" placeholder="Nama TO (mis. TO BPS #1)" required class="col-span-2 px-3 py-2 rounded-xl bg-[var(--bg)] border border-[var(--border)]" />
+          <input id="toUmum" type="number" min="0" max="175" placeholder="KU (/175)" class="px-3 py-2 rounded-xl bg-[var(--bg)] border border-[var(--border)]" />
+          <input id="toProses" type="number" min="0" max="125" placeholder="Proses (/125)" class="px-3 py-2 rounded-xl bg-[var(--bg)] border border-[var(--border)]" />
+          <input id="toTotal" type="number" min="0" max="500" placeholder="Total (/500)" required class="px-3 py-2 rounded-xl bg-[var(--bg)] border border-[var(--border)] font-bold" />
+          <button type="submit" class="px-4 py-2 rounded-xl bg-[var(--accent)] text-white font-bold">Catat TO</button>
+        </form>
+        <div id="toList" class="space-y-2 text-xs"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: STAGE GATES & AI HANDOFF -->
+    <section id="sec-gates" class="hidden space-y-4">
+      <div class="rounded-2xl bg-[var(--surface)] border border-[var(--border)] p-4 sm:p-5 space-y-3">
+        <h2 class="font-bold text-base">4 Gerbang Kesiapan (Stage Gates) SKB Statistisi BPS</h2>
+        <div id="gatesList" class="space-y-2 text-sm"></div>
+      </div>
+      <div class="rounded-2xl bg-[var(--surface)] border border-[var(--border)] p-4 sm:p-5 space-y-3">
+        <h2 class="font-bold text-base">Impor JSON Handoff dari Gemini Gem SKB</h2>
+        <p class="text-xs text-[var(--muted)]">Tempel blok JSON hasil perintah <code>BUAT HANDOFF SKB</code> dari Gemini Chat untuk menggabungkan log &amp; buku salah ke portal SKB ini.</p>
+        <textarea id="handoffInput" rows="5" placeholder='{"exam":"SKB_STATISTISI","date":"2026-12-26","durationMin":30,...}' class="w-full p-3 rounded-xl bg-[var(--bg)] border border-[var(--border)] font-mono text-xs"></textarea>
+        <button id="applyHandoffBtn" type="button" class="px-4 py-2.5 rounded-xl bg-[var(--accent)] text-white text-xs font-bold">Gabungkan Handoff SKB</button>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-[var(--surface)]/95 backdrop-blur-md border-t border-[var(--border)] px-1.5 pt-1.5" style="padding-bottom: max(0.5rem, env(safe-area-inset-bottom));">
+    <div class="grid grid-cols-5 gap-0.5 text-[10.5px] font-medium">
+      <a href="./index.html" class="flex flex-col items-center gap-0.5 py-1 text-[var(--muted)]"><span>Beranda</span></a>
+      <a href="./Perpustakaan_Master_SKB_Statistisi_2026.html" class="flex flex-col items-center gap-0.5 py-1 text-[var(--muted)]"><span>Bab</span></a>
+      <a href="./Mini_TO_Harian.html" class="flex flex-col items-center gap-0.5 py-1 text-[var(--muted)]"><span>Mini TO</span></a>
+      <a href="./Drill_Refleks_Statistisi.html" class="flex flex-col items-center gap-0.5 py-1 text-[var(--muted)]"><span>Drill</span></a>
+      <a href="./Tracker_50_Hari.html" class="flex flex-col items-center gap-0.5 py-1 text-[var(--accent)] font-semibold"><span>Progres</span></a>
+    </div>
+  </nav>
+
+  <script>
+  (function () {
+    // 50-Day Master Plan for SKB Statistisi Ahli Pertama (16 Bab x 2-3 hari + Mini TO + Simulasi Tajam)
+    const BAB_SCHEDULE = [
+      { d: [1,2],   ph: 1, bab: "umum_01",    code: "KU 1", title: "Konsep Dasar Statistika & Skala NOIR" },
+      { d: [3,4,5], ph: 1, bab: "umum_02",    code: "KU 2", title: "Statistika Deskriptif, Varians, SD & Skewness" },
+      { d: [6,7,8], ph: 1, bab: "umum_03",    code: "KU 3", title: "Peluang, Bayes & Distribusi Probabilitas" },
+      { d: [9,10],  ph: 1, bab: "umum_04",    code: "KU 4", title: "Distribusi Sampling, CLT, CI & Ukuran Sampel" },
+      { d: [11,12,13], ph: 1, bab: "umum_05", code: "KU 5", title: "Pengujian Hipotesis Parametrik & Non-Parametrik" },
+      { d: [14,15], ph: 1, bab: "umum_06",    code: "KU 6", title: "Korelasi, Regresi OLS & Angka Indeks" },
+      { d: [16,17,18], ph: 2, bab: "proses_01", code: "KK 1", title: "Persiapan Kegiatan Statistik, GSBPM 1–3 & Frame" },
+      { d: [19,20,21], ph: 2, bab: "proses_02", code: "KK 2", title: "Teknik Sampling Probabilitas, Non-Prob & DEFF" },
+      { d: [22,23,24], ph: 2, bab: "proses_03", code: "KK 3", title: "Pengumpulan Data, Moda CAPI/CAWI & Response Rate" },
+      { d: [25,26,27], ph: 2, bab: "proses_04", code: "KK 4", title: "Pengolahan Data, Cleaning, Imputasi & Weighting" },
+      { d: [28,29,30], ph: 3, bab: "analisis_01", code: "KK 5", title: "Indikator Makro BPS: IHK 2022=100 & PDB/PDRB" },
+      { d: [31,32,33], ph: 3, bab: "analisis_02", code: "KK 6", title: "IPM Geometric Mean, Kemiskinan P0–P2, Gini & Sakernas" },
+      { d: [34,35,36], ph: 3, bab: "analisis_03", code: "KK 7", title: "Deret Waktu, Multivariat Dasar & Interpretasi Output" },
+      { d: [37,38,39], ph: 3, bab: "analisis_04", code: "KK 8", title: "Diseminasi, Visualisasi Anti-Distorsi & SDC" },
+      { d: [40,41,42], ph: 4, bab: "regulasi_01", code: "RG 1", title: "UU No. 16/1997, PP 51/1999 & ROMANTIK" },
+      { d: [43,44,45], ph: 4, bab: "regulasi_02", code: "RG 2", title: "Satu Data Indonesia (SDI), EPSS & Jabfung Statistisi" }
+    ];
+
+    const DAYS = [];
+    BAB_SCHEDULE.forEach(item => {
+      item.d.forEach((dayNum, idx) => {
+        const isFirst = idx === 0;
+        const isLast = idx === item.d.length - 1;
+        const tasks = [];
+        if (isFirst) {
+          tasks.push({
+            id: `d${dayNum}_kitab`,
+            label: `Baca 5 Pelajaran A–Z & Mini-Cek ${item.code} (${item.title})`,
+            href: `./Perpustakaan_Master_SKB_Statistisi_2026.html#${item.bab}:kitab`,
+            autoRule: { type: "bab_kitab", bab: item.bab }
+          });
+          tasks.push({
+            id: `d${dayNum}_drill`,
+            label: `Pemanasan 3 Menit Drill Refleks Statistisi`,
+            href: `./Drill_Refleks_Statistisi.html?cat=MIX&min=3`,
+            autoRule: { type: "drill_any", minRuns: 1 }
+          });
+        }
+        if (!isLast && !isFirst) {
+          tasks.push({
+            id: `d${dayNum}_p1`,
+            label: `Latihan 10 Soal Pertama ${item.code} (Tangga 1–2)`,
+            href: `./Perpustakaan_Master_SKB_Statistisi_2026.html#${item.bab}:learn`,
+            autoRule: { type: "bab_learn", bab: item.bab, minDone: 10 }
+          });
+        }
+        if (isLast) {
+          tasks.push({
+            id: `d${dayNum}_all20`,
+            label: `Tuntaskan 20/20 Soal & Ujian Bab ${item.code} (Target ≥17/20 Paham)`,
+            href: `./Perpustakaan_Master_SKB_Statistisi_2026.html#${item.bab}:exam`,
+            autoRule: { type: "bab_exam", bab: item.bab, minSure: 17 }
+          });
+          tasks.push({
+            id: `d${dayNum}_mto`,
+            label: `Mini TO SKB Steril Harian (15–25 Soal Campuran)`,
+            href: `./Mini_TO_Harian.html`,
+            autoRule: { type: "to_count", minCount: 1 }
+          });
+        }
+        DAYS.push({ day: dayNum, phase: item.ph, title: `Hari ${dayNum} · ${item.code} — ${item.title}`, tasks });
+      });
+    });
+    for (let d = 46; d <= 50; d++) {
+      DAYS.push({
+        day: d, phase: 4,
+        title: `Hari ${d} · Penajaman CAT 100 Soal, Sapu Bersih Buku Salah & Simulasi Akhir`,
+        tasks: [
+          { id: `d${d}_mto`, label: `Mini TO Intensif 40 Soal Steril (Target Proyeksi ≥400/500 & ≤54d/soal)`, href: `./Mini_TO_Harian.html`, autoRule: { type: "to_count", minCount: d - 44 } },
+          { id: `d${d}_drill`, label: `Sprint Refleks Mode 3 Nyawa ❤️❤️❤️ (<15d/soal)`, href: `./Drill_Refleks_Statistisi.html`, autoRule: { type: "drill_any", minRuns: 3 } },
+          { id: `d${d}_kamus`, label: `Review 24 Flashcard Kamus Visual SKB & Bedah Buku Salah FSRS`, href: `./Kamus_Visual_Saku_SKB_Statistisi_2026.html` }
+        ]
+      });
+    }
+
+    const GATES = [
+      { id: "g1_1", label: "Gate 1 · Selesaikan minimal 1 Mini TO SKB (≥20 soal) untuk skor awal" },
+      { id: "g1_2", label: "Gate 2 · Kuasai penuh ≥6 Bab KU Statistik Dasar (≥17/20 Benar & Yakin)" },
+      { id: "g3",   label: "Gate 3 · Kuasai 8 Bab Kemampuan Khusus (GSBPM, Sampling, Indikator BPS, SDC)" },
+      { id: "g4",   label: "Gate 4 · Kuasai 2 Bab Regulasi (UU 16/1997, SDI, EPSS) & tembus Proyeksi ≥400/500" }
+    ];
+
+    let curTab = "plan", curPhase = 1, errFilter = "active", toChart = null;
+    if (location.hash === "#errors") curTab = "errors";
+
+    try {
+      if (localStorage.getItem("skb_stat_theme_pref") === "dark") {
+        document.documentElement.classList.add("dark");
+        document.getElementById("themeBtn").textContent = "Terang";
+      }
+    } catch {}
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const dark = document.documentElement.classList.toggle("dark");
+      document.getElementById("themeBtn").textContent = dark ? "Terang" : "Gelap";
+      try { localStorage.setItem("skb_stat_theme_pref", dark ? "dark" : "light"); } catch {}
+      if (curTab === "tryouts") renderToChart();
+    });
+
+    function getReconciled() {
+      const raw = window.SKB_STAT_AUTO ? window.SKB_STAT_AUTO.readTracker() : { checkedTasks:{}, errors:[], tryouts:[], checkedGates:{} };
+      if (window.SKB_STAT_AUTO && window.SKB_STAT_AUTO.reconcileTracker) {
+        const res = window.SKB_STAT_AUTO.reconcileTracker(raw, DAYS);
+        if (res.changed) window.SKB_STAT_AUTO.saveTracker(res.state);
+        return res;
+      }
+      return { state: raw, progressMap: {} };
+    }
+
+    function renderAll() {
+      const { state, progressMap } = getReconciled();
+      const allTasks = DAYS.flatMap(d => d.tasks);
+      const doneTasks = allTasks.filter(t => state.checkedTasks[t.id]).length;
+      const pct = allTasks.length ? Math.round((doneTasks / allTasks.length) * 100) : 0;
+      document.getElementById("kpiDays").textContent = `${pct}%`;
+      document.getElementById("kpiTasks").textContent = `${doneTasks} / ${allTasks.length} tugas`;
+      const mins = state.verifiedStudyMinutes || 0;
+      document.getElementById("kpiTime").textContent = mins >= 60 ? `${Math.floor(mins/60)}j ${mins%60}m` : `${mins} mnt`;
+      const activeErrs = (state.errors || []).filter(e => !e.mastered);
+      const gradErrs = (state.errors || []).filter(e => e.mastered);
+      document.getElementById("kpiErr").textContent = String(activeErrs.length);
+      document.getElementById("kpiGrad").textContent = `${gradErrs.length} lulus otomatis`;
+      const bestTo = (state.tryouts || []).reduce((m, x) => Math.max(m, Number(x.total) || 0), 0);
+      document.getElementById("kpiTo").textContent = bestTo ? `${bestTo}/500` : "—";
+
+      // Tabs visibility
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        const act = b.dataset.tab === curTab;
+        b.className = act ? "tab-btn px-3.5 py-2 rounded-lg bg-[var(--surface)] text-[var(--ink)] shadow-xs" : "tab-btn px-3.5 py-2 rounded-lg text-[var(--muted)]";
+      });
+      ["plan","errors","tryouts","gates"].forEach(k => document.getElementById(`sec-${k}`).classList.toggle("hidden", curTab !== k));
+
+      // Phase filter
+      document.querySelectorAll(".ph-btn").forEach(b => {
+        const act = Number(b.dataset.ph) === curPhase;
+        b.className = act ? "ph-btn px-3 py-1.5 rounded-lg bg-[var(--surface)] text-[var(--ink)] shadow-xs" : "ph-btn px-3 py-1.5 rounded-lg text-[var(--muted)]";
+      });
+
+      // Render Days
+      const phaseDays = DAYS.filter(d => d.phase === curPhase);
+      document.getElementById("daysContainer").innerHTML = phaseDays.map(d => {
+        const dDone = d.tasks.filter(t => state.checkedTasks[t.id]).length;
+        return `
+          <div class="rounded-2xl bg-[var(--surface)] border border-[var(--border)] p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-bold text-sm">${d.title}</div>
+              <span class="text-xs font-bold tabular-nums ${dDone === d.tasks.length ? "text-[var(--ok)]" : "text-[var(--muted)]"}">${dDone}/${d.tasks.length}</span>
+            </div>
+            <div class="space-y-1.5">
+              ${d.tasks.map(t => {
+                const chk = !!state.checkedTasks[t.id];
+                const ev = progressMap[t.id] || {};
+                return `
+                  <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[var(--bg)] border border-[var(--border)] text-xs sm:text-sm">
+                    <label class="flex items-start gap-2.5 cursor-pointer min-w-0">
+                      <input data-tchk="${t.id}" type="checkbox" ${chk ? "checked" : ""} class="w-4 h-4 mt-0.5 accent-[var(--ok)] shrink-0" />
+                      <div class="min-w-0">
+                        <div class="${chk ? "line-through text-[var(--muted)]" : "font-medium"}">${t.label}</div>
+                        ${ev.progressText ? `<div class="text-[11px] text-[var(--accent)] mt-0.5">Auto-deteksi: ${ev.progressText}</div>` : ""}
+                      </div>
+                    </label>
+                    ${t.href ? `<a href="${t.href}" class="px-2.5 py-1 rounded-lg bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] text-xs font-semibold text-[var(--accent)] shrink-0">Buka</a>` : ""}
+                  </div>`;
+              }).join("")}
+            </div>
+          </div>`;
+      }).join("");
+
+      document.querySelectorAll("[data-tchk]").forEach(el => el.addEventListener("change", () => {
+        const id = el.dataset.tchk;
+        const st = window.SKB_STAT_AUTO.readTracker();
+        if (el.checked) { st.checkedTasks[id] = true; delete st.manualOverrides[id]; }
+        else { delete st.checkedTasks[id]; st.manualOverrides[id] = new Date().toISOString(); }
+        window.SKB_STAT_AUTO.saveTracker(st);
+        renderAll();
+      }));
+
+      // Render Errors
+      document.querySelectorAll(".ef-btn").forEach(b => {
+        const act = b.dataset.ef === errFilter;
+        b.className = act ? "ef-btn px-3 py-1 rounded-md bg-[var(--surface)] text-[var(--ink)]" : "ef-btn px-3 py-1 rounded-md text-[var(--muted)]";
+      });
+      const shownErrs = errFilter === "active" ? activeErrs : gradErrs;
+      document.getElementById("errorsList").innerHTML = shownErrs.length ? shownErrs.map((e, i) => `
+        <div class="p-3.5 rounded-xl bg-[var(--bg)] border border-[var(--border)] flex flex-wrap items-start justify-between gap-2 text-xs">
+          <div class="space-y-1 min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded-md font-bold ${e.mastered ? "bg-[var(--ok)]/15 text-[var(--ok)]" : "bg-[var(--bad)]/12 text-[var(--bad)]"}">${e.sub || "SKB"} · ${e.mastered ? "LULUS ✓" : (e.conf || "ULANG")}</span>
+              <span class="font-bold text-sm text-[var(--ink)]">${e.topic}</span>
+            </div>
+            <div class="text-[var(--muted)] leading-relaxed">${e.note || ""}</div>
+          </div>
+          ${e.href ? `<a href="${e.href}" class="px-3 py-1.5 rounded-lg bg-[var(--accent)] text-white font-semibold shrink-0">Ulang Soal &rarr;</a>` : ""}
+        </div>`).join("") : `<div class="p-6 text-center text-xs text-[var(--muted)]">${errFilter === "active" ? "Belum ada soal di Buku Salah aktif — mantap!" : "Belum ada soal yang lulus dari Buku Salah."}</div>`;
+
+      // Render Tryouts list
+      document.getElementById("toList").innerHTML = (state.tryouts || []).slice().reverse().map(t => `
+        <div class="p-3 rounded-xl bg-[var(--bg)] border border-[var(--border)] flex items-center justify-between gap-2">
+          <div><div class="font-bold">${t.name}</div><div class="text-[var(--muted)]">${t.date || ""} · ${t.note || ""}</div></div>
+          <div class="font-extrabold text-base tabular-nums ${(t.total || 0) >= 400 ? "text-[var(--ok)]" : "text-[var(--warn)]"}">${t.total}/500</div>
+        </div>`).join("") || `<div class="text-[var(--muted)] text-center py-4">Belum ada catatan Try Out SKB.</div>`;
+
+      // Render Gates
+      document.getElementById("gatesList").innerHTML = GATES.map(g => {
+        const done = !!(state.checkedGates && state.checkedGates[g.id]);
+        return `<label class="flex items-center gap-3 p-3 rounded-xl bg-[var(--bg)] border border-[var(--border)] cursor-pointer"><input data-gchk="${g.id}" type="checkbox" ${done ? "checked" : ""} class="w-4 h-4 accent-[var(--ok)]" /><span class="${done ? "line-through text-[var(--muted)]" : "font-medium"}">${g.label}</span></label>`;
+      }).join("");
+      document.querySelectorAll("[data-gchk]").forEach(el => el.addEventListener("change", () => {
+        const st = window.SKB_STAT_AUTO.readTracker();
+        st.checkedGates[el.dataset.gchk] = el.checked;
+        window.SKB_STAT_AUTO.saveTracker(st);
+        renderAll();
+      }));
+
+      if (curTab === "tryouts") setTimeout(() => renderToChart(state.tryouts || []), 30);
+    }
+
+    function renderToChart(tos) {
+      if (typeof echarts === "undefined") return;
+      const el = document.getElementById("toChartEl");
+      if (toChart) toChart.dispose();
+      toChart = echarts.init(el);
+      const dark = document.documentElement.classList.contains("dark");
+      const ink = dark ? "#e5e7eb" : "#334155";
+      const gridC = dark ? "#1f3742" : "#dce6e8";
+      if (!tos || !tos.length) {
+        toChart.setOption({ backgroundColor: "transparent", graphic: { type: "text", left: "center", top: "middle", style: { text: "Belum ada data Try Out SKB", fill: ink, fontSize: 13 } } });
+        return;
+      }
+      toChart.setOption({
+        backgroundColor: "transparent",
+        tooltip: { trigger: "axis" },
+        grid: { left: 42, right: 16, top: 20, bottom: 28 },
+        xAxis: { type: "category", data: tos.map((x, i) => `TO #${i + 1}`), axisLabel: { color: ink, fontSize: 11 }, axisLine: { lineStyle: { color: gridC } } },
+        yAxis: { type: "value", max: 500, axisLabel: { color: ink, fontSize: 11 }, splitLine: { lineStyle: { color: gridC } } },
+        series: [{
+          name: "Skor SKB (/500)", type: "line", smooth: true,
+          data: tos.map(x => Number(x.total) || 0),
+          itemStyle: { color: "#0d9488" },
+          markLine: { silent: true, symbol: "none", lineStyle: { color: "#10b981", type: "dashed" }, label: { formatter: "Aman 400+", color: "#10b981", fontSize: 10 }, data: [{ yAxis: 400 }] }
+        }]
+      });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => { curTab = b.dataset.tab; renderAll(); }));
+    document.querySelectorAll(".ph-btn").forEach(b => b.addEventListener("click", () => { curPhase = Number(b.dataset.ph); renderAll(); }));
+    document.querySelectorAll(".ef-btn").forEach(b => b.addEventListener("click", () => { errFilter = b.dataset.ef; renderAll(); }));
+
+    document.getElementById("addToForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const st = window.SKB_STAT_AUTO.readTracker();
+      st.tryouts.push({
+        uid: "manual_" + Date.now(),
+        name: document.getElementById("toName").value.trim(),
+        date: new Date().toISOString().slice(0, 10),
+        umum: Number(document.getElementById("toUmum").value) || 0,
+        proses: Number(document.getElementById("toProses").value) || 0,
+        total: Number(document.getElementById("toTotal").value) || 0,
+        note: "Input manual TO SKB"
+      });
+      window.SKB_STAT_AUTO.saveTracker(st);
+      e.target.reset();
+      renderAll();
+    });
+
+    document.getElementById("applyHandoffBtn").addEventListener("click", () => {
+      try {
+        const obj = JSON.parse(document.getElementById("handoffInput").value.trim());
+        const st = window.SKB_STAT_AUTO.readTracker();
+        st.baseVerifiedMinutes = (st.baseVerifiedMinutes || 0) + (Number(obj.durationMin) || 0);
+        (obj.newErrors || []).forEach(er => {
+          st.errors.unshift({ uid: "ai_" + Date.now() + "_" + Math.random().toString(36).slice(2,6), sub: er.sub || "UMUM", conf: er.conf || "SALAH_RAGU", topic: er.topic || "Catatan AI", note: er.note || "", mastered: false, updatedAt: new Date().toISOString() });
+        });
+        window.SKB_STAT_AUTO.saveTracker(st);
+        document.getElementById("handoffInput").value = "";
+        alert("Handoff JSON SKB berhasil digabungkan ke Tracker!");
+        renderAll();
+      } catch (err) { alert("Format JSON tidak valid: " + err.message); }
+    });
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const st = window.SKB_STAT_AUTO.readTracker();
+      const blob = new Blob([JSON.stringify(st, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `Backup_Tracker_SKB_Statistisi_${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+    });
+
+    window.addEventListener("skb_stat:cloud-merged", renderAll);
+    window.addEventListener("resize", () => { if (toChart) toChart.resize(); });
+    renderAll();
+  })();
+  </script>
+</body>
+</html>

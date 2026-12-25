@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d9488" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <title>Sekolah Statistika Dari Nol (9 Tangga) — SKB Statistisi 2026</title>
+  <script src="./auth_gate.js"></script>
+  <script src="./sfx.js"></script>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #f6f9f9; --card: #ffffff; --border: #dce6e8; --foreground: #0f172a;
+      --muted-foreground: #5c6b7a; --primary: #0d9488; --primary-foreground: #ffffff;
+      --secondary: #ebf3f3; --accent: #e5f0f0; --success: #059669; --warning: #d97706; --error: #dc2626;
+    }
+    :root.dark {
+      --background: #071318; --card: #0f2027; --border: #1f3742; --foreground: #f0f7f7;
+      --muted-foreground: #94a3b8; --primary: #14b8a6; --primary-foreground: #042f2e;
+      --secondary: #162b34; --accent: #1d3540; --success: #10b981; --warning: #f59e0b; --error: #f87171;
+    }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    .nb-paper { background: var(--card); border: 1.5px solid var(--border); border-left: 4px solid var(--primary); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+    .nb-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; background: var(--background); }
+    .nb-math { font-family: "Segoe UI", "Cambria Math", ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 14.5px; font-weight: 700; }
+    .nb-note { font-size: 12.5px; color: var(--muted-foreground); }
+    .nb-down { padding-left: 14px; font-size: 13px; font-weight: 600; color: var(--primary); }
+    .ans-hi { display: inline-block; padding: 2px 9px; border-radius: 7px; background: rgba(5,150,105,0.16); color: var(--success); border: 1.5px solid var(--success); font-weight: 800; }
+    .sub-hi { display: inline-block; padding: 1px 7px; border-radius: 6px; background: rgba(13,148,136,0.15); color: var(--primary); font-weight: 800; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen text-[15.5px] leading-relaxed">
+  <div class="max-w-3xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4">
+
+    <nav class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+      <div class="flex flex-wrap gap-2">
+        <a href="./index.html" class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:bg-[var(--accent)] font-medium">&larr; Beranda SKB</a>
+        <a href="./Kamus_Visual_Saku_SKB_Statistisi_2026.html" class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:bg-[var(--accent)] font-medium">Kamus Saku</a>
+        <a href="./Perpustakaan_Master_SKB_Statistisi_2026.html" class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:bg-[var(--accent)] font-medium">16 Bab SKB</a>
+      </div>
+      <button id="themeToggleBtn" type="button" class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:bg-[var(--accent)] font-medium">Mode Gelap</button>
+    </nav>
+
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 shadow-sm space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-[var(--primary)] text-white">MODE PEMULA 0% MUTLAK &bull; 9 TANGGA VISUAL</span>
+        <span id="progPill" class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-[var(--success)]/15 text-[var(--success)]">Tuntas: 0 / 9 Tangga</span>
+      </div>
+      <div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Sekolah Statistika Dari Nol (Mulai dari Baca Simbol!)</h1>
+        <p class="text-sm text-[var(--muted-foreground)] mt-1">Cocok untuk Anda yang mulai dari <strong>0% paham statistika</strong> atau bukan jurusan Statistika. Ikuti <strong>Tangga 0 &rarr; Tangga 8</strong> pelan-pelan pakai analogi sehari-hari sebelum melibas 16 Bab SKB.</p>
+      </div>
+      <div class="h-1.5 w-full rounded-full bg-[var(--secondary)] overflow-hidden">
+        <div id="progBar" class="h-full bg-[var(--primary)] transition-all duration-300" style="width:0%"></div>
+      </div>
+      <div class="flex flex-wrap gap-1.5 pt-2 border-t border-[var(--border)] text-xs" id="stepTabs"></div>
+    </header>
+
+    <main id="stageCard" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 shadow-sm space-y-5"></main>
+
+  </div>
+
+  <script>
+    const LESSONS = [
+      {
+        tab: "0. Kamus Simbol",
+        title: "Tangga 0: Jangan Takut Huruf Yunani! Cara Baca 10 Simbol Wajib Statistika",
+        body: `
+          <p>Alasan nomor satu orang 0% langsung pusing saat belajar statistika bukan karena susah, tapi karena <strong>huruf Yunani terlihat seperti mantra</strong>! Padahal artinya cuma singkatan biasa:</p>
+          <div class="nb-paper">
+            <div class="text-xs font-bold text-[var(--primary)]">ATURAN EMAS: HURUF YUNANI = POPULASI (SEMUA ORANG) &bull; HURUF LATIN = SAMPEL (SEBAGIAN)</div>
+            <div class="nb-row"><div class="nb-math">&Sigma; (Sigma besar)</div><div class="nb-note">Cuma artinya <strong>&ldquo;JUMLAHKAN SEMUA!&rdquo;</strong> &mdash; &Sigma;x = x<sub>1</sub> + x<sub>2</sub> + x<sub>3</sub> + ...</div></div>
+            <div class="nb-row"><div class="nb-math">N vs n</div><div class="nb-note"><strong>N</strong> = jumlah semua orang di populasi; <strong>n</strong> = jumlah sampel yang kita wawancarai</div></div>
+            <div class="nb-row"><div class="nb-math">&mu; (Miu) vs <span style='text-decoration:overline'>x</span> (Eks-bar)</div><div class="nb-note"><strong>&mu;</strong> = rata-rata Populasi; <strong><span style='text-decoration:overline'>x</span></strong> = rata-rata Sampel (sama-sama rata-rata!)</div></div>
+            <div class="nb-row"><div class="nb-math">&sigma; (Sigma kecil) vs s</div><div class="nb-note"><strong>&sigma;</strong> = simpangan baku Populasi; <strong>s</strong> = simpangan baku Sampel (kalau kuadrat &sigma;&sup2;/s&sup2; = Varians)</div></div>
+            <div class="nb-row"><div class="nb-math">H<sub>0</sub>, &alpha; (Alfa), &beta; (Beta)</div><div class="nb-note"><strong>H<sub>0</sub></strong> = dugaan awal (&ldquo;tidak ada beda&rdquo;); <strong>&alpha;</strong> = batas risiko salah tolak (biasanya 5%)</div></div>
+            <div class="nb-row"><div class="nb-math">Ŷ (Y-topi) &amp; n! (Faktorial)</div><div class="nb-note"><strong>Ŷ</strong> = nilai tebakan/prediksi regresi; <strong>4!</strong> = 4&times;3&times;2&times;1 = 24 (kali mundur ke 1)</div></div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[var(--success)]/10 border border-[var(--success)]/40 text-sm">
+            <strong>Hafalkan 1 pola ini saja:</strong> <em>Populasi = Parameter = Huruf Yunani (&mu;, &sigma;, &pi;)</em>. <em>Sampel = Statistik = Huruf Latin (<span style='text-decoration:overline'>x</span>, s, p)</em>!
+          </div>`,
+        quiz: {
+          q: "Tes 5 Detik: Simbol μ (miu) dan x̄ (x-bar) sama-sama berarti rata-rata. Apa perbedaan keduanya?",
+          opts: ["μ untuk rata-rata Populasi, x̄ untuk rata-rata Sampel", "μ untuk rata-rata Sampel, x̄ untuk rata-rata Populasi", "μ selalu lebih besar dari x̄", "μ untuk data kategori, x̄ untuk data angka"],
+          ans: 0,
+          exp: "Huruf Yunani (μ, σ) selalu milik POPULASI (Parameter); huruf Latin (x̄, s) selalu milik SAMPEL (Statistik)!"
+        }
+      },
+      {
+        tab: "1. Skala NOIR",
+        title: "Tangga 1: Membedakan 4 Skala Data (NOIR) Pakai 3 Pertanyaan Sederhana",
+        body: `
+          <p>Setiap data punya &ldquo;kasta&rdquo; yang menentukan rumus apa yang boleh dipakai. Jangan hafalkan buku teks &mdash; cukup tanyakan <strong>3 pertanyaan berurutan</strong>:</p>
+          <div class="nb-paper">
+            <div class="nb-row"><div class="nb-math">Tanya 1: Ada urutan tinggi–rendah?</div><div class="nb-note">TIDAK &rarr; <span class="ans-hi">NOMINAL</span> (label saja: kode KBLI, gender, agama)</div></div>
+            <div class="nb-row"><div class="nb-math">Tanya 2: Jarak antartingkat sama pasti?</div><div class="nb-note">TIDAK &rarr; <span class="ans-hi">ORDINAL</span> (peringkat, SD/SMP/SMA, Skala Likert 1–5)</div></div>
+            <div class="nb-row"><div class="nb-math">Tanya 3: Angka 0 berarti BENAR-BENAR KOSONG?</div><div class="nb-note">TIDAK &rarr; <span class="sub-hi">INTERVAL</span> (&deg;C, tahun, IQ) | YA &rarr; <span class="ans-hi">RASIO</span> (Rp, kg, usia, Kelvin)</div></div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[var(--warning)]/10 border border-[var(--warning)]/40 text-sm">
+            <strong>Tes Cepat Nol Mutlak:</strong> Gaji Rp0 berarti tidak punya uang (<strong>Rasio</strong>). Suhu 0&deg;C apakah tidak ada suhu? Tidak, masih bisa &minus;5&deg;C! Maka Celcius = <strong>Interval</strong>.
+          </div>`,
+        quiz: {
+          q: "Tes 8 Detik: Manakah pasangan variabel yang KEDUANYA berskala Rasio?",
+          opts: ["Suhu Celcius & Pendapatan", "Tahun Kelahiran & Usia", "Pendapatan Rumah Tangga (Rp) & Jumlah Anak", "Tingkat Pendidikan & Skor IQ"],
+          ans: 2,
+          exp: "Rp0 = tidak ada pendapatan, 0 anak = tidak punya anak -> keduanya punya nol mutlak (Rasio)! Celcius, tahun, dan IQ berskala Interval."
+        }
+      },
+      {
+        tab: "2. Mean, SD & Z",
+        title: "Tangga 2: Simpangan Baku (SD) & Z-Score Pakai Analogi 2 Desa Panen",
+        body: `
+          <p><strong>Mean</strong> memberi tahu <em>titik tengah</em> data, sedangkan <strong>Simpangan Baku (SD)</strong> memberi tahu <em>seberapa seragam atau timpang datanya</em>.</p>
+          <p>Bayangkan 2 desa sama-sama punya rata-rata panen <strong>5 ton/ha</strong>: Desa A (SD = 0,2 ton &rarr; petani seragam!) vs Desa B (SD = 2,5 ton &rarr; sangat timpang!).</p>
+          <div class="nb-paper">
+            <div class="text-xs font-bold text-[var(--primary)]">CONTOH HITUNG MINI DARI NOL: DATA SAMPEL = [2, 4, 6] (n = 3)</div>
+            <div class="nb-row"><div class="nb-math">1. Mean (x&#772;) = (2 + 4 + 6) &divide; 3 = 4</div><div class="nb-note">Median (angka tengah) = 4 juga!</div></div>
+            <div class="nb-row"><div class="nb-math">2. Jarak ke Mean: (2&minus;4)=&minus;2, (4&minus;4)=0, (6&minus;4)=+2</div><div class="nb-note">Kuadratkan biar minus hilang: 4, 0, 4 &rarr; Jumlah = <strong>8</strong></div></div>
+            <div class="nb-row"><div class="nb-math">3. Varians (s&sup2;) = 8 &divide; (3 &minus; 1) = 4 &rarr; SD (s) = &radic;4 = <span class="ans-hi">2</span></div><div class="nb-note">Sampel selalu dibagi <strong>(n &minus; 1)</strong>, lalu diakar jadi SD!</div></div>
+          </div>
+          <div class="nb-paper">
+            <div class="text-xs font-bold text-[var(--primary)]">Z-SCORE = &ldquo;BERAPA LANGKAH SD POSISIMU DARI RATA-RATA?&rdquo;</div>
+            <div class="nb-row"><div class="nb-math">Z = (X &minus; &mu;) &divide; &sigma;</div><div class="nb-note">&larr; Jika &mu; = 70, &sigma; = 10, dan nilaimu X = 85</div></div>
+            <div class="nb-down">&darr; Selisih dari rata-rata = 85 &minus; 70 = +15 poin</div>
+            <div class="nb-row"><div class="nb-math">Z = +15 &divide; 10 = <span class="ans-hi">+1,5 SD</span></div><div class="nb-note">&larr; Artinya kamu 1,5 langkah SD DI ATAS rata-rata!</div></div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[var(--success)]/10 border border-[var(--success)]/40 text-sm">
+            <strong>Aturan Emas Kurva Lonceng Normal:</strong> <strong>68%</strong> data di &plusmn;1 SD, <strong>95%</strong> di &plusmn;2 SD (tepatnya &plusmn;1,96), dan <strong>99,7%</strong> di &plusmn;3 SD!
+          </div>`,
+        quiz: {
+          q: "Tes 10 Detik: Skor ujian berdistribusi normal dengan rata-rata 80 dan simpangan baku 5. Skor 90 memiliki nilai Z berapa?",
+          opts: ["+1,0", "+1,5", "+2,0", "+2,5"],
+          ans: 2,
+          exp: "Z = (90 − 80) ÷ 5 = 10 ÷ 5 = +2,0! Artinya skor 90 berada tepat 2 simpangan baku di atas rata-rata."
+        }
+      },
+      {
+        tab: "3. Peluang & Bayes",
+        title: "Tangga 3: Peluang, Permutasi vs Kombinasi & Teorema Bayes Tanpa Pusing",
+        body: `
+          <p><strong>Peluang</strong> hanyalah angka antara <strong>0 (mustahil)</strong> sampai <strong>1 (pasti terjadi)</strong>: <em>Jumlah kejadian yang dimau &divide; Total semua kemungkinan</em>.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+              <div class="font-bold text-[var(--primary)]">Permutasi (Urutan PENTING)</div>
+              <div>Memilih <strong>Ketua &amp; Wakil</strong> dari 5 orang: Andi-Budi BEDA dengan Budi-Andi &rarr; 5 &times; 4 = <strong>20 cara</strong>.</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+              <div class="font-bold text-[var(--success)]">Kombinasi (Urutan ABAI)</div>
+              <div>Memilih <strong>2 anggota tim setara</strong> dari 5 orang: Andi-Budi SAMA dengan Budi-Andi &rarr; (5&times;4)&divide;2 = <strong>10 cara</strong>.</div>
+            </div>
+          </div>
+          <div class="nb-paper">
+            <div class="text-xs font-bold text-[var(--primary)]">3 DISTRIBUSI PALING SERING KELUAR DI SKB + CONTOH MINI</div>
+            <div class="nb-row"><div class="nb-math">Binomial (n, p)</div><div class="nb-note">Lempar koin <strong>n = 10</strong> kali (peluang gambar <strong>p = 0,5</strong>): rata-rata muncul gambar = 10 &times; 0,5 = <strong>5 kali</strong>!</div></div>
+            <div class="nb-row"><div class="nb-math">Poisson (&lambda;)</div><div class="nb-note">Mencacah kejadian <strong>langka per waktu/ruang</strong> (mis. rata-rata <strong>&lambda; = 3</strong> kecelakaan/hari &rarr; Varians-nya juga <strong>3</strong>!).</div></div>
+            <div class="nb-row"><div class="nb-math">Teorema Bayes</div><div class="nb-note"><strong>Update peluang setelah bukti baru:</strong> Jika 100 orang dites, 1 sakit (positif benar) &amp; 4 sehat ikut positif palsu &rarr; peluang benar sakit = <strong>1 &divide; (1+4) = 20%</strong>!</div></div>
+          </div>`,
+        quiz: {
+          q: "Tes 10 Detik: Dari 6 pegawai BPS akan dipilih 2 orang untuk membentuk tim survei setara (tanpa jabatan khusus). Pakai rumus apa & berapa caranya?",
+          opts: ["Kombinasi · 15 cara", "Permutasi · 30 cara", "Kombinasi · 12 cara", "Permutasi · 15 cara"],
+          ans: 0,
+          exp: "Tim setara = urutan TIDAK penting -> Kombinasi C(6,2) = (6 × 5) ÷ 2 = 15 cara!"
+        }
+      },
+      {
+        tab: "4. Cicip Sup (Sampling)",
+        title: "Tangga 4: Kenapa Sampel Kecil Bisa Mewakili Indonesia? (Analogi Cicip Sup & Jaring Ikan)",
+        body: `
+          <p>Saat memasak sepanci besar sup, Anda <strong>tidak perlu meminum seluruh panci (Sensus)</strong> untuk tahu rasanya asin atau pas &mdash; cukup aduk rata (<strong>Acak</strong>) lalu cicip 1 sendok (<strong>Sampel</strong>)!</p>
+          <div class="nb-paper">
+            <div class="nb-row"><div class="nb-math">Standard Error: SE = &sigma; &divide; &radic;n</div><div class="nb-note">Makin besar sampel (<strong>n</strong>), SE makin <strong>kecil</strong> (tebakan makin tajam!).</div></div>
+            <div class="nb-row"><div class="nb-math">Central Limit Theorem (CLT)</div><div class="nb-note">Bila sampel cukup besar (<strong>n &ge; 30</strong>), sebaran rata-rata sampel otomatis berbentuk <strong>lonceng Normal</strong> walau data aslinya miring!</div></div>
+            <div class="nb-row"><div class="nb-math">Selang Kepercayaan (CI 95%)</div><div class="nb-note">Bayangkan <strong>jaring ikan</strong> <span style='text-decoration:overline'>x</span> &plusmn; 1,96&times;SE. Dari 100 kali menebar jaring, 95 jaring berhasil menangkap nilai asli populasi (&mu;)!</div></div>
+          </div>`,
+        quiz: {
+          q: "Tes 8 Detik: Jika ukuran sampel (n) diperbesar 4 kali lipat (misal dari 25 menjadi 100), apa yang terjadi pada Standard Error (SE = σ/√n)?",
+          opts: ["Mengecil menjadi setengahnya (÷ 2)", "Mengecil menjadi seperempatnya (÷ 4)", "Membesar 2 kali lipat", "Tetap tidak berubah"],
+          ans: 0,
+          exp: "Karena ada akar √n di penyebut: √4 = 2 -> SE mengecil jadi 1/2-nya! Untuk memotong error jadi setengah, sampel harus dinaikkan 4×."
+        }
+      },
+      {
+        tab: "5. Uji Hipotesis",
+        title: "Tangga 5: Uji Hipotesis Itu Persis Seperti Sidang Pengadilan!",
+        body: `
+          <p>Lupakan jargon pusing! Anggap <strong>H<sub>0</sub> = Terdakwa Tidak Bersalah (Tidak Ada Pengaruh / Status Quo)</strong>, dan <strong>H<sub>1</sub> = Terdakwa Bersalah (Ada Pengaruh Nyata)</strong>.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <div class="p-3.5 rounded-xl bg-[var(--error)]/10 border border-[var(--error)]/35">
+              <div class="font-bold text-[var(--error)]">Galat Tipe I (&alpha;)</div>
+              <div>Menghukum orang <strong>TIDAK BERSALAH</strong> (Menolak H<sub>0</sub> padahal H<sub>0</sub> benar). Batas risiko ini disebut taraf nyata &alpha; (biasanya 5% = 0,05).</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[var(--warning)]/10 border border-[var(--warning)]/35">
+              <div class="font-bold text-[var(--warning)]">Galat Tipe II (&beta;)</div>
+              <div>Membebaskan orang <strong>BERSALAH</strong> (Gagal menolak H<sub>0</sub> padahal H<sub>0</sub> salah). Lawannya adalah Kuasa Uji (<strong>Power = 1 &minus; &beta;</strong>).</div>
+            </div>
+          </div>
+          <div class="nb-paper">
+            <div class="text-xs font-bold text-[var(--primary)]">ATURAN EMAS P-VALUE (HAFALKAN 1 KALIMAT INI SEUMUR HIDUP!)</div>
+            <div class="nb-row"><div class="nb-math">&ldquo;If p is LOW (&lt; &alpha;), H<sub>0</sub> must GO!&rdquo;</div><div class="nb-note">p-value = 0,012 &lt; 0,05 &rarr; <span class="ans-hi">TOLAK H<sub>0</sub></span> (Signifikan!)</div></div>
+            <div class="nb-row"><div class="nb-math">Jika p-value &ge; &alpha; (mis. 0,18 &ge; 0,05)</div><div class="nb-note">&rarr; <span class="sub-hi">GAGAL TOLAK H<sub>0</sub></span> (Bukti belum cukup kuat)</div></div>
+          </div>`,
+        quiz: {
+          q: "Tes 8 Detik: Hasil uji t menunjukkan p-value = 0,023 pada taraf nyata α = 0,05. Keputusan statistik yang tepat adalah...",
+          opts: ["Gagal menolak H0 karena p-value < α", "Tolak H0 karena p-value (0,023) < α (0,05)", "Menerima H0 secara mutlak", "Mengubah α menjadi 0,01 agar tidak signifikan"],
+          ans: 1,
+          exp: "p-value = 0,023 lebih kecil dari α = 0,05 → Tolak H0! Terdapat bukti statistik yang signifikan secara nyata."
+        }
+      },
+      {
+        tab: "6. Regresi & OLS",
+        title: "Tangga 6: Membaca Regresi Y = a + bX, R² & 3 Penyakit Regresi dalam Bahasa Awam",
+        body: `
+          <p>Misalkan BPS memodelkan pengeluaran bulanan rumah tangga (<strong>Y</strong>, juta Rp) berdasarkan pendapatan (<strong>X</strong>, juta Rp):</p>
+          <div class="nb-paper">
+            <div class="nb-row"><div class="nb-math">Y = 1,2 + 0,65 X &nbsp;|&nbsp; R&sup2; = 0,81</div><div class="nb-note">&larr; Setiap gaji naik 1 jt, belanja naik 0,65 jt; <strong>81%</strong> variasi belanja dijelaskan gaji!</div></div>
+            <div class="nb-down">&darr; Contoh hitung langsung: Jika gaji <strong>X = Rp4 juta</strong> &rarr; Tebakan belanja <strong>Y = 1,2 + 0,65(4) = 1,2 + 2,6 = <span class="ans-hi">Rp3,8 juta</span></strong>!</div>
+            <div class="nb-row"><div class="nb-math">Penyakit 1: Multikolinearitas</div><div class="nb-note">2 variabel X terlalu kembar (mis. luas tanah &amp; luas bangunan) &rarr; dicek pakai <strong>VIF &gt; 10</strong>.</div></div>
+            <div class="nb-row"><div class="nb-math">Penyakit 2: Heteroskedastisitas</div><div class="nb-note">Tebakan rapi untuk orang miskin tapi melebar liar untuk orang kaya (ragam error tidak konstan).</div></div>
+            <div class="nb-row"><div class="nb-math">Penyakit 3: Autokorelasi</div><div class="nb-note">Error hari ini menular ke error besok (khas data time series) &rarr; dicek pakai <strong>Durbin-Watson</strong>.</div></div>
+          </div>`,
+        quiz: {
+          q: "Tes 8 Detik: Pada model regresi sederhana diperoleh koefisien korelasi r = −0,80. Berapakah nilai Koefisien Determinasi (R²)?",
+          opts: ["−64%", "64% (0,64)", "80% (0,80)", "16% (0,16)"],
+          ans: 1,
+          exp: "Pada regresi sederhana, R² = r² = (−0,80)² = +0,64 = 64%! R² selalu bernilai positif antara 0 dan 1."
+        }
+      },
+      {
+        tab: "7. Dapur BPS (GSBPM)",
+        title: "Tangga 7: Cara Kerja Survei BPS & GSBPM 8 Fase (Analogi Masak Katering!)",
+        body: `
+          <p>Banyak peserta dari luar statistika bingung melihat <strong>GSBPM 8 Fase</strong>. Bayangkan saja BPS sedang menerima pesanan <strong>katering 1.000 kotak nasi</strong>:</p>
+          <div class="nb-paper">
+            <div class="nb-row"><div class="nb-math">1. Specify Needs &rarr; 2. Design &rarr; 3. Build</div><div class="nb-note">Tanya selera klien &rarr; Tulis resep &amp; daftar belanja (kuesioner/frame) &rarr; Siapkan kompor &amp; tes rasa (CAPI/uji coba)</div></div>
+            <div class="nb-row"><div class="nb-math">4. Collect &rarr; 5. Process</div><div class="nb-note">Belanja bahan ke pasar (<strong>cacah lapangan</strong>) &rarr; Cuci, potong, buang yang busuk (<strong>editing, coding, imputasi, weighting</strong>)</div></div>
+            <div class="nb-row"><div class="nb-math">6. Analyse &rarr; 7. Disseminate &rarr; 8. Evaluate</div><div class="nb-note">Cicip &amp; jaga rahasia resep (<strong>analisis + SDC!</strong>) &rarr; Sajikan ke tamu (<strong>BRS/Publikasi</strong>) &rarr; Minta testimoni (<strong>evaluasi</strong>)</div></div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[var(--warning)]/10 border border-[var(--warning)]/40 text-sm">
+            <strong>Beda Stratified vs Cluster (1 Kalimat):</strong> <strong>Stratified</strong> = pisahkan apel &amp; jeruk dulu lalu ambil dari <em>SEMUA</em> keranjang; <strong>Cluster</strong> = tiap keranjang sudah campur buah, pilih <em>SEBAGIAN</em> keranjang saja biar hemat ongkos!
+          </div>`,
+        quiz: {
+          q: "Tes 8 Detik: Kegiatan menyunting (editing), memberi kode KBLI (coding), dan membersihkan data hasil pencacahan berada di fase GSBPM ke-...",
+          opts: ["Fase 4 · Collect", "Fase 5 · Process (Pengolahan)", "Fase 6 · Analyse", "Fase 7 · Disseminate"],
+          ans: 1,
+          exp: "Editing, coding, validasi mikro, imputasi, dan weighting adalah inti Fase 5 (Process) — persis seperti mencuci & mengolah bahan sebelum dimasak!"
+        }
+      },
+      {
+        tab: "8. Indikator BPS",
+        title: "Tangga 8: Membedah 4 Rumus Wajib Indikator Resmi BPS (IHK, TPT, Response Rate, IPM)",
+        body: `
+          <p>Di soal SKB Statistisi BPS, 4 rumus ini adalah <strong>langganan keluar setiap tahun</strong> &mdash; kuncinya cuma hafalkan <em>penyebutnya</em>:</p>
+          <div class="nb-paper">
+            <div class="nb-row"><div class="nb-math">1. Inflasi = (IHK<sub>t</sub> &minus; IHK<sub>t-1</sub>) &divide; IHK<sub>t-1</sub> &times; 100%</div><div class="nb-note">Penyebut selalu IHK awal! Tahun dasar terbaru BPS: <strong>2022 = 100</strong> (150 kab/kota, 11 kelompok)</div></div>
+            <div class="nb-row"><div class="nb-math">2. TPT = Pengangguran &divide; Angkatan Kerja &times; 100%</div><div class="nb-note">Penyebut = <strong>Angkatan Kerja</strong> (BUKAN semua penduduk 15+!)</div></div>
+            <div class="nb-row"><div class="nb-math">3. Response Rate = Tercacah &divide; Unit Eligible &times; 100%</div><div class="nb-note">Buang dulu bangunan kosong / non-eligible dari penyebut!</div></div>
+            <div class="nb-row"><div class="nb-math">4. IPM = &sup3;&radic;(I<sub>kes</sub> &times; I<sub>pend</sub> &times; I<sub>peng</sub>) &times; 100</div><div class="nb-note">Pakai <strong>Geometric Mean</strong> agar dimensi lemah tidak tertutupi!</div></div>
+          </div>`,
+        quiz: {
+          q: "Tes 10 Detik: IHK bulan Januari = 100 dan bulan Februari = 102. Berapakah inflasi month-to-month (mtm) bulan Februari?",
+          opts: ["1,96%", "2,00%", "1,02%", "2,04%"],
+          ans: 1,
+          exp: "Inflasi mtm = (102 − 100) ÷ 100 × 100% = 2,00%! Sekarang Anda 100% siap masuk ke Bab KU 1 di Perpustakaan!"
+        }
+      }
+    ];
+
+    const STORE_KEY = "skb_stat_sekolah_nol_v1";
+    let idx = 0, picked = {};
+    try {
+      picked = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+      if (localStorage.getItem("skb_stat_theme_pref") === "dark") {
+        document.documentElement.classList.add("dark");
+        document.getElementById("themeToggleBtn").textContent = "Mode Terang";
+      }
+    } catch {}
+
+    function savePicked() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(picked)); } catch {}
+    }
+
+    function render() {
+      const doneCnt = LESSONS.filter((l, i) => picked[i] !== undefined).length;
+      document.getElementById("progPill").textContent = `Tuntas: ${doneCnt} / ${LESSONS.length} Tangga`;
+      document.getElementById("progBar").style.width = `${Math.round((doneCnt / LESSONS.length) * 100)}%`;
+
+      document.getElementById("stepTabs").innerHTML = LESSONS.map((l, i) => {
+        const isDone = picked[i] !== undefined;
+        const isCur = i === idx;
+        const cls = isCur
+          ? "bg-[var(--primary)] text-white"
+          : isDone
+          ? "bg-[var(--success)]/12 text-[var(--success)] border border-[var(--success)]/40"
+          : "bg-[var(--background)] border border-[var(--border)] hover:bg-[var(--accent)]";
+        return `<button data-i="${i}" type="button" class="px-2.5 py-1.5 rounded-xl font-bold transition ${cls}">${isDone && !isCur ? "✓ " : ""}${l.tab}</button>`;
+      }).join("");
+
+      const L = LESSONS[idx];
+      const p = picked[idx];
+      const hasP = p !== undefined;
+      document.getElementById("stageCard").innerHTML = `
+        <h2 class="text-lg sm:text-xl font-bold leading-snug">${L.title}</h2>
+        <div class="space-y-4">${L.body}</div>
+        <div class="pt-4 border-t border-[var(--border)] space-y-3">
+          <div class="text-sm font-bold text-[var(--primary)]">${L.quiz.q}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${L.quiz.opts.map((o, oi) => {
+              let cls = "border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]";
+              if (hasP) {
+                if (oi === L.quiz.ans) cls = "border-[var(--success)] bg-[var(--success)]/12 text-[var(--success)] font-bold";
+                else if (oi === p) cls = "border-[var(--error)] bg-[var(--error)]/12 text-[var(--error)]";
+                else cls = "border-[var(--border)] bg-[var(--background)] opacity-60";
+              }
+              return `<button data-opt="${oi}" ${hasP ? "disabled" : ""} type="button" class="text-left px-3.5 py-2.5 rounded-xl border text-sm transition ${cls}">${o}</button>`;
+            }).join("")}
+          </div>
+          ${hasP ? `<div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm"><strong class="${p === L.quiz.ans ? "text-[var(--success)]" : "text-[var(--warning)]"}">${p === L.quiz.ans ? "✓ Tepat Sekali!" : "Hampir!"}</strong> ${L.quiz.exp}</div>` : ""}
+        </div>
+        <div class="flex items-center justify-between pt-3 border-t border-[var(--border)] text-sm">
+          <button id="prevBtn" type="button" ${idx === 0 ? "disabled" : ""} class="px-4 py-2 rounded-xl border border-[var(--border)] font-semibold disabled:opacity-35">&larr; Sebelumnya</button>
+          ${idx < LESSONS.length - 1
+            ? `<button id="nextBtn" type="button" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-white font-bold">Lanjut Tangga ${idx + 1} &rarr;</button>`
+            : `<a href="./Perpustakaan_Master_SKB_Statistisi_2026.html#umum_01:kitab" class="px-4 py-2 rounded-xl bg-[var(--success)] text-white font-bold">Lulus 0%! Mulai Bab KU 1 &rarr;</a>`}
+        </div>`;
+
+      document.querySelectorAll("[data-i]").forEach(b => b.addEventListener("click", () => { idx = Number(b.dataset.i); render(); }));
+      document.querySelectorAll("[data-opt]").forEach(b => b.addEventListener("click", () => {
+        picked[idx] = Number(b.dataset.opt);
+        savePicked();
+        if (window.SKB_STAT_SFX) { if (picked[idx] === L.quiz.ans) window.SKB_STAT_SFX.ok(); else window.SKB_STAT_SFX.bad(); }
+        render();
+      }));
+      document.getElementById("prevBtn").addEventListener("click", () => { if (idx > 0) { idx--; render(); } });
+      const nb = document.getElementById("nextBtn");
+      if (nb) nb.addEventListener("click", () => { idx++; render(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+    }
+
+    document.getElementById("themeToggleBtn").addEventListener("click", () => {
+      const dark = document.documentElement.classList.toggle("dark");
+      document.getElementById("themeToggleBtn").textContent = dark ? "Mode Terang" : "Mode Gelap";
+      try { localStorage.setItem("skb_stat_theme_pref", dark ? "dark" : "light"); } catch {}
+    });
+    render();
+  </script>
+</body>
+</html>

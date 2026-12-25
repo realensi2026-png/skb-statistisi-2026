@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d9488" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <title>Belajar per Bab — SKB Statistisi Ahli Pertama 2026</title>
+  <script src="./auth_gate.js"></script>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <style>
+    :root {
+      --bg: #f8f9fb; --surface: #ffffff; --surface-2: #f1f3f7; --border: #e5e7eb;
+      --ink: #111827; --muted: #6b7280; --accent: #0d9488; --accent-ink: #ffffff;
+      --ok: #059669; --warn: #d97706; --bad: #dc2626; --purple: #7c3aed;
+      --background: var(--bg); --card: var(--surface); --foreground: var(--ink);
+      --muted-foreground: var(--muted); --primary: var(--accent); --primary-foreground: var(--accent-ink);
+      --secondary: var(--surface-2); --success: var(--ok); --warning: var(--warn);
+      --error: var(--bad); --chart-4: var(--purple);
+    }
+    :root.dark {
+      --bg: #0b1120; --surface: #131c2e; --surface-2: #1c273d; --border: #233048;
+      --ink: #f3f4f6; --muted: #9ca3af; --accent: #14b8a6; --accent-ink: #ffffff;
+      --ok: #10b981; --warn: #f59e0b; --bad: #f87171; --purple: #a78bfa;
+    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .fade-in { animation: fadeIn 0.16s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ===== CALM ANTI-NESTED-CARD DUAL-LAYER SYSTEM ===== */
+    .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 3px; line-height: 1.1; font-weight: 700; }
+    .frac > span:first-child { border-bottom: 1.75px solid currentColor; padding: 0 5px 2px; }
+    .frac > span:last-child { padding: 2px 5px 0; }
+    .cancel { position: relative; display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 3px; line-height: 1; }
+    .cancel-res, .cancel-res-bot { font-size: 0.76em; font-weight: 700; color: var(--ok); background: rgba(5,150,105,0.10); padding: 1px 6px; border-radius: 999px; }
+    .cancel-res { margin-bottom: 2px; } .cancel-res-bot { margin-top: 2px; }
+    .strike-num { position: relative; display: inline-block; padding: 0 4px; opacity: 0.55; font-weight: 600; }
+    .strike-num::after { content: ""; position: absolute; left: -2px; right: -2px; top: 50%; height: 2px; background: var(--bad); transform: rotate(-18deg); }
+    .col-math { display: inline-grid; grid-template-columns: auto auto; gap: 3px 14px; font-family: "Segoe UI", "Cambria Math", ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 15px; font-weight: 600; padding: 10px 14px; border-radius: 10px; background: var(--surface-2); text-align: right; }
+    .col-math-line { grid-column: 1 / -1; border-top: 1.5px solid var(--ink); margin: 2px 0; }
+    .hl-key { background: rgba(5,150,105,0.12); color: var(--ok); padding: 1px 6px; border-radius: 5px; font-weight: 600; }
+    .hl-trap { background: rgba(220,38,38,0.10); color: var(--bad); padding: 1px 6px; border-radius: 5px; font-weight: 600; }
+    .hl-warn { background: rgba(217,119,6,0.12); color: var(--warn); padding: 1px 6px; border-radius: 5px; font-weight: 600; }
+
+    .vstage { display: flex; flex-direction: column; gap: 12px; padding: 4px 0; }
+    .vflow { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
+    .vgrid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 10px; }
+    .vgrid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+
+    .vblock { border-radius: 12px; padding: 10px 13px; border: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 3px; min-width: 88px; }
+    .vblock-left { align-items: flex-start; text-align: left; }
+    .vblock-tag { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.72; }
+    .vblock-val { font-family: "Segoe UI", "Cambria Math", ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 15px; font-weight: 700; line-height: 1.35; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 5px; }
+    .vblock-sub { font-size: 12px; font-weight: 500; opacity: 0.8; line-height: 1.4; }
+    .vb-blue   { background: rgba(37,99,235,0.06);  border-color: rgba(37,99,235,0.22);  color: #1e40af; }
+    .vb-amber  { background: rgba(217,119,6,0.07);  border-color: rgba(217,119,6,0.24);  color: #92400e; }
+    .vb-purple { background: rgba(124,58,237,0.06); border-color: rgba(124,58,237,0.22); color: #5b21b6; }
+    .vb-green  { background: rgba(5,150,105,0.07);  border-color: rgba(5,150,105,0.25);  color: #065f46; }
+    .vb-red    { background: rgba(220,38,38,0.06);  border-color: rgba(220,38,38,0.22);  color: #991b1b; }
+    .vb-slate  { background: var(--surface-2);       border-color: var(--border);         color: var(--ink); }
+    :root.dark .vb-blue   { background: rgba(59,130,246,0.12); border-color: rgba(96,165,250,0.28); color: #bfdbfe; }
+    :root.dark .vb-amber  { background: rgba(245,158,11,0.12); border-color: rgba(251,191,36,0.28); color: #fde68a; }
+    :root.dark .vb-purple { background: rgba(139,92,246,0.14); border-color: rgba(167,139,250,0.30); color: #ddd6fe; }
+    :root.dark .vb-green  { background: rgba(16,185,129,0.12); border-color: rgba(52,211,153,0.28); color: #a7f3d0; }
+    :root.dark .vb-red    { background: rgba(248,113,113,0.12); border-color: rgba(248,113,113,0.28); color: #fecaca; }
+
+    .vchip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 6px; font-family: "Segoe UI", "Cambria Math", ui-monospace, SFMono-Regular, Consolas, monospace; font-weight: 700; font-size: 0.9em; border: 1px solid transparent; }
+    .varr { font-size: 16px; font-weight: 700; color: var(--muted); line-height: 1; }
+    .varr-pill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border-radius: 999px; background: var(--surface-2); font-size: 11.5px; font-weight: 600; color: var(--accent); }
+    .vcap { font-size: 13px; color: var(--muted); text-align: center; font-weight: 400; line-height: 1.5; }
+    .vopt-card { border-radius: 12px; padding: 11px 14px; border: 1px solid var(--border); background: var(--surface); display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px; line-height: 1.5; }
+    .vopt-win { background: rgba(5,150,105,0.06); border-color: rgba(5,150,105,0.35); }
+    .vopt-lose { background: var(--surface); border-color: var(--border); }
+
+    .dual-frame { display: flex; flex-direction: column; gap: 16px; }
+    .math-sheet { padding: 2px 0 14px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 7px; }
+    .viz-box { padding: 2px 0; display: flex; flex-direction: column; gap: 10px; }
+    .layer-head { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+    .lh-math { color: var(--accent); }
+    .lh-viz { color: var(--purple); }
+    .math-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px; border-radius: 9px; background: var(--bg); }
+    .math-eq { font-family: "Segoe UI", "Cambria Math", ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 14.5px; font-weight: 600; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; line-height: 1.4; }
+    .math-muted { opacity: 0.45; font-weight: 500; }
+    .math-why { font-size: 12px; color: var(--muted); font-weight: 500; }
+    .math-arrow { padding-left: 10px; font-size: 12.5px; font-weight: 600; color: var(--accent); }
+  </style>
+</head>
+<body class="antialiased min-h-screen text-[15px] leading-relaxed">
+
+  <!-- SLIM 56px HEADER -->
+  <header class="sticky top-0 z-30 h-14 bg-[var(--bg)]/88 backdrop-blur-md border-b border-[var(--border)]">
+    <div id="headerInner" class="max-w-5xl mx-auto h-full px-3 sm:px-6 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <a id="topBackHome" href="./index.html" aria-label="Beranda" class="w-9 h-9 rounded-xl bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center text-[var(--muted)] hover:text-[var(--ink)] shrink-0 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </a>
+        <button id="topBackLib" type="button" aria-label="Daftar Bab" class="hidden w-9 h-9 rounded-xl bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center text-[var(--muted)] hover:text-[var(--ink)] shrink-0 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+
+        <h1 id="topTitleLib" class="font-bold text-base tracking-tight truncate">Belajar per Bab</h1>
+
+        <button id="topDrawerBtn" type="button" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] text-sm font-semibold truncate transition">
+          <span id="topDrawerText" class="truncate">KU 1 · Pintu Bab</span>
+          <svg id="topDrawerChev" class="w-3.5 h-3.5 text-[var(--muted)] shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="liveClockPill" type="button" title="Klik untuk Jeda / Lanjut Timer" class="hidden items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] text-xs font-mono font-semibold text-[var(--ink)] tabular-nums transition"></button>
+        <button id="babRainBtn" type="button" title="Suara Hujan Fokus (Offline)" class="w-9 h-9 rounded-xl bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center text-xs font-bold text-[var(--muted)] hover:text-[var(--ink)] transition">🌧️</button>
+        <button id="openReportTopBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] text-xs font-semibold transition">Kirim ke AI</button>
+        <button id="moreMenuBtn" type="button" aria-label="Menu" class="w-9 h-9 rounded-xl bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center text-[var(--muted)] hover:text-[var(--ink)] transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="19" r="1.5" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- OVERFLOW POPOVER -->
+  <div id="morePopover" class="hidden fixed top-14 right-3 sm:right-6 z-40 w-52 rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-lg p-1.5 text-sm">
+    <button id="popPauseBtn" type="button" class="hidden w-full text-left px-3 py-2 rounded-xl hover:bg-[var(--surface-2)] font-medium">Jeda Timer</button>
+    <button id="popResetTimerBtn" type="button" class="hidden w-full text-left px-3 py-2 rounded-xl hover:bg-[var(--surface-2)] font-medium text-[var(--warn)]">Reset Timer Sesi</button>
+    <button id="popReportBtn" type="button" class="w-full text-left px-3 py-2 rounded-xl hover:bg-[var(--surface-2)] font-medium">Kirim Laporan ke AI</button>
+    <button id="popThemeBtn" type="button" class="w-full text-left px-3 py-2 rounded-xl hover:bg-[var(--surface-2)] font-medium">Mode Gelap</button>
+    <button id="popLockBtn" type="button" class="w-full text-left px-3 py-2 rounded-xl hover:bg-[var(--surface-2)] font-medium text-[var(--muted)]">Kunci Web</button>
+  </div>
+
+  <!-- ==================== VIEW 1: ORDERED CURRICULUM CATALOG ==================== -->
+  <main id="view-library" class="max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-24 md:pb-12 space-y-6">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div id="subFilterBar" class="inline-flex p-1 rounded-xl bg-[var(--surface-2)] text-xs font-semibold self-start overflow-x-auto no-scrollbar max-w-full">
+        <button data-subf="READY" type="button" class="subf-btn px-3.5 py-1.5 rounded-lg bg-[var(--surface)] text-[var(--ink)] shadow-xs transition">Siap Dipelajari (16)</button>
+        <button data-subf="ALL" type="button" class="subf-btn px-3.5 py-1.5 rounded-lg text-[var(--muted)] transition">Semua (16)</button>
+        <button data-subf="UMUM" type="button" class="subf-btn px-3.5 py-1.5 rounded-lg text-[var(--muted)] transition">KU · Dasar</button>
+        <button data-subf="PROSES" type="button" class="subf-btn px-3.5 py-1.5 rounded-lg text-[var(--muted)] transition">KK · Proses</button>
+        <button data-subf="ANALISIS" type="button" class="subf-btn px-3.5 py-1.5 rounded-lg text-[var(--muted)] transition">KK · Analisis</button>
+        <button data-subf="REGULASI" type="button" class="subf-btn px-3.5 py-1.5 rounded-lg text-[var(--muted)] transition">Regulasi</button>
+      </div>
+      <div id="libStatsBadge" class="text-xs font-medium text-[var(--muted)] tabular-nums"></div>
+    </div>
+
+    <div id="chapterSections" class="space-y-7"></div>
+  </main>
+
+  <!-- ==================== VIEW 2: CHAPTER WORKBENCH ==================== -->
+  <main id="view-chapter" class="hidden max-w-6xl mx-auto px-3 sm:px-6 pt-4 pb-24 lg:pb-10 space-y-4">
+    <!-- MODE SWITCHER (SHOWN ONLY AFTER ENTERING A MODE, HIDDEN ON PINTU BAB!) -->
+    <div id="modeBarWrap" class="hidden flex items-center justify-between gap-3">
+      <div class="inline-flex p-1 rounded-xl bg-[var(--surface-2)] text-xs sm:text-sm font-semibold w-full sm:w-auto">
+        <button data-ctab="home" type="button" class="ctab-btn flex-1 sm:flex-none px-3.5 py-1.5 rounded-lg transition">Pintu Bab</button>
+        <button data-ctab="kitab" type="button" class="ctab-btn flex-1 sm:flex-none px-3.5 py-1.5 rounded-lg transition">Materi</button>
+        <button data-ctab="learn" type="button" class="ctab-btn flex-1 sm:flex-none px-3.5 py-1.5 rounded-lg transition">Latihan</button>
+        <button data-ctab="exam" type="button" class="ctab-btn flex-1 sm:flex-none px-3.5 py-1.5 rounded-lg transition">Ujian</button>
+      </div>
+      <div id="chapSubStat" class="hidden sm:block text-xs font-medium text-[var(--muted)] tabular-nums"></div>
+    </div>
+
+    <div id="focusNudgeBanner" class="hidden rounded-2xl border p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-2.5 text-xs sm:text-sm"></div>
+
+    <div id="chapterBody"></div>
+  </main>
+
+  <!-- MOBILE BOTTOM NAV (CATALOG ONLY) -->
+  <nav id="catalogBottomNav" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-[var(--surface)]/95 backdrop-blur-md border-t border-[var(--border)] px-2 pt-1.5" style="padding-bottom: max(0.5rem, env(safe-area-inset-bottom));">
+    <div class="grid grid-cols-4 gap-1 text-[11px] font-medium">
+      <a href="./index.html" class="flex flex-col items-center gap-0.5 py-1 text-[var(--muted)]">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/></svg>
+        <span>Beranda</span>
+      </a>
+      <a href="./Perpustakaan_Master_SKB_Statistisi_2026.html" class="flex flex-col items-center gap-0.5 py-1 text-[var(--accent)] font-semibold">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path stroke-linecap="round" stroke-linejoin="round" d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+        <span>Belajar</span>
+      </a>
+      <a href="./Drill_Refleks_Statistisi.html" class="flex flex-col items-center gap-0.5 py-1 text-[var(--muted)]">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        <span>Drill</span>
+      </a>
+      <a href="./Tracker_50_Hari.html" class="flex flex-col items-center gap-0.5 py-1 text-[var(--muted)]">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3v18h18"/><path stroke-linecap="round" stroke-linejoin="round" d="M7 14l4-4 4 3 5-6"/></svg>
+        <span>Jadwal</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- MOBILE FOCUS ACTION BAR (INSIDE LATIHAN ONLY) -->
+  <nav id="mobileFocusBar" class="hidden lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[var(--surface)]/95 backdrop-blur-md border-t border-[var(--border)] px-3 pt-2" style="padding-bottom: max(0.6rem, env(safe-area-inset-bottom));"></nav>
+
+  <!-- QUESTION & TANGGA DRAWER -->
+  <div id="qDrawerModal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-[var(--surface)] border border-[var(--border)] rounded-t-3xl sm:rounded-2xl w-full max-w-md p-5 space-y-4 shadow-xl max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 id="drawerTitle" class="font-bold text-base">Daftar Soal</h3>
+          <p class="text-xs text-[var(--muted)] mt-0.5">Pilih tingkat atau lompat ke nomor tertentu</p>
+        </div>
+        <button id="closeDrawerBtn" type="button" class="w-8 h-8 rounded-full bg-[var(--surface-2)] flex items-center justify-center text-sm font-bold text-[var(--muted)]">&times;</button>
+      </div>
+      <div id="drawerFilters" class="flex flex-wrap gap-1.5 text-xs"></div>
+      <div id="drawerGrid" class="grid grid-cols-5 gap-2 tabular-nums"></div>
+      <div class="flex items-center justify-center gap-4 pt-2 border-t border-[var(--border)] text-[11px] text-[var(--muted)]">
+        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[var(--ok)]"></span>Paham</span>
+        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[var(--warn)]"></span>Ragu</span>
+        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[var(--bad)]"></span>Salah</span>
+        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[var(--surface-2)] border border-[var(--border)]"></span>Belum</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SELECTIVE VISUAL REPORT & ANTI-BIAS DELETE MODAL -->
+  <div id="reportModal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-[var(--surface)] border border-[var(--border)] rounded-t-3xl sm:rounded-2xl max-w-lg w-full p-5 shadow-xl space-y-4 max-h-[90vh] flex flex-col overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-base">Kirim Laporan ke AI</h3>
+          <p class="text-xs text-[var(--muted)]">Centang sesi yang ingin dikirim, atau hapus uji coba agar tidak bias</p>
+        </div>
+        <button id="closeReportBtn" type="button" class="w-8 h-8 rounded-full bg-[var(--surface-2)] flex items-center justify-center text-sm font-bold text-[var(--muted)]">&times;</button>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-1.5">
+          <span class="text-[var(--muted)] font-medium">Perangkat:</span>
+          <div id="devPicker" class="inline-flex p-0.5 rounded-lg bg-[var(--surface-2)] font-semibold">
+            <button data-dev="HP" type="button" class="px-2.5 py-1 rounded-md transition">HP</button>
+            <button data-dev="Laptop" type="button" class="px-2.5 py-1 rounded-md transition">Laptop</button>
+            <button data-dev="PC" type="button" class="px-2.5 py-1 rounded-md transition">PC</button>
+          </div>
+        </div>
+        <div id="repScopePicker" class="inline-flex p-0.5 rounded-lg bg-[var(--surface-2)] font-semibold">
+          <button data-rscope="delta" type="button" class="px-2.5 py-1 rounded-md transition">Sesi Baru</button>
+          <button data-rscope="all" type="button" class="px-2.5 py-1 rounded-md transition">Semua</button>
+        </div>
+      </div>
+
+      <div id="visualReportCards" class="space-y-2.5"></div>
+
+      <div class="pt-3 border-t border-[var(--border)] space-y-2.5">
+        <div class="flex flex-wrap gap-2 text-xs sm:text-sm">
+          <button id="copyDailyBtn" type="button" class="flex-1 px-4 py-2.5 rounded-xl bg-[var(--accent)] text-[var(--accent-ink)] font-semibold">Salin Laporan Terpilih</button>
+          <button id="markSubmittedBtn" type="button" class="flex-1 px-4 py-2.5 rounded-xl border border-[var(--ok)] text-[var(--ok)] hover:bg-[var(--ok)]/10 font-semibold">Simpan &amp; Mulai Sesi Baru</button>
+        </div>
+        <div class="flex items-center justify-between gap-2 text-xs text-[var(--muted)]">
+          <span>Tanda paham soal 1–20 tetap aman.</span>
+          <div class="flex gap-2.5 shrink-0">
+            <button id="toggleRawPromptBtn" type="button" class="underline hover:text-[var(--ink)]">Lihat Teks AI</button>
+            <button id="shareDailyBtn" type="button" class="underline hover:text-[var(--ink)]">Bagikan</button>
+            <button id="dlDailyBtn" type="button" class="underline hover:text-[var(--ink)]">Unduh</button>
+          </div>
+        </div>
+        <textarea id="dailyReportText" readonly rows="7" class="hidden w-full p-3 rounded-xl bg-[var(--bg)] border border-[var(--border)] font-mono text-[11px] text-[var(--ink)]"></textarea>
+      </div>
+
+      <details id="historyDetails" class="rounded-xl bg-[var(--bg)] p-3 text-xs">
+        <summary class="flex items-center justify-between cursor-pointer list-none font-semibold text-[var(--muted)]">
+          <span id="historyTitle">Riwayat Sesi Terkirim (0)</span>
+          <span>▾</span>
+        </summary>
+        <div id="historyList" class="mt-2.5 space-y-1.5 text-[var(--muted)]"></div>
+      </details>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full bg-[var(--ink)] text-[var(--bg)] text-xs font-semibold shadow-lg opacity-0 pointer-events-none transition-opacity z-50 whitespace-nowrap"></div>
+
+  <script src="./auto_tracker.js"></script>
+  <script src="./sfx.js"></script>
+  <script src="./bank_bab/catalog.js"></script>
+  <script src="./bank_bab/progress_cloud.js"></script>
+  <script src="./fsrs_engine.js"></script>
+  <script src="./cloud_sync.js"></script>
+  <script>
+    const BANK_CACHE = {};
+    window.SKB_STAT_BANK_REGISTER = function(id, payload) { BANK_CACHE[id] = payload; };
+
+    const STORE_KEY = "skb_stat_master_library_v1";
+    const TIER_LABELS = { 1: "Tingkat 1 · Dasar", 2: "Tingkat 2 · Variasi", 3: "Tingkat 3 · Menengah HOTS", 4: "Tingkat 4 · Tantangan BKN" };
+
+    let state = { device: "", chapters: {}, delta: { startedAt: new Date().toISOString(), chapters: {} }, history: [], lastDate: new Date().toISOString().slice(0,10) };
+    let subFilter = "READY", reportScope = "delta", reportChecked = {};
+    let curBabId = null, curBab = null, cTab = "home";
+    let lessonIdx = 0, miniAns = {};
+    let tierFilter = "all", qPos = 0, pickTmp = "", flagTmp = false;
+    let learnRevTab = "visual", learnMethodIdx = 0, learnStepIdx = -1, learnVarIdx = 0, mobilePane = "soal", showProsCons = false;
+    let isFramePlaying = false, frameTimer = null;
+    let sprintActiveSec = 0, focusNudgeMode = ""; // "" | "break20" | "wander90"
+    let examActive = false, examFinished = false, examPaused = false, examPool = [], examIdx = 0;
+    let examAns = {}, examFlags = {}, examTime = {}, examTotalSec = 0, examLimitSec = 1200, examConfirmEnd = false;
+    // Timer NEVER runs until user actively enters Materi/Latihan/Ujian!
+    let timerRunning = false, manualPaused = false, idlePaused = false, lastInteraction = Date.now();
+
+    function detectDevice() {
+      return (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || "") || window.innerWidth < 768) ? "HP" : "PC";
+    }
+    function ensureStateShape() {
+      if (!state.chapters) state.chapters = {};
+      if (!state.delta || !state.delta.chapters) state.delta = { startedAt: new Date().toISOString(), chapters: {} };
+      if (!Array.isArray(state.history)) state.history = [];
+      if (!state.device) state.device = detectDevice();
+    }
+    function mergeCloudProgress() {
+      // Only merge static progress_cloud.js in offline file:/// mode (never leak across Supabase accounts!)
+      if (location.protocol !== "file:") return;
+      const cloud = window.SKB_STAT_CLOUD_PROGRESS;
+      if (!cloud || !cloud.chapters) return;
+      Object.entries(cloud.chapters).forEach(([cid, cData]) => {
+        const loc = getChapRec(cid);
+        Object.entries(cData.items || {}).forEach(([qid, cItem]) => {
+          const lItem = loc.items[qid];
+          if (!lItem || ((cItem.ts || "") > (lItem.ts || ""))) loc.items[qid] = { ...cItem, synced: true };
+        });
+        if (cData.lastTouch && cData.lastTouch > (loc.lastTouch || "")) loc.lastTouch = cData.lastTouch;
+      });
+    }
+    function loadState() {
+      try {
+        if (localStorage.getItem("skb_stat_theme_pref") === "dark") {
+          document.documentElement.classList.add("dark");
+          document.getElementById("popThemeBtn").textContent = "Mode Terang";
+        }
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) state = JSON.parse(raw);
+      } catch {}
+      ensureStateShape();
+      mergeCloudProgress();
+      saveState();
+    }
+    function saveState() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {}
+      if (window.SKB_STAT_CLOUD) window.SKB_STAT_CLOUD.schedulePush();
+    }
+    function getChapRec(id) {
+      ensureStateShape();
+      if (!state.chapters[id]) state.chapters[id] = { readSec: 0, studySec: 0, items: {}, methodHits: { normal:0, mentor:0, master:0 }, lastTouch: "" };
+      return state.chapters[id];
+    }
+    function getDeltaRec(id) {
+      ensureStateShape();
+      if (!state.delta.chapters[id]) state.delta.chapters[id] = { readSec: 0, studySec: 0, touchedIds: [], methodHits: { normal:0, mentor:0, master:0 } };
+      return state.delta.chapters[id];
+    }
+    function markDeltaTouched(id, qid) {
+      const dr = getDeltaRec(id);
+      if (!dr.touchedIds.includes(qid)) dr.touchedIds.push(qid);
+    }
+    function touchActivity() {
+      lastInteraction = Date.now();
+      if (idlePaused && !manualPaused && !examPaused && timerRunning) { idlePaused = false; updateClockPill(); }
+    }
+    ["click","keydown","touchstart","scroll"].forEach(ev => window.addEventListener(ev, touchActivity, { passive: true }));
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg; t.classList.remove("opacity-0");
+      setTimeout(() => t.classList.add("opacity-0"), 2300);
+    }
+    function fmtMS(s) {
+      const n = Math.max(0, Math.floor(s || 0));
+      return `${String(Math.floor(n/60)).padStart(2,"0")}:${String(n%60).padStart(2,"0")}`;
+    }
+    function fmtHuman(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      const m = Math.floor(s / 60), r = s % 60;
+      if (m >= 60) return `${Math.floor(m/60)}j ${m%60}m`;
+      if (m > 0) return `${m} mnt`;
+      return s > 0 ? `${r} dtk` : "0 mnt";
+    }
+    function stopAutoPlay() { if (frameTimer) { clearInterval(frameTimer); frameTimer = null; } isFramePlaying = false; }
+
+    function evalAnswer(q, ans, flagged) {
+      const isTkp = q.sub === "TKP";
+      const pts = isTkp ? (ans ? (q.scores[ans] || 0) : 0) : (ans === q.answer ? 5 : 0);
+      const ok = isTkp ? pts === 5 : ans === q.answer;
+      let quad = "correct_sure";
+      if (!ok && flagged) quad = "wrong_flag";
+      else if (!ok && !flagged) quad = "wrong_sure";
+      else if (ok && flagged) quad = "lucky_flag";
+      return { pts, ok, quad };
+    }
+
+    function computeMastery(babMeta) {
+      const rec = getChapRec(babMeta.id);
+      const items = Object.values(rec.items || {});
+      const total = babMeta.count || 20;
+      const done = items.length;
+      const sureOk = items.filter(x => x.quad === "correct_sure").length;
+      const needRev = items.filter(x => x.quad !== "correct_sure").length;
+      const pct = Math.round((sureOk / total) * 100);
+      let badge = "Belum mulai";
+      if (sureOk >= Math.ceil(total * 0.85) && needRev === 0) badge = "Tuntas";
+      else if (sureOk >= 13) badge = "Hampir Tuntas";
+      else if (sureOk >= 8) badge = "Menengah";
+      else if (done > 0) badge = "Mulai Paham";
+      return { done, sureOk, needRev, total, pct, badge };
+    }
+
+    function loadChapterScript(id) {
+      return new Promise((resolve, reject) => {
+        if (BANK_CACHE[id]) { resolve(BANK_CACHE[id]); return; }
+        const sc = document.createElement("script");
+        sc.src = `./bank_bab/${id}.js?v=${Date.now()}`;
+        sc.onload = () => BANK_CACHE[id] ? resolve(BANK_CACHE[id]) : reject(new Error("Gagal muat"));
+        sc.onerror = () => reject(new Error("Belum tersedia"));
+        document.body.appendChild(sc);
+      });
+    }
+
+    // ---------- VIEW 1: STRICTLY ORDERED CATALOG (TIU 1-9, TWK 1-5, TKP 1-6) ----------
+    function renderLibrary() {
+      stopAutoPlay();
+      curBabId = null; curBab = null; examActive = false; timerRunning = false; manualPaused = false;
+      if (location.hash) history.replaceState(null, "", location.pathname);
+      document.getElementById("view-library").classList.remove("hidden");
+      document.getElementById("view-chapter").classList.add("hidden");
+      document.getElementById("catalogBottomNav").classList.remove("hidden");
+      document.getElementById("mobileFocusBar").classList.add("hidden");
+      document.getElementById("topBackHome").classList.remove("hidden");
+      document.getElementById("topBackLib").classList.add("hidden");
+      document.getElementById("topTitleLib").classList.remove("hidden");
+      document.getElementById("topDrawerBtn").classList.add("hidden");
+      document.getElementById("topDrawerBtn").classList.remove("inline-flex");
+      document.getElementById("liveClockPill").classList.add("hidden");
+      document.getElementById("liveClockPill").classList.remove("inline-flex");
+      document.getElementById("openReportTopBtn").classList.remove("hidden");
+      document.getElementById("popPauseBtn").classList.add("hidden");
+      document.getElementById("popResetTimerBtn").classList.add("hidden");
+      document.getElementById("headerInner").className = "max-w-5xl mx-auto h-full px-3 sm:px-6 flex items-center justify-between gap-2";
+
+      const chs = (window.SKB_STAT_CATALOG && window.SKB_STAT_CATALOG.chapters) || [];
+      const readyChs = chs.filter(c => c.status === "ready");
+      const readyBtn = document.querySelector('#subFilterBar [data-subf="READY"]');
+      if (readyBtn) readyBtn.textContent = `Siap Dipelajari (${readyChs.length})`;
+      const allBtn = document.querySelector('#subFilterBar [data-subf="ALL"]');
+      if (allBtn) allBtn.textContent = `Semua (${chs.length})`;
+      const totalSure = readyChs.reduce((s, c) => s + computeMastery(c).sureOk, 0);
+      const totalReadyQ = readyChs.reduce((s, c) => s + (c.count || 20), 0);
+      const totalDeltaSec = Object.values(state.delta?.chapters || {}).reduce((s, r) => s + (r.readSec || 0) + (r.studySec || 0), 0);
+      document.getElementById("libStatsBadge").textContent = `${totalSure}/${totalReadyQ} paham · sesi baru ${fmtHuman(totalDeltaSec)}`;
+
+      const subtests = (window.SKB_STAT_CATALOG && window.SKB_STAT_CATALOG.subtests) || [
+        { key: "UMUM", label: "KU · Statistik Dasar (Kemampuan Umum)" },
+        { key: "PROSES", label: "KK 1–4 · Persiapan, Sampling, Pengumpulan & Pengolahan" },
+        { key: "ANALISIS", label: "KK 5–8 · Indikator BPS, Analisis & Diseminasi" },
+        { key: "REGULASI", label: "RG 1–2 · UU 16/1997, SDI, EPSS & Jabfung Statistisi" }
+      ];
+
+      const groupsHtml = subtests.map(st => {
+        if (subFilter !== "READY" && subFilter !== "ALL" && subFilter !== st.key) return "";
+        const items = chs
+          .filter(c => c.sub === st.key && (subFilter !== "READY" || c.status === "ready"))
+          .sort((a, b) => (a.order || 0) - (b.order || 0));
+        if (!items.length) return "";
+
+        const cards = items.map(c => {
+          const m = computeMastery(c);
+          const rec = getChapRec(c.id);
+          const isReady = c.status === "ready";
+          const tSegs = [1,2,3,4].map(t => {
+            const okT = Object.values(rec.items || {}).filter(x => x.tier === t && x.quad === "correct_sure").length;
+            return `<div class="h-1 flex-1 rounded-full bg-[var(--surface-2)] overflow-hidden"><div class="h-full bg-[var(--ok)] rounded-full" style="width:${Math.min(100, Math.round((okT/5)*100))}%"></div></div>`;
+          }).join("");
+
+          return `
+            <button ${isReady ? `data-openbab="${c.id}"` : "disabled"} type="button" class="text-left w-full rounded-2xl bg-[var(--surface)] border border-[var(--border)] p-4 sm:p-5 flex flex-col justify-between gap-4 transition ${isReady ? "hover:border-[var(--accent)] cursor-pointer shadow-[0_1px_2px_rgba(0,0,0,0.02)]" : "opacity-50 cursor-default"}">
+              <div class="space-y-2 w-full">
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <div class="flex items-center gap-2">
+                    <span class="font-mono font-bold text-[var(--muted)]">${c.code}</span>
+                    ${c.priority && isReady ? `<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--warn)]"><span class="w-1.5 h-1.5 rounded-full bg-[var(--warn)]"></span>Prioritas</span>` : ""}
+                  </div>
+                  <span class="font-semibold tabular-nums ${isReady ? (m.sureOk > 0 ? "text-[var(--ok)]" : "text-[var(--muted)]") : "text-[var(--muted)]"}">${isReady ? `${m.sureOk}/${m.total}` : "Segera Hadir"}</span>
+                </div>
+                <div>
+                  <h3 class="font-bold text-[16px] leading-snug tracking-tight">${c.shortTitle || c.title}</h3>
+                  <p class="text-xs text-[var(--muted)] mt-1 truncate">${c.shortSub || ""}</p>
+                </div>
+              </div>
+              <div class="w-full flex gap-1.5">${tSegs}</div>
+            </button>`;
+        }).join("");
+
+        return `
+          <section class="space-y-3">
+            <div class="flex items-center justify-between px-0.5">
+              <h2 class="text-xs font-bold uppercase tracking-wider text-[var(--muted)]">${st.label}</h2>
+              <span class="text-xs text-[var(--muted)] tabular-nums">${items.length} bab</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">${cards}</div>
+          </section>`;
+      }).join("");
+
+      document.getElementById("chapterSections").innerHTML = groupsHtml;
+      document.querySelectorAll("[data-openbab]").forEach(b => b.addEventListener("click", () => openChapter(b.dataset.openbab)));
+    }
+
+    // ---------- OPEN CHAPTER -> ALWAYS LAND ON PINTU BAB (TIMER PAUSED AT 00:00!) ----------
+    async function openChapter(id, directTarget) {
+      const meta = (window.SKB_STAT_CATALOG?.chapters || []).find(c => c.id === id);
+      if (!meta || meta.status !== "ready") return;
+      showToast(`Membuka ${meta.code}...`);
+      try {
+        curBab = await loadChapterScript(id);
+        curBabId = id;
+        cTab = "home";
+        lessonIdx = 0; miniAns = {};
+        tierFilter = "all"; qPos = 0; pickTmp = ""; flagTmp = false;
+        learnRevTab = "visual"; learnMethodIdx = 0; learnStepIdx = -1; learnVarIdx = 0; mobilePane = "soal"; showProsCons = false;
+        examActive = false; examFinished = false;
+        timerRunning = false; manualPaused = false; idlePaused = false;
+
+        const rec = getChapRec(id);
+        const firstTodo = curBab.questions.findIndex(q => !rec.items[q.id]);
+        if (firstTodo > 0) qPos = firstTodo;
+
+        document.getElementById("view-library").classList.add("hidden");
+        document.getElementById("view-chapter").classList.remove("hidden");
+        document.getElementById("catalogBottomNav").classList.add("hidden");
+        document.getElementById("topBackHome").classList.add("hidden");
+        document.getElementById("topBackLib").classList.remove("hidden");
+        document.getElementById("topTitleLib").classList.add("hidden");
+        document.getElementById("topDrawerBtn").classList.remove("hidden");
+        document.getElementById("topDrawerBtn").classList.add("inline-flex");
+        document.getElementById("liveClockPill").classList.remove("hidden");
+        document.getElementById("liveClockPill").classList.add("inline-flex");
+        document.getElementById("openReportTopBtn").classList.add("hidden");
+        document.getElementById("popPauseBtn").classList.remove("hidden");
+        document.getElementById("popResetTimerBtn").classList.remove("hidden");
+        document.getElementById("headerInner").className = "max-w-6xl mx-auto h-full px-3 sm:px-6 flex items-center justify-between gap-2";
+
+        if (directTarget === "kitab") {
+          const seen = (rec.kitabProgress && rec.kitabProgress.lessonsSeen) || [];
+          const nextIdx = Math.min(4, Math.max(0, seen.length < 5 ? seen.length : 0));
+          enterChapterMode("kitab", { lessonIdx: nextIdx });
+          return;
+        } else if (directTarget === "part1") {
+          const firstP1 = curBab.questions.findIndex((x, i) => i < 10 && !rec.items[x.id]);
+          enterChapterMode("learn", { tierFilter: "all", qPos: firstP1 >= 0 ? firstP1 : 0 });
+          return;
+        } else if (directTarget === "part2") {
+          const firstP2 = curBab.questions.findIndex((x, i) => i >= 10 && !rec.items[x.id]);
+          enterChapterMode("learn", { tierFilter: "all", qPos: firstP2 >= 0 ? firstP2 : Math.min(10, curBab.questions.length - 1) });
+          return;
+        } else if (directTarget === "learn") {
+          enterChapterMode("learn", { tierFilter: "all", qPos: firstTodo >= 0 ? firstTodo : 0 });
+          return;
+        } else if (directTarget === "retry") {
+          enterChapterMode("learn", { tierFilter: "retry", qPos: 0 });
+          return;
+        } else if (directTarget === "exam") {
+          enterChapterMode("exam");
+          return;
+        } else if (directTarget) {
+          const targetIdx = curBab.questions.findIndex(x => String(x.id) === String(directTarget));
+          if (targetIdx >= 0) {
+            enterChapterMode("learn", { tierFilter: "all", qPos: targetIdx });
+            return;
+          }
+        }
+        renderChapter();
+      } catch (e) {
+        showToast("Bab ini belum tersedia.");
+      }
+    }
+
+    function enterChapterMode(mode, opts = {}) {
+      stopAutoPlay();
+      cTab = mode;
+      if (mode === "home") {
+        timerRunning = false;
+      } else {
+        timerRunning = true;
+        manualPaused = false;
+        idlePaused = false;
+        lastInteraction = Date.now();
+        const rec = getChapRec(curBabId);
+        rec.lastTouch = new Date().toISOString();
+        saveState();
+      }
+      if (opts.tierFilter !== undefined) tierFilter = opts.tierFilter;
+      if (opts.qPos !== undefined) qPos = opts.qPos;
+      if (opts.lessonIdx !== undefined) lessonIdx = opts.lessonIdx;
+      resetQView();
+      renderChapter();
+    }
+
+    function updateClockPill() {
+      if (!curBabId) return;
+      const dr = getDeltaRec(curBabId);
+      const pill = document.getElementById("liveClockPill");
+      const pb = document.getElementById("popPauseBtn");
+      if (examActive && !examFinished) {
+        const rem = Math.max(0, examLimitSec - examTotalSec);
+        pill.textContent = `${fmtMS(rem)} ${examPaused ? "▶" : "⏸"}`;
+        pill.className = examPaused
+          ? "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[var(--warn)]/15 border border-[var(--warn)] text-xs font-mono font-bold text-[var(--warn)] tabular-nums transition"
+          : "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] text-xs font-mono font-semibold text-[var(--ink)] tabular-nums transition";
+        if (pb) pb.textContent = examPaused ? "Lanjutkan Ujian" : "Jeda Ujian";
+        return;
+      }
+      const sec = (dr.readSec || 0) + (dr.studySec || 0);
+      if (!timerRunning || cTab === "home") {
+        pill.textContent = `${fmtMS(sec)} · Siap`;
+        pill.className = "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[var(--surface-2)] text-xs font-mono font-medium text-[var(--muted)] tabular-nums transition";
+        if (pb) pb.textContent = "Timer Belum Mulai";
+        return;
+      }
+      const isP = manualPaused || idlePaused;
+      pill.textContent = `${fmtMS(sec)} ${isP ? "▶" : "⏸"}`;
+      pill.className = isP
+        ? "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[var(--warn)]/15 border border-[var(--warn)] text-xs font-mono font-bold text-[var(--warn)] tabular-nums transition"
+        : "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] text-xs font-mono font-semibold text-[var(--ink)] tabular-nums transition";
+      if (pb) pb.textContent = isP ? "Lanjutkan Timer" : "Jeda Timer";
+    }
+
+    function renderChapter() {
+      if (!curBab) return;
+      const meta = window.SKB_STAT_CATALOG.chapters.find(c => c.id === curBabId);
+      const m = computeMastery(meta);
+      const list = getFilteredLearnQs();
+      const dispIdx = list[qPos] ? list[qPos].id : 1;
+      const chev = document.getElementById("topDrawerChev");
+
+      if (cTab === "learn") {
+        document.getElementById("topDrawerText").textContent = `${meta.code} · No. ${dispIdx}/${curBab.questions.length}`;
+        chev.classList.remove("hidden");
+      } else {
+        document.getElementById("topDrawerText").textContent = `${meta.code} · ${meta.shortTitle}`;
+        chev.classList.add("hidden");
+      }
+
+      document.getElementById("chapSubStat").textContent = `${m.sureOk}/${m.total} paham · ${m.badge}`;
+      document.getElementById("modeBarWrap").classList.toggle("hidden", cTab === "home");
+
+      document.querySelectorAll(".ctab-btn").forEach(b => {
+        const act = b.dataset.ctab === cTab;
+        b.className = act
+          ? "ctab-btn flex-1 sm:flex-none px-3.5 py-1.5 rounded-lg bg-[var(--surface)] text-[var(--ink)] shadow-xs transition"
+          : "ctab-btn flex-1 sm:flex-none px-3.5 py-1.5 rounded-lg text-[var(--muted)] hover:text-[var(--ink)] transition";
+      });
+
+      const body = document.getElementById("chapterBody");
+      const mobBar = document.getElementById("mobileFocusBar");
+      mobBar.classList.add("hidden");
+
+      if (cTab === "home") renderChapterHome(body, meta, m);
+      else if (cTab === "kitab") renderKitabTab(body);
+      else if (cTab === "learn") renderLearnTab(body, mobBar);
+      else renderExamTab(body);
+      updateClockPill();
+    }
+
+    // ---------- MODE 0: PINTU BAB (ZERO AUTO-START TIMER, CLEAR A-Z LEARNING PATH!) ----------
+    function renderChapterHome(body, meta, m) {
+      const k = curBab.kitab || {};
+      const lessonCount = Array.isArray(k.lessons) && k.lessons.length ? k.lessons.length : 1;
+      const rec = getChapRec(curBabId);
+      const nextNum = (() => {
+        const idx = curBab.questions.findIndex(q => !rec.items[q.id]);
+        return idx >= 0 ? curBab.questions[idx].id : 1;
+      })();
+
+      body.innerHTML = `
+        <div class="max-w-2xl mx-auto space-y-5 pt-2 fade-in">
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-semibold text-[var(--accent)]">
+              <span>${meta.code}</span>
+              <span>·</span>
+              <span>${m.sureOk}/${m.total} soal dikuasai</span>
+            </div>
+            <h2 class="text-2xl sm:text-[26px] font-bold tracking-tight leading-snug">${meta.shortTitle || curBab.title}</h2>
+            <p class="text-sm sm:text-[15px] text-[var(--muted)] leading-relaxed">${k.summary || meta.desc}</p>
+          </div>
+
+          <div class="space-y-3">
+            <!-- LANGKAH 1: MATERI A-Z -->
+            <button id="startKitabBtn" type="button" class="w-full text-left rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] p-5 flex items-center justify-between gap-4 transition group">
+              <div class="flex items-start gap-3.5 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-[var(--accent)]/10 text-[var(--accent)] flex items-center justify-center font-bold shrink-0">1</div>
+                <div class="min-w-0">
+                  <div class="font-bold text-[15.5px]">Pelajari Materi dari Nol (${lessonCount} Pelajaran)</div>
+                  <div class="text-xs sm:text-sm text-[var(--muted)] mt-0.5">Penjelasan bahasa sederhana, contoh visual, &amp; cek paham 1 menit.</div>
+                </div>
+              </div>
+              <span class="px-3.5 py-2 rounded-xl bg-[var(--accent)] text-white text-xs sm:text-sm font-semibold shrink-0 group-hover:opacity-95">Mulai &rarr;</span>
+            </button>
+
+            <!-- LANGKAH 2: LATIHAN BERTAHAP -->
+            <button id="startLearnBtn" type="button" class="w-full text-left rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] p-5 flex items-center justify-between gap-4 transition group">
+              <div class="flex items-start gap-3.5 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-[var(--ok)]/10 text-[var(--ok)] flex items-center justify-center font-bold shrink-0">2</div>
+                <div class="min-w-0">
+                  <div class="font-bold text-[15.5px]">Latihan Bertahap (20 Soal · Dasar &rarr; Sulit)</div>
+                  <div class="text-xs sm:text-sm text-[var(--muted)] mt-0.5">Jawab 1 soal langsung muncul bedah visual 3 cara. ${m.done > 0 ? `Lanjut dari No. ${nextNum}.` : "Mulai dari No. 1."}</div>
+                </div>
+              </div>
+              <span class="px-3.5 py-2 rounded-xl bg-[var(--surface-2)] text-[var(--ink)] group-hover:bg-[var(--ok)] group-hover:text-white text-xs sm:text-sm font-semibold shrink-0 transition">${m.done > 0 ? `No. ${nextNum} &rarr;` : "Mulai &rarr;"}</span>
+            </button>
+
+            <!-- LANGKAH 3: UJIAN BAB -->
+            <button id="startExamHomeBtn" type="button" class="w-full text-left rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] p-5 flex items-center justify-between gap-4 transition group">
+              <div class="flex items-start gap-3.5 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-[var(--warn)]/12 text-[var(--warn)] flex items-center justify-center font-bold shrink-0">3</div>
+                <div class="min-w-0">
+                  <div class="font-bold text-[15.5px]">Ujian Kelulusan Bab</div>
+                  <div class="text-xs sm:text-sm text-[var(--muted)] mt-0.5">Simulasi ketat 60 detik per soal tanpa membuka pembahasan.</div>
+                </div>
+              </div>
+              <span class="px-3.5 py-2 rounded-xl bg-[var(--surface-2)] text-[var(--ink)] text-xs sm:text-sm font-semibold shrink-0">Pilih &rarr;</span>
+            </button>
+          </div>
+
+          <div class="text-center text-xs text-[var(--muted)] pt-1">Timer belajar baru mulai berjalan setelah Anda klik salah satu tombol di atas.</div>
+        </div>`;
+
+      body.querySelector("#startKitabBtn").addEventListener("click", () => enterChapterMode("kitab", { lessonIdx: 0 }));
+      body.querySelector("#startLearnBtn").addEventListener("click", () => enterChapterMode("learn"));
+      body.querySelector("#startExamHomeBtn").addEventListener("click", () => enterChapterMode("exam"));
+    }
+
+    // ---------- MODE 1: MATERI A-Z INTERAKTIF (5 PELAJARAN HUMANIZED + DUAL-LAYER + MINI-KUIS) ----------
+    function renderKitabTab(body) {
+      const k = curBab.kitab || {};
+      const lessons = Array.isArray(k.lessons) && k.lessons.length ? k.lessons : null;
+
+      if (!lessons) {
+        // Fallback if any future chapter hasn't upgraded to lessons yet
+        body.innerHTML = `
+          <div class="max-w-3xl mx-auto space-y-4 fade-in">
+            <section class="rounded-2xl bg-[var(--surface)] border border-[var(--border)] p-5 sm:p-7 space-y-5">
+              <h2 class="text-xl font-bold">${curBab.title}</h2>
+              <p class="text-[15px] text-[var(--muted)] leading-relaxed">${k.summary || ""}</p>
+              <div class="pt-4 border-t border-[var(--border)]">${k.diagramHtml || ""}</div>
+            </section>
+            <button id="goTangga1Btn" type="button" class="w-full py-3.5 rounded-2xl bg-[var(--accent)] text-white font-semibold">Mulai Latihan Bertahap &rarr;</button>
+          </div>`;
+        body.querySelector("#goTangga1Btn").addEventListener("click", () => enterChapterMode("learn", { tierFilter: "all", qPos: 0 }));
+        return;
+      }
+
+      if (lessonIdx >= lessons.length) lessonIdx = 0;
+      const cur = lessons[lessonIdx];
+      const pct = Math.round(((lessonIdx + 1) / lessons.length) * 100);
+
+      let miniQuizHtml = "";
+      if (Array.isArray(cur.miniQuiz) && cur.miniQuiz.length) {
+        miniQuizHtml = `
+          <div class="pt-5 border-t border-[var(--border)] space-y-4">
+            <div class="text-xs font-bold uppercase tracking-wide text-[var(--accent)]">Cek Paham Singkat (Langsung Coba!)</div>
+            ${cur.miniQuiz.map((mq, qi) => {
+              const keyId = `${curBabId}_L${lessonIdx}_Q${qi}`;
+              const picked = miniAns[keyId];
+              const isDone = picked !== undefined;
+              return `
+                <div class="p-4 rounded-xl bg-[var(--bg)] space-y-3">
+                  <div class="font-semibold text-[15px] leading-snug">${qi + 1}. ${mq.q}</div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    ${mq.options.map((opt, oi) => {
+                      let cls = "bg-[var(--surface)] border-[var(--border)] hover:border-[var(--accent)]";
+                      if (isDone) {
+                        if (oi === mq.answerIdx) cls = "bg-[var(--ok)]/10 border-[var(--ok)] text-[var(--ok)] font-semibold";
+                        else if (oi === picked) cls = "bg-[var(--bad)]/10 border-[var(--bad)] text-[var(--bad)]";
+                        else cls = "bg-[var(--surface)] border-[var(--border)] opacity-60";
+                      }
+                      return `<button data-mqk="${keyId}" data-mqi="${oi}" ${isDone ? "disabled" : ""} type="button" class="text-left px-3.5 py-2.5 rounded-xl border text-sm transition ${cls}">${opt}</button>`;
+                    }).join("")}
+                  </div>
+                  ${isDone ? `<div class="text-xs sm:text-sm leading-relaxed pt-1 ${picked === mq.answerIdx ? "text-[var(--ok)]" : "text-[var(--ink)]"}"><strong>${picked === mq.answerIdx ? "Benar!" : "Belum pas:"}</strong> ${mq.explain}</div>` : ""}
+                </div>`;
+            }).join("")}
+          </div>`;
+      }
+
+      body.innerHTML = `
+        <div class="max-w-3xl mx-auto space-y-4 fade-in">
+          <!-- SLIM LESSON STEPPER -->
+          <div class="flex items-center justify-between gap-3 px-0.5">
+            <div class="flex items-center gap-1.5">
+              ${lessons.map((l, idx) => `<button data-ljump="${idx}" type="button" class="h-8 min-w-[32px] px-2.5 rounded-xl text-xs font-semibold transition ${idx === lessonIdx ? "bg-[var(--accent)] text-white" : idx < lessonIdx ? "bg-[var(--ok)]/15 text-[var(--ok)]" : "bg-[var(--surface)] border border-[var(--border)] text-[var(--muted)]"}">${idx + 1}</button>`).join("")}
+            </div>
+            <span class="text-xs font-medium text-[var(--muted)] tabular-nums">Pelajaran ${lessonIdx + 1} / ${lessons.length}</span>
+          </div>
+          <div class="h-1 w-full rounded-full bg-[var(--surface-2)] overflow-hidden"><div class="h-full bg-[var(--accent)] transition-all" style="width:${pct}%"></div></div>
+
+          <!-- SINGLE CLEAN LESSON CARD (BRILLIANT STYLE) -->
+          <section class="rounded-2xl bg-[var(--surface)] border border-[var(--border)] p-5 sm:p-7 space-y-5">
+            <div class="space-y-2">
+              <div class="text-xs font-semibold text-[var(--accent)]">${cur.badge || `Pelajaran ${lessonIdx + 1}`}</div>
+              <h2 class="text-xl sm:text-2xl font-bold tracking-tight leading-snug">${cur.title}</h2>
+              <p class="text-[15.5px] leading-[1.7] text-[var(--ink)]">${cur.intro}</p>
+            </div>
+
+            ${cur.visualHtml ? `<div class="pt-4 border-t border-[var(--border)]">${cur.visualHtml}</div>` : ""}
+
+            ${cur.takeaway ? `
+              <div class="p-4 rounded-xl bg-[var(--ok)]/8 border border-[var(--ok)]/25 text-sm leading-relaxed">
+                <span class="font-bold text-[var(--ok)]">Inti yang perlu diingat:</span> ${cur.takeaway}
+              </div>` : ""}
+
+            ${miniQuizHtml}
+
+            <div class="flex items-center justify-between pt-4 border-t border-[var(--border)] text-sm">
+              <button id="prevLessonBtn" type="button" ${lessonIdx === 0 ? "disabled" : ""} class="px-4 py-2.5 rounded-xl border border-[var(--border)] font-semibold disabled:opacity-35">&larr; Sebelumnya</button>
+              ${lessonIdx < lessons.length - 1
+                ? `<button id="nextLessonBtn" type="button" class="px-5 py-2.5 rounded-xl bg-[var(--accent)] text-white font-semibold">Pelajaran Berikutnya &rarr;</button>`
+                : `<button id="goTangga1Btn" type="button" class="px-5 py-2.5 rounded-xl bg-[var(--ok)] text-white font-semibold">Mulai Latihan Soal &rarr;</button>`}
+            </div>
+          </section>
+
+          ${Array.isArray(k.glossary) && k.glossary.length ? `
+            <details class="group rounded-2xl bg-[var(--surface)] border border-[var(--border)] p-4">
+              <summary class="flex items-center justify-between cursor-pointer list-none font-semibold text-xs sm:text-sm text-[var(--muted)]">
+                <span>Kamus Istilah Awam Bab Ini (${k.glossary.length})</span>
+                <span class="group-open:rotate-180 transition">▾</span>
+              </summary>
+              <div class="pt-3 mt-3 border-t border-[var(--border)] grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+                ${k.glossary.map(g => `<div class="p-3 rounded-xl bg-[var(--bg)]"><strong>${g.term}</strong><div class="text-xs text-[var(--muted)] mt-0.5 leading-relaxed">${g.meaning}</div></div>`).join("")}
+              </div>
+            </details>` : ""}
+        </div>`;
+
+      const trackKitabProgress = (markComplete) => {
+        const rec = getChapRec(curBabId);
+        const kp = rec.kitabProgress || { lessonsSeen: [], miniQuizRight: 0, miniQuizTotal: 2, completedAt: "" };
+        let dirty = false;
+        if (!kp.lessonsSeen.includes(lessonIdx + 1)) {
+          kp.lessonsSeen.push(lessonIdx + 1);
+          kp.lessonsSeen.sort((a, b) => a - b);
+          dirty = true;
+        }
+        const lastLesson = lessons[lessons.length - 1];
+        const mqArr = (lastLesson && Array.isArray(lastLesson.miniQuiz)) ? lastLesson.miniQuiz : [];
+        let mqRight = 0;
+        mqArr.forEach((mq, qi) => {
+          const picked = miniAns[`${curBabId}_${lessons.length - 1}_${qi}`];
+          if (picked === mq.answerIdx) mqRight++;
+        });
+        const newTot = mqArr.length || 2;
+        const newRight = Math.max(kp.miniQuizRight || 0, mqRight);
+        if (kp.miniQuizTotal !== newTot || kp.miniQuizRight !== newRight) {
+          kp.miniQuizTotal = newTot;
+          kp.miniQuizRight = newRight;
+          dirty = true;
+        }
+        if ((markComplete || (kp.lessonsSeen.length >= lessons.length && kp.miniQuizRight >= 1)) && !kp.completedAt) {
+          kp.completedAt = new Date().toISOString();
+          dirty = true;
+        }
+        if (!dirty) return;
+        rec.kitabProgress = kp;
+        saveState();
+        if (window.SKB_STAT_AUTO && (kp.completedAt || kp.lessonsSeen.length >= lessons.length)) {
+          const meta = window.SKB_STAT_CATALOG.chapters.find(c => c.id === curBabId);
+          window.SKB_STAT_AUTO.recordBabKitab({
+            babId: curBabId, babCode: meta ? meta.code : curBabId, babSub: meta ? meta.sub : curBab.sub,
+            babTitle: curBab.title, lessonsSeen: kp.lessonsSeen, miniQuizRight: kp.miniQuizRight,
+            miniQuizTotal: kp.miniQuizTotal, readSec: rec.readSec || 0
+          });
+        }
+      };
+      trackKitabProgress(false);
+
+      body.querySelectorAll("[data-ljump]").forEach(b => b.addEventListener("click", () => { lessonIdx = Number(b.dataset.ljump); renderChapter(); window.scrollTo({ top: 0, behavior: "smooth" }); }));
+      body.querySelectorAll("[data-mqk]").forEach(b => b.addEventListener("click", () => { miniAns[b.dataset.mqk] = Number(b.dataset.mqi); trackKitabProgress(false); renderChapter(); }));
+      const pl = body.querySelector("#prevLessonBtn"); if (pl) pl.addEventListener("click", () => { if (lessonIdx > 0) { lessonIdx--; renderChapter(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
+      const nl = body.querySelector("#nextLessonBtn"); if (nl) nl.addEventListener("click", () => { if (lessonIdx < lessons.length - 1) { lessonIdx++; renderChapter(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
+      const gt = body.querySelector("#goTangga1Btn"); if (gt) gt.addEventListener("click", () => { trackKitabProgress(true); enterChapterMode("learn", { tierFilter: "all", qPos: 0 }); });
+    }
+
+    // ---------- MODE 2: LATIHAN BERTAHAP ----------
+    function getFilteredLearnQs() {
+      const rec = getChapRec(curBabId);
+      return curBab.questions.filter(q => {
+        const st = rec.items[q.id];
+        if (tierFilter === "all") return true;
+        if (tierFilter === "retry") return st && st.quad !== "correct_sure";
+        if (tierFilter === "todo") return !st;
+        return String(q.tier) === String(tierFilter);
+      });
+    }
+
+    function extractWrongOptionHint(layer2Html, userAns) {
+      if (!layer2Html || !userAns) return "";
+      try {
+        const tmp = document.createElement("div");
+        tmp.innerHTML = layer2Html;
+        const cards = [...tmp.querySelectorAll(".vopt-card")];
+        const hit = cards.find(c => {
+          const txt = (c.textContent || "").trim();
+          return new RegExp(`^${userAns}\\b`, "i").test(txt);
+        });
+        if (!hit) return "";
+        const desc = hit.querySelector(".text-xs");
+        return desc ? desc.innerHTML.trim() : "";
+      } catch {
+        return "";
+      }
+    }
+
+    function normalizeMethodToFullWork(m, qSub, qTopic) {
+      if (!m) return { stages: [], visualHtml: "" };
+      if (m.fullWork && Array.isArray(m.fullWork.stages) && m.fullWork.stages.length) {
+        return { stages: m.fullWork.stages, visualHtml: m.fullWork.visualHtml || "" };
+      }
+      // Smart Auto-Unifier for legacy steps[]: merges all .math-line rows into ONE continuous A-Z sheet + picks 1 best visual!
+      const colorSeq = ["blue", "amber", "green", "violet"];
+      const stages = [];
+      let bestVisual = "";
+      (m.steps || []).forEach((st, idx) => {
+        const rawTitle = String(st.title || st.shortTitle || `Tahap ${idx + 1}`)
+          .replace(/^Frame\s*\d+\s*[:·—-]\s*/i, "")
+          .trim();
+        const lines = [];
+        try {
+          const tmp = document.createElement("div");
+          tmp.innerHTML = st.html || "";
+          const mLines = [...tmp.querySelectorAll(".math-line")];
+          if (mLines.length) {
+            mLines.forEach(ml => {
+              const eqEl = ml.querySelector(".math-eq");
+              const whyEl = ml.querySelector(".math-why");
+              const eq = eqEl ? eqEl.innerHTML.trim() : ml.innerHTML.trim();
+              const why = whyEl ? whyEl.innerHTML.replace(/^\s*(?:&larr;|←)\s*/i, "").trim() : "";
+              if (eq) lines.push({ eq, why });
+            });
+          } else {
+            const ms = tmp.querySelector(".math-sheet");
+            if (ms) {
+              const clone = ms.cloneNode(true);
+              clone.querySelectorAll(".layer-head").forEach(h => h.remove());
+              const cleanHtml = clone.innerHTML.trim();
+              if (cleanHtml) lines.push({ eq: cleanHtml, why: "" });
+            }
+          }
+          const vb = tmp.querySelector(".viz-box");
+          if (vb) {
+            const vClone = vb.cloneNode(true);
+            vClone.querySelectorAll(".layer-head").forEach(h => h.remove());
+            const vClean = vClone.innerHTML.trim();
+            if (vClean) {
+              // Prefer the richest SVG or final summary visual!
+              if (!bestVisual || vClean.includes("<svg") || idx === (m.steps || []).length - 1) {
+                bestVisual = vClean;
+              }
+            }
+          }
+        } catch {}
+        if (!lines.length && st.html) {
+          lines.push({ eq: st.html, why: "" });
+        }
+        stages.push({ label: `Tahap ${idx + 1} · ${rawTitle}`, color: colorSeq[idx % colorSeq.length], lines });
+      });
+      return { stages, visualHtml: bestVisual };
+    }
+
+    function getFullWorkHeaderLabel(qSub, qTopic) {
+      if (qSub === "REGULASI") return "Bedah Pasal & Kaidah Regulasi Utuh (A \u2192 Z)";
+      if (qSub === "PROSES") return "Alur Metodologi & GSBPM Utuh (A \u2192 Z)";
+      const t = String(qTopic || "").toLowerCase();
+      if (/silogisme|deduktif|induktif|analitis|verbal|figural|matriks/.test(t)) return "Alur Penalaran Utuh (A \u2192 Z)";
+      return "Papan Coretan Lengkap (A \u2192 Z)";
+    }
+
+    function renderLearnTab(body, mobBar) {
+      const rec = getChapRec(curBabId);
+      const list = getFilteredLearnQs();
+      if (qPos >= list.length) qPos = 0;
+
+      if (!list.length) {
+        body.innerHTML = `
+          <div class="max-w-lg mx-auto rounded-2xl bg-[var(--surface)] border border-[var(--border)] p-8 text-center space-y-4">
+            <div class="text-sm text-[var(--muted)]">Tidak ada soal di filter ini.</div>
+            <button id="resetFBtn" type="button" class="px-4 py-2 rounded-xl bg-[var(--accent)] text-white text-sm font-semibold">Tampilkan Semua Soal</button>
+          </div>`;
+        body.querySelector("#resetFBtn").addEventListener("click", () => { tierFilter = "all"; qPos = 0; renderChapter(); });
+        return;
+      }
+
+      const q = list[qPos];
+      const saved = rec.items[q.id] || null;
+      const isAnswered = !!saved;
+      const isPureSvg = q.options.every(o => /<svg/i.test(o.text || "") && (o.text || "").replace(/<svg[\s\S]*?<\/svg>/gi,"").replace(/<[^>]+>/g,"").trim() === "");
+
+      const optsHtml = q.options.map(o => {
+        const isPick = isAnswered ? saved.ans === o.key : pickTmp === o.key;
+        const isKey = q.sub === "TKP" ? q.scores[o.key] === 5 : q.answer === o.key;
+        let cls = "border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)]/60";
+        let bcls = "border-[var(--border)] text-[var(--muted)]";
+        if (isAnswered) {
+          if (isKey) { cls = "border-[var(--ok)] bg-[var(--ok)]/8 font-medium"; bcls = "bg-[var(--ok)] text-white border-[var(--ok)]"; }
+          else if (isPick) { cls = "border-[var(--bad)] bg-[var(--bad)]/8"; bcls = "bg-[var(--bad)] text-white border-[var(--bad)]"; }
+          else { cls = "border-[var(--border)] bg-[var(--surface)] opacity-75"; }
+        } else if (isPick) {
+          cls = "border-[var(--accent)] bg-[var(--accent)]/8 font-medium"; bcls = "bg-[var(--accent)] text-white border-[var(--accent)]";
+        }
+        if (isPureSvg) {
+          return `<button data-pick="${o.key}" ${isAnswered?"disabled":""} type="button" class="p-2.5 rounded-xl border-2 flex flex-col items-center gap-2 transition ${cls}"><span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold border ${bcls}">${o.key}</span><div class="w-16 h-16 flex items-center justify-center bg-[var(--surface)] rounded-lg">${o.text}</div></button>`;
+        }
+        return `
+          <button data-pick="${o.key}" ${isAnswered?"disabled":""} type="button" class="w-full min-h-[50px] text-left px-3.5 py-3 rounded-xl border-[1.5px] flex items-start gap-3 text-[15px] transition ${cls}">
+            <span class="w-6 h-6 rounded-full shrink-0 flex items-center justify-center font-bold text-xs border mt-0.5 ${bcls}">${o.key}</span>
+            <span class="flex-1 leading-snug">${o.text}${isAnswered && q.sub==="TKP" ? ` <span class="ml-1.5 text-xs font-semibold text-[var(--muted)]">(${q.scores[o.key]})</span>` : ""}</span>
+          </button>`;
+      }).join("");
+
+      let rightHtml = "";
+      if (!isAnswered) {
+        rightHtml = `
+          <div class="hidden lg:flex flex-col items-center justify-center text-center rounded-2xl bg-[var(--surface)] border border-dashed border-[var(--border)] p-12 min-h-[360px] space-y-2">
+            <div class="font-semibold text-[15px]">Pembahasan Visual Siap Terbuka</div>
+            <p class="text-sm text-[var(--muted)] max-w-xs">Pilih jawaban lalu klik <strong>Periksa</strong> untuk membuka bedah langkah demi langkah.</p>
+          </div>`;
+      } else {
+        const methods = q.methods || [];
+        if (learnMethodIdx >= methods.length) learnMethodIdx = 0;
+        const viewingP = learnMethodIdx === -1;
+        const actM = !viewingP ? methods[Math.max(0, learnMethodIdx)] : null;
+        const unifiedWork = actM ? normalizeMethodToFullWork(actM, q.sub, q.topic) : { stages: [], visualHtml: "" };
+        const stages = unifiedWork.stages;
+        if (learnStepIdx >= stages.length) learnStepIdx = -1;
+
+        const shortMethodName = (m, idx) => m.tier === "master" ? "Cara Cepat" : m.tier === "mentor" ? "Cara Mentor" : m.tier === "normal" ? "Cara Dasar" : `Cara ${idx+1}`;
+
+        let inner = "";
+        if (learnRevTab === "visual") {
+          inner = `
+            <div class="space-y-4 fade-in">
+              <div class="flex items-center justify-between gap-2">
+                <div class="inline-flex p-1 rounded-xl bg-[var(--surface-2)] text-xs font-semibold overflow-x-auto no-scrollbar">
+                  ${methods.map((m, mi) => `<button data-lm="${mi}" type="button" class="px-3 py-1.5 rounded-lg whitespace-nowrap transition ${mi===learnMethodIdx ? "bg-[var(--surface)] text-[var(--ink)] shadow-xs" : "text-[var(--muted)]"}">${shortMethodName(m, mi)}${m.speedTag ? ` <span class="opacity-65 font-mono">${m.speedTag}</span>` : ""}</button>`).join("")}
+                  <button data-lm="-1" type="button" class="px-3 py-1.5 rounded-lg whitespace-nowrap transition ${viewingP ? "bg-[var(--surface)] text-[var(--ink)] shadow-xs" : "text-[var(--muted)]"}">Konsep</button>
+                </div>
+                ${!viewingP ? `<button id="toggleInfoBtn" type="button" title="Kelebihan & Syarat" class="w-8 h-8 rounded-lg border border-[var(--border)] flex items-center justify-center text-xs font-bold shrink-0 ${showProsCons ? "bg-[var(--accent)] text-white border-[var(--accent)]" : "text-[var(--muted)]"}">i</button>` : ""}
+              </div>
+
+              ${!viewingP && showProsCons ? `
+                <div class="p-3.5 rounded-xl bg-[var(--bg)] text-xs space-y-1.5 leading-relaxed fade-in">
+                  <div><strong class="text-[var(--ok)]">Kelebihan:</strong> ${actM.pros}</div>
+                  <div><strong class="text-[var(--warn)]">Syarat:</strong> ${actM.cons}</div>
+                </div>` : ""}
+
+              ${viewingP ? `
+                <div class="space-y-4">
+                  ${q.principleVisual || ""}
+                  ${q.corePrinciple ? `<p class="text-sm text-[var(--muted)] leading-relaxed pt-3 border-t border-[var(--border)]">${q.corePrinciple}</p>` : ""}
+                </div>` : (() => {
+                  const palette = {
+                    blue:   { hex: "#2563eb", soft: "rgba(37,99,235,0.08)",  pill: "bg-[#2563eb]/14 text-[#2563eb]" },
+                    amber:  { hex: "#d97706", soft: "rgba(217,119,6,0.08)",  pill: "bg-[#d97706]/14 text-[#d97706]" },
+                    green:  { hex: "#059669", soft: "rgba(5,150,105,0.08)",  pill: "bg-[#059669]/14 text-[#059669]" },
+                    violet: { hex: "#7c3aed", soft: "rgba(124,58,237,0.08)", pill: "bg-[#7c3aed]/14 text-[#7c3aed]" }
+                  };
+                  const colorOrder = ["blue", "amber", "green", "violet"];
+                  const allLit = learnStepIdx === -1;
+                  const wrongHint = (saved.quad === "wrong_sure" || saved.quad === "wrong_flag")
+                    ? extractWrongOptionHint(q.layer2, saved.ans)
+                    : "";
+                  const wrongCallout = wrongHint
+                    ? `<div class="p-3 rounded-xl bg-[var(--bad)]/8 border-l-[3px] border-[var(--bad)] text-xs sm:text-sm leading-relaxed"><span class="font-bold text-[var(--bad)]">Kenapa pilihanmu (${saved.ans}) meleset:</span> ${wrongHint}</div>`
+                    : "";
+                  const summaryBox = q.humanSummary
+                    ? `<div class="p-3 rounded-xl bg-[var(--accent)]/7 border-l-[3px] border-[var(--accent)] text-xs sm:text-sm leading-relaxed"><span class="font-bold text-[var(--accent)]">Intinya:</span> ${q.humanSummary}</div>`
+                    : "";
+
+                  const boardRowsHtml = stages.map((stg, si) => {
+                    const cKey = stg.color && palette[stg.color] ? stg.color : colorOrder[si % colorOrder.length];
+                    const pal = palette[cKey];
+                    const isSpot = learnStepIdx === si;
+                    const dimmed = !allLit && !isSpot;
+                    const segStyle = isSpot
+                      ? `border-left:4px solid ${pal.hex};background:${pal.soft};`
+                      : `border-left:4px solid ${pal.hex};opacity:${dimmed ? "0.48" : "1"};`;
+                    const linesHtml = (stg.lines || []).map(ln => `
+                      <div class="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-3 items-baseline py-1.5 border-b border-[var(--border)]/50 last:border-b-0">
+                        <div class="sm:col-span-7 text-sm font-medium leading-relaxed text-[var(--ink)]">${ln.eq}</div>
+                        ${ln.why ? `<div class="sm:col-span-5 text-xs text-[var(--muted)] leading-snug">&larr; ${ln.why}</div>` : ""}
+                      </div>`).join("");
+                    return `
+                      <div data-stepcard="${si}" style="${segStyle}" class="px-3.5 py-3 transition-all cursor-pointer border-b border-[var(--border)] last:border-b-0">
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                          <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${pal.pill}">${stg.label}</span>
+                          ${isSpot ? `<span class="text-[11px] font-bold" style="color:${pal.hex}">Disorot</span>` : ""}
+                        </div>
+                        <div>${linesHtml}</div>
+                      </div>`;
+                  }).join("");
+
+                  const unifiedVizHtml = unifiedWork.visualHtml
+                    ? `<div class="rounded-2xl bg-[var(--bg)] border border-[var(--border)] p-4 space-y-2"><div class="text-[11px] font-bold uppercase tracking-wider text-[var(--muted)]">Visual Pendukung Utuh</div><div>${unifiedWork.visualHtml}</div></div>`
+                    : "";
+
+                  return `
+                    ${wrongCallout}
+                    ${summaryBox}
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <div class="flex flex-wrap items-center gap-1.5 text-xs font-semibold">
+                        <button data-ls="-1" type="button" class="px-2.5 py-1 rounded-lg transition ${allLit ? "bg-[var(--ink)] text-[var(--bg)]" : "bg-[var(--surface-2)] text-[var(--muted)] hover:text-[var(--ink)]"}">Utuh Semua</button>
+                        ${stages.map((s, si) => `<button data-ls="${si}" type="button" class="px-2.5 py-1 rounded-lg transition ${si === learnStepIdx ? "bg-[var(--accent)] text-white" : "bg-[var(--surface-2)] text-[var(--muted)] hover:text-[var(--ink)]"}">Sorot ${si + 1}</button>`).join("")}
+                      </div>
+                      <span class="text-[11px] text-[var(--muted)]">Ketuk tahap untuk sorot stabilo</span>
+                    </div>
+                    <div class="rounded-2xl bg-[var(--bg)] border border-[var(--border)] overflow-hidden">
+                      <div class="px-3.5 py-2 border-b border-[var(--border)] bg-[var(--surface-2)]/60 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-[var(--muted)]">
+                        <span>${getFullWorkHeaderLabel(q.sub, q.topic)}</span>
+                        <span class="font-mono">${actM ? (actM.label || shortMethodName(actM, learnMethodIdx)) : ""}</span>
+                      </div>
+                      <div>${boardRowsHtml}</div>
+                    </div>
+                    ${unifiedVizHtml}
+                    <div class="flex items-center justify-between pt-2 border-t border-[var(--border)] text-xs sm:text-sm">
+                      <button id="lStepPrev" type="button" class="px-3.5 py-2 rounded-xl border border-[var(--border)] font-semibold">${allLit ? "Sorot Tahap 1" : (learnStepIdx <= 0 ? "Terangkan Semua" : "\u2190 Sorot Sebelumnya")}</button>
+                      <button id="lStepNext" type="button" class="px-4 py-2 rounded-xl bg-[var(--accent)] text-white font-semibold">${!allLit && learnStepIdx < stages.length - 1 ? `Sorot Tahap ${learnStepIdx + 2} \u2192` : (learnMethodIdx < methods.length - 1 ? `Bandingkan ${shortMethodName(methods[learnMethodIdx + 1], learnMethodIdx + 1)} \u2192` : "Lihat Opsi A–E \u2192")}</button>
+                    </div>`;
+                })()}
+            </div>`;
+        } else if (learnRevTab === "options") {
+          inner = `<div class="space-y-2.5 fade-in">${q.layer2}</div>`;
+        } else {
+          const evs = q.essenceVariations || [];
+          if (learnVarIdx >= evs.length) learnVarIdx = 0;
+          const cv = evs[learnVarIdx];
+          inner = `
+            <div class="space-y-4 fade-in">
+              <p class="text-sm leading-relaxed pb-3.5 border-b border-[var(--border)]"><span class="font-semibold text-[var(--warn)]">Esensi:</span> ${q.layer3 || ""}</p>
+              <div class="flex flex-wrap gap-1.5">
+                ${evs.map((v, vi) => `<button data-lv="${vi}" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${vi===learnVarIdx ? "bg-[var(--accent)] text-white" : "bg-[var(--surface-2)] text-[var(--muted)]"}">Variasi ${vi+1}</button>`).join("")}
+              </div>
+              ${cv ? `<div class="space-y-2.5"><h4 class="font-bold text-[15px]">${cv.title}</h4><div>${cv.body}</div></div>` : ""}
+            </div>`;
+        }
+
+        const keyLetter = q.sub === "TKP" ? (Object.keys(q.scores || {}).find(k => q.scores[k] === 5) || q.answer) : q.answer;
+        const verdictBanner = saved.quad === "correct_sure"
+          ? `<div class="p-3.5 rounded-xl bg-[var(--ok)]/12 border border-[var(--ok)]/35 flex items-center justify-between gap-2"><div class="space-y-0.5"><div class="text-sm font-bold text-[var(--ok)]">&#10003; Benar &amp; Paham (Jawaban: ${saved.ans})</div><div class="text-xs text-[var(--muted)]">Selesai dalam ${saved.sec||0} detik · Cek cara cepatnya di bawah</div></div><button id="retryTopBtn" type="button" class="text-xs font-semibold underline text-[var(--ok)] shrink-0">Ulang</button></div>`
+          : saved.quad === "lucky_flag"
+          ? `<div class="p-3.5 rounded-xl bg-[var(--warn)]/14 border border-[var(--warn)]/40 flex items-center justify-between gap-2"><div class="space-y-0.5"><div class="text-sm font-bold text-[var(--warn)]">&#9888; Benar tapi Ragu (Jawaban: ${saved.ans})</div><div class="text-xs text-[var(--muted)]">Wajib baca bedah di bawah agar benar-benar yakin!</div></div><button id="retryTopBtn" type="button" class="text-xs font-semibold underline text-[var(--warn)] shrink-0">Ulang</button></div>`
+          : `<div class="p-3.5 rounded-xl bg-[var(--bad)]/12 border border-[var(--bad)]/35 flex items-center justify-between gap-2"><div class="space-y-0.5"><div class="text-sm font-bold text-[var(--bad)]">&#10007; Belum Tepat · Pilihanmu: ${saved.ans || "-"} &bull; Kunci: ${keyLetter}</div><div class="text-xs text-[var(--muted)]">Pelajari langkah visualnya di bawah agar paham polanya</div></div><button id="retryTopBtn" type="button" class="text-xs font-semibold underline text-[var(--bad)] shrink-0">Ulang</button></div>`;
+
+        const mobFsrsBox = window.SKB_STAT_FSRS ? (() => {
+          const cf = saved.fsrs;
+          return `<div class="lg:hidden pt-3 border-t border-[var(--border)] space-y-2"><div class="flex items-center justify-between text-[11px] text-[var(--muted)]"><span class="font-semibold">Jadwal Ulang FSRS</span><span>${cf ? window.SKB_STAT_FSRS.fmtDueLabel(cf.due) : "Otomatis"}</span></div><div class="grid grid-cols-4 gap-1.5 text-xs font-semibold"><button data-frate="1" type="button" class="py-1.5 rounded-lg border ${cf?.rating===1?"border-[var(--bad)] bg-[var(--bad)]/12 text-[var(--bad)]":"border-[var(--border)] text-[var(--muted)]"}">Lagi</button><button data-frate="2" type="button" class="py-1.5 rounded-lg border ${cf?.rating===2?"border-[var(--warn)] bg-[var(--warn)]/12 text-[var(--warn)]":"border-[var(--border)] text-[var(--muted)]"}">Sulit</button><button data-frate="3" type="button" class="py-1.5 rounded-lg border ${cf?.rating===3?"border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]":"border-[var(--border)] text-[var(--muted)]"}">Baik</button><button data-frate="4" type="button" class="py-1.5 rounded-lg border ${cf?.rating===4?"border-[var(--ok)] bg-[var(--ok)]/12 text-[var(--ok)]":"border-[var(--border)] text-[var(--muted)]"}">Mudah</button></div></div>`;
+        })() : "";
+
+        rightHtml = `
+          <div class="rounded-2xl bg-[var(--surface)] border border-[var(--border)] p-4 sm:p-6 space-y-4">
+            ${verdictBanner}
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
+              <div class="inline-flex p-0.5 rounded-lg bg-[var(--surface-2)] text-xs font-semibold">
+                <button data-lrt="visual" type="button" class="px-3 py-1.5 rounded-md transition ${learnRevTab==="visual" ? "bg-[var(--surface)] text-[var(--ink)] shadow-xs" : "text-[var(--muted)]"}">Visual</button>
+                <button data-lrt="options" type="button" class="px-3 py-1.5 rounded-md transition ${learnRevTab==="options" ? "bg-[var(--surface)] text-[var(--ink)] shadow-xs" : "text-[var(--muted)]"}">Opsi A–E</button>
+                <button data-lrt="vars" type="button" class="px-3 py-1.5 rounded-md transition ${learnRevTab==="vars" ? "bg-[var(--surface)] text-[var(--ink)] shadow-xs" : "text-[var(--muted)]"}">Variasi</button>
+              </div>
+              <button id="toggleConfBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold transition ${saved.confused ? "bg-[var(--warn)]/15 text-[var(--warn)]" : "text-[var(--muted)] hover:text-[var(--ink)]"}">${saved.confused ? "Ditandai Bingung" : "Masih Bingung?"}</button>
+            </div>
+            ${inner}
+            ${mobFsrsBox}
+          </div>`;
+      }
+
+      const fsrsBar = isAnswered && window.SKB_STAT_FSRS ? (() => {
+        const curF = saved.fsrs;
+        const dueTxt = curF ? window.SKB_STAT_FSRS.fmtDueLabel(curF.due) : "Jadwal otomatis";
+        return `
+          <div class="pt-3 border-t border-[var(--border)] space-y-2">
+            <div class="flex items-center justify-between text-[11px] text-[var(--muted)]">
+              <span class="font-semibold">Jadwal Ulang FSRS</span>
+              <span>${dueTxt}</span>
+            </div>
+            <div class="grid grid-cols-4 gap-1.5 text-xs font-semibold">
+              <button data-frate="1" type="button" class="py-1.5 rounded-lg border ${curF?.rating===1?"border-[var(--bad)] bg-[var(--bad)]/12 text-[var(--bad)]":"border-[var(--border)] text-[var(--muted)] hover:border-[var(--bad)]"}">Lagi</button>
+              <button data-frate="2" type="button" class="py-1.5 rounded-lg border ${curF?.rating===2?"border-[var(--warn)] bg-[var(--warn)]/12 text-[var(--warn)]":"border-[var(--border)] text-[var(--muted)] hover:border-[var(--warn)]"}">Sulit</button>
+              <button data-frate="3" type="button" class="py-1.5 rounded-lg border ${curF?.rating===3?"border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]":"border-[var(--border)] text-[var(--muted)] hover:border-[var(--accent)]"}">Baik</button>
+              <button data-frate="4" type="button" class="py-1.5 rounded-lg border ${curF?.rating===4?"border-[var(--ok)] bg-[var(--ok)]/12 text-[var(--ok)]":"border-[var(--border)] text-[var(--muted)] hover:border-[var(--ok)]"}">Mudah</button>
+            </div>
+          </div>`;
+      })() : "";
+
+      const statusBar = isAnswered ? `
+        <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold ${saved.quad==="correct_sure" ? "bg-[var(--ok)]/10 text-[var(--ok)]" : saved.quad==="lucky_flag" ? "bg-[var(--warn)]/12 text-[var(--warn)]" : "bg-[var(--bad)]/10 text-[var(--bad)]"}">
+          <span>${saved.quad==="correct_sure" ? "Benar & Paham" : saved.quad==="lucky_flag" ? "Benar tapi Ragu" : "Belum Tepat"} · ${saved.sec||0}d</span>
+          <button id="retryOneBtn" type="button" class="underline">Ulang</button>
+        </div>${fsrsBar}` : "";
+
+      const hideSoalMob = isAnswered && mobilePane !== "soal" ? "hidden lg:block" : "";
+      const hideRightMob = !isAnswered ? "hidden lg:block" : (mobilePane === "soal" ? "hidden lg:block" : "");
+
+      body.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <section class="lg:col-span-5 lg:sticky lg:top-16 rounded-2xl bg-[var(--surface)] border border-[var(--border)] p-4 sm:p-6 space-y-4 ${hideSoalMob}">
+            <div class="flex items-center justify-between text-xs text-[var(--muted)]">
+              <span class="font-semibold">${isAnswered ? (TIER_LABELS[q.tier] || "Tingkat 1") : "Simulasi CAT Polos"}</span>
+              <span class="font-mono tabular-nums">No. ${q.id}</span>
+            </div>
+            <div class="text-[15.5px] sm:text-[16px] leading-[1.68] text-[var(--ink)]">${q.stem}</div>
+            ${q.customVisualHtml ? `<div class="py-1">${q.customVisualHtml}</div>` : ""}
+            <div class="${isPureSvg ? "grid grid-cols-3 sm:grid-cols-5 gap-2" : "space-y-2.5"}">${optsHtml}</div>
+            ${statusBar}
+            ${!isAnswered ? `
+              <div class="hidden lg:flex items-center gap-2.5 pt-2">
+                <button id="lFlagBtn" type="button" class="px-4 py-2.5 rounded-xl border text-sm font-semibold transition ${flagTmp ? "bg-[var(--warn)]/15 text-[var(--warn)] border-[var(--warn)]" : "border-[var(--border)] text-[var(--muted)] hover:text-[var(--ink)]"}">${flagTmp ? "Ragu ✓" : "Ragu"}</button>
+                <button id="lSubmitBtn" type="button" ${!pickTmp?"disabled":""} class="flex-1 py-2.5 rounded-xl bg-[var(--accent)] text-white text-sm font-semibold disabled:opacity-35 transition">Periksa Jawaban</button>
+              </div>` : `
+              <div class="hidden lg:flex items-center justify-between pt-2 text-sm">
+                <button id="lPrevQ" type="button" ${qPos===0?"disabled":""} class="px-3.5 py-2 rounded-xl border border-[var(--border)] font-semibold disabled:opacity-35">&larr; Soal</button>
+                <button id="lNextQ" type="button" ${qPos===list.length-1?"disabled":""} class="px-4 py-2 rounded-xl bg-[var(--accent)] text-white font-semibold disabled:opacity-35">Soal Berikutnya &rarr;</button>
+              </div>`}
+          </section>
+          <section class="lg:col-span-7 ${hideRightMob}">${rightHtml}</section>
+        </div>`;
+
+      mobBar.classList.remove("hidden");
+      if (!isAnswered) {
+        mobBar.innerHTML = `
+          <div class="flex items-center gap-2.5">
+            <button id="mobFlagBtn" type="button" class="px-4 py-3 rounded-xl border text-sm font-semibold transition ${flagTmp ? "bg-[var(--warn)]/15 text-[var(--warn)] border-[var(--warn)]" : "border-[var(--border)] text-[var(--muted)]"}">${flagTmp ? "Ragu ✓" : "Ragu"}</button>
+            <button id="mobSubmitBtn" type="button" ${!pickTmp?"disabled":""} class="flex-1 py-3 rounded-xl bg-[var(--accent)] text-white text-sm font-semibold disabled:opacity-35">Periksa Jawaban</button>
+          </div>`;
+        mobBar.querySelector("#mobFlagBtn").addEventListener("click", () => { flagTmp = !flagTmp; renderChapter(); });
+        mobBar.querySelector("#mobSubmitBtn").addEventListener("click", () => submitLearn(q, rec));
+      } else {
+        mobBar.innerHTML = `
+          <div class="flex items-center justify-between gap-1 text-xs font-semibold">
+            <button data-mp="soal" type="button" class="flex-1 py-2.5 rounded-xl ${mobilePane==="soal" ? "bg-[var(--surface-2)] text-[var(--ink)]" : "text-[var(--muted)]"}">Soal</button>
+            <button data-mp="visual" type="button" class="flex-1 py-2.5 rounded-xl ${mobilePane==="visual" ? "bg-[var(--surface-2)] text-[var(--ink)]" : "text-[var(--muted)]"}">Visual</button>
+            <button data-mp="options" type="button" class="flex-1 py-2.5 rounded-xl ${mobilePane==="options" ? "bg-[var(--surface-2)] text-[var(--ink)]" : "text-[var(--muted)]"}">Opsi</button>
+            <button id="mobNextBtn" type="button" class="px-4 py-2.5 rounded-xl bg-[var(--accent)] text-white">Lanjut &rarr;</button>
+          </div>`;
+        mobBar.querySelectorAll("[data-mp]").forEach(b => b.addEventListener("click", () => { mobilePane = b.dataset.mp; if (mobilePane !== "soal") learnRevTab = mobilePane; renderChapter(); }));
+        mobBar.querySelector("#mobNextBtn").addEventListener("click", () => goNextLearnQ(list));
+      }
+
+      body.querySelectorAll("[data-pick]").forEach(b => b.addEventListener("click", () => { pickTmp = b.dataset.pick; renderChapter(); }));
+      const lfb = body.querySelector("#lFlagBtn"); if (lfb) lfb.addEventListener("click", () => { flagTmp = !flagTmp; renderChapter(); });
+      const lsb = body.querySelector("#lSubmitBtn"); if (lsb) lsb.addEventListener("click", () => submitLearn(q, rec));
+      const r1 = body.querySelector("#retryOneBtn");
+      if (r1) r1.addEventListener("click", () => { delete rec.items[q.id]; pickTmp = ""; flagTmp = false; mobilePane = "soal"; saveState(); renderChapter(); });
+      const rTop = body.querySelector("#retryTopBtn");
+      if (rTop) rTop.addEventListener("click", () => { delete rec.items[q.id]; pickTmp = ""; flagTmp = false; mobilePane = "soal"; saveState(); renderChapter(); });
+      body.querySelectorAll("[data-frate]").forEach(b => b.addEventListener("click", () => {
+        if (!window.SKB_STAT_FSRS || !rec.items[q.id]) return;
+        const r = Number(b.dataset.frate);
+        rec.items[q.id].fsrs = window.SKB_STAT_FSRS.schedule(rec.items[q.id].fsrs, r, Date.now());
+        rec.items[q.id].ts = new Date().toISOString();
+        saveState();
+        if (window.SKB_STAT_AUTO) {
+          const meta = window.SKB_STAT_CATALOG.chapters.find(c => c.id === curBabId);
+          const it = rec.items[q.id];
+          window.SKB_STAT_AUTO.recordBabAnswer({
+            babId: curBabId, babCode: meta ? meta.code : curBabId, babSub: meta ? meta.sub : curBab.sub,
+            babTitle: curBab.title, qid: q.id, topic: q.topic, tier: q.tier,
+            quad: (r >= 3 && it.quad === "correct_sure") ? "correct_sure" : (r <= 2 ? "lucky_flag" : it.quad),
+            pts: it.pts, sec: r >= 3 ? Math.min(it.sec || 0, 60) : (it.sec || 0), confused: r === 1,
+            answerKey: q.answer, userAns: it.ans,
+            nextReview: new Date(it.fsrs.due).toISOString().slice(0, 10)
+          });
+        }
+        showToast(`Jadwal ulang FSRS: ${window.SKB_STAT_FSRS.fmtDueLabel(rec.items[q.id].fsrs.due)}`);
+        renderChapter();
+      }));
+      const tcb = body.querySelector("#toggleConfBtn");
+      if (tcb) tcb.addEventListener("click", () => {
+        rec.items[q.id].confused = !rec.items[q.id].confused;
+        saveState();
+        if (window.SKB_STAT_AUTO) {
+          const meta = window.SKB_STAT_CATALOG.chapters.find(c => c.id === curBabId);
+          const it = rec.items[q.id];
+          window.SKB_STAT_AUTO.recordBabAnswer({
+            babId: curBabId, babCode: meta ? meta.code : curBabId, babSub: meta ? meta.sub : curBab.sub,
+            babTitle: curBab.title, qid: q.id, topic: q.topic, tier: q.tier,
+            quad: it.quad, pts: it.pts, sec: it.sec || 0, confused: it.confused,
+            answerKey: q.answer, userAns: it.ans
+          });
+        }
+        renderChapter();
+      });
+      const tib = body.querySelector("#toggleInfoBtn");
+      if (tib) tib.addEventListener("click", () => { showProsCons = !showProsCons; renderChapter(); });
+      const pq = body.querySelector("#lPrevQ");
+      if (pq) pq.addEventListener("click", () => { stopAutoPlay(); if (qPos > 0) { qPos--; resetQView(); renderChapter(); } });
+      const nq = body.querySelector("#lNextQ");
+      if (nq) nq.addEventListener("click", () => goNextLearnQ(list));
+      body.querySelectorAll("[data-lrt]").forEach(b => b.addEventListener("click", () => { stopAutoPlay(); learnRevTab = b.dataset.lrt; renderChapter(); }));
+      body.querySelectorAll("[data-lm]").forEach(b => b.addEventListener("click", () => {
+        stopAutoPlay(); learnMethodIdx = Number(b.dataset.lm); learnStepIdx = -1; showProsCons = false;
+        const m = q.methods && q.methods[learnMethodIdx];
+        const dr = getDeltaRec(curBabId);
+        if (m && rec.methodHits && rec.methodHits[m.tier] !== undefined) {
+          rec.methodHits[m.tier]++;
+          if (dr.methodHits && dr.methodHits[m.tier] !== undefined) dr.methodHits[m.tier]++;
+          saveState();
+        }
+        renderChapter();
+      }));
+      body.querySelectorAll("[data-ls]").forEach(b => b.addEventListener("click", () => { stopAutoPlay(); learnStepIdx = Number(b.dataset.ls); renderChapter(); }));
+      body.querySelectorAll("[data-stepcard]").forEach(el => el.addEventListener("click", () => {
+        const si = Number(el.dataset.stepcard);
+        learnStepIdx = (learnStepIdx === si) ? -1 : si;
+        renderChapter();
+      }));
+      body.querySelectorAll("[data-lv]").forEach(b => b.addEventListener("click", () => { learnVarIdx = Number(b.dataset.lv); renderChapter(); }));
+      const sp = body.querySelector("#lStepPrev");
+      if (sp) sp.addEventListener("click", () => {
+        stopAutoPlay();
+        if (learnStepIdx === -1) learnStepIdx = 0;
+        else if (learnStepIdx === 0) learnStepIdx = -1;
+        else learnStepIdx--;
+        renderChapter();
+      });
+      const sn = body.querySelector("#lStepNext");
+      if (sn) sn.addEventListener("click", () => {
+        stopAutoPlay();
+        const actM = q.methods[learnMethodIdx];
+        const stgLen = actM ? (actM.fullWork ? (actM.fullWork.stages || []).length : (actM.steps || []).length) : 0;
+        if (actM && learnStepIdx >= 0 && learnStepIdx < stgLen - 1) { learnStepIdx++; renderChapter(); }
+        else if (learnMethodIdx < q.methods.length - 1) { learnMethodIdx++; learnStepIdx = -1; renderChapter(); }
+        else { learnRevTab = "options"; renderChapter(); }
+      });
+      const ap = body.querySelector("#lAutoPlayBtn");
+      if (ap) ap.addEventListener("click", () => {
+        if (isFramePlaying) { stopAutoPlay(); renderChapter(); }
+        else {
+          const actM = q.methods[learnMethodIdx];
+          if (!actM) return;
+          if (learnStepIdx >= actM.steps.length - 1) learnStepIdx = 0;
+          isFramePlaying = true; renderChapter();
+          frameTimer = setInterval(() => {
+            if (learnStepIdx < actM.steps.length - 1) { learnStepIdx++; renderChapter(); }
+            else { stopAutoPlay(); renderChapter(); }
+          }, 2800);
+        }
+      });
+    }
+
+    function resetQView() { pickTmp = ""; flagTmp = false; mobilePane = "soal"; learnMethodIdx = 0; learnStepIdx = -1; learnRevTab = "visual"; showProsCons = false; }
+    function goNextLearnQ(list) {
+      stopAutoPlay();
+      if (qPos < list.length - 1) { qPos++; resetQView(); renderChapter(); }
+      else showToast("Sudah di soal terakhir!");
+    }
+    function submitLearn(q, rec) {
+      if (!pickTmp) return;
+      const ev = evalAnswer(q, pickTmp, flagTmp);
+      const spent = (window._tmpQSec && window._tmpQSec[q.id]) || 0;
+      if (window._tmpQSec) window._tmpQSec[q.id] = 0;
+      const nowIso = new Date().toISOString();
+      const prevF = rec.items[q.id]?.fsrs || null;
+      const fsrsState = window.SKB_STAT_FSRS ? window.SKB_STAT_FSRS.schedule(prevF, window.SKB_STAT_FSRS.autoRatingFromResult(ev.quad, spent), Date.now()) : null;
+      rec.items[q.id] = { ans: pickTmp, flagged: flagTmp, quad: ev.quad, pts: ev.pts, tier: q.tier, sec: spent, confused: false, attempts: ((rec.items[q.id]?.attempts || 0) + 1), ts: nowIso, fsrs: fsrsState };
+      rec.lastTouch = nowIso;
+      markDeltaTouched(curBabId, q.id);
+      saveState();
+      if (window.SKB_STAT_AUTO) {
+        const meta = window.SKB_STAT_CATALOG.chapters.find(c => c.id === curBabId);
+        const keyLetter = q.sub === "TKP" && q.scores ? Object.keys(q.scores).reduce((a, b) => q.scores[a] > q.scores[b] ? a : b) : q.answer;
+        window.SKB_STAT_AUTO.recordBabAnswer({
+          babId: curBabId, babCode: meta ? meta.code : curBabId, babSub: meta ? meta.sub : curBab.sub,
+          babTitle: curBab.title, qid: q.id, topic: q.topic, tier: q.tier,
+          quad: ev.quad, pts: ev.pts, sec: spent, confused: false,
+          answerKey: keyLetter, userAns: pickTmp,
+          nextReview: fsrsState && fsrsState.due ? new Date(fsrsState.due).toISOString().slice(0, 10) : ""
+        });
+      }
+      learnRevTab = "visual"; learnMethodIdx = 0; learnStepIdx = -1; mobilePane = "visual"; showProsCons = false;
+      renderChapter();
+    }
+
+    // ---------- QUESTION DRAWER ----------
+    function openQuestionDrawer() {
+      if (!curBab || cTab !== "learn") return;
+      const rec = getChapRec(curBabId);
+      const list = getFilteredLearnQs();
+      const meta = window.SKB_STAT_CATALOG.chapters.find(c => c.id === curBabId);
+      document.getElementById("drawerTitle").textContent = `${meta ? meta.code : curBab.code} · Daftar Soal`;
+      const filters = [["all","Semua"],["1","Dasar"],["2","Variasi"],["3","HOTS"],["4","Tantangan"],["retry","Ulang"],["todo","Belum"]];
+      document.getElementById("drawerFilters").innerHTML = filters.map(([k, lbl]) => `
+        <button data-dtf="${k}" type="button" class="px-3 py-1.5 rounded-lg font-semibold transition ${tierFilter===k ? "bg-[var(--accent)] text-white" : "bg-[var(--surface-2)] text-[var(--muted)]"}">${lbl}</button>`).join("");
+      document.getElementById("drawerGrid").innerHTML = list.map((q, i) => {
+        const st = rec.items[q.id];
+        let cls = "bg-[var(--surface-2)] text-[var(--ink)]";
+        if (st) cls = st.quad === "correct_sure" ? "bg-[var(--ok)] text-white" : st.quad === "lucky_flag" ? "bg-[var(--warn)] text-white" : "bg-[var(--bad)] text-white";
+        const ring = i === qPos ? "ring-2 ring-[var(--accent)] ring-offset-2 ring-offset-[var(--surface)]" : "";
+        return `<button data-dqj="${i}" type="button" class="h-10 rounded-xl text-sm font-semibold transition ${cls} ${ring}">${q.id}${st && st.confused ? "?" : ""}</button>`;
+      }).join("") || `<div class="col-span-5 py-6 text-center text-xs text-[var(--muted)]">Kosong pada filter ini.</div>`;
+
+      document.querySelectorAll("[data-dtf]").forEach(b => b.addEventListener("click", () => { tierFilter = b.dataset.dtf; qPos = 0; resetQView(); openQuestionDrawer(); renderChapter(); }));
+      document.querySelectorAll("[data-dqj]").forEach(b => b.addEventListener("click", () => { stopAutoPlay(); qPos = Number(b.dataset.dqj); resetQView(); document.getElementById("qDrawerModal").classList.add("hidden"); renderChapter(); }));
+      document.getElementById("qDrawerModal").classList.remove("hidden");
+    }
+
+    // ---------- MODE 3: UJIAN BAB ----------
+    function renderExamTab(body) {
+      const rec = getChapRec(curBabId);
+      if (!examActive) {
+        timerRunning = false;
+        const retryPool = curBab.questions.filter(q => rec.items[q.id] && rec.items[q.id].quad !== "correct_sure");
+        body.innerHTML = `
+          <div class="max-w-lg mx-auto rounded-2xl bg-[var(--surface)] border border-[var(--border)] p-5 sm:p-6 space-y-4 fade-in">
+            <div>
+              <h3 class="font-bold text-lg">Ujian Kelulusan Bab</h3>
+              <p class="text-sm text-[var(--muted)] mt-0.5">Waktu 60 detik per soal tanpa pembahasan. Timer baru jalan setelah Anda klik Mulai.</p>
+            </div>
+            <div class="space-y-2.5">
+              <button data-exmode="full" type="button" class="w-full p-4 rounded-xl bg-[var(--bg)] border border-[var(--border)] hover:border-[var(--accent)] flex items-center justify-between text-left transition">
+                <div><div class="font-semibold">Penuh 20 Soal</div><div class="text-xs text-[var(--muted)]">Tingkat 1–4 · 20 menit</div></div>
+                <span class="text-sm font-semibold text-[var(--accent)]">Mulai &rarr;</span>
+              </button>
+              <button data-exmode="hots" type="button" class="w-full p-4 rounded-xl bg-[var(--bg)] border border-[var(--border)] hover:border-[var(--accent)] flex items-center justify-between text-left transition">
+                <div><div class="font-semibold">Soal Sulit Saja (10 Soal)</div><div class="text-xs text-[var(--muted)]">Tingkat 3–4 · 10 menit</div></div>
+                <span class="text-sm font-semibold text-[var(--accent)]">Mulai &rarr;</span>
+              </button>
+              <button data-exmode="retry" type="button" ${retryPool.length===0?"disabled":""} class="w-full p-4 rounded-xl bg-[var(--bg)] border border-[var(--border)] hover:border-[var(--accent)] disabled:opacity-40 flex items-center justify-between text-left transition">
+                <div><div class="font-semibold">Salah &amp; Ragu (${retryPool.length})</div><div class="text-xs text-[var(--muted)]">Ulangi titik lemah</div></div>
+                <span class="text-sm font-semibold text-[var(--accent)]">Mulai &rarr;</span>
+              </button>
+            </div>
+          </div>`;
+        body.querySelectorAll("[data-exmode]").forEach(b => b.addEventListener("click", () => {
+          const m = b.dataset.exmode;
+          examPool = m === "full" ? [...curBab.questions] : m === "hots" ? curBab.questions.filter(q => q.tier >= 3) : retryPool;
+          if (!examPool.length) return;
+          examLimitSec = examPool.length * 60; examTotalSec = 0; examIdx = 0;
+          examAns = {}; examFlags = {}; examTime = {}; examActive = true; examFinished = false; examPaused = false; examConfirmEnd = false; timerRunning = true;
+          renderChapter();
+        }));
+        return;
+      }
+
+      if (examFinished) {
+        let pts = 0, sureOk = 0, hoki = 0, wrong = 0;
+        examPool.forEach(q => {
+          const ev = evalAnswer(q, examAns[q.id] || "", !!examFlags[q.id]);
+          pts += ev.pts;
+          if (ev.quad === "correct_sure") sureOk++; else if (ev.quad === "lucky_flag") hoki++; else wrong++;
+        });
+        body.innerHTML = `
+          <div class="max-w-lg mx-auto rounded-2xl bg-[var(--surface)] border border-[var(--border)] p-6 text-center space-y-5 fade-in">
+            <div>
+              <div class="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">Ujian Selesai</div>
+              <div class="text-3xl font-bold mt-1 tabular-nums">${pts} <span class="text-lg text-[var(--muted)] font-medium">/ ${examPool.length * 5}</span></div>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5 text-sm">
+              <div class="p-3 rounded-xl bg-[var(--ok)]/10 text-[var(--ok)] font-semibold">${sureOk}<div class="text-[11px] font-medium opacity-80">Paham</div></div>
+              <div class="p-3 rounded-xl bg-[var(--warn)]/12 text-[var(--warn)] font-semibold">${hoki}<div class="text-[11px] font-medium opacity-80">Ragu</div></div>
+              <div class="p-3 rounded-xl bg-[var(--bad)]/10 text-[var(--bad)] font-semibold">${wrong}<div class="text-[11px] font-medium opacity-80">Salah</div></div>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <button id="exGoLearnBtn" type="button" class="flex-1 py-3 rounded-xl bg-[var(--accent)] text-white font-semibold text-sm">Buka Pembahasan &rarr;</button>
+              <button id="exOpenRepBtn" type="button" class="py-3 px-4 rounded-xl border border-[var(--border)] font-semibold text-sm">Kirim ke AI</button>
+              <button id="exBackBtn" type="button" class="py-3 px-4 rounded-xl border border-[var(--border)] font-semibold text-sm">Ulang</button>
+            </div>
+          </div>`;
+        body.querySelector("#exGoLearnBtn").addEventListener("click", () => { examActive = false; enterChapterMode("learn", { tierFilter: wrong + hoki > 0 ? "retry" : "all", qPos: 0 }); });
+        body.querySelector("#exOpenRepBtn").addEventListener("click", () => openReportModal());
+        body.querySelector("#exBackBtn").addEventListener("click", () => { examActive = false; renderChapter(); });
+        return;
+      }
+
+      const q = examPool[examIdx];
+      const curS = examTime[q.id] || 0;
+      const isPureSvg = q.options.every(o => /<svg/i.test(o.text || "") && (o.text || "").replace(/<svg[\s\S]*?<\/svg>/gi,"").replace(/<[^>]+>/g,"").trim() === "");
+      const opts = q.options.map(o => {
+        const sel = examAns[q.id] === o.key;
+        if (isPureSvg) return `<button data-epick="${o.key}" type="button" class="p-2.5 rounded-xl border-2 flex flex-col items-center gap-1.5 ${sel?"border-[var(--accent)] bg-[var(--accent)]/8":"border-[var(--border)] bg-[var(--surface)]"}"><span class="w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs border ${sel?"bg-[var(--accent)] text-white border-[var(--accent)]":"border-[var(--border)]"}">${o.key}</span><div class="w-16 h-16 flex items-center justify-center">${o.text}</div></button>`;
+        return `<button data-epick="${o.key}" type="button" class="w-full min-h-[50px] text-left px-3.5 py-3 rounded-xl border-[1.5px] flex items-start gap-3 text-[15px] ${sel?"border-[var(--accent)] bg-[var(--accent)]/8 font-medium":"border-[var(--border)] bg-[var(--surface)]"}"><span class="w-6 h-6 rounded-full shrink-0 flex items-center justify-center font-bold text-xs border mt-0.5 ${sel?"bg-[var(--accent)] text-white border-[var(--accent)]":"border-[var(--border)] text-[var(--muted)]"}">${o.key}</span><span class="leading-snug">${o.text}</span></button>`;
+      }).join("");
+
+      body.innerHTML = `
+        <div class="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-8 rounded-2xl bg-[var(--surface)] border border-[var(--border)] p-4 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between text-xs text-[var(--muted)] tabular-nums">
+              <span class="font-semibold text-[var(--ink)]">Soal ${examIdx+1} / ${examPool.length}</span>
+              <span class="${curS>=60 ? "text-[var(--bad)] font-bold" : ""}">${curS}d</span>
+            </div>
+            ${examPaused ? `<div class="py-12 text-center space-y-4"><div class="text-sm font-semibold text-[var(--muted)]">Ujian dijeda</div><button id="exResBtn" type="button" class="px-5 py-2.5 rounded-xl bg-[var(--accent)] text-white font-semibold text-sm">Lanjutkan</button></div>` : `
+              ${curS >= 60 ? `<div class="px-3.5 py-2.5 rounded-xl bg-[var(--warn)]/12 text-[var(--warn)] flex items-center justify-between text-xs font-semibold"><span>Sudah 60 detik — tandai &amp; lompat dulu?</span><button id="exSkipBtn" type="button" class="underline font-bold">Lompat &rarr;</button></div>` : ""}
+              <div class="text-[15.5px] sm:text-[16px] leading-[1.68]">${q.stem}</div>
+              ${q.customVisualHtml ? `<div>${q.customVisualHtml}</div>` : ""}
+              <div class="${isPureSvg?"grid grid-cols-3 sm:grid-cols-5 gap-2":"space-y-2.5"}">${opts}</div>
+              <div class="flex items-center justify-between pt-3 border-t border-[var(--border)] text-sm">
+                <div class="flex gap-2">
+                  <button id="exPrev" type="button" ${examIdx===0?"disabled":""} class="px-3.5 py-2 rounded-xl border border-[var(--border)] font-semibold disabled:opacity-35">&larr;</button>
+                  <button id="exFlag" type="button" class="px-3.5 py-2 rounded-xl border font-semibold ${examFlags[q.id]?"bg-[var(--warn)]/15 text-[var(--warn)] border-[var(--warn)]":"border-[var(--border)] text-[var(--muted)]"}">${examFlags[q.id]?"Ragu ✓":"Ragu"}</button>
+                </div>
+                <button id="exNext" type="button" ${examIdx===examPool.length-1?"disabled":""} class="px-4 py-2 rounded-xl bg-[var(--accent)] text-white font-semibold disabled:opacity-35">Lanjut &rarr;</button>
+              </div>`}
+          </div>
+          <aside class="lg:col-span-4 rounded-2xl bg-[var(--surface)] border border-[var(--border)] p-4 space-y-4 text-xs">
+            <div class="flex items-center justify-between font-semibold"><span>Navigasi</span><span class="text-[var(--muted)] tabular-nums">${Object.keys(examAns).length}/${examPool.length}</span></div>
+            <div class="grid grid-cols-5 gap-1.5 tabular-nums">
+              ${examPool.map((x, i) => `<button data-ejump="${i}" type="button" class="h-9 rounded-lg font-semibold ${examFlags[x.id]?"bg-[var(--warn)] text-white":examAns[x.id]?"bg-[var(--ok)] text-white":"bg-[var(--surface-2)] text-[var(--ink)]"} ${i===examIdx?"ring-2 ring-[var(--accent)]":""}">${i+1}</button>`).join("")}
+            </div>
+            <button id="exAskEnd" type="button" class="w-full py-2.5 rounded-xl border border-[var(--border)] hover:border-[var(--ok)] hover:text-[var(--ok)] font-semibold">Selesai Ujian</button>
+            ${examConfirmEnd ? `<div class="p-3 rounded-xl bg-[var(--bg)] space-y-2.5"><div class="font-semibold text-center">Akhiri ujian sekarang?</div><div class="grid grid-cols-2 gap-2"><button id="exCanEnd" type="button" class="py-2 rounded-lg border border-[var(--border)] font-semibold">Batal</button><button id="exDoEnd" type="button" class="py-2 rounded-lg bg-[var(--ok)] text-white font-semibold">Akhiri</button></div></div>` : ""}
+          </aside>
+        </div>`;
+
+      const resB = body.querySelector("#exResBtn"); if (resB) resB.addEventListener("click", () => { examPaused = false; renderChapter(); });
+      const skB = body.querySelector("#exSkipBtn"); if (skB) skB.addEventListener("click", () => { examFlags[q.id] = true; if (examIdx < examPool.length-1) examIdx++; renderChapter(); });
+      body.querySelectorAll("[data-epick]").forEach(b => b.addEventListener("click", () => { examAns[q.id] = b.dataset.epick; renderChapter(); }));
+      const ep = body.querySelector("#exPrev"); if (ep) ep.addEventListener("click", () => { if (examIdx>0) { examIdx--; renderChapter(); } });
+      const en = body.querySelector("#exNext"); if (en) en.addEventListener("click", () => { if (examIdx<examPool.length-1) { examIdx++; renderChapter(); } });
+      const ef = body.querySelector("#exFlag"); if (ef) ef.addEventListener("click", () => { examFlags[q.id] = !examFlags[q.id]; renderChapter(); });
+      body.querySelectorAll("[data-ejump]").forEach(b => b.addEventListener("click", () => { examIdx = Number(b.dataset.ejump); renderChapter(); }));
+      body.querySelector("#exAskEnd").addEventListener("click", () => { examConfirmEnd = true; renderChapter(); });
+      const ce = body.querySelector("#exCanEnd"); if (ce) ce.addEventListener("click", () => { examConfirmEnd = false; renderChapter(); });
+      const de = body.querySelector("#exDoEnd"); if (de) de.addEventListener("click", () => finishExam());
+    }
+
+    function finishExam() {
+      examFinished = true; examConfirmEnd = false; timerRunning = false;
+      const rec = getChapRec(curBabId);
+      const dr = getDeltaRec(curBabId);
+      const nowIso = new Date().toISOString();
+      const meta = window.SKB_STAT_CATALOG.chapters.find(c => c.id === curBabId);
+      let examSureOk = 0;
+      examPool.forEach(q => {
+        const ans = examAns[q.id] || "", flg = !!examFlags[q.id];
+        const ev = evalAnswer(q, ans, flg);
+        if (ev.quad === "correct_sure") examSureOk++;
+        const spent = examTime[q.id] || 0;
+        const prevF = rec.items[q.id]?.fsrs || null;
+        const fsrsState = window.SKB_STAT_FSRS ? window.SKB_STAT_FSRS.schedule(prevF, window.SKB_STAT_FSRS.autoRatingFromResult(ev.quad, spent), Date.now()) : null;
+        rec.items[q.id] = { ans, flagged: flg, quad: ev.quad, pts: ev.pts, tier: q.tier, sec: spent, confused: false, attempts: ((rec.items[q.id]?.attempts || 0) + 1), ts: nowIso, fsrs: fsrsState };
+        markDeltaTouched(curBabId, q.id);
+        if (window.SKB_STAT_AUTO) {
+          const keyLetter = q.sub === "TKP" && q.scores ? Object.keys(q.scores).reduce((a, b) => q.scores[a] > q.scores[b] ? a : b) : q.answer;
+          window.SKB_STAT_AUTO.recordBabAnswer({
+            babId: curBabId, babCode: meta ? meta.code : curBabId, babSub: meta ? meta.sub : curBab.sub,
+            babTitle: curBab.title, qid: q.id, topic: q.topic, tier: q.tier,
+            quad: ev.quad, pts: ev.pts, sec: spent, confused: false,
+            answerKey: keyLetter, userAns: ans,
+            nextReview: fsrsState && fsrsState.due ? new Date(fsrsState.due).toISOString().slice(0, 10) : ""
+          });
+        }
+      });
+      if (!rec.examBest || examSureOk >= (rec.examBest.sureOk || 0)) {
+        rec.examBest = { sureOk: examSureOk, total: examPool.length, durSec: examTotalSec, ts: nowIso };
+      }
+      rec.studySec = (rec.studySec || 0) + examTotalSec;
+      dr.studySec = (dr.studySec || 0) + examTotalSec;
+      rec.lastTouch = nowIso; saveState();
+      if (window.SKB_STAT_AUTO) {
+        window.SKB_STAT_AUTO.recordBabExam({
+          babId: curBabId, babCode: meta ? meta.code : curBabId, babSub: meta ? meta.sub : curBab.sub,
+          babTitle: curBab.title, sureOk: examSureOk, total: examPool.length, durSec: examTotalSec
+        });
+      }
+      renderChapter();
+    }
+
+    // ---------- SELECTIVE ANTI-BIAS REPORT & DISCARD TEST SESSION ----------
+    function getReportableChapters() {
+      ensureStateShape();
+      const chs = window.SKB_STAT_CATALOG.chapters || [];
+      const isDelta = reportScope === "delta";
+      return chs.filter(c => {
+        const rec = state.chapters[c.id], dr = state.delta.chapters[c.id];
+        const src = isDelta ? dr : rec;
+        const sec = (src?.readSec || 0) + (src?.studySec || 0);
+        const ids = isDelta ? (dr?.touchedIds || []) : Object.keys(rec?.items || {}).map(Number);
+        return sec > 0 || ids.length > 0;
+      });
+    }
+
+    function discardTestChapter(cid) {
+      ensureStateShape();
+      const dr = state.delta.chapters[cid];
+      const rec = state.chapters[cid];
+      if (dr && rec) {
+        (dr.touchedIds || []).forEach(qid => {
+          if (rec.items && rec.items[qid] && !rec.items[qid].synced) delete rec.items[qid];
+        });
+      }
+      delete state.delta.chapters[cid];
+      delete reportChecked[cid];
+      if (window.SKB_STAT_AUTO) window.SKB_STAT_AUTO.purgeDiscardedChapter(cid);
+      saveState();
+      renderReportModalUI();
+      updateClockPill();
+      if (!curBabId) renderLibrary();
+      else renderChapter();
+      showToast("Sesi uji coba bab ini dihapus bersih (tidak masuk laporan)");
+    }
+
+    function buildDailyReport() {
+      ensureStateShape();
+      const chs = getReportableChapters();
+      const isDelta = reportScope === "delta";
+      const nowLocal = new Date();
+      const stamp = `${nowLocal.getFullYear()}-${String(nowLocal.getMonth()+1).padStart(2,"0")}-${String(nowLocal.getDate()).padStart(2,"0")} ${String(nowLocal.getHours()).padStart(2,"0")}:${String(nowLocal.getMinutes()).padStart(2,"0")}`;
+      const lines = [`REKAP ${isDelta ? "SESI BARU" : "SEMUA"} BELAJAR SKB Statistisi 2026 | Perangkat: ${state.device} | Waktu: ${stamp}`];
+      let totRead = 0, totStudy = 0, touchedChs = 0, totalNewItems = 0;
+      const syncJson = {};
+
+      chs.forEach(c => {
+        if (reportChecked[c.id] === false) return;
+        const rec = state.chapters[c.id], dr = state.delta.chapters[c.id];
+        const srcTime = isDelta ? dr : rec;
+        const rSec = (srcTime?.readSec || 0), sSec = (srcTime?.studySec || 0);
+        const ids = isDelta ? (dr?.touchedIds || []) : Object.keys(rec?.items || {}).map(Number);
+        touchedChs++; totRead += rSec; totStudy += sSec; totalNewItems += ids.length;
+        const m = computeMastery(c);
+        const itemsMap = rec?.items || {};
+        const scopedEntries = ids.map(id => [id, itemsMap[id]]).filter(([,v]) => !!v);
+        const sureNew = scopedEntries.filter(([,v]) => v.quad === "correct_sure").length;
+        const okList = scopedEntries.filter(([,v]) => v.quad === "correct_sure").map(([k]) => `No.${k}`);
+        const bad = scopedEntries.filter(([,v]) => v.quad !== "correct_sure").map(([k,v]) => `No.${k}(T${v.tier}:${v.quad},${v.sec||0}d${v.confused?",BINGUNG":""})`);
+        const conf = scopedEntries.filter(([,v]) => v.confused && v.quad === "correct_sure").map(([k]) => `No.${k}`);
+        lines.push(`\n[${c.code} - ${c.shortTitle || c.title}] Akumulasi=${m.sureOk}/${m.total} | SesiIni: ${ids.length} soal (${sureNew} paham) | Materi=${fmtMS(rSec)} | Latihan=${fmtMS(sSec)}`);
+        if (okList.length) lines.push(`  Paham: ${okList.join(", ")}`);
+        if (bad.length) lines.push(`  Perlu Ulang (Salah/Ragu): ${bad.join(", ")}`);
+        if (conf.length) lines.push(`  Ditandai Masih Bingung: ${conf.join(", ")}`);
+        if (scopedEntries.length) {
+          syncJson[c.id] = Object.fromEntries(scopedEntries.map(([k,v]) => [k, { ans:v.ans, flagged:v.flagged, quad:v.quad, pts:v.pts, tier:v.tier, sec:v.sec, confused:v.confused, ts:v.ts || nowLocal.toISOString() }]));
+        }
+      });
+
+      if (!touchedChs) return "";
+      lines.splice(1, 0, `RINGKASAN (${state.device}): Materi=${fmtMS(totRead)} | Latihan=${fmtMS(totStudy)} | TOTAL=${fmtMS(totRead+totStudy)} | ${totalNewItems} soal di ${touchedChs} bab`);
+      if (Object.keys(syncJson).length) lines.push(`\nSYNC_DATA: ${JSON.stringify(syncJson)}`);
+      lines.push("\nTolong gabungkan sesi ini ke PROGRES_BELAJAR_LIVE.json + progress_cloud.js + Jadwal 50 Hari, lalu push ke web!");
+      return lines.join("\n");
+    }
+
+    function renderReportModalUI() {
+      ensureStateShape();
+      document.querySelectorAll("#devPicker button").forEach(b => {
+        const act = b.dataset.dev === state.device;
+        b.className = act ? "px-2.5 py-1 rounded-md bg-[var(--surface)] text-[var(--ink)] shadow-xs transition" : "px-2.5 py-1 rounded-md text-[var(--muted)] transition";
+      });
+      document.querySelectorAll("#repScopePicker button").forEach(b => {
+        const act = b.dataset.rscope === reportScope;
+        b.className = act ? "px-2.5 py-1 rounded-md bg-[var(--surface)] text-[var(--ink)] shadow-xs transition" : "px-2.5 py-1 rounded-md text-[var(--muted)] transition";
+      });
+
+      const chs = getReportableChapters();
+      const isDelta = reportScope === "delta";
+      let totSec = 0, totQ = 0, totSure = 0;
+
+      const cards = chs.map(c => {
+        if (reportChecked[c.id] === undefined) reportChecked[c.id] = true;
+        const checked = reportChecked[c.id];
+        const rec = state.chapters[c.id], dr = state.delta.chapters[c.id];
+        const src = isDelta ? dr : rec;
+        const sec = (src?.readSec || 0) + (src?.studySec || 0);
+        const ids = isDelta ? (dr?.touchedIds || []) : Object.keys(rec?.items || {}).map(Number);
+        const itemsMap = rec?.items || {};
+        const sure = ids.filter(id => itemsMap[id] && itemsMap[id].quad === "correct_sure").length;
+        if (checked) { totSec += sec; totQ += ids.length; totSure += sure; }
+        return `
+          <div class="p-3 rounded-xl bg-[var(--bg)] border ${checked ? "border-[var(--border)]" : "border-dashed border-[var(--border)] opacity-55"} space-y-1.5">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <label class="flex items-center gap-2 cursor-pointer min-w-0">
+                <input data-rchk="${c.id}" type="checkbox" ${checked ? "checked" : ""} class="w-4 h-4 accent-[var(--accent)] rounded shrink-0" />
+                <span class="font-semibold text-[var(--ink)] truncate">${c.code} · ${c.shortTitle || c.title}</span>
+              </label>
+              <span class="font-mono font-semibold text-[var(--accent)] tabular-nums shrink-0">${fmtHuman(sec)}</span>
+            </div>
+            <div class="flex items-center justify-between pl-6 text-[11px] text-[var(--muted)]">
+              <span>${ids.length} soal (${sure} paham)</span>
+              ${isDelta ? `<button data-rdrop="${c.id}" type="button" class="text-[var(--bad)] font-semibold hover:underline">Hapus uji coba</button>` : ""}
+            </div>
+          </div>`;
+      });
+
+      document.getElementById("visualReportCards").innerHTML = cards.length ? `
+        <div class="grid grid-cols-3 gap-2 text-center text-xs">
+          <div class="p-2.5 rounded-xl bg-[var(--bg)]"><div class="text-[11px] text-[var(--muted)]">Terpilih</div><div class="font-bold text-sm mt-0.5 tabular-nums">${fmtHuman(totSec)}</div></div>
+          <div class="p-2.5 rounded-xl bg-[var(--bg)]"><div class="text-[11px] text-[var(--muted)]">Soal</div><div class="font-bold text-sm mt-0.5 tabular-nums">${totQ}</div></div>
+          <div class="p-2.5 rounded-xl bg-[var(--bg)]"><div class="text-[11px] text-[var(--muted)]">Paham</div><div class="font-bold text-sm mt-0.5 text-[var(--ok)] tabular-nums">${totSure}</div></div>
+        </div>
+        <div class="space-y-2">${cards.join("")}</div>` : `
+        <div class="py-5 text-center text-xs text-[var(--muted)] rounded-xl bg-[var(--bg)]">${isDelta ? "Belum ada sesi baru yang perlu dikirim." : "Belum ada bab yang dipelajari di perangkat ini."}</div>`;
+
+      document.querySelectorAll("[data-rchk]").forEach(el => el.addEventListener("change", () => {
+        reportChecked[el.dataset.rchk] = el.checked;
+        renderReportModalUI();
+      }));
+      document.querySelectorAll("[data-rdrop]").forEach(btn => btn.addEventListener("click", () => {
+        if (btn.dataset.armed !== "1") { btn.dataset.armed = "1"; btn.textContent = "Klik lagi untuk hapus"; return; }
+        discardTestChapter(btn.dataset.rdrop);
+      }));
+
+      document.getElementById("dailyReportText").value = buildDailyReport() || "Tidak ada sesi terpilih.";
+
+      const hist = state.history || [];
+      document.getElementById("historyTitle").textContent = `Riwayat Sesi Terkirim (${hist.length})`;
+      document.getElementById("historyList").innerHTML = hist.length
+        ? hist.slice().reverse().slice(0, 10).map((h, revIdx) => {
+            const origIdx = hist.length - 1 - revIdx;
+            return `<div class="flex items-center justify-between gap-2 py-1.5 border-b border-[var(--border)] last:border-0">
+              <span class="min-w-0 truncate"><strong>${h.date}</strong> · ${h.device} · ${h.summary}</span>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="font-mono font-semibold text-[var(--ok)]">${fmtHuman(h.totalSec)}</span>
+                <button data-delhist="${origIdx}" type="button" title="Hapus baris" class="w-5 h-5 rounded-md hover:bg-[var(--bad)]/15 text-[var(--muted)] hover:text-[var(--bad)] flex items-center justify-center font-bold">&times;</button>
+              </div>
+            </div>`;
+          }).join("") + `<div class="pt-2 flex justify-end"><button id="clearAllHistBtn" type="button" class="text-[11px] font-semibold text-[var(--bad)] hover:underline">Hapus semua riwayat</button></div>`
+        : `<div>Belum ada riwayat tersimpan di perangkat ini.</div>`;
+
+      document.querySelectorAll("[data-delhist]").forEach(b => b.addEventListener("click", () => {
+        state.history.splice(Number(b.dataset.delhist), 1); saveState(); renderReportModalUI(); showToast("1 riwayat dihapus");
+      }));
+      const clrBtn = document.getElementById("clearAllHistBtn");
+      if (clrBtn) clrBtn.addEventListener("click", () => {
+        if (clrBtn.dataset.armed !== "1") { clrBtn.dataset.armed = "1"; clrBtn.textContent = "Klik sekali lagi untuk hapus"; return; }
+        state.history = []; saveState(); renderReportModalUI(); showToast("Riwayat dibersihkan");
+      });
+    }
+
+    function openReportModal() {
+      document.getElementById("morePopover").classList.add("hidden");
+      reportScope = "delta"; reportChecked = {};
+      renderReportModalUI();
+      document.getElementById("reportModal").classList.remove("hidden");
+    }
+
+    function markDeltaSubmitted() {
+      ensureStateShape();
+      const chs = getReportableChapters().filter(c => reportChecked[c.id] !== false);
+      let totSec = 0, parts = [];
+      chs.forEach(c => {
+        const dr = state.delta.chapters[c.id];
+        if (!dr) return;
+        const s = (dr.readSec || 0) + (dr.studySec || 0), n = (dr.touchedIds || []).length;
+        if (s > 0 || n > 0) {
+          totSec += s;
+          parts.push(`${c.code} (${n} soal)`);
+          delete state.delta.chapters[c.id];
+        }
+      });
+      if (totSec === 0 && parts.length === 0) { showToast("Tidak ada sesi terpilih."); return; }
+      const now = new Date();
+      const dt = `${String(now.getDate()).padStart(2,"0")}/${String(now.getMonth()+1).padStart(2,"0")} ${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
+      state.history.push({ date: dt, device: state.device, totalSec: totSec, summary: parts.join(", ") });
+      if (state.history.length > 30) state.history = state.history.slice(-30);
+      saveState();
+      reportChecked = {};
+      renderReportModalUI();
+      updateClockPill();
+      if (!curBabId) renderLibrary();
+      showToast("Disimpan ke riwayat & siap sesi baru!");
+    }
+
+    function renderFocusNudge() {
+      const el = document.getElementById("focusNudgeBanner");
+      if (!el) return;
+      if (!focusNudgeMode) { el.classList.add("hidden"); el.innerHTML = ""; return; }
+      el.classList.remove("hidden");
+      if (focusNudgeMode === "break20") {
+        el.className = "rounded-2xl border border-[var(--ok)]/40 bg-[var(--ok)]/10 p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-2.5 text-xs sm:text-sm";
+        el.innerHTML = `
+          <div><strong class="text-[var(--ok)]">Sudah 20 menit fokus!</strong> <span class="text-[var(--muted)]">Berdiri 3–5 menit, minum air &amp; regangkan bahu dulu biar tidak ngantuk atau melamun.</span></div>
+          <button id="dismissFocusNudgeBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[var(--ok)] text-white text-xs font-semibold shrink-0">Sudah Segar, Lanjut!</button>`;
+      } else {
+        el.className = "rounded-2xl border border-[var(--warn)]/45 bg-[var(--warn)]/12 p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-2.5 text-xs sm:text-sm";
+        el.innerHTML = `
+          <div><strong class="text-[var(--warn)]">Hei, masih fokus?</strong> <span class="text-[var(--muted)]">Tarik napas 5 detik — kalau buntu di soal ini, langsung periksa pembahasan atau lompat dulu.</span></div>
+          <button id="dismissFocusNudgeBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[var(--warn)] text-white text-xs font-semibold shrink-0">Fokus Lagi!</button>`;
+      }
+      const btn = el.querySelector("#dismissFocusNudgeBtn");
+      if (btn) btn.addEventListener("click", () => {
+        if (focusNudgeMode === "break20") sprintActiveSec = 0;
+        focusNudgeMode = "";
+        lastInteraction = Date.now();
+        idlePaused = false;
+        renderFocusNudge();
+        updateClockPill();
+      });
+    }
+
+    // ---------- HEARTBEAT (ONLY TICKS WHEN USER EXPLICITLY ENTERED A MODE!) ----------
+    setInterval(() => {
+      if (!curBabId || document.hidden || !timerRunning) return;
+      if (examActive && !examFinished) {
+        if (examPaused) return;
+        examTotalSec++;
+        const q = examPool[examIdx];
+        if (q) examTime[q.id] = (examTime[q.id] || 0) + 1;
+        if (examTotalSec >= examLimitSec) { finishExam(); showToast("Waktu habis!"); return; }
+        updateClockPill();
+        if (examTime[q.id] === 60) renderChapter();
+        return;
+      }
+      if (cTab === "home" || manualPaused) return;
+      const idleMs = Date.now() - lastInteraction;
+      if (idleMs > 90000 && idleMs <= 120000 && focusNudgeMode !== "wander90" && focusNudgeMode !== "break20") {
+        focusNudgeMode = "wander90";
+        renderFocusNudge();
+      }
+      if (idleMs > 120000) { if (!idlePaused) { idlePaused = true; updateClockPill(); } return; }
+      if (idlePaused) return;
+      sprintActiveSec++;
+      if (sprintActiveSec >= 1200 && focusNudgeMode !== "break20") {
+        focusNudgeMode = "break20";
+        renderFocusNudge();
+      }
+      const rec = getChapRec(curBabId), dr = getDeltaRec(curBabId);
+      if (cTab === "kitab") { rec.readSec = (rec.readSec || 0) + 1; dr.readSec = (dr.readSec || 0) + 1; }
+      else if (cTab === "learn") {
+        rec.studySec = (rec.studySec || 0) + 1; dr.studySec = (dr.studySec || 0) + 1;
+        const list = getFilteredLearnQs();
+        if (list[qPos] && !rec.items[list[qPos].id]) {
+          window._tmpQSec = window._tmpQSec || {};
+          window._tmpQSec[list[qPos].id] = (window._tmpQSec[list[qPos].id] || 0) + 1;
+        }
+      }
+      const tickSum = (dr.readSec || 0) + (dr.studySec || 0);
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {}
+      if (tickSum > 0 && tickSum % 30 === 0 && window.SKB_STAT_CLOUD) window.SKB_STAT_CLOUD.schedulePush();
+      updateClockPill();
+    }, 1000);
+
+    function togglePauseTimer() {
+      if (!timerRunning || cTab === "home") { showToast("Klik Mulai di Pintu Bab untuk menjalankan timer."); return; }
+      if (examActive && !examFinished) {
+        examPaused = !examPaused; renderChapter();
+        showToast(examPaused ? "Ujian dijeda" : "Ujian dilanjutkan");
+      } else {
+        manualPaused = !manualPaused; idlePaused = false; updateClockPill();
+        showToast(manualPaused ? "Timer dijeda (klik jam untuk lanjut)" : "Timer dilanjutkan");
+      }
+    }
+
+    function resetActiveTimer() {
+      if (!curBabId) return;
+      if (examActive && !examFinished) { showToast("Akhiri ujian dulu untuk reset."); return; }
+      const dr = getDeltaRec(curBabId);
+      dr.readSec = 0; dr.studySec = 0;
+      if (window._tmpQSec) window._tmpQSec = {};
+      saveState(); updateClockPill();
+      showToast("Timer sesi di-reset ke 00:00");
+    }
+
+    // ---------- EVENTS ----------
+    const morePop = document.getElementById("morePopover");
+    document.getElementById("moreMenuBtn").addEventListener("click", e => { e.stopPropagation(); morePop.classList.toggle("hidden"); });
+    document.addEventListener("click", e => { if (!morePop.contains(e.target)) morePop.classList.add("hidden"); });
+
+    document.getElementById("liveClockPill").addEventListener("click", e => { e.stopPropagation(); togglePauseTimer(); });
+    document.getElementById("popPauseBtn").addEventListener("click", e => { e.stopPropagation(); togglePauseTimer(); morePop.classList.add("hidden"); });
+    document.getElementById("popResetTimerBtn").addEventListener("click", e => { e.stopPropagation(); resetActiveTimer(); morePop.classList.add("hidden"); });
+    document.getElementById("popThemeBtn").addEventListener("click", () => {
+      const isD = document.documentElement.classList.toggle("dark");
+      document.getElementById("popThemeBtn").textContent = isD ? "Mode Terang" : "Mode Gelap";
+      try { localStorage.setItem("skb_stat_theme_pref", isD ? "dark" : "light"); } catch {}
+      morePop.classList.add("hidden");
+    });
+    document.getElementById("popLockBtn").addEventListener("click", () => { if (window.SKB_STAT_LOCK_PORTAL) window.SKB_STAT_LOCK_PORTAL(); });
+    document.getElementById("popReportBtn").addEventListener("click", () => openReportModal());
+    document.getElementById("openReportTopBtn").addEventListener("click", () => openReportModal());
+    document.getElementById("topBackLib").addEventListener("click", () => {
+      if (cTab !== "home" && !examActive) enterChapterMode("home");
+      else renderLibrary();
+    });
+    document.getElementById("topDrawerBtn").addEventListener("click", () => openQuestionDrawer());
+    document.getElementById("closeDrawerBtn").addEventListener("click", () => document.getElementById("qDrawerModal").classList.add("hidden"));
+    document.getElementById("qDrawerModal").addEventListener("click", e => { if (e.target.id === "qDrawerModal") e.target.classList.add("hidden"); });
+    document.getElementById("closeReportBtn").addEventListener("click", () => document.getElementById("reportModal").classList.add("hidden"));
+    document.getElementById("reportModal").addEventListener("click", e => { if (e.target.id === "reportModal") e.target.classList.add("hidden"); });
+
+    document.querySelectorAll("#devPicker button").forEach(b => b.addEventListener("click", () => { state.device = b.dataset.dev; saveState(); renderReportModalUI(); }));
+    document.querySelectorAll("#repScopePicker button").forEach(b => b.addEventListener("click", () => { reportScope = b.dataset.rscope; reportChecked = {}; renderReportModalUI(); }));
+    document.getElementById("markSubmittedBtn").addEventListener("click", () => markDeltaSubmitted());
+    document.getElementById("toggleRawPromptBtn").addEventListener("click", () => {
+      const ta = document.getElementById("dailyReportText");
+      ta.classList.toggle("hidden");
+      document.getElementById("toggleRawPromptBtn").textContent = ta.classList.contains("hidden") ? "Lihat Teks AI" : "Tutup Teks";
+    });
+    document.getElementById("copyDailyBtn").addEventListener("click", () => {
+      const txt = buildDailyReport();
+      if (!txt) { showToast("Centang minimal 1 bab terlebih dahulu."); return; }
+      const ta = document.getElementById("dailyReportText"); ta.value = txt;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(txt).then(() => showToast("Laporan terpilih disalin!")).catch(() => { ta.classList.remove("hidden"); ta.select(); document.execCommand("copy"); showToast("Disalin!"); });
+      } else { ta.classList.remove("hidden"); ta.select(); try { document.execCommand("copy"); showToast("Disalin!"); } catch { showToast("Sentuh kotak lalu pilih Salin."); } }
+    });
+    document.getElementById("shareDailyBtn").addEventListener("click", () => {
+      const txt = buildDailyReport();
+      if (!txt) { showToast("Belum ada sesi terpilih."); return; }
+      if (navigator.share) navigator.share({ title: "Laporan SKB Statistisi 2026", text: txt }).catch(() => {});
+      else showToast("Gunakan tombol Salin Laporan.");
+    });
+    document.getElementById("dlDailyBtn").addEventListener("click", () => {
+      const txt = buildDailyReport();
+      if (!txt) { showToast("Belum ada sesi terpilih."); return; }
+      const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+      a.download = `Laporan_SKD_${new Date().toISOString().slice(0,10)}.txt`; a.click();
+    });
+
+    document.querySelectorAll(".subf-btn").forEach(b => b.addEventListener("click", () => {
+      subFilter = b.dataset.subf;
+      document.querySelectorAll(".subf-btn").forEach(x => x.className = "subf-btn px-3.5 py-1.5 rounded-lg text-[var(--muted)] transition");
+      b.className = "subf-btn px-3.5 py-1.5 rounded-lg bg-[var(--surface)] text-[var(--ink)] shadow-xs transition";
+      renderLibrary();
+    }));
+    document.querySelectorAll(".ctab-btn").forEach(b => b.addEventListener("click", () => enterChapterMode(b.dataset.ctab)));
+
+    document.addEventListener("keydown", e => {
+      if (!curBabId || !document.getElementById("reportModal").classList.contains("hidden") || !document.getElementById("qDrawerModal").classList.contains("hidden")) return;
+      const tag = (document.activeElement?.tagName || "").toLowerCase();
+      if (tag === "textarea" || tag === "input") return;
+      if (cTab === "learn") {
+        if (e.shiftKey && e.key === "ArrowRight") { const b = document.getElementById("lNextQ"); if (b && !b.disabled) b.click(); }
+        else if (e.shiftKey && e.key === "ArrowLeft") { const b = document.getElementById("lPrevQ"); if (b && !b.disabled) b.click(); }
+        else if (e.key === "ArrowRight") { const b = document.getElementById("lStepNext"); if (b) b.click(); }
+        else if (e.key === "ArrowLeft") { const b = document.getElementById("lStepPrev"); if (b) b.click(); }
+        else if (["A","B","C","D","E"].includes(e.key.toUpperCase())) { const b = document.querySelector(`[data-pick="${e.key.toUpperCase()}"]`); if (b && !b.disabled) b.click(); }
+        else if (e.key.toUpperCase() === "R") { const fb = document.getElementById("lFlagBtn") || document.getElementById("mobFlagBtn"); if (fb) fb.click(); }
+        else if (e.key === "Enter") { const sb = document.getElementById("lSubmitBtn") || document.getElementById("mobSubmitBtn"); if (sb && !sb.disabled) sb.click(); }
+      }
+    });
+
+    // Capture deep-link hash BEFORE renderLibrary() (which clears hash when returning to catalog!)
+    const bootHash = (location.hash || "").replace(/^#/, "");
+    loadState();
+
+    function handleDeepLink(raw) {
+      const [hashBab, hashTarget] = (raw || "").split(":");
+      if (hashBab && (window.SKB_STAT_CATALOG?.chapters || []).some(c => c.id === hashBab && c.status === "ready")) {
+        openChapter(hashBab, hashTarget || "");
+        return true;
+      }
+      return false;
+    }
+
+    if (!handleDeepLink(bootHash)) {
+      renderLibrary();
+    }
+    window.addEventListener("hashchange", () => {
+      const h = (location.hash || "").replace(/^#/, "");
+      if (h) handleDeepLink(h);
+    });
+    window.addEventListener("skb_stat:cloud-merged", () => {
+      const liveDelta = state && state.delta ? JSON.parse(JSON.stringify(state.delta)) : null;
+      const liveRecSec = curBabId && state.chapters && state.chapters[curBabId]
+        ? { r: state.chapters[curBabId].readSec || 0, s: state.chapters[curBabId].studySec || 0 }
+        : null;
+      loadState();
+      if (liveDelta && curBabId && liveDelta.chapters && liveDelta.chapters[curBabId]) {
+        const curDr = getDeltaRec(curBabId);
+        curDr.readSec = Math.max(curDr.readSec || 0, liveDelta.chapters[curBabId].readSec || 0);
+        curDr.studySec = Math.max(curDr.studySec || 0, liveDelta.chapters[curBabId].studySec || 0);
+      }
+      if (liveRecSec && curBabId) {
+        const curR = getChapRec(curBabId);
+        curR.readSec = Math.max(curR.readSec || 0, liveRecSec.r);
+        curR.studySec = Math.max(curR.studySec || 0, liveRecSec.s);
+      }
+      if (!curBabId) renderLibrary();
+      else if (cTab === "home") renderChapter();
+      else updateClockPill();
+    });
+
+    // Rain deep-focus toggle in header
+    const babRainBtn = document.getElementById("babRainBtn");
+    if (babRainBtn) babRainBtn.addEventListener("click", () => {
+      if (!window.SKB_STAT_SFX) return;
+      const on = window.SKB_STAT_SFX.toggleRain();
+      babRainBtn.className = on
+        ? "w-9 h-9 rounded-xl bg-[var(--accent)] text-white border border-[var(--accent)] flex items-center justify-center text-xs font-bold transition"
+        : "w-9 h-9 rounded-xl bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center text-xs font-bold text-[var(--muted)] hover:text-[var(--ink)] transition";
+      showToast(on ? "Suara hujan fokus aktif" : "Suara hujan dimatikan");
+    });
+
+    // Laptop/PC Keyboard Shortcuts in Latihan & Ujian Bab (A-E / 1-5 pick, Enter check/next, Arrows navigate)
+    document.addEventListener("keydown", (e) => {
+      if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+      if (!curBabId) return;
+      const k = e.key.toUpperCase();
+      const map = { A:"A", B:"B", C:"C", D:"D", E:"E", "1":"A", "2":"B", "3":"C", "4":"D", "5":"E" };
+      if (cTab === "learn") {
+        if (map[k]) {
+          const btn = document.querySelector(`[data-pick="${map[k]}"]`);
+          if (btn && !btn.disabled) btn.click();
+          return;
+        }
+        if (e.key === "Enter") {
+          const chk = document.getElementById("checkLearnBtn") || document.getElementById("nextLearnBtn");
+          if (chk && !chk.disabled) chk.click();
+          return;
+        }
+        if (e.key === "ArrowRight") { const b = document.getElementById("nextLearnBtn"); if (b && !b.disabled) b.click(); }
+        if (e.key === "ArrowLeft") { const b = document.getElementById("prevLearnBtn"); if (b && !b.disabled) b.click(); }
+      } else if (cTab === "exam" && examActive && !examFinished && !examPaused) {
+        if (map[k]) {
+          const btn = document.querySelector(`[data-epick="${map[k]}"]`);
+          if (btn) btn.click();
+          return;
+        }
+        if (e.key === "ArrowRight" || e.key === "Enter") { const b = document.getElementById("examNextBtn"); if (b && !b.disabled) b.click(); }
+        if (e.key === "ArrowLeft") { const b = document.getElementById("examPrevBtn"); if (b && !b.disabled) b.click(); }
+      }
+    });
+  </script>
+</body>
+</html>

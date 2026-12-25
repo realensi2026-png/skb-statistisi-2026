@@ -1,0 +1,4146 @@
+window.SKB_STAT_MINI_BANK_REGISTER("PROSES", [
+  {
+    "babId": "proses_01",
+    "babCode": "KK 1",
+    "babTitle": "Persiapan Kegiatan Statistik, GSBPM Fase 1–3 & Kerangka Sampel",
+    "sub": "PROSES",
+    "id": "MP_P1_01",
+    "topic": "GSBPM 1.5 Cek Ketersediaan Data",
+    "stem": "Sebelum merancang kuesioner dan menarik sampel survei baru mengenai cakupan vaksinasi balita, seorang Statistisi Ahli Pertama memeriksa terlebih dahulu apakah Kementerian Kesehatan sudah memiliki data registrasi imunisasi yang memadai dan mutakhir. Berdasarkan GSBPM v5.1, langkah ini merupakan implementasi sub-proses...",
+    "options": [
+      {
+        "key": "A",
+        "text": "1.5 Check Data Availability (Fase Specify Needs) untuk mencegah duplikasi survei dan menekan beban responden"
+      },
+      {
+        "key": "B",
+        "text": "2.4 Design Frame and Sample (Fase Design) untuk menghitung ukuran sampel minimum"
+      },
+      {
+        "key": "C",
+        "text": "3.5 Test Production System (Fase Build) untuk menguji aplikasi CAPI"
+      },
+      {
+        "key": "D",
+        "text": "4.3 Run Collection (Fase Collect) untuk mengumpulkan data dari puskesmas"
+      },
+      {
+        "key": "E",
+        "text": "5.1 Integrate Data (Fase Process) untuk menggabungkan tabel hasil survei"
+      }
+    ],
+    "answer": "A",
+    "humanSummary": "Memeriksa ketersediaan data eksisting/administrasi sebelum memulai survei baru adalah sub-proses 1.5 Check Data Availability di Fase 1 (Specify Needs).",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Aktivitas soal",
+                  "why": "Mengecek apakah Kemenkes sudah memiliki data registrasi imunisasi sebelum bikin survei baru"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Posisi GSBPM v5.1",
+                  "why": "Fase 1 (Specify Needs) → sub-proses 1.5 Check Data Availability"
+                },
+                {
+                  "eq": "Tujuan",
+                  "why": "Menghindari duplikasi pengumpulan data, menghemat anggaran negara, dan mengurangi beban responden"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi A",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Sub-proses 1.5 Check Data Availability (Fase 1 Specify Needs)",
+                  "why": "Kunci sahih: Opsi A"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 1</div><div class='vblock-sub'>GSBPM 1.5 Cek Ketersedia</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi A &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Memeriksa ketersediaan data eksisting/administrasi sebelum memulai survei baru adalah sub-proses 1.5 Check Data Availability di Fase 1 (Specify Needs).</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Cek data yang sudah ada di K/L lain sebelum survei = GSBPM 1.5 Check Data Availability!",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Sub-proses 1.5 Check Data Availability (Fase 1 Specify Needs)",
+                  "why": "Opsi A ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 1</div><div class='vblock-sub'>GSBPM 1.5 Cek Ketersedia</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi A &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Memeriksa ketersediaan data eksisting/administrasi sebelum memulai survei baru adalah sub-proses 1.5 Check Data Availability di Fase 1 (Specify Needs).</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>A &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>1.5 Check Data Availability (Fase Specify Needs) untuk mencegah duplikasi survei dan menekan beban responden</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat! Sub-proses 1.5 berada di Fase 1 Specify Needs untuk memastikan survei baru benar-benar perlu.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>2.4 Design Frame and Sample (Fase Design) untuk menghitung ukuran sampel minimum</div></div><div class='text-xs text-[var(--muted-foreground)]'>Sub-proses 2.4 baru dijalankan setelah diputuskan bahwa pengumpulan data baru memang diperlukan.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>3.5 Test Production System (Fase Build) untuk menguji aplikasi CAPI</div></div><div class='text-xs text-[var(--muted-foreground)]'>Sub-proses 3.5 adalah uji coba sistem/pilot survey di Fase Build.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>4.3 Run Collection (Fase Collect) untuk mengumpulkan data dari puskesmas</div></div><div class='text-xs text-[var(--muted-foreground)]'>Sub-proses 4.3 adalah pelaksanaan pencacahan lapangan di Fase Collect.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>5.1 Integrate Data (Fase Process) untuk menggabungkan tabel hasil survei</div></div><div class='text-xs text-[var(--muted-foreground)]'>Sub-proses 5.1 terjadi di Fase Process setelah data terkumpul.</div></div></div>"
+  },
+  {
+    "babId": "proses_01",
+    "babCode": "KK 1",
+    "babTitle": "Persiapan Kegiatan Statistik, GSBPM Fase 1–3 & Kerangka Sampel",
+    "sub": "PROSES",
+    "id": "MP_P1_02",
+    "topic": "Unit Sampel vs Unit Analisis",
+    "stem": "Dinas Pendidikan memilih secara acak <strong>40 SMP</strong> di satu provinsi, lalu seluruh <strong>siswa kelas VIII</strong> pada 40 SMP terpilih tersebut mengikuti tes literasi numerasi untuk menghitung rata-rata skor kemampuan siswa kelas VIII se-provinsi. Dalam desain ini, <strong>SMP terpilih</strong> dan <strong>siswa kelas VIII</strong> berturut-turut berperan sebagai...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Unit analisis dan unit sampel"
+      },
+      {
+        "key": "B",
+        "text": "Unit sampel (sampling unit) dan unit observasi sekaligus unit analisis"
+      },
+      {
+        "key": "C",
+        "text": "Unit pelaporan dan kerangka sampel"
+      },
+      {
+        "key": "D",
+        "text": "Populasi target dan unit pelaporan"
+      },
+      {
+        "key": "E",
+        "text": "Strata dan unit pelaporan"
+      }
+    ],
+    "answer": "B",
+    "humanSummary": "Yang dipilih acak dari kerangka daftar adalah 40 SMP (Unit Sampel), sedangkan yang dites langsung dan dihitung rata-rata skornya adalah siswa kelas VIII (Unit Observasi & Unit Analisis).",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Yang ditarik acak",
+                  "why": "40 SMP → Unit Sampel (Sampling Unit / Klaster)"
+                },
+                {
+                  "eq": "Yang dites & dianalisis rata-rata skornya",
+                  "why": "Siswa kelas VIII → Unit Observasi & Unit Analisis"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Cocokkan urutan",
+                  "why": "SMP = Unit Sampel; Siswa kelas VIII = Unit Observasi sekaligus Unit Analisis"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi B",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "SMP = Unit Sampel; Siswa kelas VIII = Unit Observasi & Unit Analisis",
+                  "why": "Kunci sahih: Opsi B"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 1</div><div class='vblock-sub'>Unit Sampel vs Unit Anal</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Yang dipilih acak dari kerangka daftar adalah 40 SMP (Unit Sampel), sedangkan yang dites langsung dan dihitung rata-rata skornya adalah siswa kelas VIII (Unit Observasi & Unit Analisis).</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Yang ditarik dari daftar = Unit Sampel (SMP); yang diukur & disajikan rata-ratanya = Unit Observasi & Analisis (Siswa)!",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "SMP = Unit Sampel; Siswa kelas VIII = Unit Observasi & Unit Analisis",
+                  "why": "Opsi B ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 1</div><div class='vblock-sub'>Unit Sampel vs Unit Anal</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Yang dipilih acak dari kerangka daftar adalah 40 SMP (Unit Sampel), sedangkan yang dites langsung dan dihitung rata-rata skornya adalah siswa kelas VIII (Unit Observasi & Unit Analisis).</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>Unit analisis dan unit sampel</div></div><div class='text-xs text-[var(--muted-foreground)]'>Terbalik total antara unit sampel dan unit analisis.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>B &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Unit sampel (sampling unit) dan unit observasi sekaligus unit analisis</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat! SMP adalah unit yang ditarik (sampling unit), sedangkan siswa kelas VIII diukur dan dianalisis skornya.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>Unit pelaporan dan kerangka sampel</div></div><div class='text-xs text-[var(--muted-foreground)]'>SMP bukan unit pelaporan dan siswa bukan kerangka sampel.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Populasi target dan unit pelaporan</div></div><div class='text-xs text-[var(--muted-foreground)]'>Populasi target adalah seluruh siswa kelas VIII se-provinsi, bukan hanya SMP terpilih.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Strata dan unit pelaporan</div></div><div class='text-xs text-[var(--muted-foreground)]'>SMP di sini berfungsi sebagai klaster/unit sampel, bukan strata.</div></div></div>"
+  },
+  {
+    "babId": "proses_01",
+    "babCode": "KK 1",
+    "babTitle": "Persiapan Kegiatan Statistik, GSBPM Fase 1–3 & Kerangka Sampel",
+    "sub": "PROSES",
+    "id": "MP_P1_03",
+    "topic": "Validitas Kriteria (Prediktif)",
+    "stem": "Sebuah tim riset SDM mengembangkan instrumen tes potensi analisis statistik bagi calon pegawai baru. Untuk membuktikan validitasnya, skor tes tersebut dikorelasikan dengan <strong>nilai evaluasi kinerja aktual</strong> pegawai yang sama satu tahun setelah mereka bekerja. Jenis validitas yang sedang diuji adalah...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Validitas wajah (face validity)"
+      },
+      {
+        "key": "B",
+        "text": "Validitas isi (content validity)"
+      },
+      {
+        "key": "C",
+        "text": "Validitas kriteria (predictive criterion validity)"
+      },
+      {
+        "key": "D",
+        "text": "Reliabilitas konsistensi internal"
+      },
+      {
+        "key": "E",
+        "text": "Reliabilitas antar-penilai (inter-rater reliability)"
+      }
+    ],
+    "answer": "C",
+    "humanSummary": "Menguji sejauh mana skor instrumen mampu memprediksi ukuran/tolok ukur eksternal di masa depan (kinerja aktual 1 tahun kemudian) adalah Validitas Kriteria (Predictive Validity).",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Instrumen diuji",
+                  "why": "Skor tes potensi analisis statistik saat rekrutmen"
+                },
+                {
+                  "eq": "Tolok ukur eksternal (kriteria)",
+                  "why": "Evaluasi kinerja aktual 1 tahun kemudian"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Identifikasi jenis validitas",
+                  "why": "Perbandingan skor tes dengan kriteria eksternal di masa depan = Predictive Criterion Validity"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi C",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Validitas Kriteria (Predictive Validity)",
+                  "why": "Kunci sahih: Opsi C"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 1</div><div class='vblock-sub'>Validitas Kriteria (Pred</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Menguji sejauh mana skor instrumen mampu memprediksi ukuran/tolok ukur eksternal di masa depan (kinerja aktual 1 tahun kemudian) adalah Validitas Kriteria (Predictive Validity).</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Membandingkan skor tes dengan tolok ukur nyata masa depan (kinerja 1 tahun lagi) = Validitas Kriteria (Prediktif)!",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Validitas Kriteria (Predictive Validity)",
+                  "why": "Opsi C ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 1</div><div class='vblock-sub'>Validitas Kriteria (Pred</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Menguji sejauh mana skor instrumen mampu memprediksi ukuran/tolok ukur eksternal di masa depan (kinerja aktual 1 tahun kemudian) adalah Validitas Kriteria (Predictive Validity).</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>Validitas wajah (face validity)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Face validity hanya menilai tampilan luar instrumen secara sekilas.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>Validitas isi (content validity)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Content validity dinilai oleh panel pakar terhadap kesesuaian cakupan materi kisi-kisi.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>C &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Validitas kriteria (predictive criterion validity)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat! Validitas kriteria prediktif membandingkan hasil alat ukur dengan kinerja/kriteria eksternal di masa depan.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Reliabilitas konsistensi internal</div></div><div class='text-xs text-[var(--muted-foreground)]'>Konsistensi internal (Cronbach's Alpha) mengukur reliabilitas antar-butir, bukan daya prediksi terhadap kinerja eksternal.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Reliabilitas antar-penilai (inter-rater reliability)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Inter-rater reliability mengukur kesepakatan antar dua penilai atau lebih.</div></div></div>"
+  },
+  {
+    "babId": "proses_01",
+    "babCode": "KK 1",
+    "babTitle": "Persiapan Kegiatan Statistik, GSBPM Fase 1–3 & Kerangka Sampel",
+    "sub": "PROSES",
+    "id": "MP_P1_04",
+    "topic": "Uji Reliabilitas Test-Retest",
+    "stem": "Untuk menguji stabilitas instrumen survei literasi keuangan, peneliti membagikan kuesioner yang sama kepada 40 responden identik pada <strong>pekan pertama</strong>, kemudian mengulangi pengukuran dengan instrumen yang sama kepada 40 responden tersebut pada <strong>pekan ketiga</strong> dan menghitung koefisien korelasi antara kedua skor. Metode uji reliabilitas ini disebut...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Split-half reliability"
+      },
+      {
+        "key": "B",
+        "text": "Cronbach's Alpha"
+      },
+      {
+        "key": "C",
+        "text": "Inter-rater reliability"
+      },
+      {
+        "key": "D",
+        "text": "Test-retest reliability"
+      },
+      {
+        "key": "E",
+        "text": "Parallel-forms reliability"
+      }
+    ],
+    "answer": "D",
+    "humanSummary": "Mengukur instrumen yang sama pada responden yang sama di dua titik waktu berbeda (pekan 1 & pekan 3) untuk menguji kestabilan hasil adalah Test-Retest Reliability.",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Prosedur",
+                  "why": "Instrumen SAMA, responden SAMA, diulang pada 2 waktu berbeda (pekan 1 & pekan 3)"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Identifikasi metode",
+                  "why": "Korelasi antar dua pengukuran ulang pada kelompok sama = Test-Retest Reliability (mengukur stability over time)"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi D",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Test-Retest Reliability",
+                  "why": "Kunci sahih: Opsi D"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 1</div><div class='vblock-sub'>Uji Reliabilitas Test-Re</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi D &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Mengukur instrumen yang sama pada responden yang sama di dua titik waktu berbeda (pekan 1 & pekan 3) untuk menguji kestabilan hasil adalah Test-Retest Reliability.</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Satu instrumen dites 2 kali di waktu berbeda pada orang yang sama = Test-Retest!",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Test-Retest Reliability",
+                  "why": "Opsi D ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 1</div><div class='vblock-sub'>Uji Reliabilitas Test-Re</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi D &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Mengukur instrumen yang sama pada responden yang sama di dua titik waktu berbeda (pekan 1 & pekan 3) untuk menguji kestabilan hasil adalah Test-Retest Reliability.</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>Split-half reliability</div></div><div class='text-xs text-[var(--muted-foreground)]'>Split-half membagi butir kuesioner menjadi dua paruhan dalam satu kali pengukuran.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>Cronbach's Alpha</div></div><div class='text-xs text-[var(--muted-foreground)]'>Cronbach's Alpha mengukur konsistensi internal antar-butir dari satu kali pemberian kuesioner.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>Inter-rater reliability</div></div><div class='text-xs text-[var(--muted-foreground)]'>Inter-rater mengukur kesepakatan antar-pengamat/penilai berbeda.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>D &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Test-retest reliability</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat! Test-retest mengukur stabilitas instrumen dari waktu ke waktu.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Parallel-forms reliability</div></div><div class='text-xs text-[var(--muted-foreground)]'>Parallel-forms menggunakan dua versi instrumen berbeda yang setara, bukan instrumen identik.</div></div></div>"
+  },
+  {
+    "babId": "proses_01",
+    "babCode": "KK 1",
+    "babTitle": "Persiapan Kegiatan Statistik, GSBPM Fase 1–3 & Kerangka Sampel",
+    "sub": "PROSES",
+    "id": "MP_P1_05",
+    "topic": "Bias Undercoverage pada Proporsi",
+    "stem": "Kerangka sampel survei rumah tangga suatu provinsi mencakup <strong>75%</strong> populasi rumah tangga (dengan proporsi akses internet <strong>80%</strong>), sedangkan <strong>25%</strong> rumah tangga di wilayah kepulauan terluar tidak masuk kerangka sampel (proporsi akses internet sebenarnya hanya <strong>40%</strong>). Jika sampel ditarik acak dari kerangka tersebut, berapakah <strong>bias undercoverage</strong> pada estimasi proporsi akses internet provinsi?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Underestimate sebesar 10 poin persentase"
+      },
+      {
+        "key": "B",
+        "text": "Overestimate sebesar 40 poin persentase"
+      },
+      {
+        "key": "C",
+        "text": "Underestimate sebesar 30 poin persentase"
+      },
+      {
+        "key": "D",
+        "text": "Tidak ada bias karena 75% cakupan sudah mayoritas"
+      },
+      {
+        "key": "E",
+        "text": "Overestimate sebesar 10 poin persentase"
+      }
+    ],
+    "answer": "E",
+    "humanSummary": "Proporsi sebenarnya = 0,75(80%) + 0,25(40%) = 60% + 10% = 70%. Estimasi dari kerangka = 80% → Bias = 80% − 70% = +10 poin persentase (Overestimate 10 poin persentase)!",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Tercakup (75%)",
+                  "why": "Akses internet P_C = 80%"
+                },
+                {
+                  "eq": "Tak tercakup (25%)",
+                  "why": "Akses internet P_U = 40%"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Proporsi populasi sebenarnya",
+                  "why": "P = 0,75(80%) + 0,25(40%) = 60% + 10% = 70%"
+                },
+                {
+                  "eq": "Hitung bias",
+                  "why": "Bias = P_C − P = 80% − 70% = +10 poin persentase (atau 0,25 × (80% − 40%) = +10%)"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi E",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Overestimate sebesar 10 poin persentase",
+                  "why": "Kunci sahih: Opsi E"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 1</div><div class='vblock-sub'>Bias Undercoverage pada </div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi E &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Proporsi sebenarnya = 0,75(80%) + 0,25(40%) = 60% + 10% = 70%. Estimasi dari kerangka = 80% → Bias = 80% − 70% = +10 poin persentase (Overestimate 10 poin persentase)!</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Bias = Proporsi Hilang × (Tercakup − Hilang) = 0,25 × (80% − 40%) = +10% (Overestimate 10 poin persentase)!",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Overestimate sebesar 10 poin persentase",
+                  "why": "Opsi E ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 1</div><div class='vblock-sub'>Bias Undercoverage pada </div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi E &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Proporsi sebenarnya = 0,75(80%) + 0,25(40%) = 60% + 10% = 70%. Estimasi dari kerangka = 80% → Bias = 80% − 70% = +10 poin persentase (Overestimate 10 poin persentase)!</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>Underestimate sebesar 10 poin persentase</div></div><div class='text-xs text-[var(--muted-foreground)]'>Arah terbalik; daerah terpencil berakses rendah (40%) tertinggal sehingga estimasi jadi terlalu TINGGI (overestimate).</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>Overestimate sebesar 40 poin persentase</div></div><div class='text-xs text-[var(--muted-foreground)]'>40% adalah selisih mentah (80% − 40%), belum dikalikan proporsi hilang 25%.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>Underestimate sebesar 30 poin persentase</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah hitung (memakai 0,75 × 40% = 30%).</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Tidak ada bias karena 75% cakupan sudah mayoritas</div></div><div class='text-xs text-[var(--muted-foreground)]'>Cakupan 75% tetap menimbulkan bias besar bila 25% yang hilang berkarakter jauh berbeda.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>E &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Overestimate sebesar 10 poin persentase</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat! Estimasi 80% lebih tinggi 10 poin persentase dari angka sebenarnya 70%.</div></div></div>"
+  },
+  {
+    "babId": "proses_01",
+    "babCode": "KK 1",
+    "babTitle": "Persiapan Kegiatan Statistik, GSBPM Fase 1–3 & Kerangka Sampel",
+    "sub": "PROSES",
+    "id": "MP_P1_06",
+    "topic": "Teknik Urutan Funneling Kuesioner",
+    "stem": "Dalam menyusun urutan pertanyaan kuesioner survei persepsi kebijakan publik, seorang perancang memulai dari pertanyaan umum yang ringan mengenai kondisi lingkungan sekitar, lalu mengerucut bertahap menuju pertanyaan spesifik mengenai evaluasi kinerja instansi dan penghasilan rumah tangga di bagian akhir. Teknik penataan alur kuesioner ini disebut...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Funneling (teknik corong)"
+      },
+      {
+        "key": "B",
+        "text": "Reverse coding"
+      },
+      {
+        "key": "C",
+        "text": "Randomization block"
+      },
+      {
+        "key": "D",
+        "text": "Double-barreled sequencing"
+      },
+      {
+        "key": "E",
+        "text": "Snowball structuring"
+      }
+    ],
+    "answer": "A",
+    "humanSummary": "Mengurutkan pertanyaan dari topik umum & ringan menuju topik spesifik/sensitif disebut teknik Funneling (corong) untuk membangun kenyamanan responden dan mencegah bias urutan.",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Pola alur",
+                  "why": "Umum & ringan di awal → spesifik & sensitif di akhir"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Identifikasi kaidah desain",
+                  "why": "Bentuk corong (lebar/umum ke sempit/khusus) = Funneling"
+                },
+                {
+                  "eq": "Manfaat",
+                  "why": "Membangun rapor (trust) dan mencegah penolakan wawancara di menit-menit awal"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi A",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Teknik urutan = Funneling (corong)",
+                  "why": "Kunci sahih: Opsi A"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 1</div><div class='vblock-sub'>Teknik Urutan Funneling </div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi A &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Mengurutkan pertanyaan dari topik umum & ringan menuju topik spesifik/sensitif disebut teknik Funneling (corong) untuk membangun kenyamanan responden dan mencegah bias urutan.</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Umum/ringan dulu baru mengerucut ke khusus/sensitif seperti corong = Funneling!",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Teknik urutan = Funneling (corong)",
+                  "why": "Opsi A ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 1</div><div class='vblock-sub'>Teknik Urutan Funneling </div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi A &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Mengurutkan pertanyaan dari topik umum & ringan menuju topik spesifik/sensitif disebut teknik Funneling (corong) untuk membangun kenyamanan responden dan mencegah bias urutan.</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>A &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Funneling (teknik corong)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat! Funneling adalah praktik standar baku penyusunan urutan blok kuesioner.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>Reverse coding</div></div><div class='text-xs text-[var(--muted-foreground)]'>Reverse coding adalah pembalikan skor item negatif saat pengolahan data.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>Randomization block</div></div><div class='text-xs text-[var(--muted-foreground)]'>Randomization block adalah pengacakan urutan pertanyaan/eksperimen.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Double-barreled sequencing</div></div><div class='text-xs text-[var(--muted-foreground)]'>Double-barreled adalah cacat menggabungkan dua pertanyaan dalam satu kalimat.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Snowball structuring</div></div><div class='text-xs text-[var(--muted-foreground)]'>Bukan istilah desain urutan kuesioner.</div></div></div>"
+  },
+  {
+    "babId": "proses_01",
+    "babCode": "KK 1",
+    "babTitle": "Persiapan Kegiatan Statistik, GSBPM Fase 1–3 & Kerangka Sampel",
+    "sub": "PROSES",
+    "id": "MP_P1_07",
+    "topic": "Audit Redaksi Loaded Question",
+    "stem": "Perhatikan butir pertanyaan berikut: <em>\"Apakah Anda mendukung <strong>pemborosan anggaran daerah</strong> untuk membangun gedung serbaguna baru tahun ini?\"</em>. Cacat redaksi paling mencolok pada pertanyaan tersebut adalah...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Menggunakan terlalu banyak pilihan kategori jawaban"
+      },
+      {
+        "key": "B",
+        "text": "Loaded / emotionally charged question yang menyisipkan istilah bermuatan negatif untuk menggiring jawaban menolak"
+      },
+      {
+        "key": "C",
+        "text": "Double-barreled question karena menanyakan dua proyek sekaligus"
+      },
+      {
+        "key": "D",
+        "text": "Skip pattern error karena tidak ada pertanyaan filter"
+      },
+      {
+        "key": "E",
+        "text": "Pelanggaran prinsip collectively exhaustive"
+      }
+    ],
+    "answer": "B",
+    "humanSummary": "Frasa emosional 'pemborosan anggaran daerah' memuat penilaian negatif sepihak (loaded/leading wording) yang memaksa responden menjawab Tidak Setuju.",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Frasa bermuatan emosi",
+                  "why": "'pemborosan anggaran daerah' (label negatif sebelum responden menilai sendiri)"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Diagnosis",
+                  "why": "Loaded / Leading Question → merusak netralitas pengukuran sikap"
+                },
+                {
+                  "eq": "Perbaikan",
+                  "why": "Ubah netral: 'Bagaimana pendapat Anda mengenai rencana alokasi anggaran pembangunan gedung serbaguna baru?'"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi B",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Cacat redaksi = Loaded / Leading Question",
+                  "why": "Kunci sahih: Opsi B"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 1</div><div class='vblock-sub'>Audit Redaksi Loaded Que</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Frasa emosional 'pemborosan anggaran daerah' memuat penilaian negatif sepihak (loaded/leading wording) yang memaksa responden menjawab Tidak Setuju.</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Kata bermuatan emosi ('pemborosan', 'korup', 'hebat') dalam pertanyaan = Loaded / Leading Question!",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Cacat redaksi = Loaded / Leading Question",
+                  "why": "Opsi B ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 1</div><div class='vblock-sub'>Audit Redaksi Loaded Que</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Frasa emosional 'pemborosan anggaran daerah' memuat penilaian negatif sepihak (loaded/leading wording) yang memaksa responden menjawab Tidak Setuju.</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>Menggunakan terlalu banyak pilihan kategori jawaban</div></div><div class='text-xs text-[var(--muted-foreground)]'>Masalah utamanya ada pada kata 'pemborosan', bukan jumlah opsi jawaban.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>B &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Loaded / emotionally charged question yang menyisipkan istilah bermuatan negatif untuk menggiring jawaban menolak</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat! Penggunaan diksi bermuatan emosi ('pemborosan') adalah bentuk klasik loaded question.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>Double-barreled question karena menanyakan dua proyek sekaligus</div></div><div class='text-xs text-[var(--muted-foreground)]'>Hanya menanyakan satu isu (pembangunan gedung serbaguna), bukan dua isu berbeda.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Skip pattern error karena tidak ada pertanyaan filter</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tidak terkait aturan lompatan.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Pelanggaran prinsip collectively exhaustive</div></div><div class='text-xs text-[var(--muted-foreground)]'>Bukan masalah kelengkapan opsi jawaban.</div></div></div>"
+  },
+  {
+    "babId": "proses_01",
+    "babCode": "KK 1",
+    "babTitle": "Persiapan Kegiatan Statistik, GSBPM Fase 1–3 & Kerangka Sampel",
+    "sub": "PROSES",
+    "id": "MP_P1_08",
+    "topic": "Pemilihan Area Frame vs List Frame",
+    "stem": "Kapan penggunaan <strong>Area Frame (kerangka wilayah geografis)</strong> lebih direkomendasikan daripada <em>List Frame (daftar nama/alamat)</em> dalam merancang survei probabilitas?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Ketika daftar seluruh perusahaan besar sudah 100% lengkap, mutakhir, dan unik"
+      },
+      {
+        "key": "B",
+        "text": "Ketika survei hanya menargetkan 50 BUMN besar yang kantornya terdaftar resmi"
+      },
+      {
+        "key": "C",
+        "text": "Ketika populasi target sangat dinamis atau informal sehingga tidak tersedia daftar nama/alamat yang lengkap dan mutakhir"
+      },
+      {
+        "key": "D",
+        "text": "Ketika peneliti ingin menghindari seluruh kegiatan pemutakhiran lapangan (listing)"
+      },
+      {
+        "key": "E",
+        "text": "Ketika survei dilakukan dengan metode convenience sampling di media sosial"
+      }
+    ],
+    "answer": "C",
+    "humanSummary": "Area Frame (peta wilayah/Blok Sensus/SLS) unggul saat tidak ada list frame yang lengkap/mutakhir—seperti populasi rumah tangga baru atau pelaku ekonomi informal—karena seluruh wilayah geografis tercakup 100%.",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Kelebihan Area Frame",
+                  "why": "Mencakup 100% luas geografis sehingga anti-undercoverage meski belum ada daftar nama penduduk/usaha baru"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Konteks ideal",
+                  "why": "Populasi dinamis/informal tanpa list frame mutakhir (diikuti listing pada wilayah terpilih)"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi C",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Digunakan saat populasi dinamis/informal tanpa daftar lengkap & mutakhir",
+                  "why": "Kunci sahih: Opsi C"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 1</div><div class='vblock-sub'>Pemilihan Area Frame vs </div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Area Frame (peta wilayah/Blok Sensus/SLS) unggul saat tidak ada list frame yang lengkap/mutakhir—seperti populasi rumah tangga baru atau pelaku ekonomi informal—karena seluruh wilayah geografis tercakup 100%.</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "List frame tidak ada/usang pada populasi dinamis/informal → pakai Area Frame (peta wilayah/SLS)!",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Digunakan saat populasi dinamis/informal tanpa daftar lengkap & mutakhir",
+                  "why": "Opsi C ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 1</div><div class='vblock-sub'>Pemilihan Area Frame vs </div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Area Frame (peta wilayah/Blok Sensus/SLS) unggul saat tidak ada list frame yang lengkap/mutakhir—seperti populasi rumah tangga baru atau pelaku ekonomi informal—karena seluruh wilayah geografis tercakup 100%.</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>Ketika daftar seluruh perusahaan besar sudah 100% lengkap, mutakhir, dan unik</div></div><div class='text-xs text-[var(--muted-foreground)]'>Jika list frame sudah 100% lengkap & mutakhir (mis. 50 BUMN), list frame langsung jauh lebih efisien.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>Ketika survei hanya menargetkan 50 BUMN besar yang kantornya terdaftar resmi</div></div><div class='text-xs text-[var(--muted-foreground)]'>Untuk 50 BUMN terdaftar, list frame/sensus penuh jauh lebih tepat daripada area frame.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>C &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Ketika populasi target sangat dinamis atau informal sehingga tidak tersedia daftar nama/alamat yang lengkap dan mutakhir</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat! Area frame mengatasi ketiadaan list frame mutakhir pada populasi dinamis/informal.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Ketika peneliti ingin menghindari seluruh kegiatan pemutakhiran lapangan (listing)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Area frame justru tetap memerlukan listing pada blok/wilayah terpilih di tahap berikutnya.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Ketika survei dilakukan dengan metode convenience sampling di media sosial</div></div><div class='text-xs text-[var(--muted-foreground)]'>Convenience sampling tidak menggunakan kerangka sampel probabilitas.</div></div></div>"
+  },
+  {
+    "babId": "proses_01",
+    "babCode": "KK 1",
+    "babTitle": "Persiapan Kegiatan Statistik, GSBPM Fase 1–3 & Kerangka Sampel",
+    "sub": "PROSES",
+    "id": "MP_P1_09",
+    "topic": "Aktivitas GSBPM Fase 3 (Build)",
+    "stem": "Tim TI dan metodologi BPS sedang membangun kuesioner elektronik pada aplikasi FASIH, menulis skrip validasi konsistensi otomatis, menguji alur pengiriman data ke server pusat, serta menjalankan uji coba skala terbatas di dua kabupaten. Seluruh rangkaian aktivitas tersebut termasuk dalam GSBPM v5.1 fase...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Fase 1 (Specify Needs)"
+      },
+      {
+        "key": "B",
+        "text": "Fase 2 (Design)"
+      },
+      {
+        "key": "C",
+        "text": "Fase 4 (Collect)"
+      },
+      {
+        "key": "D",
+        "text": "Fase 3 (Build)"
+      },
+      {
+        "key": "E",
+        "text": "Fase 5 (Process)"
+      }
+    ],
+    "answer": "D",
+    "humanSummary": "Membangun instrumen/aplikasi CAPI (3.1), membangun komponen proses (3.2), menguji sistem (3.4), dan uji coba produksi/pilot survey (3.5) merupakan isi inti Fase 3 (Build).",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Aktivitas soal",
+                  "why": "Membangun aplikasi FASIH (3.1), skrip validasi (3.2), uji server (3.4), pilot survey (3.5)"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Pemetaan GSBPM",
+                  "why": "Fase 2 baru merancang di atas kertas; Fase 3 (Build) mewujudkan sistem dan mengujinya sebelum lapangan penuh!"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi D",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Termasuk GSBPM Fase 3 (Build)",
+                  "why": "Kunci sahih: Opsi D"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 1</div><div class='vblock-sub'>Aktivitas GSBPM Fase 3 (</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi D &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Membangun instrumen/aplikasi CAPI (3.1), membangun komponen proses (3.2), menguji sistem (3.4), dan uji coba produksi/pilot survey (3.5) merupakan isi inti Fase 3 (Build).</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Kata kerja 'membangun aplikasi, memprogram validasi, menguji sistem & pilot survey' = Fase 3 BUILD!",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Termasuk GSBPM Fase 3 (Build)",
+                  "why": "Opsi D ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 1</div><div class='vblock-sub'>Aktivitas GSBPM Fase 3 (</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi D &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Membangun instrumen/aplikasi CAPI (3.1), membangun komponen proses (3.2), menguji sistem (3.4), dan uji coba produksi/pilot survey (3.5) merupakan isi inti Fase 3 (Build).</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>Fase 1 (Specify Needs)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Fase 1 fokus pada identifikasi kebutuhan, tujuan, dan KAK.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>Fase 2 (Design)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Fase 2 fokus pada perancangan konseptual (variabel, desain kuesioner, desain sampling), belum memprogram & menguji sistem.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>Fase 4 (Collect)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Fase 4 adalah penarikan sampel aktual dan pencacahan lapangan penuh.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>D &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Fase 3 (Build)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat! Seluruh aktivitas pembuatan instrumen dan pengujiannya merupakan Fase 3 (Build).</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Fase 5 (Process)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Fase 5 mengolah data hasil pencacahan penuh setelah Fase 4 selesai.</div></div></div>"
+  },
+  {
+    "babId": "proses_01",
+    "babCode": "KK 1",
+    "babTitle": "Persiapan Kegiatan Statistik, GSBPM Fase 1–3 & Kerangka Sampel",
+    "sub": "PROSES",
+    "id": "MP_P1_10",
+    "topic": "Rekonsiliasi Kerangka Sampel Peternak",
+    "stem": "Direktori awal peternak sapi potong di suatu kabupaten memuat <strong>5.000 baris catatan</strong>. Sebelum penarikan sampel, dilakukan verifikasi dan pemutakhiran yang menemukan <strong>250 baris duplikat berlebih</strong>, <strong>450 peternak sudah berhenti usaha</strong> (<em>overcoverage</em>), serta <strong>300 peternak aktif baru</strong> yang belum tercatat di direktori awal. Berapakah jumlah unit pada kerangka sampel bersih siap pakai?",
+    "options": [
+      {
+        "key": "A",
+        "text": "4.000 peternak"
+      },
+      {
+        "key": "B",
+        "text": "4.300 peternak"
+      },
+      {
+        "key": "C",
+        "text": "4.850 peternak"
+      },
+      {
+        "key": "D",
+        "text": "5.300 peternak"
+      },
+      {
+        "key": "E",
+        "text": "4.600 peternak"
+      }
+    ],
+    "answer": "E",
+    "humanSummary": "Kerangka bersih = 5.000 − 250 (duplikat) − 450 (tutup/overcoverage) + 300 (peternak baru) = 4.600 peternak.",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Direktori awal",
+                  "why": "5.000 baris"
+                },
+                {
+                  "eq": "Pengurang",
+                  "why": "250 duplikat + 450 berhenti usaha = −700"
+                },
+                {
+                  "eq": "Penambah",
+                  "why": "+300 peternak aktif baru"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Hitung bersih",
+                  "why": "5.000 − 700 + 300 = 4.600 peternak aktif unik"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi E",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Kerangka sampel bersih = 4.600 peternak",
+                  "why": "Kunci sahih: Opsi E"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 1</div><div class='vblock-sub'>Rekonsiliasi Kerangka Sa</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi E &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Kerangka bersih = 5.000 − 250 (duplikat) − 450 (tutup/overcoverage) + 300 (peternak baru) = 4.600 peternak.</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Kurangkan cacat daftar (−250 − 450 = −700), lalu tambahkan peternak baru (+300): 5.000 − 700 + 300 = 4.600!",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kerangka sampel bersih = 4.600 peternak",
+                  "why": "Opsi E ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 1</div><div class='vblock-sub'>Rekonsiliasi Kerangka Sa</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi E &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Kerangka bersih = 5.000 − 250 (duplikat) − 450 (tutup/overcoverage) + 300 (peternak baru) = 4.600 peternak.</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>4.000 peternak</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah; 4.000 keliru ikut mengurangkan 300 peternak baru.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>4.300 peternak</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah; 4.300 lupa menambahkan 300 peternak aktif baru.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>4.850 peternak</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah; 4.850 lupa membuang 250 baris duplikat.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>5.300 peternak</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah; 5.300 tidak membersihkan duplikat dan overcoverage.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>E &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>4.600 peternak</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat! 5.000 − 250 − 450 + 300 = 4.600 peternak.</div></div></div>"
+  },
+  {
+    "babId": "proses_02",
+    "babCode": "KK 2",
+    "babTitle": "Teknik Penarikan Sampel Probabilitas, Non-Probabilitas & DEFF",
+    "sub": "PROSES",
+    "id": "MP_P2_01",
+    "topic": "Circular Systematic Sampling",
+    "stem": "Tim audit menguji <strong>N = 100 berkas faktur pajak</strong> (bernomor urut 1 sampai 100) dengan mengambil <strong>n = 4 berkas</strong> menggunakan metode <em>Circular Systematic Sampling</em> (interval k = 25). Apabila angka acak pertama jatuh pada <strong>berkas nomor 88</strong>, maka tiga nomor berkas berikutnya yang terpilih secara melingkar adalah...",
+    "options": [
+      {
+        "key": "A",
+        "text": "12, 37, dan 62"
+      },
+      {
+        "key": "B",
+        "text": "13, 38, dan 63"
+      },
+      {
+        "key": "C",
+        "text": "14, 39, dan 64"
+      },
+      {
+        "key": "D",
+        "text": "25, 50, dan 75"
+      },
+      {
+        "key": "E",
+        "text": "89, 90, dan 91"
+      }
+    ],
+    "answer": "B",
+    "humanSummary": "Pada Circular Systematic Sampling (N=100, k=25, awal=88): setelah 88, langkah berikutnya 88+25=113 → melingkar dikurangi 100 menjadi 13, lalu 13+25=38, dan 38+25=63!",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Parameter Circular Systematic",
+                  "why": "N = 100; n = 4; interval k = 25; awal r = 88"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Berkas ke-2",
+                  "why": "88 + 25 = 113 > 100 → 113 − 100 = 13"
+                },
+                {
+                  "eq": "Berkas ke-3 & ke-4",
+                  "why": "13 + 25 = 38; lalu 38 + 25 = 63 (semua berjarak 25 secara melingkar ✓)"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi B",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Tiga nomor berkas berikutnya = 13, 38, dan 63",
+                  "why": "Kunci sahih: Opsi B"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 2</div><div class='vblock-sub'>Circular Systematic Samp</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Pada Circular Systematic Sampling (N=100, k=25, awal=88): setelah 88, langkah berikutnya 88+25=113 → melingkar dikurangi 100 menjadi 13, lalu 13+25=38, dan 38+25=63!</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "88 + 25 = 113; karena mentok di 100, kurangi 100 → 13! Lalu tambah 25 terus: 13 → 38 → 63!",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Tiga nomor berkas berikutnya = 13, 38, dan 63",
+                  "why": "Opsi B ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 2</div><div class='vblock-sub'>Circular Systematic Samp</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Pada Circular Systematic Sampling (N=100, k=25, awal=88): setelah 88, langkah berikutnya 88+25=113 → melingkar dikurangi 100 menjadi 13, lalu 13+25=38, dan 38+25=63!</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>12, 37, dan 62</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah kurangi 1; 88 + 25 − 100 = 13, bukan 12.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>B &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>13, 38, dan 63</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat! Urutan melingkar berjarak 25 adalah 88, 13, 38, dan 63.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>14, 39, dan 64</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah hitung; kelebihan 1 angka.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>25, 50, dan 75</div></div><div class='text-xs text-[var(--muted-foreground)]'>25, 50, 75 mengabaikan angka acak awal 88.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>89, 90, dan 91</div></div><div class='text-xs text-[var(--muted-foreground)]'>Hanya menambah +1 bukannya interval k = 25.</div></div></div>"
+  },
+  {
+    "babId": "proses_02",
+    "babCode": "KK 2",
+    "babTitle": "Teknik Penarikan Sampel Probabilitas, Non-Probabilitas & DEFF",
+    "sub": "PROSES",
+    "id": "MP_P2_02",
+    "topic": "Alokasi Proporsional 3 Strata",
+    "stem": "Populasi koperasi aktif di suatu provinsi berjumlah <strong>N = 2.000 unit</strong> terdiri atas Koperasi Simpan Pinjam (<strong>N<sub>1</sub> = 400</strong>), Koperasi Konsumen (<strong>N<sub>2</sub> = 1.000</strong>), dan Koperasi Produsen (<strong>N<sub>3</sub> = 600</strong>). Jika akan diambil total sampel <strong>n = 150 koperasi</strong> menggunakan <strong>Alokasi Proporsional</strong>, berapakah jumlah sampel masing-masing strata secara berurutan?",
+    "options": [
+      {
+        "key": "A",
+        "text": "50, 50, 50"
+      },
+      {
+        "key": "B",
+        "text": "20, 80, 50"
+      },
+      {
+        "key": "C",
+        "text": "30, 75, 45"
+      },
+      {
+        "key": "D",
+        "text": "40, 70, 40"
+      },
+      {
+        "key": "E",
+        "text": "35, 75, 40"
+      }
+    ],
+    "answer": "C",
+    "humanSummary": "Fraksi sampling f = 150 / 2.000 = 0,075 (7,5%). Maka n₁ = 0,075×400 = 30; n₂ = 0,075×1.000 = 75; n₃ = 0,075×600 = 45 (total = 150).",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Fraksi sampling",
+                  "why": "f = n / N = 150 / 2.000 = 7,5% (0,075)"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "n₁ (Simpan Pinjam)",
+                  "why": "0,075 × 400 = 30"
+                },
+                {
+                  "eq": "n₂ (Konsumen)",
+                  "why": "0,075 × 1.000 = 75"
+                },
+                {
+                  "eq": "n₃ (Produsen)",
+                  "why": "0,075 × 600 = 45 (cek: 30+75+45 = 150 ✓)"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi C",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "n₁ = 30, n₂ = 75, n₃ = 45",
+                  "why": "Kunci sahih: Opsi C"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 2</div><div class='vblock-sub'>Alokasi Proporsional 3 S</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Fraksi sampling f = 150 / 2.000 = 0,075 (7,5%). Maka n₁ = 0,075×400 = 30; n₂ = 0,075×1.000 = 75; n₃ = 0,075×600 = 45 (total = 150).</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Strata 2 persis 50% populasi → pasti dapat 50% dari 150 = 75! Strata 1 = 20% × 150 = 30; Strata 3 = 30% × 150 = 45!",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "n₁ = 30, n₂ = 75, n₃ = 45",
+                  "why": "Opsi C ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 2</div><div class='vblock-sub'>Alokasi Proporsional 3 S</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Fraksi sampling f = 150 / 2.000 = 0,075 (7,5%). Maka n₁ = 0,075×400 = 30; n₂ = 0,075×1.000 = 75; n₃ = 0,075×600 = 45 (total = 150).</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>50, 50, 50</div></div><div class='text-xs text-[var(--muted-foreground)]'>50, 50, 50 adalah alokasi sama, bukan proporsional.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>20, 80, 50</div></div><div class='text-xs text-[var(--muted-foreground)]'>Proporsi 20:80:50 tidak sesuai 20%:50%:30%.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>C &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>30, 75, 45</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat! 30 (20%), 75 (50%), dan 45 (30%) berjumlah tepat 150.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>40, 70, 40</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah proporsi; strata 2 seharusnya 75 bukan 70.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>35, 75, 40</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah proporsi pada strata 1 dan 3.</div></div></div>"
+  },
+  {
+    "babId": "proses_02",
+    "babCode": "KK 2",
+    "babTitle": "Teknik Penarikan Sampel Probabilitas, Non-Probabilitas & DEFF",
+    "sub": "PROSES",
+    "id": "MP_P2_03",
+    "topic": "Alokasi Optimum Neyman",
+    "stem": "Suatu populasi industri terdiri atas 2 strata: Strata I (<strong>N<sub>1</sub> = 500</strong>, simpangan baku <strong>S<sub>1</sub> = 4</strong>) dan Strata II (<strong>N<sub>2</sub> = 300</strong>, simpangan baku <strong>S<sub>2</sub> = 10</strong>). Untuk total sampel <strong>n = 100 unit</strong> dengan biaya cacah per unit identik, alokasi <strong>Optimum Neyman</strong> menghasilkan (n<sub>1</sub>, n<sub>2</sub>) sebesar...",
+    "options": [
+      {
+        "key": "A",
+        "text": "n<sub>1</sub> = 62 dan n<sub>2</sub> = 38"
+      },
+      {
+        "key": "B",
+        "text": "n<sub>1</sub> = 50 dan n<sub>2</sub> = 50"
+      },
+      {
+        "key": "C",
+        "text": "n<sub>1</sub> = 29 dan n<sub>2</sub> = 71"
+      },
+      {
+        "key": "D",
+        "text": "n<sub>1</sub> = 40 dan n<sub>2</sub> = 60"
+      },
+      {
+        "key": "E",
+        "text": "n<sub>1</sub> = 60 dan n<sub>2</sub> = 40"
+      }
+    ],
+    "answer": "D",
+    "humanSummary": "Hitung N_h S_h: Strata I = 500×4 = 2.000; Strata II = 300×10 = 3.000 (Total = 5.000). Maka n₁ = 100×(2.000/5.000) = 40 dan n₂ = 100×(3.000/5.000) = 60!",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Strata I",
+                  "why": "N₁S₁ = 500 × 4 = 2.000"
+                },
+                {
+                  "eq": "Strata II",
+                  "why": "N₂S₂ = 300 × 10 = 3.000"
+                },
+                {
+                  "eq": "Total bobot",
+                  "why": "Σ(N_j S_j) = 5.000; n = 100"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Hitung n₁ & n₂",
+                  "why": "n₁ = 100 × (2.000/5.000) = 40; n₂ = 100 × (3.000/5.000) = 60"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi D",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "n₁ = 40 dan n₂ = 60",
+                  "why": "Kunci sahih: Opsi D"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 2</div><div class='vblock-sub'>Alokasi Optimum Neyman</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi D &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Hitung N_h S_h: Strata I = 500×4 = 2.000; Strata II = 300×10 = 3.000 (Total = 5.000). Maka n₁ = 100×(2.000/5.000) = 40 dan n₂ = 100×(3.000/5.000) = 60!</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Kalikan N×S: 2.000 vs 3.000 (rasio 2:3)! Dari n=100, rasio 2:3 langsung jadi 40 dan 60!",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "n₁ = 40 dan n₂ = 60",
+                  "why": "Opsi D ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 2</div><div class='vblock-sub'>Alokasi Optimum Neyman</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi D &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Hitung N_h S_h: Strata I = 500×4 = 2.000; Strata II = 300×10 = 3.000 (Total = 5.000). Maka n₁ = 100×(2.000/5.000) = 40 dan n₂ = 100×(3.000/5.000) = 60!</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>n<sub>1</sub> = 62 dan n<sub>2</sub> = 38</div></div><div class='text-xs text-[var(--muted-foreground)]'>62 dan 38 mendekati alokasi proporsional (500:300) yang mengabaikan simpangan baku S.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>n<sub>1</sub> = 50 dan n<sub>2</sub> = 50</div></div><div class='text-xs text-[var(--muted-foreground)]'>50 dan 50 adalah alokasi sama.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>n<sub>1</sub> = 29 dan n<sub>2</sub> = 71</div></div><div class='text-xs text-[var(--muted-foreground)]'>29 dan 71 hanya memakai rasio S (4:10) tanpa mengalikan N.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>D &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>n<sub>1</sub> = 40 dan n<sub>2</sub> = 60</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat! Meskipun N₂ lebih kecil, ragamnya S₂=10 jauh lebih besar sehingga Neyman memberi 60 sampel ke Strata II.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>n<sub>1</sub> = 60 dan n<sub>2</sub> = 40</div></div><div class='text-xs text-[var(--muted-foreground)]'>Terbalik antara n₁ dan n₂.</div></div></div>"
+  },
+  {
+    "babId": "proses_02",
+    "babCode": "KK 2",
+    "babTitle": "Teknik Penarikan Sampel Probabilitas, Non-Probabilitas & DEFF",
+    "sub": "PROSES",
+    "id": "MP_P2_04",
+    "topic": "DEFF dan Effective Sample Size",
+    "stem": "Sebuah survei klaster mengambil total <strong>n = 1.000 responden</strong> yang tersebar pada klaster-klaster berukuran rata-rata <strong>m&#772; = 16 responden per klaster</strong>. Jika koefisien korelasi intraklaster (ICC) adalah <strong>&rho; = 0,10</strong>, berapakah nilai <strong>DEFF</strong> dan <strong>Effective Sample Size (n<sub>eff</sub>)</strong> survei tersebut?",
+    "options": [
+      {
+        "key": "A",
+        "text": "DEFF = 1,60; n<sub>eff</sub> = 625"
+      },
+      {
+        "key": "B",
+        "text": "DEFF = 2,60; n<sub>eff</sub> = 385"
+      },
+      {
+        "key": "C",
+        "text": "DEFF = 1,10; n<sub>eff</sub> = 909"
+      },
+      {
+        "key": "D",
+        "text": "DEFF = 2,50; n<sub>eff</sub> = 2.500"
+      },
+      {
+        "key": "E",
+        "text": "DEFF = 2,50; n<sub>eff</sub> = 400"
+      }
+    ],
+    "answer": "E",
+    "humanSummary": "DEFF = 1 + (16 − 1)(0,10) = 1 + 1,50 = 2,50. Effective Sample Size n<sub>eff</sub> = n / DEFF = 1.000 / 2,50 = 400 responden!",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Diketahui",
+                  "why": "n = 1.000; m̄ = 16; ρ = 0,10"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Hitung DEFF",
+                  "why": "DEFF = 1 + (16 − 1) × 0,10 = 1 + 15 × 0,10 = 2,50"
+                },
+                {
+                  "eq": "Hitung n<sub>eff</sub>",
+                  "why": "n<sub>eff</sub> = 1.000 / 2,50 = 400"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi E",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "DEFF = 2,50; n<sub>eff</sub> = 400",
+                  "why": "Kunci sahih: Opsi E"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 2</div><div class='vblock-sub'>DEFF dan Effective Sampl</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi E &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>DEFF = 1 + (16 − 1)(0,10) = 1 + 1,50 = 2,50. Effective Sample Size n<sub>eff</sub> = n / DEFF = 1.000 / 2,50 = 400 responden!</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "DEFF = 1 + 15(0,1) = 2,5. Lalu 1.000 ÷ 2,5 = 400! (Ingat: n<sub>eff</sub> selalu LEBIH KECIL dari n saat DEFF > 1!)",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "DEFF = 2,50; n<sub>eff</sub> = 400",
+                  "why": "Opsi E ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 2</div><div class='vblock-sub'>DEFF dan Effective Sampl</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi E &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>DEFF = 1 + (16 − 1)(0,10) = 1 + 1,50 = 2,50. Effective Sample Size n<sub>eff</sub> = n / DEFF = 1.000 / 2,50 = 400 responden!</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>DEFF = 1,60; n<sub>eff</sub> = 625</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah hitung DEFF.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>DEFF = 2,60; n<sub>eff</sub> = 385</div></div><div class='text-xs text-[var(--muted-foreground)]'>Jebakan: lupa mengurangi 1 pada m̄ (menghitung 1 + 16×0,1 = 2,60).</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>DEFF = 1,10; n<sub>eff</sub> = 909</div></div><div class='text-xs text-[var(--muted-foreground)]'>Lupa mengalikan ρ dengan (m̄ − 1) = 15.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>DEFF = 2,50; n<sub>eff</sub> = 2.500</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah mengalikan 1.000 × 2,50; n<sub>eff</sub> harus dibagi DEFF, bukan dikali!</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>E &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>DEFF = 2,50; n<sub>eff</sub> = 400</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat! DEFF = 2,50 sehingga 1.000 responden klaster setara presisinya dengan 400 responden SRS.</div></div></div>"
+  },
+  {
+    "babId": "proses_02",
+    "babCode": "KK 2",
+    "babTitle": "Teknik Penarikan Sampel Probabilitas, Non-Probabilitas & DEFF",
+    "sub": "PROSES",
+    "id": "MP_P2_05",
+    "topic": "Non-Probability: Purposive Sampling",
+    "stem": "Untuk menyusun buku studi praktik baik (<em>best practices</em>), tim evaluasi memilih secara sengaja <strong>10 kepala dinas kesehatan kabupaten</strong> yang telah memenuhi kriteria khusus yaitu berhasil menurunkan prevalensi stunting di atas 5 poin persentase dalam dua tahun berturut-turut. Teknik penarikan sampel yang digunakan adalah...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Purposive (Judgmental) Sampling"
+      },
+      {
+        "key": "B",
+        "text": "Simple Random Sampling"
+      },
+      {
+        "key": "C",
+        "text": "Snowball Sampling"
+      },
+      {
+        "key": "D",
+        "text": "Systematic Random Sampling"
+      },
+      {
+        "key": "E",
+        "text": "Probability Proportional to Size (PPS)"
+      }
+    ],
+    "answer": "A",
+    "humanSummary": "Memilih unit secara sengaja berdasarkan pertimbangan/kriteria tertentu yang ditetapkan peneliti untuk tujuan spesifik = Purposive (Judgmental) Sampling.",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Ciri pemilihan",
+                  "why": "Dipilih sengaja berdasarkan kriteria kinerja khusus (penurunan stunting > 5 poin)"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Klasifikasi",
+                  "why": "Teknik Non-Probability berbasis penilaian/kriteria peneliti = Purposive / Judgmental Sampling"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi A",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Teknik sampling = Purposive (Judgmental) Sampling",
+                  "why": "Kunci sahih: Opsi A"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 2</div><div class='vblock-sub'>Non-Probability: Purposi</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi A &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Memilih unit secara sengaja berdasarkan pertimbangan/kriteria tertentu yang ditetapkan peneliti untuk tujuan spesifik = Purposive (Judgmental) Sampling.</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Kata kunci 'memilih secara sengaja berdasarkan kriteria khusus peneliti' = Purposive / Judgmental Sampling!",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Teknik sampling = Purposive (Judgmental) Sampling",
+                  "why": "Opsi A ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 2</div><div class='vblock-sub'>Non-Probability: Purposi</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi A &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Memilih unit secara sengaja berdasarkan pertimbangan/kriteria tertentu yang ditetapkan peneliti untuk tujuan spesifik = Purposive (Judgmental) Sampling.</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>A &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Purposive (Judgmental) Sampling</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat! Purposive sampling digunakan ketika peneliti sengaja memilih subjek dengan karakteristik/keahlian tertentu.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>Simple Random Sampling</div></div><div class='text-xs text-[var(--muted-foreground)]'>SRS memilih acak tanpa syarat kriteria prestasi khusus.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>Snowball Sampling</div></div><div class='text-xs text-[var(--muted-foreground)]'>Snowball mengandalkan rujukan berantai dari responden awal.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Systematic Random Sampling</div></div><div class='text-xs text-[var(--muted-foreground)]'>Systematic memilih berkala dengan interval k dari daftar berurutan.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Probability Proportional to Size (PPS)</div></div><div class='text-xs text-[var(--muted-foreground)]'>PPS adalah teknik probabilitas berdasar ukuran populasi/unit.</div></div></div>"
+  },
+  {
+    "babId": "proses_02",
+    "babCode": "KK 2",
+    "babTitle": "Teknik Penarikan Sampel Probabilitas, Non-Probabilitas & DEFF",
+    "sub": "PROSES",
+    "id": "MP_P2_06",
+    "topic": "Eksekusi PPS Sistematik",
+    "stem": "Empat desa di satu kecamatan memiliki jumlah rumah tangga (M<sub>i</sub>):<br>&bull; Desa 1: 150 RT (Kumulatif 1–150)<br>&bull; Desa 2: 200 RT (Kumulatif 151–350)<br>&bull; Desa 3: 350 RT (Kumulatif 351–700)<br>&bull; Desa 4: 300 RT (Kumulatif 701–1.000)<br>Akan dipilih <strong>n = 2 desa</strong> secara <strong>PPS Sistematik</strong> dengan <em>random start</em> <strong>r = 210</strong>. Desa manakah yang terpilih?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Desa 1 dan Desa 3"
+      },
+      {
+        "key": "B",
+        "text": "Desa 2 dan Desa 4"
+      },
+      {
+        "key": "C",
+        "text": "Desa 2 dan Desa 3"
+      },
+      {
+        "key": "D",
+        "text": "Desa 1 dan Desa 4"
+      },
+      {
+        "key": "E",
+        "text": "Desa 3 dan Desa 4"
+      }
+    ],
+    "answer": "B",
+    "humanSummary": "Total M₀ = 1.000, n = 2 → Interval I = 500. Angka terpilih: 210 (masuk 151–350 = Desa 2) dan 210 + 500 = 710 (masuk 701–1.000 = Desa 4)!",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Interval PPS",
+                  "why": "I = 1.000 / 2 = 500; random start r = 210"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Angka 1 = 210",
+                  "why": "Rentang 151–350 → Desa 2"
+                },
+                {
+                  "eq": "Angka 2 = 210 + 500 = 710",
+                  "why": "Rentang 701–1.000 → Desa 4"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi B",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Desa terpilih = Desa 2 dan Desa 4",
+                  "why": "Kunci sahih: Opsi B"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 2</div><div class='vblock-sub'>Eksekusi PPS Sistematik</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Total M₀ = 1.000, n = 2 → Interval I = 500. Angka terpilih: 210 (masuk 151–350 = Desa 2) dan 210 + 500 = 710 (masuk 701–1.000 = Desa 4)!</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "I = 1.000/2 = 500 → cek 210 (Desa 2) dan 710 (Desa 4)!",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Desa terpilih = Desa 2 dan Desa 4",
+                  "why": "Opsi B ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 2</div><div class='vblock-sub'>Eksekusi PPS Sistematik</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Total M₀ = 1.000, n = 2 → Interval I = 500. Angka terpilih: 210 (masuk 151–350 = Desa 2) dan 210 + 500 = 710 (masuk 701–1.000 = Desa 4)!</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>Desa 1 dan Desa 3</div></div><div class='text-xs text-[var(--muted-foreground)]'>210 sudah lewat Desa 1 (1–150), dan 710 sudah lewat Desa 3 (351–700).</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>B &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Desa 2 dan Desa 4</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat! 210 jatuh pada Desa 2 dan 710 jatuh pada Desa 4.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>Desa 2 dan Desa 3</div></div><div class='text-xs text-[var(--muted-foreground)]'>710 melampaui batas atas Desa 3 (700).</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Desa 1 dan Desa 4</div></div><div class='text-xs text-[var(--muted-foreground)]'>210 tidak berada di Desa 1.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Desa 3 dan Desa 4</div></div><div class='text-xs text-[var(--muted-foreground)]'>210 jatuh pada Desa 2, bukan Desa 3.</div></div></div>"
+  },
+  {
+    "babId": "proses_02",
+    "babCode": "KK 2",
+    "babTitle": "Teknik Penarikan Sampel Probabilitas, Non-Probabilitas & DEFF",
+    "sub": "PROSES",
+    "id": "MP_P2_07",
+    "topic": "Hitung Standard Error dengan FPC",
+    "stem": "Dari populasi terbatas berisi <strong>N = 100 usaha</strong>, ditarik sampel acak tanpa pengembalian (SRSWOR) berukuran <strong>n = 36 usaha</strong> dengan simpangan baku sampel <strong>s = 12</strong>. Dengan memasukkan Faktor Koreksi Populasi Terbatas (FPC = &radic;((N&minus;n)/N)), berapakah nilai <strong>Standard Error rata-rata sampel</strong>?",
+    "options": [
+      {
+        "key": "A",
+        "text": "2,00"
+      },
+      {
+        "key": "B",
+        "text": "1,28"
+      },
+      {
+        "key": "C",
+        "text": "1,60"
+      },
+      {
+        "key": "D",
+        "text": "0,80"
+      },
+      {
+        "key": "E",
+        "text": "2,50"
+      }
+    ],
+    "answer": "C",
+    "humanSummary": "SE tanpa FPC = 12 / √36 = 12 / 6 = 2,00. Faktor FPC = √((100 − 36)/100) = √0,64 = 0,80. Jadi SE_SRSWOR = 2,00 × 0,80 = 1,60!",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Diketahui",
+                  "why": "N = 100; n = 36 (√n = 6); s = 12"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "SE dasar (s/√n)",
+                  "why": "12 / 6 = 2,00"
+                },
+                {
+                  "eq": "Hitung akar FPC",
+                  "why": "√((100 − 36)/100) = √(64/100) = 0,80"
+                },
+                {
+                  "eq": "SE akhir",
+                  "why": "2,00 × 0,80 = 1,60"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi C",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Standard Error dengan FPC = 1,60",
+                  "why": "Kunci sahih: Opsi C"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 2</div><div class='vblock-sub'>Hitung Standard Error de</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>SE tanpa FPC = 12 / √36 = 12 / 6 = 2,00. Faktor FPC = √((100 − 36)/100) = √0,64 = 0,80. Jadi SE_SRSWOR = 2,00 × 0,80 = 1,60!</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "SE dasar = 12/6 = 2. Akar FPC = √0,64 = 0,8. Kalikan: 2 × 0,8 = 1,60!",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Standard Error dengan FPC = 1,60",
+                  "why": "Opsi C ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 2</div><div class='vblock-sub'>Hitung Standard Error de</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>SE tanpa FPC = 12 / √36 = 12 / 6 = 2,00. Faktor FPC = √((100 − 36)/100) = √0,64 = 0,80. Jadi SE_SRSWOR = 2,00 × 0,80 = 1,60!</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>2,00</div></div><div class='text-xs text-[var(--muted-foreground)]'>2,00 adalah SE tanpa memasukkan faktor koreksi FPC (seolah-olah SRSWR / populasi tak hingga).</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>1,28</div></div><div class='text-xs text-[var(--muted-foreground)]'>1,28 salah mengalikan 2 × 0,64 (lupa menarik akar kuadrat pada FPC!).</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>C &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>1,60</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat! SE = (12/6) × √(64/100) = 2 × 0,8 = 1,60.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>0,80</div></div><div class='text-xs text-[var(--muted-foreground)]'>0,80 hanyalah nilai faktor √FPC saja.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>2,50</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah membagi 2 / 0,8 = 2,50.</div></div></div>"
+  },
+  {
+    "babId": "proses_02",
+    "babCode": "KK 2",
+    "babTitle": "Teknik Penarikan Sampel Probabilitas, Non-Probabilitas & DEFF",
+    "sub": "PROSES",
+    "id": "MP_P2_08",
+    "topic": "Mean Gabungan Stratified Tak Proporsional",
+    "stem": "Sebuah kawasan industri memiliki <strong>1.000 perusahaan</strong> yang terbagi atas Strata Besar (<strong>N<sub>1</sub> = 200</strong>) dan Strata Kecil (<strong>N<sub>2</sub> = 800</strong>). Peneliti mengambil sampel sama besar n<sub>1</sub> = 40 (rata-rata omzet <strong>Rp50 juta</strong>) dan n<sub>2</sub> = 40 (rata-rata omzet <strong>Rp10 juta</strong>). Berapakah taksiran tak bias rata-rata omzet seluruh perusahaan di kawasan tersebut?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Rp30 juta"
+      },
+      {
+        "key": "B",
+        "text": "Rp42 juta"
+      },
+      {
+        "key": "C",
+        "text": "Rp25 juta"
+      },
+      {
+        "key": "D",
+        "text": "Rp18 juta"
+      },
+      {
+        "key": "E",
+        "text": "Rp20 juta"
+      }
+    ],
+    "answer": "D",
+    "humanSummary": "Bobot populasi: W₁ = 200/1.000 = 0,20 dan W₂ = 800/1.000 = 0,80. Rata-rata tertimbang: ȳ_st = 0,20(50) + 0,80(10) = 10 + 8 = Rp18 juta!",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Bobot populasi",
+                  "why": "W₁ = 0,20; W₂ = 0,80"
+                },
+                {
+                  "eq": "Rata-rata strata",
+                  "why": "ȳ₁ = 50 juta; ȳ₂ = 10 juta"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Hitung ȳ_st",
+                  "why": "ȳ_st = 0,20(50) + 0,80(10) = 10 + 8 = Rp18 juta"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi D",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Taksiran tak bias rata-rata omzet = Rp18 juta",
+                  "why": "Kunci sahih: Opsi D"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 2</div><div class='vblock-sub'>Mean Gabungan Stratified</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi D &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Bobot populasi: W₁ = 200/1.000 = 0,20 dan W₂ = 800/1.000 = 0,80. Rata-rata tertimbang: ȳ_st = 0,20(50) + 0,80(10) = 10 + 8 = Rp18 juta!</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Jangan (50+10)/2 = 30! Bobot pakai N_h/N: 0,2(50) + 0,8(10) = 10 + 8 = Rp18 juta!",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Taksiran tak bias rata-rata omzet = Rp18 juta",
+                  "why": "Opsi D ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 2</div><div class='vblock-sub'>Mean Gabungan Stratified</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi D &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Bobot populasi: W₁ = 200/1.000 = 0,20 dan W₂ = 800/1.000 = 0,80. Rata-rata tertimbang: ȳ_st = 0,20(50) + 0,80(10) = 10 + 8 = Rp18 juta!</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>Rp30 juta</div></div><div class='text-xs text-[var(--muted-foreground)]'>Jebakan klasik: Rp30 juta adalah rata-rata polos (50+10)/2 tanpa bobot populasi.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>Rp42 juta</div></div><div class='text-xs text-[var(--muted-foreground)]'>Rp42 juta muncul jika bobot terbalik (0,8×50 + 0,2×10).</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>Rp25 juta</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah hitung aritmetika.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>D &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Rp18 juta</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat! 0,20(50) + 0,80(10) = Rp18 juta.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Rp20 juta</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah hitung aritmetika.</div></div></div>"
+  },
+  {
+    "babId": "proses_02",
+    "babCode": "KK 2",
+    "babTitle": "Teknik Penarikan Sampel Probabilitas, Non-Probabilitas & DEFF",
+    "sub": "PROSES",
+    "id": "MP_P2_09",
+    "topic": "Cluster Sampling 1-Tahap vs 2-Tahap",
+    "stem": "Perbedaan mendasar antara <strong>One-Stage Cluster Sampling</strong> dan <strong>Two-Stage Cluster Sampling</strong> terletak pada...",
+    "options": [
+      {
+        "key": "A",
+        "text": "One-stage memilih semua klaster di populasi, sedangkan two-stage hanya memilih sebagian klaster"
+      },
+      {
+        "key": "B",
+        "text": "One-stage termasuk non-probability sampling, sedangkan two-stage termasuk probability sampling"
+      },
+      {
+        "key": "C",
+        "text": "One-stage selalu memiliki DEFF < 1, sedangkan two-stage memiliki DEFF = 1"
+      },
+      {
+        "key": "D",
+        "text": "Two-stage tidak memerlukan kerangka sampel pada tahap pertama"
+      },
+      {
+        "key": "E",
+        "text": "Pada one-stage seluruh elemen di dalam klaster terpilih dicacah semua, sedangkan pada two-stage hanya sebagian elemen di dalam klaster terpilih yang ditarik kembali sebagai sampel"
+      }
+    ],
+    "answer": "E",
+    "humanSummary": "Pada Cluster 1-Tahap, semua anggota dalam klaster terpilih dicacah penuh; pada Cluster 2-Tahap (subsampling), dilakukan penarikan sampel lagi di dalam klaster terpilih (misal 10 RT per Blok Sensus).",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "One-Stage Cluster",
+                  "why": "Tahap 1 pilih sebagian klaster → cacah 100% elemen di dalam klaster terpilih"
+                },
+                {
+                  "eq": "Two-Stage Cluster",
+                  "why": "Tahap 1 pilih sebagian klaster (PSU) → Tahap 2 pilih sebagian elemen (SSU) di dalam klaster terpilih"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Keunggulan 2-Stage",
+                  "why": "Mencegah ukuran klaster m̄ terlalu besar sehingga DEFF lebih terkendali & jangkauan klaster lebih luas"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi E",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "1-Tahap: cacah semua elemen dalam klaster terpilih; 2-Tahap: tarik subsampel dalam klaster terpilih",
+                  "why": "Kunci sahih: Opsi E"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 2</div><div class='vblock-sub'>Cluster Sampling 1-Tahap</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi E &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Pada Cluster 1-Tahap, semua anggota dalam klaster terpilih dicacah penuh; pada Cluster 2-Tahap (subsampling), dilakukan penarikan sampel lagi di dalam klaster terpilih (misal 10 RT per Blok Sensus).</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "1-Tahap = borong SEMUA isi klaster terpilih; 2-Tahap = ambil SEBAGIAN (subsampel) isi klaster terpilih!",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "1-Tahap: cacah semua elemen dalam klaster terpilih; 2-Tahap: tarik subsampel dalam klaster terpilih",
+                  "why": "Opsi E ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 2</div><div class='vblock-sub'>Cluster Sampling 1-Tahap</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi E &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Pada Cluster 1-Tahap, semua anggota dalam klaster terpilih dicacah penuh; pada Cluster 2-Tahap (subsampling), dilakukan penarikan sampel lagi di dalam klaster terpilih (misal 10 RT per Blok Sensus).</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>One-stage memilih semua klaster di populasi, sedangkan two-stage hanya memilih sebagian klaster</div></div><div class='text-xs text-[var(--muted-foreground)]'>Memilih semua klaster/kelompok adalah Stratified Sampling, bukan Cluster Sampling.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>One-stage termasuk non-probability sampling, sedangkan two-stage termasuk probability sampling</div></div><div class='text-xs text-[var(--muted-foreground)]'>Keduanya sama-sama termasuk Probability Sampling.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>One-stage selalu memiliki DEFF < 1, sedangkan two-stage memiliki DEFF = 1</div></div><div class='text-xs text-[var(--muted-foreground)]'>Keduanya umumnya memiliki DEFF > 1 bila ICC ρ > 0.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Two-stage tidak memerlukan kerangka sampel pada tahap pertama</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tahap pertama tetap memerlukan kerangka daftar klaster (misal peta/daftar Blok Sensus).</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>E &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Pada one-stage seluruh elemen di dalam klaster terpilih dicacah semua, sedangkan pada two-stage hanya sebagian elemen di dalam klaster terpilih yang ditarik kembali sebagai sampel</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat! Subsampling pada tahap kedua adalah pembeda utama 2-stage dari 1-stage cluster sampling.</div></div></div>"
+  },
+  {
+    "babId": "proses_02",
+    "babCode": "KK 2",
+    "babTitle": "Teknik Penarikan Sampel Probabilitas, Non-Probabilitas & DEFF",
+    "sub": "PROSES",
+    "id": "MP_P2_10",
+    "topic": "Hubungan Ukuran Sampel n dan Sampling Error",
+    "stem": "Pada desain Simple Random Sampling (populasi sangat besar), apabila tim metodologi memutuskan untuk <strong>menaikkan ukuran sampel menjadi 4 kali lipat</strong> (misal dari n = 400 menjadi n = 1.600), bagaimana pengaruhnya terhadap <strong>Standard Error (Sampling Error)</strong> estimasi rata-rata?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Menurun menjadi setengahnya (berkurang 50%) karena Standard Error berbanding terbalik dengan akar kuadrat n"
+      },
+      {
+        "key": "B",
+        "text": "Menurun menjadi seperempatnya (berkurang 75%) secara linear terhadap n"
+      },
+      {
+        "key": "C",
+        "text": "Menjadi nol karena ukuran sampel sudah di atas 1.000"
+      },
+      {
+        "key": "D",
+        "text": "Meningkat dua kali lipat karena lebih banyak data yang bervariasi"
+      },
+      {
+        "key": "E",
+        "text": "Tidak berubah karena simpangan baku populasi tetap sama"
+      }
+    ],
+    "answer": "A",
+    "humanSummary": "SE = σ / √n. Saat n naik 4× lipat, penyebut √(4n) = 2√n, sehingga SE baru = 1/2 × SE lama (turun 50%)!",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Rumus SE",
+                  "why": "SE = σ / √n"
+                },
+                {
+                  "eq": "Perubahan n",
+                  "why": "n_baru = 4n → √(4n) = 2√n"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Rasio SE baru / SE lama",
+                  "why": "SE_baru / SE_lama = 1 / √4 = 1 / 2 (turun 50%)"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi A",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "SE turun menjadi setengahnya (berkurang 50%)",
+                  "why": "Kunci sahih: Opsi A"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 2</div><div class='vblock-sub'>Hubungan Ukuran Sampel n</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi A &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>SE = σ / √n. Saat n naik 4× lipat, penyebut √(4n) = 2√n, sehingga SE baru = 1/2 × SE lama (turun 50%)!</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Hukum akar kuadrat: untuk memangkas SE jadi 1/2, sampel harus naik 2² = 4× lipat!",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "SE turun menjadi setengahnya (berkurang 50%)",
+                  "why": "Opsi A ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 2</div><div class='vblock-sub'>Hubungan Ukuran Sampel n</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi A &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>SE = σ / √n. Saat n naik 4× lipat, penyebut √(4n) = 2√n, sehingga SE baru = 1/2 × SE lama (turun 50%)!</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>A &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Menurun menjadi setengahnya (berkurang 50%) karena Standard Error berbanding terbalik dengan akar kuadrat n</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat! Karena hukum √n, melipatempatkan n hanya membelah dua Standard Error (diminishing marginal return).</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>Menurun menjadi seperempatnya (berkurang 75%) secara linear terhadap n</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah; yang turun menjadi 1/4 adalah VARIANS estimator (σ²/n), bukan Standard Error (σ/√n)!</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>Menjadi nol karena ukuran sampel sudah di atas 1.000</div></div><div class='text-xs text-[var(--muted-foreground)]'>Sampling error baru bernilai 0 jika dilakukan sensus penuh (n = N).</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Meningkat dua kali lipat karena lebih banyak data yang bervariasi</div></div><div class='text-xs text-[var(--muted-foreground)]'>Justru makin besar n, SE makin kecil (presisi makin tinggi).</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Tidak berubah karena simpangan baku populasi tetap sama</div></div><div class='text-xs text-[var(--muted-foreground)]'>Simpangan baku populasi memang tetap, tetapi pembagi √n membesar sehingga SE mengecil.</div></div></div>"
+  },
+  {
+    "babId": "proses_03",
+    "babCode": "KK 3",
+    "babTitle": "Pengumpulan Data Lapangan, Moda Pencacahan & Quality Assurance",
+    "sub": "PROSES",
+    "id": "MP_P3_01",
+    "topic": "Hitungan Response Rate Agen Logistik",
+    "stem": "Target pendataan triwulanan di sebuah kawasan pelabuhan terdiri atas <strong>500 agen ekspedisi</strong>. Setelah pengecekan lapangan, <strong>40 agen</strong> sudah gulung tikar permanen dan <strong>60 agen</strong> ternyata hanyalah gudang pribadi yang tidak melayani pengiriman umum. Dari sisanya, <strong>352 agen</strong> menuntaskan pengisian kuesioner secara penuh, 36 menolak berpartisipasi, dan 12 kantor tidak pernah berhasil ditemui. Persentase capaian respons (<em>Response Rate</em>) kegiatan tersebut adalah...",
+    "options": [
+      {
+        "key": "A",
+        "text": "70,4%"
+      },
+      {
+        "key": "B",
+        "text": "76,5%"
+      },
+      {
+        "key": "C",
+        "text": "88,0%"
+      },
+      {
+        "key": "D",
+        "text": "90,7%"
+      },
+      {
+        "key": "E",
+        "text": "82,0%"
+      }
+    ],
+    "answer": "C",
+    "humanSummary": "Unit non-eligible = 40 (gulung tikar) + 60 (gudang pribadi/out-of-scope) = 100. Unit layak dicacah (eligible) = 500 − 100 = 400 (cek: 352 + 36 + 12 = 400 ✓). Response Rate = 352 / 400 × 100% = 88,0%!",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Non-eligible (keluarkan)",
+                  "why": "40 gulung tikar + 60 gudang pribadi = 100 agen"
+                },
+                {
+                  "eq": "Unit Eligible",
+                  "why": "500 − 100 = 400 agen (352 selesai + 36 menolak + 12 tak ditemui)"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Hitung RR",
+                  "why": "RR = (352 / 400) × 100% = (352 ÷ 4)% = 88,0%"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi C",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Response Rate = 88,0%",
+                  "why": "Kunci sahih: Opsi C"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 3</div><div class='vblock-sub'>Hitungan Response Rate A</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Unit non-eligible = 40 (gulung tikar) + 60 (gudang pribadi/out-of-scope) = 100. Unit layak dicacah (eligible) = 500 − 100 = 400 (cek: 352 + 36 + 12 = 400 ✓). Response Rate = 352 / 400 × 100% = 88,0%!</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Buang 40 + 60 = 100 non-eligible → penyebut tinggal 400! Jadi 352 ÷ 4 = 88,0%!",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Response Rate = 88,0%",
+                  "why": "Opsi C ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 3</div><div class='vblock-sub'>Hitungan Response Rate A</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Unit non-eligible = 40 (gulung tikar) + 60 (gudang pribadi/out-of-scope) = 100. Unit layak dicacah (eligible) = 500 − 100 = 400 (cek: 352 + 36 + 12 = 400 ✓). Response Rate = 352 / 400 × 100% = 88,0%!</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>70,4%</div></div><div class='text-xs text-[var(--muted-foreground)]'>70,4% salah membagi 352 dengan 500 tanpa mengeluarkan 100 unit non-eligible.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>76,5%</div></div><div class='text-xs text-[var(--muted-foreground)]'>76,5% hanya mengeluarkan 40 agen gulung tikar (352/460) dan lupa mengeluarkan 60 gudang pribadi.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>C &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>88,0%</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat! 352 / (500 − 100) × 100% = 88,0%.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>90,7%</div></div><div class='text-xs text-[var(--muted-foreground)]'>90,7% keliru mengeluarkan 12 agen 'tidak ditemui' dari penyebut (padahal tetap eligible!).</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>82,0%</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah hitung aritmetika.</div></div></div>"
+  },
+  {
+    "babId": "proses_03",
+    "babCode": "KK 3",
+    "babTitle": "Pengumpulan Data Lapangan, Moda Pencacahan & Quality Assurance",
+    "sub": "PROSES",
+    "id": "MP_P3_02",
+    "topic": "Karakteristik Moda CATI",
+    "stem": "Lembaga statistik ingin melakukan jajak pendapat cepat berskala nasional yang hanya berisi 10 pertanyaan singkat dan membutuhkan pengawasan kualitas pewawancara secara terpusat di ruang kendali dalam 3 hari. Moda yang paling cocok beserta keterbatasan utama yang harus diantisipasi adalah...",
+    "options": [
+      {
+        "key": "A",
+        "text": "PAPI; keterbatasan utama: tidak memerlukan biaya percetakan"
+      },
+      {
+        "key": "B",
+        "text": "CAPI; keterbatasan utama: pewawancara tidak dapat mendatangi responden"
+      },
+      {
+        "key": "C",
+        "text": "Mail Survey; keterbatasan utama: selesai terlalu cepat dalam 1 hari"
+      },
+      {
+        "key": "D",
+        "text": "CATI (Computer-Assisted Telephone Interviewing); keterbatasan utama: durasi wawancara harus singkat, tidak mendukung alat bantu visual, dan berisiko bias cakupan pada penduduk tanpa nomor telepon valid"
+      },
+      {
+        "key": "E",
+        "text": "CAWI; keterbatasan utama: tingginya interviewer bias dari suara petugas"
+      }
+    ],
+    "answer": "D",
+    "humanSummary": "CATI (wawancara telepon terpusat) unggul untuk survei singkat berdurasi cepat dengan supervisi sentral ketat, tetapi terbatas pada durasi pendek, tanpa visual show-card, dan butuh daftar nomor telepon valid.",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Kebutuhan",
+                  "why": "10 pertanyaan singkat, cepat (3 hari), supervisi terpusat di ruang kendali → CATI"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Keterbatasan CATI",
+                  "why": "Durasi terbatas (responden cepat menutup telepon), tak bisa tunjukkan kartu visual, dan non-coverage bagi tanpa telepon"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi D",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Moda CATI; keterbatasan: durasi singkat, tanpa visual & cakupan nomor telepon",
+                  "why": "Kunci sahih: Opsi D"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 3</div><div class='vblock-sub'>Karakteristik Moda CATI</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi D &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>CATI (wawancara telepon terpusat) unggul untuk survei singkat berdurasi cepat dengan supervisi sentral ketat, tetapi terbatas pada durasi pendek, tanpa visual show-card, dan butuh daftar nomor telepon valid.</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Supervisi terpusat di ruang kendali + pertanyaan singkat cepat = CATI (Telepon)!",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Moda CATI; keterbatasan: durasi singkat, tanpa visual & cakupan nomor telepon",
+                  "why": "Opsi D ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 3</div><div class='vblock-sub'>Karakteristik Moda CATI</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi D &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>CATI (wawancara telepon terpusat) unggul untuk survei singkat berdurasi cepat dengan supervisi sentral ketat, tetapi terbatas pada durasi pendek, tanpa visual show-card, dan butuh daftar nomor telepon valid.</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>PAPI; keterbatasan utama: tidak memerlukan biaya percetakan</div></div><div class='text-xs text-[var(--muted-foreground)]'>PAPI lambat dan butuh biaya cetak/distribusi besar.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>CAPI; keterbatasan utama: pewawancara tidak dapat mendatangi responden</div></div><div class='text-xs text-[var(--muted-foreground)]'>CAPI justru tatap muka dan tidak cocok untuk penyelesaian 3 hari terpusat.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>Mail Survey; keterbatasan utama: selesai terlalu cepat dalam 1 hari</div></div><div class='text-xs text-[var(--muted-foreground)]'>Mail survey sangat lambat (berminggu-minggu) dan rendah responsnya.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>D &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>CATI (Computer-Assisted Telephone Interviewing); keterbatasan utama: durasi wawancara harus singkat, tidak mendukung alat bantu visual, dan berisiko bias cakupan pada penduduk tanpa nomor telepon valid</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat! Menjelaskan keunggulan operasional sekaligus batas metodologis CATI secara akurat.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>CAWI; keterbatasan utama: tingginya interviewer bias dari suara petugas</div></div><div class='text-xs text-[var(--muted-foreground)]'>CAWI tidak menggunakan pewawancara sehingga tidak ada interviewer bias.</div></div></div>"
+  },
+  {
+    "babId": "proses_03",
+    "babCode": "KK 3",
+    "babTitle": "Pengumpulan Data Lapangan, Moda Pencacahan & Quality Assurance",
+    "sub": "PROSES",
+    "id": "MP_P3_03",
+    "topic": "GSBPM 4.2 Set up Collection",
+    "stem": "Dalam GSBPM v5.1 Fase 4 (Collect), setelah sampel selesai ditarik pada sub-proses 4.1, tim BPS menyelenggarakan pelatihan berjenjang (Instruktur Nasional &rarr; Instruktur Daerah &rarr; Petugas PPL/PML), menyiapkan akun aplikasi FASIH, serta mengirim surat pemberitahuan resmi kepada pemerintah daerah. Seluruh kegiatan ini merupakan sub-proses...",
+    "options": [
+      {
+        "key": "A",
+        "text": "4.1 Create Frame and Select Sample"
+      },
+      {
+        "key": "B",
+        "text": "4.3 Run Collection"
+      },
+      {
+        "key": "C",
+        "text": "4.4 Finalise Collection"
+      },
+      {
+        "key": "D",
+        "text": "3.1 Build Collection Instrument"
+      },
+      {
+        "key": "E",
+        "text": "4.2 Set up Collection"
+      }
+    ],
+    "answer": "E",
+    "humanSummary": "Pelatihan petugas, persiapan logistik/akun sistem, dan sosialisasi lapangan sebelum pencacahan dimulai adalah sub-proses 4.2 Set up Collection.",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Urutan Fase 4 Collect",
+                  "why": "4.1 Frame & Select Sample → 4.2 Set up Collection (pelatihan & logistik) → 4.3 Run Collection (pencacahan) → 4.4 Finalise Collection"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Aktivitas soal",
+                  "why": "Pelatihan PPL/PML, penyiapan akun FASIH, sosialisasi → 4.2 Set up Collection"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi E",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Sub-proses 4.2 Set up Collection",
+                  "why": "Kunci sahih: Opsi E"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 3</div><div class='vblock-sub'>GSBPM 4.2 Set up Collect</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi E &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Pelatihan petugas, persiapan logistik/akun sistem, dan sosialisasi lapangan sebelum pencacahan dimulai adalah sub-proses 4.2 Set up Collection.</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Pelatihan petugas + distribusi logistik sebelum turun lapangan = 4.2 Set up Collection!",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Sub-proses 4.2 Set up Collection",
+                  "why": "Opsi E ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 3</div><div class='vblock-sub'>GSBPM 4.2 Set up Collect</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi E &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Pelatihan petugas, persiapan logistik/akun sistem, dan sosialisasi lapangan sebelum pencacahan dimulai adalah sub-proses 4.2 Set up Collection.</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>4.1 Create Frame and Select Sample</div></div><div class='text-xs text-[var(--muted-foreground)]'>4.1 adalah pembentukan kerangka operasional dan penarikan sampel.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>4.3 Run Collection</div></div><div class='text-xs text-[var(--muted-foreground)]'>4.3 adalah pelaksanaan pencacahan lapangan dan supervisinya.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>4.4 Finalise Collection</div></div><div class='text-xs text-[var(--muted-foreground)]'>4.4 adalah finalisasi dan penyimpanan data mentah untuk diserahkan ke Fase Process.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>3.1 Build Collection Instrument</div></div><div class='text-xs text-[var(--muted-foreground)]'>3.1 adalah pembuatan kuesioner/aplikasi di Fase Build.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>E &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>4.2 Set up Collection</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat! 4.2 Set up Collection mempersiapkan seluruh sumber daya manusia dan logistik sebelum pencacahan.</div></div></div>"
+  },
+  {
+    "babId": "proses_03",
+    "babCode": "KK 3",
+    "babTitle": "Pengumpulan Data Lapangan, Moda Pencacahan & Quality Assurance",
+    "sub": "PROSES",
+    "id": "MP_P3_04",
+    "topic": "Data Sekunder & Kompromin",
+    "stem": "Dalam menyusun publikasi tahunan <em>Kabupaten Dalam Angka</em>, BPS Kabupaten menghimpun tabel jumlah kendaraan bermotor dari Samsat, jumlah tenaga medis dari Dinas Kesehatan, dan realisasi APBD dari BPKAD. Ditinjau dari <strong>sumber data</strong> bagi BPS Kabupaten dan <strong>cara pengumpulan data</strong> Pasal 5 UU 16/1997, kegiatan ini adalah...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Data sekunder melalui cara Kompilasi Produk Administrasi (Kompromin)"
+      },
+      {
+        "key": "B",
+        "text": "Data primer melalui cara Sensus"
+      },
+      {
+        "key": "C",
+        "text": "Data primer melalui cara Survei sampel"
+      },
+      {
+        "key": "D",
+        "text": "Data sekunder melalui cara Big Data / MPD"
+      },
+      {
+        "key": "E",
+        "text": "Data primer melalui teknik wawancara tatap muka CAPI"
+      }
+    ],
+    "answer": "A",
+    "humanSummary": "Data dikumpulkan dari catatan administrasi instansi lain (Samsat, Dinkes, BPKAD) → menurut sumber bagi BPS = Data Sekunder; menurut cara Pasal 5 UU 16/1997 = Kompilasi Produk Administrasi (Kompromin).",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Sumber bagi BPS",
+                  "why": "Berasal dari instansi lain (Samsat/Dinkes/BPKAD) → Data Sekunder"
+                },
+                {
+                  "eq": "Cara Pasal 5 UU 16/1997",
+                  "why": "Menghimpun catatan administrasi K/L/OPD → Kompilasi Produk Administrasi (Kompromin)"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Gabungkan",
+                  "why": "Data sekunder + Kompromin"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi A",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Data sekunder melalui Kompilasi Produk Administrasi (Kompromin)",
+                  "why": "Kunci sahih: Opsi A"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 3</div><div class='vblock-sub'>Data Sekunder & Kompromi</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi A &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Data dikumpulkan dari catatan administrasi instansi lain (Samsat, Dinkes, BPKAD) → menurut sumber bagi BPS = Data Sekunder; menurut cara Pasal 5 UU 16/1997 = Kompilasi Produk Administrasi (Kompromin).</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Menghimpun tabel rutin dari OPD/Dinas untuk 'Dalam Angka' = Data Sekunder + Kompromin!",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Data sekunder melalui Kompilasi Produk Administrasi (Kompromin)",
+                  "why": "Opsi A ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 3</div><div class='vblock-sub'>Data Sekunder & Kompromi</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi A &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Data dikumpulkan dari catatan administrasi instansi lain (Samsat, Dinkes, BPKAD) → menurut sumber bagi BPS = Data Sekunder; menurut cara Pasal 5 UU 16/1997 = Kompilasi Produk Administrasi (Kompromin).</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>A &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Data sekunder melalui cara Kompilasi Produk Administrasi (Kompromin)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat! Publikasi Daerah Dalam Angka (DDA) adalah contoh utama Kompromin data sekunder dari OPD.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>Data primer melalui cara Sensus</div></div><div class='text-xs text-[var(--muted-foreground)]'>Bukan data primer dan bukan sensus langsung oleh BPS.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>Data primer melalui cara Survei sampel</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tidak dilakukan penarikan sampel survei lapangan oleh BPS.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Data sekunder melalui cara Big Data / MPD</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tabel administrasi dinas adalah Kompromin, bukan Big Data/MPD.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Data primer melalui teknik wawancara tatap muka CAPI</div></div><div class='text-xs text-[var(--muted-foreground)]'>Bukan pencacahan primer CAPI.</div></div></div>"
+  },
+  {
+    "babId": "proses_03",
+    "babCode": "KK 3",
+    "babTitle": "Pengumpulan Data Lapangan, Moda Pencacahan & Quality Assurance",
+    "sub": "PROSES",
+    "id": "MP_P3_05",
+    "topic": "Efek Telescoping pada Pengumpulan Data",
+    "stem": "Ketika petugas menanyakan jumlah pembelian peralatan elektronik rumah tangga dalam <strong>12 bulan terakhir</strong>, banyak responden tanpa sadar ikut melaporkan televisi yang sebenarnya dibeli <strong>15 bulan lalu</strong> karena masih terasa baru. Fenomena kesalahan memori yang menggeser kejadian di luar periode referensi masuk ke dalam periode referensi ini disebut...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Social desirability bias"
+      },
+      {
+        "key": "B",
+        "text": "Forward telescoping (bagian dari recall/memory error)"
+      },
+      {
+        "key": "C",
+        "text": "Proxy respondent bias"
+      },
+      {
+        "key": "D",
+        "text": "Interviewer variance"
+      },
+      {
+        "key": "E",
+        "text": "Undercoverage error"
+      }
+    ],
+    "answer": "B",
+    "humanSummary": "Menggeser kejadian masa lalu (15 bulan lalu) maju ke dalam jendela periode referensi (12 bulan terakhir) disebut Forward Telescoping — menyebabkan overestimate kejadian/belanja!",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Periode referensi",
+                  "why": "12 bulan terakhir"
+                },
+                {
+                  "eq": "Kesalahan responden",
+                  "why": "Memasukkan kejadian 15 bulan lalu (menggeser maju ke dalam jendela referensi)"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Identifikasi fenomena",
+                  "why": "Pergeseran batas waktu ingatan = Telescoping (Forward Telescoping → overestimate)"
+                },
+                {
+                  "eq": "Mitigasi",
+                  "why": "Gunakan bounded recall / penanda kalender kejadian penting (mis. sejak Lebaran lalu)"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi B",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Forward Telescoping (bagian dari recall/memory error)",
+                  "why": "Kunci sahih: Opsi B"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 3</div><div class='vblock-sub'>Efek Telescoping pada Pe</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Menggeser kejadian masa lalu (15 bulan lalu) maju ke dalam jendela periode referensi (12 bulan terakhir) disebut Forward Telescoping — menyebabkan overestimate kejadian/belanja!</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Kejadian di luar periode ikut 'tertarik masuk' seperti dilihat lewat teleskop = Forward Telescoping!",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Forward Telescoping (bagian dari recall/memory error)",
+                  "why": "Opsi B ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 3</div><div class='vblock-sub'>Efek Telescoping pada Pe</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Menggeser kejadian masa lalu (15 bulan lalu) maju ke dalam jendela periode referensi (12 bulan terakhir) disebut Forward Telescoping — menyebabkan overestimate kejadian/belanja!</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>Social desirability bias</div></div><div class='text-xs text-[var(--muted-foreground)]'>Social desirability terkait keengganan mengaku hal tabu/sensitif.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>B &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Forward telescoping (bagian dari recall/memory error)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat! Forward telescoping menarik kejadian lampau masuk ke periode referensi sehingga memicu overestimate.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>Proxy respondent bias</div></div><div class='text-xs text-[var(--muted-foreground)]'>Proxy bias terjadi saat menjawab mewakili anggota rumah tangga lain.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Interviewer variance</div></div><div class='text-xs text-[var(--muted-foreground)]'>Interviewer variance dipicu perilaku pewawancara, bukan ilusi waktu responden.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Undercoverage error</div></div><div class='text-xs text-[var(--muted-foreground)]'>Undercoverage adalah masalah kerangka sampel.</div></div></div>"
+  },
+  {
+    "babId": "proses_03",
+    "babCode": "KK 3",
+    "babTitle": "Pengumpulan Data Lapangan, Moda Pencacahan & Quality Assurance",
+    "sub": "PROSES",
+    "id": "MP_P3_06",
+    "topic": "Acquiescence Bias (Yea-Saying)",
+    "stem": "Pada survei kepuasan dengan 80 butir pernyataan skala Likert yang seluruhnya berkalimat positif, responden mulai tampak lelah di menit ke-40 dan secara otomatis menjawab <strong>'Setuju' pada hampir semua sisa pertanyaan</strong> tanpa membaca isinya dengan cermat. Bias respons ini dikenal sebagai...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Sampling bias"
+      },
+      {
+        "key": "B",
+        "text": "Telescoping bias"
+      },
+      {
+        "key": "C",
+        "text": "Acquiescence bias (yea-saying / straightlining)"
+      },
+      {
+        "key": "D",
+        "text": "Overcoverage bias"
+      },
+      {
+        "key": "E",
+        "text": "Mode effect"
+      }
+    ],
+    "answer": "C",
+    "humanSummary": "Kecenderungan responden menyetujui semua pernyataan secara otomatis (apalagi saat lelah/kuesioner terlalu panjang) disebut Acquiescence Bias (yea-saying / straightlining).",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Gejala",
+                  "why": "Responden lelah lalu asal menjawab 'Setuju' terus-menerus pada seluruh pernyataan"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Identifikasi",
+                  "why": "Acquiescence Bias (yea-saying)"
+                },
+                {
+                  "eq": "Pencegahan",
+                  "why": "Ringkaskan kuesioner agar tidak memicu respondent fatigue + seimbangkan butir berarah positif/negatif atau gunakan pilihan berpasangan"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi C",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Acquiescence Bias (yea-saying)",
+                  "why": "Kunci sahih: Opsi C"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 3</div><div class='vblock-sub'>Acquiescence Bias (Yea-S</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Kecenderungan responden menyetujui semua pernyataan secara otomatis (apalagi saat lelah/kuesioner terlalu panjang) disebut Acquiescence Bias (yea-saying / straightlining).</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Asal bilang 'Ya/Setuju' terus karena lelah = Acquiescence Bias (yea-saying)!",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Acquiescence Bias (yea-saying)",
+                  "why": "Opsi C ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 3</div><div class='vblock-sub'>Acquiescence Bias (Yea-S</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Kecenderungan responden menyetujui semua pernyataan secara otomatis (apalagi saat lelah/kuesioner terlalu panjang) disebut Acquiescence Bias (yea-saying / straightlining).</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>Sampling bias</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tidak berkaitan dengan penarikan sampel.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>Telescoping bias</div></div><div class='text-xs text-[var(--muted-foreground)]'>Telescoping terkait salah ingat tanggal/waktu kejadian.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>C &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Acquiescence bias (yea-saying / straightlining)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat! Acquiescence bias sering muncul bersama kelelahan responden (respondent fatigue) pada kuesioner panjang.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Overcoverage bias</div></div><div class='text-xs text-[var(--muted-foreground)]'>Overcoverage adalah cacat kerangka sampel.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Mode effect</div></div><div class='text-xs text-[var(--muted-foreground)]'>Mode effect adalah perbedaan pola jawaban antar dua moda berbeda (mis. web vs tatap muka).</div></div></div>"
+  },
+  {
+    "babId": "proses_03",
+    "babCode": "KK 3",
+    "babTitle": "Pengumpulan Data Lapangan, Moda Pencacahan & Quality Assurance",
+    "sub": "PROSES",
+    "id": "MP_P3_07",
+    "topic": "Peran Spot-Check Lapangan",
+    "stem": "Di tengah masa pencacahan survei lapangan, seorang PML mendatangi wilayah kerja PPL secara <strong>mendadak tanpa pemberitahuan sebelumnya</strong> guna memastikan PPL benar-benar mengunjungi rumah tangga sampel yang sesuai daftar serta mematuhi tata cara wawancara baku. Kegiatan penjaminan mutu ini disebut...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Pilot Survey"
+      },
+      {
+        "key": "B",
+        "text": "Post-Enumeration Survey"
+      },
+      {
+        "key": "C",
+        "text": "Cognitive Interviewing"
+      },
+      {
+        "key": "D",
+        "text": "Spot-Check"
+      },
+      {
+        "key": "E",
+        "text": "Post-Stratification"
+      }
+    ],
+    "answer": "D",
+    "humanSummary": "Kunjungan inspeksi mendadak tanpa pemberitahuan sebelumnya untuk memverifikasi pelaksanaan pencacahan di lapangan sesuai SOP adalah Spot-Check.",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Ciri kunci",
+                  "why": "Inspeksi mendadak saat pencacahan berlangsung untuk mengecek kepatuhan SOP & kehadiran PPL di lokasi"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Identifikasi QA",
+                  "why": "Sidak pengawasan lapangan = Spot-Check"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi D",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Kegiatan QA = Spot-Check",
+                  "why": "Kunci sahih: Opsi D"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 3</div><div class='vblock-sub'>Peran Spot-Check Lapanga</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi D &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Kunjungan inspeksi mendadak tanpa pemberitahuan sebelumnya untuk memverifikasi pelaksanaan pencacahan di lapangan sesuai SOP adalah Spot-Check.</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Inspeksi mendadak ke lokasi cacah tanpa pemberitahuan = Spot-Check!",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kegiatan QA = Spot-Check",
+                  "why": "Opsi D ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 3</div><div class='vblock-sub'>Peran Spot-Check Lapanga</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi D &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Kunjungan inspeksi mendadak tanpa pemberitahuan sebelumnya untuk memverifikasi pelaksanaan pencacahan di lapangan sesuai SOP adalah Spot-Check.</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>Pilot Survey</div></div><div class='text-xs text-[var(--muted-foreground)]'>Pilot survey dilakukan sebelum pencacahan penuh (Fase 3 Build).</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>Post-Enumeration Survey</div></div><div class='text-xs text-[var(--muted-foreground)]'>PES dilakukan setelah seluruh sensus selesai.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>Cognitive Interviewing</div></div><div class='text-xs text-[var(--muted-foreground)]'>Cognitive interviewing adalah pre-testing pemahaman kuesioner.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>D &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Spot-Check</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat! Spot-check mendeteksi penyimpangan operasional dan mencegah kecurangan sejak dini.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Post-Stratification</div></div><div class='text-xs text-[var(--muted-foreground)]'>Post-stratification adalah kalibrasi bobot di Fase Process.</div></div></div>"
+  },
+  {
+    "babId": "proses_03",
+    "babCode": "KK 3",
+    "babTitle": "Pengumpulan Data Lapangan, Moda Pencacahan & Quality Assurance",
+    "sub": "PROSES",
+    "id": "MP_P3_08",
+    "topic": "Hitungan Dual System Estimation (PES)",
+    "stem": "Pada evaluasi pasca-sensus suatu blok sampel, Sensus mencatat <strong>N<sub>1</sub> = 1.140 penduduk</strong>, <em>Post-Enumeration Survey</em> (PES) independen mencatat <strong>N<sub>2</sub> = 1.000 penduduk</strong>, dan hasil pencocokan menemukan <strong>M = 950 penduduk</strong> tercatat di keduanya. Menggunakan <em>Dual System Estimation</em>, berapakah estimasi populasi sebenarnya dan persentase <strong>undercount</strong> sensus tersebut?",
+    "options": [
+      {
+        "key": "A",
+        "text": "1.190 penduduk; undercount 4,2%"
+      },
+      {
+        "key": "B",
+        "text": "1.200 penduduk; undercount 16,7%"
+      },
+      {
+        "key": "C",
+        "text": "1.140 penduduk; undercount 0%"
+      },
+      {
+        "key": "D",
+        "text": "2.140 penduduk; undercount 46,7%"
+      },
+      {
+        "key": "E",
+        "text": "1.200 penduduk; undercount 5,0%"
+      }
+    ],
+    "answer": "E",
+    "humanSummary": "N̂ = (1.140 × 1.000) / 950 = 1,2 × 1.000 = 1.200 penduduk. Undercount sensus = (1.200 − 1.140) / 1.200 = 60 / 1.200 = 5,0%!",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Data DSE",
+                  "why": "N₁ = 1.140; N₂ = 1.000; M = 950"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Hitung N̂",
+                  "why": "N̂ = (1.140 × 1.000) / 950 = (114 / 95) × 1.000 = 1,2 × 1.000 = 1.200"
+                },
+                {
+                  "eq": "Hitung Undercount Sensus",
+                  "why": "(1.200 − 1.140) / 1.200 × 100% = 60 / 1.200 × 100% = 5,0%"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi E",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "N̂ = 1.200 penduduk; undercount = 5,0%",
+                  "why": "Kunci sahih: Opsi E"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 3</div><div class='vblock-sub'>Hitungan Dual System Est</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi E &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>N̂ = (1.140 × 1.000) / 950 = 1,2 × 1.000 = 1.200 penduduk. Undercount sensus = (1.200 − 1.140) / 1.200 = 60 / 1.200 = 5,0%!</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "1140 ÷ 950 = 1,2 → × 1.000 = 1.200! Selisih 1.200 − 1.140 = 60 → 60/1.200 = 5,0%!",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "N̂ = 1.200 penduduk; undercount = 5,0%",
+                  "why": "Opsi E ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 3</div><div class='vblock-sub'>Hitungan Dual System Est</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi E &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>N̂ = (1.140 × 1.000) / 950 = 1,2 × 1.000 = 1.200 penduduk. Undercount sensus = (1.200 − 1.140) / 1.200 = 60 / 1.200 = 5,0%!</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>1.190 penduduk; undercount 4,2%</div></div><div class='text-xs text-[var(--muted-foreground)]'>1.190 adalah gabungan N₁+N₂−M, belum memperhitungkan 10 orang yang terlewat di keduanya.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>1.200 penduduk; undercount 16,7%</div></div><div class='text-xs text-[var(--muted-foreground)]'>16,7% adalah undercount milik PES (200/1.200), bukan milik Sensus (60/1.200)!</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>1.140 penduduk; undercount 0%</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah; PES menemukan 50 orang yang tidak tercatat di Sensus.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>2.140 penduduk; undercount 46,7%</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah menjumlahkan N₁+N₂ mentah tanpa membuang irisan M.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>E &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>1.200 penduduk; undercount 5,0%</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat! Estimasi populasi 1.200 dan tingkat undercount sensus sebesar 5,0%.</div></div></div>"
+  },
+  {
+    "babId": "proses_03",
+    "babCode": "KK 3",
+    "babTitle": "Pengumpulan Data Lapangan, Moda Pencacahan & Quality Assurance",
+    "sub": "PROSES",
+    "id": "MP_P3_09",
+    "topic": "Hitungan Non-Response Bias",
+    "stem": "Survei pengeluaran rumah tangga di kota X (500 unit eligible) mencatat <em>Response Rate</em> <strong>80%</strong> dengan rata-rata pengeluaran responden sebesar <strong>Rp4,5 juta</strong>. Jika 20% rumah tangga non-responden sebenarnya memiliki rata-rata pengeluaran <strong>Rp7,0 juta</strong>, berapakah besar <strong>Non-Response Bias</strong> pada estimasi rata-rata pengeluaran kota tanpa koreksi?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Underestimate sebesar Rp500 ribu"
+      },
+      {
+        "key": "B",
+        "text": "Overestimate sebesar Rp500 ribu"
+      },
+      {
+        "key": "C",
+        "text": "Underestimate sebesar Rp2,5 juta"
+      },
+      {
+        "key": "D",
+        "text": "Underestimate sebesar Rp2,0 juta"
+      },
+      {
+        "key": "E",
+        "text": "Tidak ada bias karena Response Rate sudah mencapai 80%"
+      }
+    ],
+    "answer": "A",
+    "humanSummary": "Mean sebenarnya = 0,80(4,5) + 0,20(7,0) = 3,6 + 1,4 = Rp5,0 juta. Estimasi responden Rp4,5 juta → Bias = 4,5 − 5,0 = −Rp0,5 juta (underestimate Rp500 ribu)!",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Responden (80%)",
+                  "why": "ȳ_R = Rp4,5 juta"
+                },
+                {
+                  "eq": "Non-responden (20%)",
+                  "why": "ȳ_NR = Rp7,0 juta"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Hitung Bias NR",
+                  "why": "Bias = W_NR × (ȳ_R − ȳ_NR) = 0,20 × (4,5 − 7,0) = 0,20 × (−2,5) = −Rp0,5 juta (underestimate Rp500 ribu)"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi A",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Underestimate sebesar Rp500 ribu",
+                  "why": "Kunci sahih: Opsi A"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 3</div><div class='vblock-sub'>Hitungan Non-Response Bi</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi A &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Mean sebenarnya = 0,80(4,5) + 0,20(7,0) = 3,6 + 1,4 = Rp5,0 juta. Estimasi responden Rp4,5 juta → Bias = 4,5 − 5,0 = −Rp0,5 juta (underestimate Rp500 ribu)!</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Bias NR = 0,20 × (4,5 − 7,0) = −0,5 juta = Underestimate Rp500 ribu!",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Underestimate sebesar Rp500 ribu",
+                  "why": "Opsi A ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 3</div><div class='vblock-sub'>Hitungan Non-Response Bi</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi A &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Mean sebenarnya = 0,80(4,5) + 0,20(7,0) = 3,6 + 1,4 = Rp5,0 juta. Estimasi responden Rp4,5 juta → Bias = 4,5 − 5,0 = −Rp0,5 juta (underestimate Rp500 ribu)!</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>A &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Underestimate sebesar Rp500 ribu</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat! Estimasi Rp4,5 juta lebih rendah Rp500 ribu dari rata-rata populasi sebenarnya Rp5,0 juta.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>Overestimate sebesar Rp500 ribu</div></div><div class='text-xs text-[var(--muted-foreground)]'>Arah terbalik; rumah tangga berpengeluaran tinggi (Rp7 juta) tidak merespons sehingga hasil survei terlalu rendah.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>Underestimate sebesar Rp2,5 juta</div></div><div class='text-xs text-[var(--muted-foreground)]'>Rp2,5 juta adalah selisih mentah (7,0 − 4,5) sebelum dikalikan proporsi non-responden 20%.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Underestimate sebesar Rp2,0 juta</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah memakai proporsi 80% × 2,5 = Rp2,0 juta.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Tidak ada bias karena Response Rate sudah mencapai 80%</div></div><div class='text-xs text-[var(--muted-foreground)]'>Response rate 80% tetap menyisakan bias Rp500 ribu karena 20% non-responden berbeda tajam.</div></div></div>"
+  },
+  {
+    "babId": "proses_03",
+    "babCode": "KK 3",
+    "babTitle": "Pengumpulan Data Lapangan, Moda Pencacahan & Quality Assurance",
+    "sub": "PROSES",
+    "id": "MP_P3_10",
+    "topic": "Strategi Sah Meningkatkan Response Rate",
+    "stem": "Pada pekan pertama pencacahan survei rumah tangga di kawasan apartemen kelas menengah-atas, banyak penghuni sulit ditemui pada jam kerja dan enggan membuka pintu. Strategi lapangan paling tepat dan <strong>sahih secara metodologis</strong> untuk meningkatkan <em>Response Rate</em> adalah...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Mengganti unit apartemen yang sulit ditemui dengan rumah tangga di perkampungan sekitar yang lebih ramah"
+      },
+      {
+        "key": "B",
+        "text": "Mengirim surat pemberitahuan resmi (advance letter) melalui pengelola gedung, menjadwalkan ulang kunjungan (callback) pada sore/akhir pekan, dan menegaskan jaminan kerahasiaan Pasal 21 UU 16/1997"
+      },
+      {
+        "key": "C",
+        "text": "Mengisi sendiri kuesioner penghuni apartemen berdasarkan perkiraan petugas keamanan gedung"
+      },
+      {
+        "key": "D",
+        "text": "Menghapus seluruh blok apartemen dari penyebut dengan melabelinya sebagai bangunan kosong"
+      },
+      {
+        "key": "E",
+        "text": "Memaksa responden menjawab di tempat tanpa penjelasan tujuan survei"
+      }
+    ],
+    "answer": "B",
+    "humanSummary": "Meningkatkan Response Rate secara sahih dilakukan melalui advance letter, koordinasi pengelola, callback di luar jam kerja/akhir pekan, opsi mixed-mode/janji temu, dan jaminan kerahasiaan UU 16/1997.",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Masalah",
+                  "why": "Sulit ditemui pada jam kerja (not-at-home) & kekhawatiran privasi di apartemen"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Solusi sahih BPS",
+                  "why": "Advance letter resmi + izin pengelola + penjadwalan callback sore/akhir pekan + jaminan kerahasiaan Pasal 21 UU 16/1997"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi B",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Advance letter + callback sore/akhir pekan + jaminan kerahasiaan UU 16/1997",
+                  "why": "Kunci sahih: Opsi B"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 3</div><div class='vblock-sub'>Strategi Sah Meningkatka</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Meningkatkan Response Rate secara sahih dilakukan melalui advance letter, koordinasi pengelola, callback di luar jam kerja/akhir pekan, opsi mixed-mode/janji temu, dan jaminan kerahasiaan UU 16/1997.</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Jangan pernah ganti sampel dengan tetangga/kampung sebelah atau palsukan non-eligible! Obatnya = Advance letter + Callback + Jaminan Kerahasiaan!",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Advance letter + callback sore/akhir pekan + jaminan kerahasiaan UU 16/1997",
+                  "why": "Opsi B ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 3</div><div class='vblock-sub'>Strategi Sah Meningkatka</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Meningkatkan Response Rate secara sahih dilakukan melalui advance letter, koordinasi pengelola, callback di luar jam kerja/akhir pekan, opsi mixed-mode/janji temu, dan jaminan kerahasiaan UU 16/1997.</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>Mengganti unit apartemen yang sulit ditemui dengan rumah tangga di perkampungan sekitar yang lebih ramah</div></div><div class='text-xs text-[var(--muted-foreground)]'>Penggantian sampel lintas karakteristik menghancurkan desain probabilitas dan memicu bias seleksi parah.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>B &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Mengirim surat pemberitahuan resmi (advance letter) melalui pengelola gedung, menjadwalkan ulang kunjungan (callback) pada sore/akhir pekan, dan menegaskan jaminan kerahasiaan Pasal 21 UU 16/1997</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat! Seluruh langkah tersebut merupakan praktik baku peningkatan response rate tanpa merusak validitas probabilitas.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>Mengisi sendiri kuesioner penghuni apartemen berdasarkan perkiraan petugas keamanan gedung</div></div><div class='text-xs text-[var(--muted-foreground)]'>Mengisi sendiri dari tebakan satpam adalah bentuk fabrikasi/proxy tidak sah.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Menghapus seluruh blok apartemen dari penyebut dengan melabelinya sebagai bangunan kosong</div></div><div class='text-xs text-[var(--muted-foreground)]'>Melabeli unit berpenghuni sebagai 'kosong' adalah manipulasi angka Response Rate.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Memaksa responden menjawab di tempat tanpa penjelasan tujuan survei</div></div><div class='text-xs text-[var(--muted-foreground)]'>Melanggar etika pendataan dan justru memicu penolakan keras.</div></div></div>"
+  },
+  {
+    "babId": "proses_04",
+    "babCode": "KK 4",
+    "babTitle": "Pengolahan Data, Validasi, Imputasi, Penimbangan & Klasifikasi Baku",
+    "sub": "PROSES",
+    "id": "MP_P4_01",
+    "topic": "Range Check pada Validasi Data",
+    "stem": "Saat proses perekaman data survei kesehatan, sistem validasi otomatis langsung menolak entri <strong>'umur = 185 tahun'</strong> dan <strong>'jumlah jam kerja seminggu = 210 jam'</strong> karena melampaui batas nilai wajar maksimum masing-masing variabel tersebut. Jenis validasi otomatis yang bekerja adalah...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Skip / Routing Check"
+      },
+      {
+        "key": "B",
+        "text": "Consistency Check antar-variabel"
+      },
+      {
+        "key": "C",
+        "text": "Post-Stratification Check"
+      },
+      {
+        "key": "D",
+        "text": "Range Check"
+      },
+      {
+        "key": "E",
+        "text": "Duplication Check"
+      }
+    ],
+    "answer": "D",
+    "humanSummary": "Memeriksa apakah nilai SATU variabel tunggal berada di dalam batas minimum–maksimum yang logis (mis. umur 0–120, jam kerja/minggu ≤ 168 jam) adalah Range Check.",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Anomali",
+                  "why": "Umur 185 (>120) dan jam kerja 210 (>168 jam total dalam seminggu)"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Identifikasi validasi",
+                  "why": "Pemeriksaan batas bawah/atas pada satu variabel tunggal = Range Check"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi D",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Jenis validasi = Range Check",
+                  "why": "Kunci sahih: Opsi D"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 4</div><div class='vblock-sub'>Range Check pada Validas</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi D &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Memeriksa apakah nilai SATU variabel tunggal berada di dalam batas minimum–maksimum yang logis (mis. umur 0–120, jam kerja/minggu ≤ 168 jam) adalah Range Check.</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "1 variabel melampaui batas logis min–maks (umur 185, jam kerja > 168 jam/minggu) = RANGE Check!",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Jenis validasi = Range Check",
+                  "why": "Opsi D ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 4</div><div class='vblock-sub'>Range Check pada Validas</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi D &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Memeriksa apakah nilai SATU variabel tunggal berada di dalam batas minimum–maksimum yang logis (mis. umur 0–120, jam kerja/minggu ≤ 168 jam) adalah Range Check.</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>Skip / Routing Check</div></div><div class='text-xs text-[var(--muted-foreground)]'>Skip check memeriksa kesesuaian alur lompatan dari pertanyaan filter.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>Consistency Check antar-variabel</div></div><div class='text-xs text-[var(--muted-foreground)]'>Consistency check membandingkan kecocokan logis antar DUA variabel atau lebih.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>Post-Stratification Check</div></div><div class='text-xs text-[var(--muted-foreground)]'>Post-stratification adalah kalibrasi bobot, bukan aturan validasi isian tunggal.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>D &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Range Check</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat! Range check menangkap nilai mustahil yang berada di luar rentang sahih satu variabel.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Duplication Check</div></div><div class='text-xs text-[var(--muted-foreground)]'>Duplication check mendeteksi nomor identitas/baris yang tercatat ganda.</div></div></div>"
+  },
+  {
+    "babId": "proses_04",
+    "babCode": "KK 4",
+    "babTitle": "Pengolahan Data, Validasi, Imputasi, Penimbangan & Klasifikasi Baku",
+    "sub": "PROSES",
+    "id": "MP_P4_02",
+    "topic": "Outlier Ringan vs Outlier Ekstrem (IQR)",
+    "stem": "Distribusi biaya logistik per pengiriman (dalam ribu rupiah) memiliki kuartil <strong>Q<sub>1</sub> = 24</strong> dan <strong>Q<sub>3</sub> = 44</strong>. Menurut kaidah pagar Tukey, nilai di atas Q<sub>3</sub> + 1,5&times;IQR adalah <em>mild outlier</em>, sedangkan di atas <strong>Q<sub>3</sub> + 3&times;IQR</strong> adalah <strong>extreme outlier</strong>. Manakah nilai berikut yang sudah tergolong <strong>extreme outlier</strong>?",
+    "options": [
+      {
+        "key": "A",
+        "text": "65"
+      },
+      {
+        "key": "B",
+        "text": "74"
+      },
+      {
+        "key": "C",
+        "text": "85"
+      },
+      {
+        "key": "D",
+        "text": "100"
+      },
+      {
+        "key": "E",
+        "text": "110"
+      }
+    ],
+    "answer": "E",
+    "humanSummary": "IQR = 44 − 24 = 20. Batas mild outlier atas = 44 + 1,5(20) = 74. Batas extreme outlier atas = 44 + 3(20) = 44 + 60 = 104. Hanya nilai 110 (> 104) yang termasuk extreme outlier!",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Diketahui",
+                  "why": "Q₁ = 24; Q₃ = 44 → IQR = 44 − 24 = 20"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Batas mild outlier",
+                  "why": "44 + 1,5(20) = 74"
+                },
+                {
+                  "eq": "Batas extreme outlier",
+                  "why": "44 + 3(20) = 44 + 60 = 104 → cek opsi: hanya 110 > 104!"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi E",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Extreme outlier = 110 (melewati batas 104)",
+                  "why": "Kunci sahih: Opsi E"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 4</div><div class='vblock-sub'>Outlier Ringan vs Outlie</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi E &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>IQR = 44 − 24 = 20. Batas mild outlier atas = 44 + 1,5(20) = 74. Batas extreme outlier atas = 44 + 3(20) = 44 + 60 = 104. Hanya nilai 110 (> 104) yang termasuk extreme outlier!</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "IQR = 20 → Extreme fence = Q₃ + 3(20) = 44 + 60 = 104! Cari opsi > 104 → 110!",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Extreme outlier = 110 (melewati batas 104)",
+                  "why": "Opsi E ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 4</div><div class='vblock-sub'>Outlier Ringan vs Outlie</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi E &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>IQR = 44 − 24 = 20. Batas mild outlier atas = 44 + 1,5(20) = 74. Batas extreme outlier atas = 44 + 3(20) = 44 + 60 = 104. Hanya nilai 110 (> 104) yang termasuk extreme outlier!</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>65</div></div><div class='text-xs text-[var(--muted-foreground)]'>65 masih di dalam rentang normal (≤ 74).</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>74</div></div><div class='text-xs text-[var(--muted-foreground)]'>74 tepat pada batas atas pagar mild outlier.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>85</div></div><div class='text-xs text-[var(--muted-foreground)]'>85 hanya mild outlier (antara 74 dan 104).</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>100</div></div><div class='text-xs text-[var(--muted-foreground)]'>100 masih mild outlier karena belum melewati 104.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>E &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>110</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat! 110 > 104 sehingga masuk kategori extreme outlier.</div></div></div>"
+  },
+  {
+    "babId": "proses_04",
+    "babCode": "KK 4",
+    "babTitle": "Pengolahan Data, Validasi, Imputasi, Penimbangan & Klasifikasi Baku",
+    "sub": "PROSES",
+    "id": "MP_P4_03",
+    "topic": "Deteksi Outlier Bawah dengan Z-Score",
+    "stem": "Data produktivitas padi (kuintal/hektare) suatu kabupaten berdistribusi mendekati simetris dengan rata-rata <strong>x&#772; = 120</strong> dan simpangan baku <strong>s = 15</strong>. Satu petak ubinan mencatat angka <strong>69</strong>. Nilai Z-score petak tersebut serta status deteksinya terhadap ambang |Z| &gt; 3 adalah...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Z = &minus;3,4; terdeteksi sebagai kandidat outlier bawah yang perlu diverifikasi"
+      },
+      {
+        "key": "B",
+        "text": "Z = +3,4; terdeteksi sebagai kandidat outlier atas"
+      },
+      {
+        "key": "C",
+        "text": "Z = &minus;2,4; masih dalam rentang normal"
+      },
+      {
+        "key": "D",
+        "text": "Z = &minus;4,6; terdeteksi sebagai kandidat outlier bawah"
+      },
+      {
+        "key": "E",
+        "text": "Z = &minus;3,4; langsung dibuang tanpa perlu cek dokumen ubinan"
+      }
+    ],
+    "answer": "A",
+    "humanSummary": "Z = (69 − 120) / 15 = −51 / 15 = −3,4. Karena |−3,4| = 3,4 > 3 dan bertanda negatif, terdeteksi sebagai kandidat outlier bawah yang wajib diverifikasi terlebih dahulu!",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Diketahui",
+                  "why": "x = 69; x̄ = 120; s = 15"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Hitung Z-score",
+                  "why": "Z = (69 − 120) / 15 = −51 / 15 = −3,4"
+                },
+                {
+                  "eq": "Status & SOP",
+                  "why": "|Z| = 3,4 > 3 (negatif → outlier bawah) → verifikasi catatan lapangan (bisa gagal panen nyata atau salah timbang!)"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi A",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Z = −3,4 → kandidat outlier bawah, wajib diverifikasi",
+                  "why": "Kunci sahih: Opsi A"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 4</div><div class='vblock-sub'>Deteksi Outlier Bawah de</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi A &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Z = (69 − 120) / 15 = −51 / 15 = −3,4. Karena |−3,4| = 3,4 > 3 dan bertanda negatif, terdeteksi sebagai kandidat outlier bawah yang wajib diverifikasi terlebih dahulu!</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "(69 − 120)/15 = −51/15 = −3,4! Karena < −3 → kandidat outlier bawah + wajib VERIFIKASI (jangan langsung buang)!",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Z = −3,4 → kandidat outlier bawah, wajib diverifikasi",
+                  "why": "Opsi A ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 4</div><div class='vblock-sub'>Deteksi Outlier Bawah de</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi A &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Z = (69 − 120) / 15 = −51 / 15 = −3,4. Karena |−3,4| = 3,4 > 3 dan bertanda negatif, terdeteksi sebagai kandidat outlier bawah yang wajib diverifikasi terlebih dahulu!</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>A &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Z = &minus;3,4; terdeteksi sebagai kandidat outlier bawah yang perlu diverifikasi</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat! Z = −3,4 mengindikasikan outlier bawah dan harus diverifikasi (misal cek apakah terjadi puso/serangan hama atau salah input).</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>Z = +3,4; terdeteksi sebagai kandidat outlier atas</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tanda salah; 69 berada di bawah rata-rata 120 sehingga Z negatif.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>Z = &minus;2,4; masih dalam rentang normal</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah hitung aritmetika; −51/15 = −3,4 bukan −2,4.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Z = &minus;4,6; terdeteksi sebagai kandidat outlier bawah</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah hitung aritmetika.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Z = &minus;3,4; langsung dibuang tanpa perlu cek dokumen ubinan</div></div><div class='text-xs text-[var(--muted-foreground)]'>Nilai Z benar −3,4, tetapi membuang langsung tanpa verifikasi melanggar SOP pengolahan data.</div></div></div>"
+  },
+  {
+    "babId": "proses_04",
+    "babCode": "KK 4",
+    "babTitle": "Pengolahan Data, Validasi, Imputasi, Penimbangan & Klasifikasi Baku",
+    "sub": "PROSES",
+    "id": "MP_P4_04",
+    "topic": "Mekanisme Missing Data: MCAR",
+    "stem": "Dalam pemindaian (<em>scanning</em>) 2.000 dokumen kuesioner kertas, terjadi gangguan mekanis sesaat pada mesin pemindai yang menyebabkan <strong>40 lembar kuesioner tersangkut dan rusak</strong> secara acak murni tanpa kaitan sedikit pun dengan lokasi, pendapatan, atau karakteristik responden. Menurut taksonomi Little & Rubin, mekanisme data hilang ini adalah...",
+    "options": [
+      {
+        "key": "A",
+        "text": "MAR (Missing at Random)"
+      },
+      {
+        "key": "B",
+        "text": "MCAR (Missing Completely at Random)"
+      },
+      {
+        "key": "C",
+        "text": "MNAR (Missing Not at Random)"
+      },
+      {
+        "key": "D",
+        "text": "Systematic Missingness"
+      },
+      {
+        "key": "E",
+        "text": "Structural Missingness"
+      }
+    ],
+    "answer": "B",
+    "humanSummary": "Gangguan mekanis acak murni yang tidak bergantung baik pada variabel teramati maupun pada nilai yang hilang itu sendiri = MCAR (Missing Completely at Random).",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Penyebab hilang",
+                  "why": "Kerusakan mekanis mesin pemindai secara kebetulan murni"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Cek Little & Rubin",
+                  "why": "Tidak terkait variabel lain (bukan MAR) dan tidak terkait nilai hilang itu sendiri (bukan MNAR) → MCAR!"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi B",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Mekanisme data hilang = MCAR",
+                  "why": "Kunci sahih: Opsi B"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 4</div><div class='vblock-sub'>Mekanisme Missing Data: </div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Gangguan mekanis acak murni yang tidak bergantung baik pada variabel teramati maupun pada nilai yang hilang itu sendiri = MCAR (Missing Completely at Random).</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Hilang karena musibah/kerusakan acak murni (mesin macet, kertas ketumpahan kopi acak) = MCAR!",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Mekanisme data hilang = MCAR",
+                  "why": "Opsi B ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 4</div><div class='vblock-sub'>Mekanisme Missing Data: </div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Gangguan mekanis acak murni yang tidak bergantung baik pada variabel teramati maupun pada nilai yang hilang itu sendiri = MCAR (Missing Completely at Random).</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>MAR (Missing at Random)</div></div><div class='text-xs text-[var(--muted-foreground)]'>MAR terjadi bila peluang hilang bergantung pada variabel teramati lain (mis. umur/wilayah).</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>B &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>MCAR (Missing Completely at Random)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat! Kejadian acak murni tanpa ketergantungan pada data apa pun adalah definisi MCAR.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>MNAR (Missing Not at Random)</div></div><div class='text-xs text-[var(--muted-foreground)]'>MNAR terjadi bila peluang hilang bergantung pada nilai variabel yang hilang itu sendiri.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Systematic Missingness</div></div><div class='text-xs text-[var(--muted-foreground)]'>Hilangnya data tidak sistematis terhadap karakteristik responden.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Structural Missingness</div></div><div class='text-xs text-[var(--muted-foreground)]'>Structural missingness terjadi karena aturan lompatan (mis. pertanyaan kehamilan pada responden laki-laki).</div></div></div>"
+  },
+  {
+    "babId": "proses_04",
+    "babCode": "KK 4",
+    "babTitle": "Pengolahan Data, Validasi, Imputasi, Penimbangan & Klasifikasi Baku",
+    "sub": "PROSES",
+    "id": "MP_P4_05",
+    "topic": "Cold-Deck Imputation",
+    "stem": "Pada pengolahan Survei Industri Tahunan 2026, rincian nilai bahan baku milik Perusahaan M kosong. Karena Perusahaan M merupakan responden panel yang juga dicacah pada tahun sebelumnya, petugas mengisi nilai kosong tersebut menggunakan data dari <strong>hasil Survei Industri tahun 2025</strong> (sumber eksternal/periode terdahulu yang telah tersimpan). Metode ini disebut...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Hot-Deck Imputation"
+      },
+      {
+        "key": "B",
+        "text": "Mean Imputation"
+      },
+      {
+        "key": "C",
+        "text": "Cold-Deck Imputation"
+      },
+      {
+        "key": "D",
+        "text": "Multiple Imputation"
+      },
+      {
+        "key": "E",
+        "text": "Pairwise Deletion"
+      }
+    ],
+    "answer": "C",
+    "humanSummary": "Mengambil nilai donor dari sumber eksternal atau survei periode sebelumnya ('dingin'/tidak berasal dari survei berjalan) adalah Cold-Deck Imputation.",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Sumber nilai pengganti",
+                  "why": "Survei Industri tahun 2025 (periode lalu / file historis eksternal)"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Identifikasi metode",
+                  "why": "Donor dari file eksternal/survei periode lalu = Cold-Deck Imputation"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi C",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Metode imputasi = Cold-Deck Imputation",
+                  "why": "Kunci sahih: Opsi C"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 4</div><div class='vblock-sub'>Cold-Deck Imputation</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Mengambil nilai donor dari sumber eksternal atau survei periode sebelumnya ('dingin'/tidak berasal dari survei berjalan) adalah Cold-Deck Imputation.</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Donor dari survei SEKARANG = Hot-Deck; Donor dari survei TAHUN LALU / sumber eksternal = COLD-Deck!",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Metode imputasi = Cold-Deck Imputation",
+                  "why": "Opsi C ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 4</div><div class='vblock-sub'>Cold-Deck Imputation</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Mengambil nilai donor dari sumber eksternal atau survei periode sebelumnya ('dingin'/tidak berasal dari survei berjalan) adalah Cold-Deck Imputation.</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>Hot-Deck Imputation</div></div><div class='text-xs text-[var(--muted-foreground)]'>Hot-Deck mengambil nilai donor dari responden lain pada survei yang sedang berjalan saat ini.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>Mean Imputation</div></div><div class='text-xs text-[var(--muted-foreground)]'>Mean imputation menggunakan rata-rata variabel survei berjalan.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>C &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Cold-Deck Imputation</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat! Pemanfaatan nilai donor dari survei periode sebelumnya/eksternal adalah Cold-Deck Imputation.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Multiple Imputation</div></div><div class='text-xs text-[var(--muted-foreground)]'>Multiple imputation membangkitkan m dataset terimputasi secara stokastik.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Pairwise Deletion</div></div><div class='text-xs text-[var(--muted-foreground)]'>Pairwise deletion tidak mengimputasi, melainkan mengecualikan kasus kosong per pasangan analisis.</div></div></div>"
+  },
+  {
+    "babId": "proses_04",
+    "babCode": "KK 4",
+    "babTitle": "Pengolahan Data, Validasi, Imputasi, Penimbangan & Klasifikasi Baku",
+    "sub": "PROSES",
+    "id": "MP_P4_06",
+    "topic": "Stochastic vs Deterministic Regression Imputation",
+    "stem": "Ketika mengimputasi data pendapatan yang hilang menggunakan model regresi (berdasarkan pendidikan dan jam kerja), mengapa metode <strong>Stochastic Regression Imputation</strong> (menambahkan komponen galat acak &epsilon; pada nilai prediksi) lebih dianjurkan daripada <em>Deterministic Regression Imputation</em>?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Karena stochastic regression membuat seluruh data jatuh persis di garis lurus regresi sehingga R&sup2; = 1"
+      },
+      {
+        "key": "B",
+        "text": "Karena deterministic regression tidak memerlukan variabel prediktor"
+      },
+      {
+        "key": "C",
+        "text": "Karena stochastic regression selalu menghapus seluruh outlier secara otomatis"
+      },
+      {
+        "key": "D",
+        "text": "Karena penambahan komponen galat acak mencegah penyusutan varians secara artifisial dan mencegah penggelembungan korelasi/R&sup2; semu"
+      },
+      {
+        "key": "E",
+        "text": "Karena stochastic regression tidak memerlukan data lengkap pada variabel prediktor"
+      }
+    ],
+    "answer": "D",
+    "humanSummary": "Pada regresi deterministik, semua nilai imputasi menempel persis di garis prediksi (residual = 0) sehingga varians menyusut dan korelasi/R² menggelembung semu; menambahkan galat acak (stochastic) memulihkan sebaran alami data!",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Deterministic Regression",
+                  "why": "ŷ_i = b₀ + b₁x_i (residual = 0 → terlalu rapi di garis → varians ciut & R² membengkak palsu)"
+                },
+                {
+                  "eq": "Stochastic Regression",
+                  "why": "ŷ_i = b₀ + b₁x_i + e_i (e_i acak dari distribusi residual → menjaga varians & korelasi alami!)"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Kesimpulan",
+                  "why": "Stochastic regression mencegah penyusutan varians & inflasi korelasi/R² semu"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi D",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Mencegah penyusutan varians artifisial & inflasi korelasi/R² semu",
+                  "why": "Kunci sahih: Opsi D"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 4</div><div class='vblock-sub'>Stochastic vs Determinis</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi D &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Pada regresi deterministik, semua nilai imputasi menempel persis di garis prediksi (residual = 0) sehingga varians menyusut dan korelasi/R² menggelembung semu; menambahkan galat acak (stochastic) memulihkan sebaran alami data!</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Regresi polos = semua titik nempel di garis (varians ciut, R² palsu tinggi) → tambah galat acak (Stochastic) biar varians natural!",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Mencegah penyusutan varians artifisial & inflasi korelasi/R² semu",
+                  "why": "Opsi D ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 4</div><div class='vblock-sub'>Stochastic vs Determinis</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi D &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Pada regresi deterministik, semua nilai imputasi menempel persis di garis prediksi (residual = 0) sehingga varians menyusut dan korelasi/R² menggelembung semu; menambahkan galat acak (stochastic) memulihkan sebaran alami data!</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>Karena stochastic regression membuat seluruh data jatuh persis di garis lurus regresi sehingga R&sup2; = 1</div></div><div class='text-xs text-[var(--muted-foreground)]'>Justru kebalikannya: menempel persis di garis lurus adalah kelemahan deterministic regression.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>Karena deterministic regression tidak memerlukan variabel prediktor</div></div><div class='text-xs text-[var(--muted-foreground)]'>Kedua metode regresi sama-sama membutuhkan variabel prediktor.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>Karena stochastic regression selalu menghapus seluruh outlier secara otomatis</div></div><div class='text-xs text-[var(--muted-foreground)]'>Stochastic regression adalah metode imputasi, bukan penghapusan outlier.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>D &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Karena penambahan komponen galat acak mencegah penyusutan varians secara artifisial dan mencegah penggelembungan korelasi/R&sup2; semu</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat! Menambahkan noise/residual acak mempertahankan momen kedua (varians dan korelasi) dari distribusi asli.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Karena stochastic regression tidak memerlukan data lengkap pada variabel prediktor</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tetap membutuhkan nilai variabel prediktor untuk menghitung bagian prediksi b₀ + b₁x_i.</div></div></div>"
+  },
+  {
+    "babId": "proses_04",
+    "babCode": "KK 4",
+    "babTitle": "Pengolahan Data, Validasi, Imputasi, Penimbangan & Klasifikasi Baku",
+    "sub": "PROSES",
+    "id": "MP_P4_07",
+    "topic": "Hitungan Weighting Berantai 3 Lapis",
+    "stem": "Pada suatu kelas penimbang survei rumah tangga, diketahui peluang inklusi unit sampel <strong>&pi;<sub>i</sub> = 0,0025</strong>, tingkat respons (<em>Response Rate</em>) di kelas tersebut sebesar <strong>80%</strong>, dan faktor kalibrasi <em>post-stratification</em> terhadap proyeksi penduduk adalah <strong>g = 1,04</strong>. Berapakah <strong>bobot akhir (w<sub>final</sub>)</strong> tiap responden pada kelas tersebut?",
+    "options": [
+      {
+        "key": "A",
+        "text": "400"
+      },
+      {
+        "key": "B",
+        "text": "416"
+      },
+      {
+        "key": "C",
+        "text": "500"
+      },
+      {
+        "key": "D",
+        "text": "332,8"
+      },
+      {
+        "key": "E",
+        "text": "520"
+      }
+    ],
+    "answer": "E",
+    "humanSummary": "Base weight w₀ = 1 / 0,0025 = 400. Koreksi non-respons: w_nr = 400 / 0,80 = 500. Kalibrasi post-stratifikasi: w_final = 500 × 1,04 = 520!",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Tahap 1: Base Weight",
+                  "why": "w₀ = 1 / 0,0025 = 10.000 / 25 = 400"
+                },
+                {
+                  "eq": "Tahap 2: NR Adjustment",
+                  "why": "w_nr = 400 / 0,80 = 500"
+                },
+                {
+                  "eq": "Tahap 3: Kalibrasi",
+                  "why": "w_final = 500 × 1,04 = 520"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Verifikasi cepat",
+                  "why": "500 + 4%(500) = 500 + 20 = 520 ✓"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi E",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Bobot akhir (w_final) = 520",
+                  "why": "Kunci sahih: Opsi E"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 4</div><div class='vblock-sub'>Hitungan Weighting Beran</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi E &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Base weight w₀ = 1 / 0,0025 = 400. Koreksi non-respons: w_nr = 400 / 0,80 = 500. Kalibrasi post-stratifikasi: w_final = 500 × 1,04 = 520!</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "1/0,0025 = 400 → bagi 0,8 = 500 → kali 1,04 = 500 + 20 = 520!",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Bobot akhir (w_final) = 520",
+                  "why": "Opsi E ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 4</div><div class='vblock-sub'>Hitungan Weighting Beran</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi E &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Base weight w₀ = 1 / 0,0025 = 400. Koreksi non-respons: w_nr = 400 / 0,80 = 500. Kalibrasi post-stratifikasi: w_final = 500 × 1,04 = 520!</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>400</div></div><div class='text-xs text-[var(--muted-foreground)]'>400 baru sampai tahap base weight (w₀).</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>416</div></div><div class='text-xs text-[var(--muted-foreground)]'>416 lupa memasukkan penyesuaian non-respons (400 × 1,04).</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>500</div></div><div class='text-xs text-[var(--muted-foreground)]'>500 baru sampai tahap non-response adjustment, belum dikalikan g = 1,04.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>332,8</div></div><div class='text-xs text-[var(--muted-foreground)]'>332,8 salah mengalikan dengan 0,80 (400 × 0,80 × 1,04) alih-alih membagi 0,80.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>E &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>520</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat! 400 × (1/0,80) × 1,04 = 520.</div></div></div>"
+  },
+  {
+    "babId": "proses_04",
+    "babCode": "KK 4",
+    "babTitle": "Pengolahan Data, Validasi, Imputasi, Penimbangan & Klasifikasi Baku",
+    "sub": "PROSES",
+    "id": "MP_P4_08",
+    "topic": "Jebakan KBLI vs KBJI pada Profesi di Perusahaan",
+    "stem": "Pak Budi bekerja sebagai pegawai tetap dengan jabatan <strong>Pengemudi Truk Pengangkut Logistik</strong> di sebuah <strong>Perusahaan Pertambangan Batu Bara</strong>. Pada tahap <em>coding</em> Sakernas BPS, pengkodean <strong>KBLI</strong> dan <strong>KBJI</strong> untuk Pak Budi secara berurutan mengacu pada...",
+    "options": [
+      {
+        "key": "A",
+        "text": "KBLI: Pertambangan Batu Bara; KBJI: Pengemudi Truk"
+      },
+      {
+        "key": "B",
+        "text": "KBLI: Pengangkutan dan Pergudangan; KBJI: Pertambangan Batu Bara"
+      },
+      {
+        "key": "C",
+        "text": "KBLI: Pengemudi Truk; KBJI: Pertambangan Batu Bara"
+      },
+      {
+        "key": "D",
+        "text": "KBLI: Pengangkutan dan Pergudangan; KBJI: Pengemudi Truk"
+      },
+      {
+        "key": "E",
+        "text": "KBLI: Industri Pengolahan; KBJI: Operator Mesin Tambang"
+      }
+    ],
+    "answer": "A",
+    "humanSummary": "KBLI mengode LAPANGAN USAHA tempat bekerja (Perusahaan Pertambangan Batu Bara), sedangkan KBJI mengode JABATAN/PROFESI individu Pak Budi (Pengemudi Truk)!",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Institusi tempat bekerja",
+                  "why": "Perusahaan Pertambangan Batu Bara → KBLI (Kategori B: Pertambangan dan Penggalian)"
+                },
+                {
+                  "eq": "Pekerjaan/jabatan individu",
+                  "why": "Pengemudi Truk → KBJI"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Ingat jebakan FR BPS",
+                  "why": "KBLI mengikuti sektor usaha utama perusahaan/unit tempat ia digaji, BUKAN tugas harian individunya!"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi A",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "KBLI = Pertambangan Batu Bara; KBJI = Pengemudi Truk",
+                  "why": "Kunci sahih: Opsi A"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 4</div><div class='vblock-sub'>Jebakan KBLI vs KBJI pad</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi A &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>KBLI mengode LAPANGAN USAHA tempat bekerja (Perusahaan Pertambangan Batu Bara), sedangkan KBJI mengode JABATAN/PROFESI individu Pak Budi (Pengemudi Truk)!</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Sopir di perusahaan tambang → KBLI ikut KANTORNYA (Tambang Batu Bara), KBJI ikut PROFESI ORANGNYA (Pengemudi Truk)!",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "KBLI = Pertambangan Batu Bara; KBJI = Pengemudi Truk",
+                  "why": "Opsi A ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 4</div><div class='vblock-sub'>Jebakan KBLI vs KBJI pad</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi A &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>KBLI mengode LAPANGAN USAHA tempat bekerja (Perusahaan Pertambangan Batu Bara), sedangkan KBJI mengode JABATAN/PROFESI individu Pak Budi (Pengemudi Truk)!</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>A &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>KBLI: Pertambangan Batu Bara; KBJI: Pengemudi Truk</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat! KBLI memotret sektor institusi (Pertambangan Batu Bara), KBJI memotret profesi individu (Pengemudi Truk).</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>KBLI: Pengangkutan dan Pergudangan; KBJI: Pertambangan Batu Bara</div></div><div class='text-xs text-[var(--muted-foreground)]'>Terbalik dan salah kategori KBLI.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>KBLI: Pengemudi Truk; KBJI: Pertambangan Batu Bara</div></div><div class='text-xs text-[var(--muted-foreground)]'>Terbalik total antara KBLI dan KBJI.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>KBLI: Pengangkutan dan Pergudangan; KBJI: Pengemudi Truk</div></div><div class='text-xs text-[var(--muted-foreground)]'>Jebakan klasik! Karena Pak Budi pegawai tetap perusahaan tambang (bukan perusahaan jasa ekspedisi), KBLI-nya tetap Pertambangan Batu Bara.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>KBLI: Industri Pengolahan; KBJI: Operator Mesin Tambang</div></div><div class='text-xs text-[var(--muted-foreground)]'>Keduanya tidak sesuai deskripsi pekerjaan maupun sektor usaha.</div></div></div>"
+  },
+  {
+    "babId": "proses_04",
+    "babCode": "KK 4",
+    "babTitle": "Pengolahan Data, Validasi, Imputasi, Penimbangan & Klasifikasi Baku",
+    "sub": "PROSES",
+    "id": "MP_P4_09",
+    "topic": "Penerapan Klasifikasi Baku KBKI",
+    "stem": "Dalam penyusunan Tabel Penyediaan dan Penggunaan (<em>Supply and Use Tables</em>) serta Survei Harga Produsen, BPS mengklasifikasikan produk barang dan jasa yang dihasilkan perekonomian seperti <em>\"Beras Medium\"</em>, <em>\"Minyak Kelapa Sawit Mentah (CPO)\"</em>, dan <em>\"Jasa Angkutan Kereta Api\"</em> berdasarkan standar internasional CPC (<em>Central Product Classification</em>). Klasifikasi baku BPS tersebut adalah...",
+    "options": [
+      {
+        "key": "A",
+        "text": "KBLI"
+      },
+      {
+        "key": "B",
+        "text": "KBKI (Klasifikasi Baku Komoditas Indonesia)"
+      },
+      {
+        "key": "C",
+        "text": "KBJI"
+      },
+      {
+        "key": "D",
+        "text": "MFD (Master File Desa)"
+      },
+      {
+        "key": "E",
+        "text": "ISCO"
+      }
+    ],
+    "answer": "B",
+    "humanSummary": "Klasifikasi baku produk barang dan jasa di Indonesia yang mengacu pada standar internasional CPC (Central Product Classification) adalah KBKI (Klasifikasi Baku Komoditas Indonesia).",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Objek dikode",
+                  "why": "Produk barang & jasa (Beras, CPO, Jasa Kereta Api)"
+                },
+                {
+                  "eq": "Rujukan internasional",
+                  "why": "CPC (Central Product Classification)"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Padanan BPS",
+                  "why": "CPC → KBKI (Klasifikasi Baku Komoditas Indonesia)"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi B",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Klasifikasi baku = KBKI",
+                  "why": "Kunci sahih: Opsi B"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 4</div><div class='vblock-sub'>Penerapan Klasifikasi Ba</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Klasifikasi baku produk barang dan jasa di Indonesia yang mengacu pada standar internasional CPC (Central Product Classification) adalah KBKI (Klasifikasi Baku Komoditas Indonesia).</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Barang & Jasa (CPC) = KB[K]I (Komoditas)! Ingat trio: ISIC→KBLI, ISCO→KBJI, CPC→KBKI!",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Klasifikasi baku = KBKI",
+                  "why": "Opsi B ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 4</div><div class='vblock-sub'>Penerapan Klasifikasi Ba</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Klasifikasi baku produk barang dan jasa di Indonesia yang mengacu pada standar internasional CPC (Central Product Classification) adalah KBKI (Klasifikasi Baku Komoditas Indonesia).</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>KBLI</div></div><div class='text-xs text-[var(--muted-foreground)]'>KBLI (ISIC) mengklasifikasikan lapangan usaha/kegiatan ekonomi institusi, bukan rincian komoditas.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>B &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>KBKI (Klasifikasi Baku Komoditas Indonesia)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat! KBKI adalah adaptasi nasional CPC untuk mengode seluruh komoditas barang dan jasa.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>KBJI</div></div><div class='text-xs text-[var(--muted-foreground)]'>KBJI (ISCO) mengklasifikasikan jabatan/profesi pekerja.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>MFD (Master File Desa)</div></div><div class='text-xs text-[var(--muted-foreground)]'>MFD adalah daftar kode wilayah administrasi desa/kelurahan.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>ISCO</div></div><div class='text-xs text-[var(--muted-foreground)]'>ISCO adalah standar internasional untuk jabatan (induk dari KBJI).</div></div></div>"
+  },
+  {
+    "babId": "proses_04",
+    "babCode": "KK 4",
+    "babTitle": "Pengolahan Data, Validasi, Imputasi, Penimbangan & Klasifikasi Baku",
+    "sub": "PROSES",
+    "id": "MP_P4_10",
+    "topic": "GSBPM 5.5 Derive New Variables & Units",
+    "stem": "Pada tahap pengolahan Susenas, dari data mentah pengeluaran makanan seminggu terakhir, pengeluaran non-makanan sebulan terakhir, dan jumlah anggota rumah tangga, program komputer menghitung variabel baru yaitu <strong>'Pengeluaran per Kapita Sebulan'</strong> serta <strong>'Kategori Status Kemiskinan Rumah Tangga'</strong>. Menurut GSBPM v5.1, aktivitas ini merupakan sub-proses...",
+    "options": [
+      {
+        "key": "A",
+        "text": "5.2 Classify and Code"
+      },
+      {
+        "key": "B",
+        "text": "5.4 Edit and Impute"
+      },
+      {
+        "key": "C",
+        "text": "5.5 Derive New Variables and Units"
+      },
+      {
+        "key": "D",
+        "text": "5.6 Calculate Weights"
+      },
+      {
+        "key": "E",
+        "text": "6.4 Apply Disclosure Control"
+      }
+    ],
+    "answer": "C",
+    "humanSummary": "Menghitung variabel turunan baru (seperti pengeluaran per kapita sebulan & status miskin) dari variabel mentah yang sudah bersih adalah sub-proses 5.5 Derive New Variables and Units (Fase 5 Process).",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Input mentah",
+                  "why": "Pengeluaran makanan 7 hari, non-makanan sebulan, jumlah ART"
+                },
+                {
+                  "eq": "Output baru",
+                  "why": "Variabel turunan 'Pengeluaran per Kapita Sebulan' & 'Status Kemiskinan'"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Posisi GSBPM Fase 5",
+                  "why": "5.1 Integrate → 5.2 Classify & Code → 5.3 Review & Validate → 5.4 Edit & Impute → 5.5 Derive New Variables & Units → 5.6 Weights → 5.7 Aggregates → 5.8 Finalise"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi C",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Sub-proses 5.5 Derive New Variables and Units",
+                  "why": "Kunci sahih: Opsi C"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 4</div><div class='vblock-sub'>GSBPM 5.5 Derive New Var</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Menghitung variabel turunan baru (seperti pengeluaran per kapita sebulan & status miskin) dari variabel mentah yang sudah bersih adalah sub-proses 5.5 Derive New Variables and Units (Fase 5 Process).</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Membuat variabel turunan baru (pengeluaran per kapita / status miskin) dari data mentah = 5.5 Derive New Variables!",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Sub-proses 5.5 Derive New Variables and Units",
+                  "why": "Opsi C ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 4</div><div class='vblock-sub'>GSBPM 5.5 Derive New Var</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Menghitung variabel turunan baru (seperti pengeluaran per kapita sebulan & status miskin) dari variabel mentah yang sudah bersih adalah sub-proses 5.5 Derive New Variables and Units (Fase 5 Process).</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>5.2 Classify and Code</div></div><div class='text-xs text-[var(--muted-foreground)]'>5.2 adalah pengkodean teks ke klasifikasi baku seperti KBLI/KBJI.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>5.4 Edit and Impute</div></div><div class='text-xs text-[var(--muted-foreground)]'>5.4 adalah perbaikan data salah dan imputasi data hilang.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>C &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>5.5 Derive New Variables and Units</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat! 5.5 Derive New Variables and Units membentuk variabel/unit turunan untuk analisis.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>5.6 Calculate Weights</div></div><div class='text-xs text-[var(--muted-foreground)]'>5.6 adalah penghitungan bobot/penimbang (weighting).</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>6.4 Apply Disclosure Control</div></div><div class='text-xs text-[var(--muted-foreground)]'>6.4 adalah penjagaan kerahasiaan data (SDC) di Fase 6 Analyse.</div></div></div>"
+  }
+]);

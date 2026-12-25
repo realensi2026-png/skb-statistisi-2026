@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d9488" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <title>SKB Statistisi Ahli Pertama 2026 — Ruang Belajar</title>
+  <script src="./auth_gate.js"></script>
+  <script src="./auto_tracker.js"></script>
+  <script src="./sfx.js"></script>
+  <script src="./gamify.js"></script>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
+  <style>
+    :root {
+      --bg: #f8f9fb; --surface: #ffffff; --surface-2: #f1f3f7; --border: #e5e7eb;
+      --ink: #111827; --muted: #6b7280; --accent: #0d9488; --accent-ink: #ffffff;
+      --ok: #059669; --warn: #d97706; --bad: #dc2626;
+    }
+    :root.dark {
+      --bg: #0b1120; --surface: #131c2e; --surface-2: #1c273d; --border: #233048;
+      --ink: #f3f4f6; --muted: #9ca3af; --accent: #14b8a6; --accent-ink: #ffffff;
+      --ok: #10b981; --warn: #f59e0b; --bad: #f87171;
+    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .safe-pb { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); }
+    @media (min-width: 768px) { .safe-pb { padding-bottom: 3rem; } }
+    .drag-handle { cursor: grab; touch-action: none; }
+    .drag-handle:active { cursor: grabbing; }
+    .sortable-ghost { opacity: 0.45; }
+  </style>
+</head>
+<body class="antialiased min-h-screen safe-pb">
+
+  <!-- SLIM TOP BAR -->
+  <header class="sticky top-0 z-30 h-14 bg-[var(--bg)]/85 backdrop-blur-md border-b border-[var(--border)]">
+    <div class="max-w-3xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-[var(--accent)] text-[var(--accent-ink)] flex items-center justify-center font-black text-sm tracking-tight">&Sigma;</div>
+        <span class="font-bold text-[15px] tracking-tight">SKB Statistisi</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button id="openAccountBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] text-xs font-semibold transition">
+          <span id="accDot" class="w-2 h-2 rounded-full bg-[var(--ok)]"></span>
+          <span id="accLabel">Akun</span>
+        </button>
+        <button id="themeBtn" type="button" aria-label="Ganti Tema" class="w-9 h-9 rounded-xl bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center text-[var(--muted)] hover:text-[var(--ink)] transition">
+          <svg id="iconMoon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <svg id="iconSun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path stroke-linecap="round" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 space-y-5">
+
+    <!-- MINIMAL GREETING -->
+    <section class="flex items-end justify-between gap-4">
+      <div>
+        <div id="subMeta" class="text-xs font-semibold text-[var(--muted)] tracking-wide uppercase">Statistisi Ahli Pertama · Bobot SKB 60% · Target 400+/500</div>
+        <h1 class="text-2xl sm:text-[28px] font-bold tracking-tight mt-1">Siap belajar hari ini?</h1>
+      </div>
+      <div class="text-right tabular-nums shrink-0">
+        <div id="timeStat" class="text-lg sm:text-xl font-bold leading-none">0 mnt</div>
+        <div class="text-xs text-[var(--muted)] mt-1">waktu belajar akun</div>
+      </div>
+    </section>
+
+    <!-- BEGINNER 0% GUIDED ONBOARDING TRACK -->
+    <section id="beginner0Banner" class="rounded-2xl bg-[var(--surface)] border border-[var(--accent)]/40 p-4 space-y-3">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <div class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-[var(--accent)] uppercase tracking-wide">
+            <span>🌱 Jalur Khusus Pemula 0% Statistika</span>
+            <span id="beg0ProgBadge" class="px-2 py-0.5 rounded-full bg-[var(--accent)]/12">0/9 Tangga</span>
+          </div>
+          <div class="font-bold text-sm mt-0.5">Baru mulai dari 0% tanpa latar belakang Statistika? Ikuti 4 langkah berurutan ini:</div>
+          <div class="text-[11px] text-[var(--muted)] mt-0.5">Tenang: abaikan dulu timer cepat &amp; Mini TO di bawah sampai Anda menuntaskan 4 langkah fondasi ini.</div>
+        </div>
+        <button id="hideBeg0Btn" type="button" class="text-xs text-[var(--muted)] hover:text-[var(--ink)] px-2 py-1 rounded-lg">Sembunyikan</button>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+        <a href="./Sekolah_Statistika_Dari_Nol.html" class="p-2.5 rounded-xl bg-[var(--accent)]/10 border border-[var(--accent)]/40 hover:border-[var(--accent)] transition">
+          <div class="font-bold text-[var(--accent)]">1. Sekolah Dari Nol</div>
+          <div class="text-[11px] text-[var(--muted)] mt-0.5">9 Tangga · Mulai Simbol</div>
+        </a>
+        <a href="./Kamus_Visual_Saku_SKB_Statistisi_2026.html" class="p-2.5 rounded-xl bg-[var(--bg)] border border-[var(--border)] hover:border-[var(--accent)] transition">
+          <div class="font-bold">2. Kamus Saku &amp; A–Z</div>
+          <div class="text-[11px] text-[var(--muted)] mt-0.5">12 Kartu · 42 Singkatan BPS</div>
+        </a>
+        <a href="./Perpustakaan_Master_SKB_Statistisi_2026.html#umum_01:kitab" class="p-2.5 rounded-xl bg-[var(--bg)] border border-[var(--border)] hover:border-[var(--accent)] transition">
+          <div class="font-bold">3. Bab KU 1 (Materi)</div>
+          <div class="text-[11px] text-[var(--muted)] mt-0.5">Baca dulu lalu Tangga 1</div>
+        </a>
+        <a href="./Drill_Refleks_Statistisi.html?cat=SKALA&min=3" class="p-2.5 rounded-xl bg-[var(--bg)] border border-[var(--border)] hover:border-[var(--accent)] transition">
+          <div class="font-bold">4. Drill Skala 3m</div>
+          <div class="text-[11px] text-[var(--muted)] mt-0.5">Latih refleks dasar</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- WAR ROOM COUNTDOWN + 3 DAILY MISSIONS -->
+    <section id="warRoomCard" class="rounded-2xl bg-[var(--surface)] border border-[var(--border)] p-4 space-y-3"></section>
+
+    <!-- RANK, XP BAR & 6 BADGES -->
+    <section id="rankXpCard" class="rounded-2xl bg-[var(--surface)] border border-[var(--border)] p-4 space-y-3"></section>
+
+    <!-- DAILY 1-QUESTION ANTI-MAGER CHALLENGE (+30 XP) -->
+    <section id="dailyChallengeCard" class="rounded-2xl bg-[var(--surface)] border border-[var(--border)] p-4 space-y-3"></section>
+
+    <!-- HERO ACTION CARD -->
+    <a id="heroLink" href="./Perpustakaan_Master_SKB_Statistisi_2026.html" class="group block rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] p-5 sm:p-6 transition shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+      <div class="flex items-center justify-between gap-4">
+        <div class="space-y-1 min-w-0">
+          <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent)]">
+            <span class="w-2 h-2 rounded-full bg-[var(--accent)]"></span>
+            <span id="heroLabel">Fokus Berikutnya</span>
+          </div>
+          <h2 id="heroTitle" class="text-lg sm:text-xl font-bold tracking-tight truncate">Belajar per Bab (Dari Nol &rarr; Master)</h2>
+          <p id="heroSub" class="text-sm text-[var(--muted)]">16 bab siap · 320 soal + 80 pelajaran A–Z</p>
+        </div>
+        <div class="w-11 h-11 rounded-full bg-[var(--accent)] text-[var(--accent-ink)] flex items-center justify-center shrink-0 group-hover:translate-x-0.5 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/></svg>
+        </div>
+      </div>
+      <div class="mt-4 pt-3.5 border-t border-[var(--border)] flex items-center justify-between text-xs text-[var(--muted)] tabular-nums">
+        <span id="heroProgText">Sudah paham: 0 / 100 soal</span>
+        <span id="heroPct" class="font-semibold text-[var(--ink)]">0%</span>
+      </div>
+      <div class="mt-2 h-1.5 w-full rounded-full bg-[var(--surface-2)] overflow-hidden">
+        <div id="heroBar" class="h-full rounded-full bg-[var(--accent)] transition-all duration-300" style="width:0%"></div>
+      </div>
+    </a>
+
+    <!-- SMART FSRS REMEDIAL BANNER (AUTOMATICALLY SHOWS DUE QUESTIONS!) -->
+    <section id="fsrsBanner" class="hidden rounded-2xl bg-[var(--surface)] border border-[var(--warn)]/45 p-4 sm:p-5 space-y-3"></section>
+
+    <!-- 4 CLEAN CORE TILES -->
+    <section class="grid grid-cols-2 gap-3 sm:gap-4">
+      <a href="./Perpustakaan_Master_SKB_Statistisi_2026.html" class="rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] p-4 sm:p-5 flex flex-col justify-between gap-4 transition">
+        <div class="w-10 h-10 rounded-xl bg-[var(--accent)]/10 text-[var(--accent)] flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path stroke-linecap="round" stroke-linejoin="round" d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+        </div>
+        <div>
+          <div class="font-bold text-[15px]">Belajar per Bab</div>
+          <div id="tileBabSub" class="text-xs text-[var(--muted)] mt-0.5">Materi A–Z &amp; 320 soal</div>
+        </div>
+      </a>
+
+      <a href="./Drill_Refleks_Statistisi.html?cat=MIX&min=3" class="rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] p-4 sm:p-5 flex flex-col justify-between gap-4 transition">
+        <div class="w-10 h-10 rounded-xl bg-[var(--ok)]/10 text-[var(--ok)] flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <div>
+          <div class="font-bold text-[15px]">Drill Refleks Statistisi</div>
+          <div class="text-xs text-[var(--muted)] mt-0.5">7 refleks <15d · Combo</div>
+        </div>
+      </a>
+
+      <button id="openSimBtn" type="button" class="text-left rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] p-4 sm:p-5 flex flex-col justify-between gap-4 transition">
+        <div class="w-10 h-10 rounded-xl bg-[var(--warn)]/10 text-[var(--warn)] flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>
+        </div>
+        <div>
+          <div class="font-bold text-[15px]">Simulasi &amp; Mini TO</div>
+          <div class="text-xs text-[var(--muted)] mt-0.5">Mini TO Harian &amp; Try Out</div>
+        </div>
+      </button>
+
+      <a href="./Tracker_50_Hari.html" class="rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] p-4 sm:p-5 flex flex-col justify-between gap-4 transition">
+        <div class="w-10 h-10 rounded-xl bg-[var(--surface-2)] text-[var(--ink)] flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3v18h18"/><path stroke-linecap="round" stroke-linejoin="round" d="M7 14l4-4 4 3 5-6"/></svg>
+        </div>
+        <div>
+          <div class="font-bold text-[15px]">Jadwal &amp; Progres</div>
+          <div class="text-xs text-[var(--muted)] mt-0.5">Rencana 50 hari &amp; catatan</div>
+        </div>
+      </a>
+    </section>
+
+    <!-- MINI TO HARIAN QUICK LAUNCHER -->
+    <a href="./Mini_TO_Harian.html" class="group flex items-center justify-between gap-3 rounded-2xl bg-[var(--surface)] border border-[var(--accent)]/35 hover:border-[var(--accent)] p-4 transition">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-[var(--accent)]/12 text-[var(--accent)] flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="font-bold text-sm truncate">Mini TO Harian &amp; Custom</span>
+            <span id="miniToDailyBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[var(--warn)]/15 text-[var(--warn)] shrink-0">Belum Hari Ini</span>
+          </div>
+          <div id="miniToStockSub" class="text-xs text-[var(--muted)] truncate mt-0.5">160 soal steril anti-ulang · 1–40 soal bebas &amp; timer 54d</div>
+        </div>
+      </div>
+      <span class="text-sm font-bold text-[var(--accent)] group-hover:translate-x-0.5 transition shrink-0">&rarr;</span>
+    </a>
+
+    <!-- PETA KESIAPAN 20 BAB (INTERACTIVE HEATMAP) -->
+    <section id="babHeatmapCard" class="rounded-2xl bg-[var(--surface)] border border-[var(--border)] p-4 space-y-3"></section>
+
+    <!-- UNIFIED INTERACTIVE HUB: PROGRES AKUN | GRAFIK | JADWAL & ALARM -->
+    <section class="rounded-2xl bg-[var(--surface)] border border-[var(--border)] p-4 sm:p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="inline-flex p-0.5 rounded-xl bg-[var(--surface-2)] text-xs font-semibold">
+          <button data-hub="activity" type="button" class="hub-btn px-3 py-1.5 rounded-lg bg-[var(--surface)] text-[var(--ink)] shadow-xs transition">Progres Akun</button>
+          <button data-hub="charts" type="button" class="hub-btn px-3 py-1.5 rounded-lg text-[var(--muted)] transition">Grafik</button>
+          <button data-hub="schedule" type="button" class="hub-btn px-3 py-1.5 rounded-lg text-[var(--muted)] transition">Jadwal &amp; Alarm</button>
+        </div>
+        <span id="syncStatusText" class="text-[11px] font-medium text-[var(--ok)]">Tersinkron ke akun</span>
+      </div>
+
+      <!-- TAB 1: AKTIVITAS -->
+      <div id="hub-activity" class="space-y-4">
+        <div id="activityBody" class="space-y-4"></div>
+        <div id="aiSyncFooter" class="pt-3.5 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 text-xs">
+            <span class="text-[var(--muted)]">Perangkat:</span>
+            <div id="homeDevPicker" class="inline-flex p-0.5 rounded-lg bg-[var(--surface-2)] font-semibold">
+              <button data-hdev="HP" type="button" class="px-2 py-0.5 rounded-md transition">HP</button>
+              <button data-hdev="Laptop" type="button" class="px-2 py-0.5 rounded-md transition">Laptop</button>
+              <button data-hdev="PC" type="button" class="px-2 py-0.5 rounded-md transition">PC</button>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <button id="homeCopyAiBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[var(--accent)] text-[var(--accent-ink)] font-semibold hover:opacity-95 transition">Salin Laporan ke AI</button>
+            <button id="homeMarkDoneBtn" type="button" class="px-3 py-2 rounded-xl border border-[var(--border)] hover:border-[var(--ok)] hover:text-[var(--ok)] font-semibold transition">Simpan &amp; Sesi Baru</button>
+          </div>
+        </div>
+        <div id="homeRawWrap" class="hidden pt-2 space-y-1.5">
+          <div class="flex items-center justify-between text-[11px] text-[var(--muted)]">
+            <span>Teks laporan untuk ditempel ke chat AI:</span>
+            <button id="closeRawBtn" type="button" class="underline">Tutup</button>
+          </div>
+          <textarea id="homeRawArea" readonly rows="5" class="w-full p-2.5 rounded-xl bg-[var(--bg)] border border-[var(--border)] font-mono text-[11px]"></textarea>
+        </div>
+      </div>
+
+      <!-- TAB 2: GRAFIK INTERAKTIF BERFILTER (1 FOKUS PER TAMPILAN) -->
+      <div id="hub-charts" class="hidden space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="inline-flex p-0.5 rounded-xl bg-[var(--surface-2)] font-semibold">
+            <button data-ctype="bab" type="button" class="ctype-btn px-3 py-1.5 rounded-lg bg-[var(--surface)] text-[var(--ink)] shadow-xs transition">Penguasaan Bab</button>
+            <button data-ctype="to" type="button" class="ctype-btn px-3 py-1.5 rounded-lg text-[var(--muted)] transition">Skor Try Out</button>
+            <button data-ctype="time" type="button" class="ctype-btn px-3 py-1.5 rounded-lg text-[var(--muted)] transition">Waktu per Bab</button>
+          </div>
+          <div id="chartSubFilter" class="inline-flex p-0.5 rounded-xl bg-[var(--surface-2)] font-semibold">
+            <button data-csub="ALL" type="button" class="csub-btn px-2.5 py-1 rounded-lg bg-[var(--surface)] text-[var(--ink)] shadow-xs transition">Semua</button>
+            <button data-csub="UMUM" type="button" class="csub-btn px-2.5 py-1 rounded-lg text-[var(--muted)] transition">KU</button>
+            <button data-csub="PROSES" type="button" class="csub-btn px-2.5 py-1 rounded-lg text-[var(--muted)] transition">Proses</button>
+            <button data-csub="ANALISIS" type="button" class="csub-btn px-2.5 py-1 rounded-lg text-[var(--muted)] transition">Analisis</button>
+            <button data-csub="REGULASI" type="button" class="csub-btn px-2.5 py-1 rounded-lg text-[var(--muted)] transition">Reg</button>
+          </div>
+        </div>
+        <div id="chartCaption" class="text-xs text-[var(--muted)]"></div>
+        <div id="mainChartEl" class="w-full h-64"></div>
+      </div>
+
+      <!-- TAB 3: JADWAL DRAG-AND-DROP (SORTABLEJS) + ALARM KALENDER HP (.ICS) -->
+      <div id="hub-schedule" class="hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p class="text-xs text-[var(--muted)]">Tahan &amp; geser tanda <strong>&#8942;&#8942;</strong> untuk mengubah urutan jadwal hari ini.</p>
+          <button id="exportIcsBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[var(--accent)] text-white text-xs font-semibold hover:opacity-95 transition">Pasang Alarm Kalender HP (.ics)</button>
+        </div>
+        <div id="sortableScheduleList" class="space-y-2"></div>
+        <form id="addSchedForm" class="flex gap-2 pt-1">
+          <input id="newSchedTime" type="text" placeholder="Jam (mis. 19:30)" class="w-28 px-3 py-2 rounded-xl bg-[var(--bg)] border border-[var(--border)] text-xs focus:outline-none focus:border-[var(--accent)]" />
+          <input id="newSchedTitle" type="text" placeholder="Tambah agenda belajar..." required class="flex-1 px-3 py-2 rounded-xl bg-[var(--bg)] border border-[var(--border)] text-xs focus:outline-none focus:border-[var(--accent)]" />
+          <button type="submit" class="px-3.5 py-2 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--accent)] hover:text-white text-xs font-semibold transition">Tambah</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="flex items-center justify-between gap-2 pt-1 text-xs text-[var(--muted)]">
+      <div class="flex items-center gap-3">
+        <a href="./Sekolah_Statistika_Dari_Nol.html" class="hover:text-[var(--ink)] font-medium transition">Statistika Dari Nol</a>
+        <span>·</span>
+        <a href="./Kamus_Visual_Saku_SKB_Statistisi_2026.html" class="hover:text-[var(--ink)] font-medium transition">Kamus Visual SKB</a>
+      </div>
+      <span id="lastToBadge" class="tabular-nums font-medium">Belum ada TO</span>
+    </section>
+
+  </main>
+
+  <!-- ACCOUNT & CLOUD SYNC MODAL (SUPABASE AUTH + REAL-TIME SYNC!) -->
+  <div id="accountModal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-[var(--surface)] border border-[var(--border)] rounded-t-3xl sm:rounded-2xl w-full max-w-md p-5 space-y-4 shadow-xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-base">Akun &amp; Sinkronisasi Cloud</h3>
+          <p class="text-xs text-[var(--muted)]">Kunci progres di akun Anda &amp; sinkron otomatis PC/Laptop/HP</p>
+        </div>
+        <button id="closeAccountBtn" type="button" class="w-8 h-8 rounded-full bg-[var(--surface-2)] flex items-center justify-center text-sm font-bold text-[var(--muted)]">&times;</button>
+      </div>
+      <div id="accountModalBody" class="space-y-3.5 text-sm"></div>
+    </div>
+  </div>
+
+  <!-- GAMIFICATION DETAIL MODAL (PANGKAT, CARA DAPAT XP & SYARAT 6 LENCANA) -->
+  <div id="gamifyModal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-[var(--surface)] border border-[var(--border)] rounded-t-3xl sm:rounded-2xl w-full max-w-lg p-5 space-y-4 shadow-xl max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-base">Panduan Pangkat, XP &amp; Lencana</h3>
+          <p class="text-xs text-[var(--muted)]">Semua XP &amp; lencana terbuka otomatis dari pemahaman nyata Anda</p>
+        </div>
+        <button id="closeGamifyBtn" type="button" class="w-8 h-8 rounded-full bg-[var(--surface-2)] flex items-center justify-center text-sm font-bold text-[var(--muted)]">&times;</button>
+      </div>
+      <div id="gamifyModalBody" class="space-y-4 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- SIMULASI SHEET -->
+  <div id="simModal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-[var(--surface)] border border-[var(--border)] rounded-t-3xl sm:rounded-2xl w-full max-w-md p-5 space-y-4 shadow-xl">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-base">Simulasi &amp; Remedi</h3>
+        <button id="closeSimBtn" type="button" class="w-8 h-8 rounded-full bg-[var(--surface-2)] flex items-center justify-center text-sm font-bold text-[var(--muted)]">&times;</button>
+      </div>
+      <div class="space-y-2">
+        <a href="./Mini_TO_Harian.html" class="flex items-center justify-between p-3.5 rounded-xl bg-[var(--accent)]/8 border border-[var(--accent)]/40 hover:border-[var(--accent)] transition">
+          <div><div class="font-bold text-sm text-[var(--accent)]">Mini TO SKB Harian &amp; Custom (160 Soal Steril)</div><div class="text-xs text-[var(--muted)] mt-0.5">Custom 1–40 / Kilat 15 / Harian 25 / Intensif 40 · Proyeksi /500</div></div>
+          <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-[var(--accent)] text-white">Rutin</span>
+        </a>
+        <a href="./Drill_Refleks_Statistisi.html?cat=MIX&min=3" class="flex items-center justify-between p-3.5 rounded-xl bg-[var(--bg)] border border-[var(--border)] hover:border-[var(--accent)] transition">
+          <div><div class="font-semibold text-sm">Drill Refleks Statistisi (&lt;15 Detik)</div><div class="text-xs text-[var(--muted)] mt-0.5">7 kategori inti · Mode 3 Menit, 5 Menit &amp; 3 Nyawa ❤️</div></div>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--ok)]/12 text-[var(--ok)]">Kilat</span>
+        </a>
+        <a href="./Sekolah_Statistika_Dari_Nol.html" class="flex items-center justify-between p-3.5 rounded-xl bg-[var(--bg)] border border-[var(--border)] hover:border-[var(--accent)] transition">
+          <div><div class="font-semibold text-sm">Sekolah Statistika Dari Nol (9 Tangga · Mulai Simbol)</div><div class="text-xs text-[var(--muted)] mt-0.5">Hitung mini dari nol, Skala, Z-Score, Uji Hipotesis &amp; Indikator BPS</div></div>
+          <span class="text-xs text-[var(--muted)]">&rarr;</span>
+        </a>
+        <a href="./Kamus_Visual_Saku_SKB_Statistisi_2026.html" class="flex items-center justify-between p-3.5 rounded-xl bg-[var(--bg)] border border-[var(--border)] hover:border-[var(--accent)] transition">
+          <div><div class="font-semibold text-sm">Kamus Visual Saku, 24 Flashcard &amp; 42 Singkatan BPS</div><div class="text-xs text-[var(--muted)] mt-0.5">Contekan rumus, GSBPM 8 fase, IPM, Kemiskinan &amp; Kamus A–Z</div></div>
+          <span class="text-xs text-[var(--muted)]">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE BOTTOM NAV (5 UNIFORM TABS) -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-[var(--surface)]/95 backdrop-blur-md border-t border-[var(--border)] px-1.5 pt-1.5" style="padding-bottom: max(0.5rem, env(safe-area-inset-bottom));">
+    <div class="grid grid-cols-5 gap-0.5 text-[10.5px] font-medium">
+      <a href="./index.html" class="flex flex-col items-center gap-0.5 py-1 text-[var(--accent)] font-semibold">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/></svg>
+        <span>Beranda</span>
+      </a>
+      <a href="./Perpustakaan_Master_SKB_Statistisi_2026.html" class="flex flex-col items-center gap-0.5 py-1 text-[var(--muted)]">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path stroke-linecap="round" stroke-linejoin="round" d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+        <span>Bab</span>
+      </a>
+      <a href="./Mini_TO_Harian.html" class="flex flex-col items-center gap-0.5 py-1 text-[var(--muted)]">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>
+        <span>Mini TO</span>
+      </a>
+      <a href="./Drill_Refleks_Statistisi.html" class="flex flex-col items-center gap-0.5 py-1 text-[var(--muted)]">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        <span>Drill</span>
+      </a>
+      <a href="./Tracker_50_Hari.html" class="flex flex-col items-center gap-0.5 py-1 text-[var(--muted)]">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3v18h18"/><path stroke-linecap="round" stroke-linejoin="round" d="M7 14l4-4 4 3 5-6"/></svg>
+        <span>Progres</span>
+      </a>
+    </div>
+  </nav>
+
+  <div id="toast" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full bg-[var(--ink)] text-[var(--bg)] text-xs font-semibold shadow-lg opacity-0 pointer-events-none transition-opacity z-50 whitespace-nowrap"></div>
+
+  <script src="./bank_bab/catalog.js"></script>
+  <script src="./bank_bab/progress_cloud.js"></script>
+  <script src="./fsrs_engine.js"></script>
+  <script src="./cloud_sync.js"></script>
+  <script>
+    const LAUNCHER_DATA = /*__LAUNCHER_DATA_START__*/{"verifiedMinutes":0,"daysDone":0,"lastToTotal":null,"lastToLabel":"Belum ada TO"}/*__LAUNCHER_DATA_END__*/;
+    const STORE_KEY = "skb_stat_master_library_v1";
+    const SCHED_KEY = "skb_stat_daily_schedule_v1";
+    let activeHub = "activity", homeChecked = {}, chartType = "bab", chartSub = "ALL";
+    let mainChart = null, sortableInst = null;
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg; t.classList.remove("opacity-0");
+      setTimeout(() => t.classList.add("opacity-0"), 2400);
+    }
+    function fmtDurHuman(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      const m = Math.floor(s / 60), r = s % 60;
+      if (m >= 60) return `${Math.floor(m/60)}j ${m%60}m`;
+      if (m > 0) return `${m} mnt`;
+      return s > 0 ? `${r} dtk` : "0 mnt";
+    }
+    function fmtMS(s) {
+      const n = Math.max(0, Math.floor(s || 0));
+      return `${String(Math.floor(n/60)).padStart(2,"0")}:${String(n%60).padStart(2,"0")}`;
+    }
+    function detectDevice() {
+      return (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || "") || window.innerWidth < 768) ? "HP" : "PC";
+    }
+    function loadLib() {
+      let lib = { device: detectDevice(), chapters: {}, delta: { startedAt: new Date().toISOString(), chapters: {} }, history: [] };
+      try { const raw = localStorage.getItem(STORE_KEY); if (raw) lib = { ...lib, ...JSON.parse(raw) }; } catch {}
+      if (!lib.chapters) lib.chapters = {};
+      if (!lib.delta || !lib.delta.chapters) lib.delta = { startedAt: new Date().toISOString(), chapters: {} };
+      if (!Array.isArray(lib.history)) lib.history = [];
+      if (!lib.device) lib.device = detectDevice();
+      return lib;
+    }
+    function saveLib(lib) {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(lib)); } catch {}
+      if (window.SKB_STAT_CLOUD) window.SKB_STAT_CLOUD.schedulePush();
+    }
+
+    function loadSchedule() {
+      const def = {
+        updatedAt: "",
+        items: [
+          { id: "s1", time: "04:00", title: "Subuh Sprint 1: Drill Refleks 3m + Baca Materi Bab SKB", done: false, href: "./Perpustakaan_Master_SKB_Statistisi_2026.html#umum_01:kitab" },
+          { id: "s2", time: "05:10", title: "Subuh Sprint 2: Latihan 10 Soal Pertama (No.1–10)", done: false, href: "./Perpustakaan_Master_SKB_Statistisi_2026.html#umum_01:part1" },
+          { id: "s3", time: "18:00", title: "Malam Sprint 1: Latihan 10 Soal Lanjutan + Mini TO SKB", done: false, href: "./Mini_TO_Harian.html" },
+          { id: "s4", time: "19:45", title: "Malam Sprint 2: Ulang 3–5 Soal Buku Salah", done: false, href: "./Tracker_50_Hari.html#errors" },
+          { id: "s5", time: "20:45", title: "Refleksi 5 Menit & Tutup Belajar Jam 21.00 Tepat", done: false, href: "./Tracker_50_Hari.html" }
+        ]
+      };
+      try {
+        const raw = JSON.parse(localStorage.getItem(SCHED_KEY) || "null");
+        if (raw && Array.isArray(raw.items) && raw.items.length) return raw;
+      } catch {}
+      return def;
+    }
+    function saveSchedule(sched) {
+      sched.updatedAt = new Date().toISOString();
+      try { localStorage.setItem(SCHED_KEY, JSON.stringify(sched)); } catch {}
+      if (window.SKB_STAT_CLOUD) window.SKB_STAT_CLOUD.schedulePush();
+    }
+
+    function syncThemeIcon() {
+      const dark = document.documentElement.classList.contains("dark");
+      document.getElementById("iconMoon").classList.toggle("hidden", dark);
+      document.getElementById("iconSun").classList.toggle("hidden", !dark);
+    }
+    try { if (localStorage.getItem("skb_stat_theme_pref") === "dark") document.documentElement.classList.add("dark"); } catch {}
+    syncThemeIcon();
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const d = document.documentElement.classList.toggle("dark");
+      try { localStorage.setItem("skb_stat_theme_pref", d ? "dark" : "light"); } catch {}
+      syncThemeIcon();
+      if (activeHub === "charts") renderCharts();
+    });
+
+    // ---------- FSRS REMEDIAL QUEUE RENDER ----------
+    function renderFsrsBanner(lib) {
+      const el = document.getElementById("fsrsBanner");
+      if (!window.SKB_STAT_FSRS) { el.classList.add("hidden"); return; }
+      const chs = (window.SKB_STAT_CATALOG && window.SKB_STAT_CATALOG.chapters) || [];
+      const q = window.SKB_STAT_FSRS.getDueQueue(lib.chapters, chs);
+      if (!q.due.length) { el.classList.add("hidden"); return; }
+      el.classList.remove("hidden");
+      el.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-bold text-[var(--warn)] uppercase tracking-wide">Pengingat Remedial Cerdas (FSRS)</div>
+            <div class="font-bold text-sm sm:text-[15px] mt-0.5">${q.due.length} soal perlu diulang sebelum lupa</div>
+          </div>
+          <a href="./Perpustakaan_Master_SKB_Statistisi_2026.html#${q.due[0].babId}:${q.due[0].qid}" class="px-3.5 py-2 rounded-xl bg-[var(--warn)] text-white text-xs font-semibold shrink-0 hover:opacity-95">Mulai Ulang &rarr;</a>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          ${q.due.slice(0, 5).map(item => `
+            <a href="./Perpustakaan_Master_SKB_Statistisi_2026.html#${item.babId}:${item.qid}" class="px-2.5 py-1 rounded-lg bg-[var(--bg)] border border-[var(--border)] hover:border-[var(--warn)] text-xs font-medium transition">
+              <strong>${item.code}</strong> No.${item.qid} <span class="text-[var(--muted)]">(${item.retrievability}%)</span>
+            </a>`).join("")}
+        </div>`;
+    }
+
+    // ---------- FILTERED SINGLE-FOCUS ECHARTS VISUAL ANALYTICS ----------
+    function renderCharts() {
+      if (typeof echarts === "undefined") return;
+      const dark = document.documentElement.classList.contains("dark");
+      const ink = dark ? "#e5e7eb" : "#374151";
+      const gridC = dark ? "#233048" : "#e5e7eb";
+      const lib = loadLib();
+      const allChs = (window.SKB_STAT_CATALOG && window.SKB_STAT_CATALOG.chapters) || [];
+      const ready = allChs.filter(c => c.status === "ready" && (chartSub === "ALL" || c.sub === chartSub));
+
+      document.querySelectorAll(".ctype-btn").forEach(b => {
+        const act = b.dataset.ctype === chartType;
+        b.className = act ? "ctype-btn px-3 py-1.5 rounded-lg bg-[var(--surface)] text-[var(--ink)] shadow-xs transition" : "ctype-btn px-3 py-1.5 rounded-lg text-[var(--muted)] transition";
+      });
+      document.querySelectorAll(".csub-btn").forEach(b => {
+        const act = b.dataset.csub === chartSub;
+        b.className = act ? "csub-btn px-2.5 py-1 rounded-lg bg-[var(--surface)] text-[var(--ink)] shadow-xs transition" : "csub-btn px-2.5 py-1 rounded-lg text-[var(--muted)] transition";
+      });
+      document.getElementById("chartSubFilter").classList.toggle("hidden", chartType === "to");
+
+      const el = document.getElementById("mainChartEl");
+      const cap = document.getElementById("chartCaption");
+      if (mainChart) mainChart.dispose();
+      mainChart = echarts.init(el);
+
+      if (chartType === "bab") {
+        cap.textContent = "Target lulus bab: minimal 17/20 soal paham (85%). Pilih filter KU/Proses/Analisis/Reg untuk fokus.";
+        const labels = ready.map(c => c.code);
+        const vals = ready.map(c => Object.values(lib.chapters[c.id]?.items || {}).filter(x => x.quad === "correct_sure").length);
+        mainChart.setOption({
+          backgroundColor: "transparent",
+          tooltip: { trigger: "axis", formatter: p => `${p[0].name}: <b>${p[0].value}/20</b> soal paham` },
+          grid: { left: 36, right: 16, top: 18, bottom: 28 },
+          xAxis: { type: "category", data: labels.length ? labels : ["Belum ada bab"], axisLabel: { color: ink, fontSize: 11 }, axisLine: { lineStyle: { color: gridC } } },
+          yAxis: { type: "value", max: 20, axisLabel: { color: ink, fontSize: 11 }, splitLine: { lineStyle: { color: gridC } } },
+          series: [{
+            type: "bar", data: labels.length ? vals : [0], barWidth: 32,
+            itemStyle: { color: "#0d9488", borderRadius: [8, 8, 0, 0] },
+            markLine: { silent: true, symbol: "none", lineStyle: { color: "#10b981", type: "dashed" }, label: { formatter: "Target 17", color: "#10b981", fontSize: 10 }, data: [{ yAxis: 17 }] }
+          }]
+        });
+      } else if (chartType === "to") {
+        const isMaster = window.SKB_STAT_IS_MASTER ? window.SKB_STAT_IS_MASTER() : false;
+        const trk = window.SKB_STAT_AUTO ? window.SKB_STAT_AUTO.readTracker() : { tryouts: [] };
+        let tos = Array.isArray(trk.tryouts) ? trk.tryouts : [];
+        if (!tos.length) {
+          cap.textContent = "Belum ada riwayat Try Out SKB. Selesaikan Mini TO Harian (≥20 soal) atau catat skor TO di Jadwal & Progres.";
+          mainChart.setOption({
+            backgroundColor: "transparent",
+            graphic: { type: "text", left: "center", top: "middle", style: { text: "Belum ada data Try Out SKB di akun ini", fill: ink, fontSize: 13 } }
+          });
+          return;
+        }
+        cap.textContent = `Tren ${tos.length} Try Out SKB Statistisi menuju Target Aman BPS (garis hijau 400+/500).`;
+        mainChart.setOption({
+          backgroundColor: "transparent",
+          tooltip: { trigger: "axis" },
+          legend: { bottom: 0, textStyle: { color: ink, fontSize: 11 } },
+          grid: { left: 42, right: 16, top: 18, bottom: 32 },
+          xAxis: { type: "category", data: tos.map((x, i) => `TO #${i + 1}`), axisLabel: { color: ink, fontSize: 11 }, axisLine: { lineStyle: { color: gridC } } },
+          yAxis: { type: "value", max: 500, axisLabel: { color: ink, fontSize: 11 }, splitLine: { lineStyle: { color: gridC } } },
+          series: [
+            { name: "Total (/500)", type: "line", smooth: true, data: tos.map(x => x.total || 0), itemStyle: { color: "#0d9488" }, markLine: { silent: true, symbol: "none", lineStyle: { color: "#10b981", type: "dashed" }, label: { formatter: "Aman 400+", color: "#10b981", fontSize: 10 }, data: [{ yAxis: 400 }] } }
+          ]
+        });
+      } else {
+        cap.textContent = "Total menit belajar (Materi + Latihan) yang dicatat akun ini pada masing-masing bab.";
+        const labels = ready.map(c => c.code);
+        const mins = ready.map(c => Math.round(((lib.chapters[c.id]?.readSec || 0) + (lib.chapters[c.id]?.studySec || 0)) / 60));
+        mainChart.setOption({
+          backgroundColor: "transparent",
+          tooltip: { trigger: "axis", formatter: p => `${p[0].name}: <b>${p[0].value} menit</b>` },
+          grid: { left: 38, right: 16, top: 18, bottom: 28 },
+          xAxis: { type: "category", data: labels.length ? labels : ["Belum ada bab"], axisLabel: { color: ink, fontSize: 11 }, axisLine: { lineStyle: { color: gridC } } },
+          yAxis: { type: "value", axisLabel: { color: ink, fontSize: 11 }, splitLine: { lineStyle: { color: gridC } } },
+          series: [{ type: "bar", data: labels.length ? mins : [0], barWidth: 32, itemStyle: { color: "#7c3aed", borderRadius: [8, 8, 0, 0] } }]
+        });
+      }
+    }
+
+    // ---------- DRAG-AND-DROP INTERACTIVE SCHEDULE (SORTABLEJS) ----------
+    function renderSchedule() {
+      const sched = loadSchedule();
+      const wrap = document.getElementById("sortableScheduleList");
+      wrap.innerHTML = sched.items.map((it, idx) => `
+        <div data-sid="${it.id}" class="flex items-center justify-between gap-2.5 p-3 rounded-xl bg-[var(--bg)] border border-[var(--border)] text-xs sm:text-sm">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="drag-handle text-[var(--muted)] px-1 select-none font-bold" title="Geser urutan">&#8942;&#8942;</span>
+            <input data-schk="${idx}" type="checkbox" ${it.done ? "checked" : ""} class="w-4 h-4 accent-[var(--ok)] rounded shrink-0" />
+            <div class="min-w-0">
+              <div class="${it.done ? "line-through text-[var(--muted)]" : "font-medium"} truncate">${it.time ? `<span class="font-mono text-[var(--accent)] font-semibold mr-1.5">${it.time}</span>` : ""}${it.title}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            ${it.href ? `<a href="${it.href}" class="px-2 py-1 rounded-lg bg-[var(--surface)] border border-[var(--border)] text-[11px] font-semibold text-[var(--accent)]">Buka</a>` : ""}
+            <button data-sdel="${idx}" type="button" class="w-6 h-6 rounded-lg hover:bg-[var(--bad)]/12 text-[var(--muted)] hover:text-[var(--bad)] font-bold">&times;</button>
+          </div>
+        </div>`).join("");
+
+      wrap.querySelectorAll("[data-schk]").forEach(el => el.addEventListener("change", () => {
+        sched.items[Number(el.dataset.schk)].done = el.checked;
+        saveSchedule(sched); renderSchedule();
+      }));
+      wrap.querySelectorAll("[data-sdel]").forEach(b => b.addEventListener("click", () => {
+        sched.items.splice(Number(b.dataset.sdel), 1);
+        saveSchedule(sched); renderSchedule();
+      }));
+
+      if (typeof Sortable !== "undefined") {
+        if (sortableInst) sortableInst.destroy();
+        sortableInst = Sortable.create(wrap, {
+          handle: ".drag-handle",
+          animation: 160,
+          ghostClass: "sortable-ghost",
+          onEnd: () => {
+            const orderIds = [...wrap.children].map(el => el.dataset.sid);
+            sched.items.sort((a, b) => orderIds.indexOf(a.id) - orderIds.indexOf(b.id));
+            saveSchedule(sched);
+            showToast("Urutan jadwal disimpan");
+          }
+        });
+      }
+    }
+
+    // ---------- SIMPLIFIED ACCOUNT MODAL (NO CONFUSING SETUP OR DOUBLE LOGIN!) ----------
+    function renderAccountUI() {
+      const user = window.SKB_STAT_CLOUD ? window.SKB_STAT_CLOUD.getUser() : null;
+      const dot = document.getElementById("accDot");
+      const lbl = document.getElementById("accLabel");
+      const st = document.getElementById("syncStatusText");
+      if (user) {
+        dot.className = "w-2 h-2 rounded-full bg-[var(--ok)]";
+        lbl.textContent = user.email.split("@")[0].slice(0, 14);
+        if (st) st.textContent = "Tersinkron otomatis";
+      } else {
+        dot.className = "w-2 h-2 rounded-full bg-[var(--warn)]";
+        lbl.textContent = "Offline";
+        if (st) st.textContent = "Mode lokal";
+      }
+
+      const body = document.getElementById("accountModalBody");
+      const isMaster = window.SKB_STAT_IS_MASTER ? window.SKB_STAT_IS_MASTER() : false;
+      if (user) {
+        body.innerHTML = `
+          <div class="p-4 rounded-xl bg-[var(--ok)]/10 border border-[var(--ok)]/30 space-y-1">
+            <div class="text-xs font-bold text-[var(--ok)]">${isMaster ? "★ Akun Master Utama · Sinkron Real-Time" : "Akun Terpisah · Sinkron Real-Time"}</div>
+            <div class="font-semibold text-sm">${user.email}</div>
+            <div class="text-xs text-[var(--muted)]">${isMaster ? "Portal SKB Statistisi 100% terpisah dari SKD (tabel cloud khusus user_skb_statistisi_state)." : "Akun ini 100% terpisah dari Akun Master dan menyimpan progresnya sendiri mulai dari 0."}</div>
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--bg)] text-xs text-[var(--muted)] leading-relaxed">
+            <strong>Kelola Daftar Akun:</strong> Buka <code class="font-mono">supabase.com</code> &rarr; <strong>Authentication &rarr; Users</strong> untuk melihat/menghapus akun, atau matikan pendaftaran baru di <strong>Sign In / Providers &rarr; Email</strong>.
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs sm:text-sm">
+            <button id="syncNowBtn" type="button" class="py-2.5 rounded-xl bg-[var(--accent)] text-white font-semibold">Sinkron Sekarang</button>
+            <button id="logoutAccBtn" type="button" class="py-2.5 rounded-xl border border-[var(--bad)] text-[var(--bad)] font-semibold">Keluar &amp; Kunci</button>
+          </div>`;
+        body.querySelector("#syncNowBtn").addEventListener("click", async () => {
+          const ok = await window.SKB_STAT_CLOUD.pushNow();
+          await window.SKB_STAT_CLOUD.pullAndMerge();
+          renderHome();
+          showToast(ok ? "Data akun tersinkron ke cloud!" : "Gagal simpan cloud — pastikan GRANT SQL sudah dijalankan di Supabase.");
+        });
+        body.querySelector("#logoutAccBtn").addEventListener("click", async () => {
+          document.getElementById("accountModal").classList.add("hidden");
+          await window.SKB_STAT_CLOUD.signOut();
+        });
+      } else {
+        body.innerHTML = `
+          <div class="p-3.5 rounded-xl bg-[var(--bg)] text-xs text-[var(--muted)]">Anda sedang di mode lokal/offline. Klik tombol di bawah untuk membuka layar Masuk Akun.</div>
+          <button id="reopenLoginBtn" type="button" class="w-full py-2.5 rounded-xl bg-[var(--accent)] text-white font-semibold text-sm">Masuk Akun</button>`;
+        body.querySelector("#reopenLoginBtn").addEventListener("click", () => {
+          document.getElementById("accountModal").classList.add("hidden");
+          if (window.SKB_STAT_LOCK_PORTAL) window.SKB_STAT_LOCK_PORTAL();
+        });
+      }
+    }
+
+    // ---------- ACTIVITY & AI REPORT ----------
+    function discardHomeTestChapter(cid) {
+      const lib = loadLib();
+      const dr = lib.delta.chapters[cid], rec = lib.chapters[cid];
+      if (dr && rec) (dr.touchedIds || []).forEach(qid => { if (rec.items && rec.items[qid] && !rec.items[qid].synced) delete rec.items[qid]; });
+      delete lib.delta.chapters[cid]; delete homeChecked[cid];
+      if (window.SKB_STAT_AUTO) window.SKB_STAT_AUTO.purgeDiscardedChapter(cid);
+      saveLib(lib); renderHome(); showToast("Sesi uji coba dihapus bersih");
+    }
+
+    function buildAiPromptFromHome(lib) {
+      const chs = (window.SKB_STAT_CATALOG && window.SKB_STAT_CATALOG.chapters) || [];
+      const now = new Date();
+      const stamp = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")} ${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
+      const lines = [`REKAP SESI BARU BELAJAR SKB STATISTISI 2026 | Perangkat: ${lib.device} | Waktu: ${stamp}`];
+      let totRead = 0, totStudy = 0, touchedChs = 0, totalNewItems = 0;
+      const syncJson = {};
+      chs.forEach(c => {
+        if (homeChecked[c.id] === false) return;
+        const dr = lib.delta.chapters[c.id];
+        if (!dr) return;
+        const rSec = dr.readSec || 0, sSec = dr.studySec || 0, ids = dr.touchedIds || [];
+        if (rSec === 0 && sSec === 0 && ids.length === 0) return;
+        touchedChs++; totRead += rSec; totStudy += sSec; totalNewItems += ids.length;
+        const itemsMap = (lib.chapters[c.id] && lib.chapters[c.id].items) || {};
+        const entries = ids.map(id => [id, itemsMap[id]]).filter(([,v]) => !!v);
+        const sureNew = entries.filter(([,v]) => v.quad === "correct_sure").length;
+        const okList = entries.filter(([,v]) => v.quad === "correct_sure").map(([k]) => `No.${k}`);
+        const bad = entries.filter(([,v]) => v.quad !== "correct_sure").map(([k,v]) => `No.${k}(T${v.tier}:${v.quad},${v.sec||0}d${v.confused?",BINGUNG":""})`);
+        lines.push(`\n[${c.code} - ${c.shortTitle || c.title}] SesiIni: ${ids.length} soal (${sureNew} paham) | Materi=${fmtMS(rSec)} | Latihan=${fmtMS(sSec)}`);
+        if (okList.length) lines.push(`  Paham: ${okList.join(", ")}`);
+        if (bad.length) lines.push(`  Perlu Ulang (Salah/Ragu): ${bad.join(", ")}`);
+        if (entries.length) {
+          syncJson[c.id] = Object.fromEntries(entries.map(([k,v]) => [k, { ans:v.ans, flagged:v.flagged, quad:v.quad, pts:v.pts, tier:v.tier, sec:v.sec, confused:v.confused, ts:v.ts || now.toISOString() }]));
+        }
+      });
+      if (!touchedChs) return "";
+      lines.splice(1, 0, `RINGKASAN (${lib.device}): Materi=${fmtMS(totRead)} | Latihan=${fmtMS(totStudy)} | TOTAL=${fmtMS(totRead+totStudy)} | ${totalNewItems} soal di ${touchedChs} bab`);
+      if (Object.keys(syncJson).length) lines.push(`\nSYNC_DATA: ${JSON.stringify(syncJson)}`);
+      lines.push("\nTolong gabungkan sesi ini ke PROGRES_BELAJAR_LIVE.json + progress_cloud.js + Jadwal 50 Hari, lalu push ke web!");
+      return lines.join("\n");
+    }
+
+    function renderHome() {
+      const lib = loadLib();
+      const chs = (window.SKB_STAT_CATALOG && window.SKB_STAT_CATALOG.chapters) || [];
+      const ready = chs.filter(c => c.status === "ready");
+      const isMaster = window.SKB_STAT_IS_MASTER ? window.SKB_STAT_IS_MASTER() : false;
+
+      // 100% ISOLATED PER ACCOUNT + LIVE AUTO-COMPUTED TIME & LATEST TO!
+      const trkLive = window.SKB_STAT_AUTO ? window.SKB_STAT_AUTO.readTracker() : { tryouts: [], verifiedStudyMinutes: 0 };
+      const drillLive = (() => { try { return JSON.parse(localStorage.getItem("skb_stat_drill_refleks_v1") || "null") || {}; } catch { return {}; } })();
+      const mins = window.SKB_STAT_AUTO ? window.SKB_STAT_AUTO.recomputeVerifiedMinutes(trkLive, lib, drillLive) : ((isMaster ? (0) : 0) + Math.round(Object.values(lib.chapters || {}).reduce((s, r) => s + (r.readSec || 0) + (r.studySec || 0), 0) / 60));
+      const h = Math.floor(mins / 60), m = mins % 60;
+      document.getElementById("timeStat").textContent = h > 0 ? `${h}j ${m}m` : `${m} mnt`;
+      const liveTos = Array.isArray(trkLive.tryouts) ? trkLive.tryouts : [];
+      const latestTo = liveTos.length ? liveTos[liveTos.length - 1] : null;
+      const latestTot = latestTo ? (latestTo.total || ((latestTo.twk || 0) + (latestTo.tiu || 0) + (latestTo.tkp || 0))) : (isMaster ? (null) : null);
+      const toLabel = latestTot !== null ? `TO #${Math.max(1, liveTos.length)}: ${latestTot}` : "Belum ada TO";
+      const toTotal = latestTot !== null ? latestTot : "-";
+      document.getElementById("lastToBadge").textContent = toLabel;
+      const simB = document.getElementById("simTo1Badge");
+      if (simB) {
+        if (isMaster) { simB.textContent = String(toTotal); simB.className = "text-xs font-semibold text-[var(--ok)]"; }
+        else { simB.textContent = "→"; simB.className = "text-xs font-semibold text-[var(--muted)]"; }
+      }
+
+      let sureAll = 0, totalQ = 0, lastBab = null, lastTs = "";
+      ready.forEach(c => {
+        totalQ += (c.count || 20);
+        const items = (lib.chapters[c.id]?.items) || {};
+        sureAll += Object.values(items).filter(x => x.quad === "correct_sure").length;
+        const lt = lib.chapters[c.id]?.lastTouch || "";
+        if (lt && lt > lastTs) { lastTs = lt; lastBab = c; }
+      });
+      const pct = totalQ ? Math.round((sureAll / totalQ) * 100) : 0;
+      const tileSub = document.getElementById("tileBabSub");
+      if (tileSub) tileSub.textContent = `Materi A–Z & ${totalQ} soal (${ready.length} bab)`;
+      document.getElementById("heroProgText").textContent = `Sudah paham: ${sureAll} / ${totalQ} soal`;
+      document.getElementById("heroPct").textContent = `${pct}%`;
+      document.getElementById("heroBar").style.width = `${pct}%`;
+      if (lastBab) {
+        document.getElementById("heroLabel").textContent = "Lanjutkan Terakhir";
+        document.getElementById("heroTitle").textContent = `${lastBab.code} · ${lastBab.shortTitle || lastBab.title}`;
+        document.getElementById("heroSub").textContent = lastBab.shortSub || "";
+        document.getElementById("heroLink").href = `./Perpustakaan_Master_SKB_Statistisi_2026.html#${lastBab.id}`;
+      } else {
+        document.getElementById("heroSub").textContent = `${ready.length} bab siap · ${totalQ} soal + materi 5 pelajaran`;
+      }
+
+      renderFsrsBanner(lib);
+
+      // Hub tabs
+      document.querySelectorAll(".hub-btn").forEach(b => {
+        const act = b.dataset.hub === activeHub;
+        b.className = act ? "hub-btn px-3 py-1.5 rounded-lg bg-[var(--surface)] text-[var(--ink)] shadow-xs transition" : "hub-btn px-3 py-1.5 rounded-lg text-[var(--muted)] transition";
+      });
+      document.getElementById("hub-activity").classList.toggle("hidden", activeHub !== "activity");
+      document.getElementById("hub-charts").classList.toggle("hidden", activeHub !== "charts");
+      document.getElementById("hub-schedule").classList.toggle("hidden", activeHub !== "schedule");
+
+      if (activeHub === "charts") { setTimeout(renderCharts, 30); return; }
+      if (activeHub === "schedule") { renderSchedule(); return; }
+
+      document.querySelectorAll("#homeDevPicker button").forEach(b => {
+        const act = b.dataset.hdev === lib.device;
+        b.className = act ? "px-2 py-0.5 rounded-md bg-[var(--surface)] text-[var(--ink)] shadow-xs transition" : "px-2 py-0.5 rounded-md text-[var(--muted)] transition";
+      });
+
+      const body = document.getElementById("activityBody");
+      const footer = document.getElementById("aiSyncFooter");
+      footer.classList.remove("hidden");
+
+      // SINGLE UNIFIED ACCOUNT PROGRESS VIEW (NO "SEMUA vs PERANGKAT INI" CONFUSION!)
+      let dSec = 0, dQs = 0;
+      const dRows = [];
+      ready.forEach(c => {
+        const dr = lib.delta.chapters[c.id];
+        if (!dr) return;
+        const s = (dr.readSec || 0) + (dr.studySec || 0), n = (dr.touchedIds || []).length;
+        if (s > 0 || n > 0) {
+          if (homeChecked[c.id] === undefined) homeChecked[c.id] = true;
+          if (homeChecked[c.id]) { dSec += s; dQs += n; }
+          dRows.push({ c, s, n, checked: homeChecked[c.id] });
+        }
+      });
+      const babBars = ready.map(c => {
+        const items = (lib.chapters[c.id]?.items) || {};
+        return { c, sure: Object.values(items).filter(x => x.quad === "correct_sure").length };
+      });
+      const hist = lib.history || [];
+
+      body.innerHTML = `
+        <div class="grid grid-cols-3 gap-2 text-center text-xs sm:text-sm">
+          <div class="p-3 rounded-xl bg-[var(--bg)]"><div class="text-[11px] text-[var(--muted)]">Sudah Paham</div><div class="font-bold mt-0.5 tabular-nums text-[var(--ok)]">${sureAll}/${totalQ}</div></div>
+          <div class="p-3 rounded-xl bg-[var(--bg)]"><div class="text-[11px] text-[var(--muted)]">Sesi Aktif</div><div class="font-bold mt-0.5 tabular-nums ${dSec>0||dQs>0?"text-[var(--accent)]":""}">${fmtDurHuman(dSec)}</div></div>
+          <div class="p-3 rounded-xl bg-[var(--bg)]"><div class="text-[11px] text-[var(--muted)]">Try Out</div><div class="font-bold mt-0.5 tabular-nums">${toTotal}</div></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          ${babBars.map(({ c, sure }) => `
+            <a href="./Perpustakaan_Master_SKB_Statistisi_2026.html#${c.id}" class="p-3 rounded-xl bg-[var(--bg)] hover:bg-[var(--surface-2)] transition space-y-1.5">
+              <div class="flex items-center justify-between text-xs"><span class="font-semibold truncate">${c.code} · ${c.shortTitle}</span><span class="font-semibold tabular-nums ${sure>0?"text-[var(--ok)]":"text-[var(--muted)]"}">${sure}/20</span></div>
+              <div class="h-1.5 rounded-full bg-[var(--surface-2)] overflow-hidden"><div class="h-full bg-[var(--ok)] rounded-full" style="width:${Math.round((sure/20)*100)}%"></div></div>
+            </a>`).join("")}
+        </div>
+
+        ${dRows.length ? `
+          <div class="space-y-2 pt-1">
+            <div class="text-xs font-semibold text-[var(--muted)]">Sesi Baru (Pilih yang ingin dikirim ke AI / hapus uji coba)</div>
+            ${dRows.map(r => `
+              <div class="p-3 rounded-xl bg-[var(--bg)] border ${r.checked?"border-[var(--border)]":"border-dashed border-[var(--border)] opacity-55"} space-y-1.5">
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <label class="flex items-center gap-2 cursor-pointer min-w-0"><input data-hchk="${r.c.id}" type="checkbox" ${r.checked?"checked":""} class="w-4 h-4 accent-[var(--accent)] rounded shrink-0" /><span class="font-semibold truncate">${r.c.code} · ${r.c.shortTitle}</span></label>
+                  <span class="text-[var(--muted)] tabular-nums shrink-0">${r.n} soal · ${fmtDurHuman(r.s)}</span>
+                </div>
+                <div class="flex items-center justify-between pl-6 text-[11px]">
+                  <a href="./Perpustakaan_Master_SKB_Statistisi_2026.html#${r.c.id}" class="text-[var(--accent)] hover:underline">Buka bab &rarr;</a>
+                  <button data-hdrop="${r.c.id}" type="button" class="text-[var(--bad)] font-semibold hover:underline">Hapus uji coba</button>
+                </div>
+              </div>`).join("")}
+          </div>` : ""}
+
+        ${hist.length ? `
+          <div class="space-y-1.5 pt-1">
+            <div class="flex items-center justify-between text-xs"><span class="font-semibold text-[var(--muted)]">Riwayat Sesi Akun</span><button id="homeClearHistBtn" type="button" class="text-[11px] text-[var(--bad)] hover:underline">Bersihkan</button></div>
+            <div class="divide-y divide-[var(--border)] rounded-xl bg-[var(--bg)] px-3">
+              ${hist.slice().reverse().slice(0, 6).map((h, revIdx) => {
+                const origIdx = hist.length - 1 - revIdx;
+                return `<div class="py-2.5 flex items-center justify-between gap-2 text-xs"><div class="min-w-0"><div class="font-medium truncate">${h.summary}</div><div class="text-[11px] text-[var(--muted)]">${h.date} · ${h.device}</div></div><div class="flex items-center gap-2 shrink-0"><span class="font-semibold text-[var(--ok)] tabular-nums">${fmtDurHuman(h.totalSec)}</span><button data-hdel="${origIdx}" type="button" class="w-6 h-6 rounded-lg hover:bg-[var(--bad)]/12 text-[var(--muted)] hover:text-[var(--bad)] font-bold">&times;</button></div></div>`;
+              }).join("")}
+            </div>
+          </div>` : ""}`;
+
+      body.querySelectorAll("[data-hchk]").forEach(el => el.addEventListener("change", () => { homeChecked[el.dataset.hchk] = el.checked; renderHome(); }));
+      body.querySelectorAll("[data-hdrop]").forEach(btn => btn.addEventListener("click", () => { if (btn.dataset.armed !== "1") { btn.dataset.armed = "1"; btn.textContent = "Klik lagi untuk hapus"; return; } discardHomeTestChapter(btn.dataset.hdrop); }));
+      body.querySelectorAll("[data-hdel]").forEach(b => b.addEventListener("click", () => { lib.history.splice(Number(b.dataset.hdel), 1); saveLib(lib); renderHome(); showToast("Riwayat dihapus"); }));
+      const clr = body.querySelector("#homeClearHistBtn");
+      if (clr) clr.addEventListener("click", () => { if (clr.dataset.armed !== "1") { clr.dataset.armed = "1"; clr.textContent = "Klik lagi untuk hapus"; return; } lib.history = []; saveLib(lib); renderHome(); showToast("Riwayat dibersihkan"); });
+    }
+
+    // Bindings
+    document.querySelectorAll(".hub-btn").forEach(b => b.addEventListener("click", () => { activeHub = b.dataset.hub; renderHome(); }));
+    document.querySelectorAll(".ctype-btn").forEach(b => b.addEventListener("click", () => { chartType = b.dataset.ctype; renderCharts(); }));
+    document.querySelectorAll(".csub-btn").forEach(b => b.addEventListener("click", () => { chartSub = b.dataset.csub; renderCharts(); }));
+    document.querySelectorAll("#homeDevPicker button").forEach(b => b.addEventListener("click", () => { const lib = loadLib(); lib.device = b.dataset.hdev; saveLib(lib); renderHome(); }));
+    document.getElementById("addSchedForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const sched = loadSchedule();
+      sched.items.push({ id: "s" + Date.now(), time: document.getElementById("newSchedTime").value.trim(), title: document.getElementById("newSchedTitle").value.trim(), done: false });
+      saveSchedule(sched);
+      document.getElementById("newSchedTime").value = ""; document.getElementById("newSchedTitle").value = "";
+      renderSchedule(); showToast("Agenda ditambahkan");
+    });
+    document.getElementById("exportIcsBtn").addEventListener("click", () => {
+      const lib = loadLib();
+      const due = window.SKB_STAT_FSRS ? window.SKB_STAT_FSRS.getDueQueue(lib.chapters, window.SKB_STAT_CATALOG?.chapters || []).due : [];
+      window.SKB_STAT_FSRS.downloadStudyIcs(loadSchedule().items, due);
+      showToast("File kalender .ics diunduh — ketuk untuk pasang alarm HP!");
+    });
+    document.getElementById("homeCopyAiBtn").addEventListener("click", () => {
+      const lib = loadLib(); const txt = buildAiPromptFromHome(lib);
+      if (!txt) { showToast("Centang minimal 1 bab yang ingin dilaporkan."); return; }
+      const area = document.getElementById("homeRawArea"); area.value = txt;
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(() => showToast("Laporan disalin!")).catch(() => { document.getElementById("homeRawWrap").classList.remove("hidden"); area.select(); });
+      else { document.getElementById("homeRawWrap").classList.remove("hidden"); area.select(); try { document.execCommand("copy"); showToast("Disalin!"); } catch {} }
+    });
+    document.getElementById("closeRawBtn").addEventListener("click", () => document.getElementById("homeRawWrap").classList.add("hidden"));
+    document.getElementById("homeMarkDoneBtn").addEventListener("click", () => {
+      const lib = loadLib(); const chs = (window.SKB_STAT_CATALOG && window.SKB_STAT_CATALOG.chapters) || [];
+      let totSec = 0, parts = [];
+      chs.forEach(c => {
+        if (homeChecked[c.id] === false) return;
+        const dr = lib.delta.chapters[c.id]; if (!dr) return;
+        const s = (dr.readSec || 0) + (dr.studySec || 0), n = (dr.touchedIds || []).length;
+        if (s > 0 || n > 0) { totSec += s; parts.push(`${c.code} (${n} soal)`); delete lib.delta.chapters[c.id]; }
+      });
+      if (totSec === 0 && parts.length === 0) { showToast("Tidak ada sesi terpilih."); return; }
+      const now = new Date();
+      const dt = `${String(now.getDate()).padStart(2,"0")}/${String(now.getMonth()+1).padStart(2,"0")} ${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
+      lib.history.push({ date: dt, device: lib.device, totalSec: totSec, summary: parts.join(", ") });
+      if (lib.history.length > 30) lib.history = lib.history.slice(-30);
+      saveLib(lib); homeChecked = {}; renderHome(); showToast("Disimpan & siap sesi baru!");
+    });
+
+    const accModal = document.getElementById("accountModal");
+    document.getElementById("openAccountBtn").addEventListener("click", () => { renderAccountUI(); accModal.classList.remove("hidden"); });
+    document.getElementById("closeAccountBtn").addEventListener("click", () => accModal.classList.add("hidden"));
+    accModal.addEventListener("click", e => { if (e.target === accModal) accModal.classList.add("hidden"); });
+
+    const gmModal = document.getElementById("gamifyModal");
+    document.getElementById("closeGamifyBtn").addEventListener("click", () => gmModal.classList.add("hidden"));
+    gmModal.addEventListener("click", e => { if (e.target === gmModal) gmModal.classList.add("hidden"); });
+
+    const simModal = document.getElementById("simModal");
+    document.getElementById("openSimBtn").addEventListener("click", () => simModal.classList.remove("hidden"));
+    document.getElementById("closeSimBtn").addEventListener("click", () => simModal.classList.add("hidden"));
+    simModal.addEventListener("click", e => { if (e.target === simModal) simModal.classList.add("hidden"); });
+
+    function renderWarRoomAndHeatmap() {
+      const lib = loadLib();
+      const chs = (window.SKB_STAT_CATALOG && window.SKB_STAT_CATALOG.chapters) || [];
+      const todayIso = new Date().toISOString().slice(0, 10);
+      const examDate = new Date("2027-03-15T00:00:00+07:00");
+      const daysLeft = Math.max(0, Math.ceil((examDate - new Date()) / 86400000));
+
+      // Check 3 daily missions
+      let drillToday = false, miniToday = false, babToday = false;
+      const activeDays = new Set();
+      try {
+        const dRec = JSON.parse(localStorage.getItem("skb_stat_drill_refleks_v1") || "null");
+        if (dRec && dRec.lastDate) activeDays.add(dRec.lastDate);
+        (dRec && dRec.sessions || []).forEach(s => { if (s.date) activeDays.add(s.date); if (s.date === todayIso) drillToday = true; });
+        if (dRec && dRec.lastDate === todayIso) drillToday = true;
+      } catch {}
+      let usedMiniCount = 0;
+      try {
+        const mHist = JSON.parse(localStorage.getItem("skb_stat_mini_to_history_v1") || "[]");
+        mHist.forEach(h => {
+          const d = (h.finishedAt || "").slice(0, 10);
+          if (d) activeDays.add(d);
+          if (d === todayIso) miniToday = true;
+        });
+        const mUsed = JSON.parse(localStorage.getItem("skb_stat_mini_to_used_v1") || "null");
+        usedMiniCount = Object.keys((mUsed && mUsed.items) || {}).length;
+      } catch {}
+      Object.values(lib.chapters || {}).forEach(c => {
+        const d = (c.lastTouch || "").slice(0, 10);
+        if (d) activeDays.add(d);
+        if (d === todayIso) babToday = true;
+      });
+
+      // Compute consecutive streak ending today or yesterday
+      let streak = 0;
+      const cur = new Date();
+      for (let i = 0; i < 60; i++) {
+        const iso = cur.toISOString().slice(0, 10);
+        if (activeDays.has(iso)) streak++;
+        else if (i > 0) break;
+        cur.setDate(cur.getDate() - 1);
+      }
+
+      const missionsDone = (drillToday ? 1 : 0) + (babToday ? 1 : 0) + (miniToday ? 1 : 0);
+      const wrEl = document.getElementById("warRoomCard");
+      if (wrEl) {
+        wrEl.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-[var(--accent)] text-white text-xs font-extrabold tabular-nums">H-${daysLeft} SKB CAT</span>
+              <span class="text-xs font-semibold text-[var(--muted)]">Target SKB 400+/500 · Bobot 60%</span>
+            </div>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--warn)]/12 text-[var(--warn)] text-xs font-bold tabular-nums">
+              <span>🔥</span><span>${streak} Hari Streak</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-xs">
+            <a href="./Drill_Refleks_Statistisi.html?cat=MIX&min=3" class="p-2.5 rounded-xl border transition ${drillToday ? "border-[var(--ok)]/40 bg-[var(--ok)]/8 text-[var(--ok)]" : "border-[var(--border)] bg-[var(--bg)] text-[var(--ink)] hover:border-[var(--accent)]"}">
+              <div class="font-bold">${drillToday ? "✓" : "1."} Drill 3m</div>
+              <div class="text-[10.5px] opacity-80 mt-0.5">${drillToday ? "Tuntas!" : "Pemanasan"}</div>
+            </a>
+            <a href="./Perpustakaan_Master_SKB_Statistisi_2026.html" class="p-2.5 rounded-xl border transition ${babToday ? "border-[var(--ok)]/40 bg-[var(--ok)]/8 text-[var(--ok)]" : "border-[var(--border)] bg-[var(--bg)] text-[var(--ink)] hover:border-[var(--accent)]"}">
+              <div class="font-bold">${babToday ? "✓" : "2."} Belajar Bab</div>
+              <div class="text-[10.5px] opacity-80 mt-0.5">${babToday ? "Tuntas!" : "Materi/Soal"}</div>
+            </a>
+            <a href="./Mini_TO_Harian.html" class="p-2.5 rounded-xl border transition ${miniToday ? "border-[var(--ok)]/40 bg-[var(--ok)]/8 text-[var(--ok)]" : "border-[var(--border)] bg-[var(--bg)] text-[var(--ink)] hover:border-[var(--accent)]"}">
+              <div class="font-bold">${miniToday ? "✓" : "3."} Mini TO</div>
+              <div class="text-[10.5px] opacity-80 mt-0.5">${miniToday ? "Tuntas!" : "Recall 54d"}</div>
+            </a>
+          </div>
+          ${missionsDone === 3 ? `<div class="text-xs font-bold text-[var(--ok)] text-center pt-0.5">🔥 Semua 3 Misi Harian Tuntas! Konsistensi Anda hari ini luar biasa.</div>` : ""}`;
+      }
+
+      // Mini TO launcher daily badge + sterile stock
+      const mBadge = document.getElementById("miniToDailyBadge");
+      const mSub = document.getElementById("miniToStockSub");
+      if (mBadge) {
+        mBadge.textContent = miniToday ? "✓ Tuntas Hari Ini" : "Belum Hari Ini";
+        mBadge.className = miniToday
+          ? "text-[10px] font-bold px-2 py-0.5 rounded-full bg-[var(--ok)]/15 text-[var(--ok)] shrink-0"
+          : "text-[10px] font-bold px-2 py-0.5 rounded-full bg-[var(--warn)]/15 text-[var(--warn)] shrink-0";
+      }
+      if (mSub) {
+        const rem = Math.max(0, 160 - usedMiniCount);
+        mSub.textContent = `Sisa ${rem}/160 soal steril anti-ulang · Custom 1–40 soal & proyeksi /500`;
+      }
+
+      // 20-Chapter Interactive Heatmap
+      const hmEl = document.getElementById("babHeatmapCard");
+      if (hmEl && chs.length) {
+        let readyGreen = 0;
+        const tiles = chs.map(c => {
+          const rec = (lib.chapters && lib.chapters[c.id]) || {};
+          const items = Object.values(rec.items || {});
+          const sureOk = items.filter(it => it.quad === "correct_sure").length;
+          const pct = items.length ? Math.round((sureOk / 20) * 100) : 0;
+          let cls = "bg-[var(--surface-2)] text-[var(--muted)] border-[var(--border)]";
+          let statusTxt = "Belum";
+          if (pct >= 85) { cls = "bg-[var(--ok)]/15 text-[var(--ok)] border-[var(--ok)]/40 font-bold"; statusTxt = `${sureOk}/20`; readyGreen++; }
+          else if (pct >= 45) { cls = "bg-[var(--warn)]/14 text-[var(--warn)] border-[var(--warn)]/40 font-semibold"; statusTxt = `${sureOk}/20`; }
+          else if (items.length > 0) { cls = "bg-[var(--bad)]/12 text-[var(--bad)] border-[var(--bad)]/35 font-semibold"; statusTxt = `${sureOk}/20`; }
+          return `<a href="./Perpustakaan_Master_SKB_Statistisi_2026.html#${c.id}:${items.length ? "learn" : "kitab"}" title="${c.code}: ${c.shortTitle} (${sureOk}/20 paham)" class="p-2 rounded-xl border text-center transition hover:scale-[1.03] ${cls}"><div class="text-[10.5px] leading-tight truncate">${c.code}</div><div class="text-[9.5px] opacity-80 tabular-nums mt-0.5">${statusTxt}</div></a>`;
+        }).join("");
+        hmEl.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-sm">Peta Kesiapan 16 Bab SKB</h3>
+              <p class="text-[11px] text-[var(--muted)]">Ketuk kotak mana saja untuk langsung masuk · Target ubah semua jadi hijau!</p>
+            </div>
+            <span class="text-xs font-bold tabular-nums text-[var(--ok)] shrink-0">${readyGreen}/16 Siap</span>
+          </div>
+          <div class="grid grid-cols-4 sm:grid-cols-8 gap-1.5">${tiles}</div>
+          <div class="flex flex-wrap items-center gap-3 text-[10.5px] text-[var(--muted)] pt-0.5">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-[var(--surface-2)] border border-[var(--border)] inline-block"></span>Belum</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-[var(--bad)]/30 inline-block"></span>Rawan</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-[var(--warn)]/35 inline-block"></span>Proses</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-[var(--ok)]/40 inline-block"></span>Siap (≥17/20)</span>
+          </div>`;
+      }
+
+      // Rank / XP Bar & 9 Tiered Badges (Perunggu -> Perak -> Emas -> Berlian)
+      const rxEl = document.getElementById("rankXpCard");
+      if (rxEl && window.SKB_STAT_GAMIFY) {
+        const gp = window.SKB_STAT_GAMIFY.computeProfile();
+        rxEl.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-[var(--accent)]/12 flex items-center justify-center text-xl shrink-0">${gp.rank.badge}</div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-[var(--accent)] text-white">Lv.${gp.rank.lv}</span>
+                  <span class="font-bold text-sm truncate">${gp.rank.name}</span>
+                </div>
+                <div class="text-[11px] text-[var(--muted)] tabular-nums mt-0.5">${gp.totalXp.toLocaleString("id-ID")} XP${gp.nextRank ? ` · ${gp.nextRank.minXp - gp.totalXp} XP ke ${gp.nextRank.name}` : " · Pangkat Tertinggi!"}</div>
+              </div>
+            </div>
+            <button id="openGamifyBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-[var(--surface-2)] hover:border-[var(--accent)] border border-[var(--border)] text-[11px] font-bold text-[var(--ink)] shrink-0 transition">🏅 ${gp.totalMedals}/${gp.maxMedals} · Detail</button>
+          </div>
+          <div class="h-2 w-full rounded-full bg-[var(--surface-2)] overflow-hidden">
+            <div class="h-full rounded-full bg-[var(--accent)] transition-all duration-300" style="width:${gp.pctToNext}%"></div>
+          </div>
+          <div class="grid grid-cols-3 sm:grid-cols-9 gap-1.5">
+            ${gp.badges.map(b => `
+              <button data-open-gamify="1" type="button" class="p-2 rounded-xl border text-center transition hover:border-[var(--accent)] ${b.tierCls}">
+                <div class="flex items-center justify-center gap-0.5 text-sm leading-none">
+                  <span class="${b.unlocked ? "" : "grayscale opacity-65"}">${b.icon}</span>
+                  <span class="text-[11px]">${b.tierIcon}</span>
+                </div>
+                <div class="text-[9.5px] font-bold truncate mt-1">${b.name}</div>
+                <div class="text-[9px] truncate mt-0.5 text-[var(--muted)] tabular-nums">${b.shortProg}</div>
+                <div class="mt-1 h-1 w-full rounded-full bg-[var(--surface-2)] overflow-hidden">
+                  <div class="h-full rounded-full ${b.barCls}" style="width:${b.pct}%"></div>
+                </div>
+              </button>`).join("")}
+          </div>`;
+
+        const openGamifyModal = () => {
+          const gm = document.getElementById("gamifyModal");
+          const body = document.getElementById("gamifyModalBody");
+          const curGp = window.SKB_STAT_GAMIFY.computeProfile();
+          const ranks = window.SKB_STAT_GAMIFY.RANKS || [];
+          const tierIcons = ["🥉", "🥈", "🥇", "💎"];
+          body.innerHTML = `
+            <div class="space-y-2">
+              <div class="font-bold text-xs uppercase tracking-wider text-[var(--muted)]">1. Cara Dapat XP (Total: ${curGp.totalXp.toLocaleString("id-ID")} XP)</div>
+              <div class="divide-y divide-[var(--border)] rounded-xl bg-[var(--bg)] border border-[var(--border)] px-3">
+                ${(curGp.xpBreakdown || []).map(x => `
+                  <div class="py-2 flex items-center justify-between gap-2">
+                    <div><div class="font-semibold text-[var(--ink)]">${x.label}</div><div class="text-[11px] text-[var(--muted)]">${x.unit}</div></div>
+                    <div class="text-right tabular-nums"><div class="font-bold text-[var(--accent)]">+${x.xp} XP</div><div class="text-[10.5px] text-[var(--muted)]">${x.count}× tercatat</div></div>
+                  </div>`).join("")}
+              </div>
+            </div>
+            <div class="space-y-2">
+              <div class="font-bold text-xs uppercase tracking-wider text-[var(--muted)]">2. Jenjang 6 Pangkat Statistisi</div>
+              <div class="grid grid-cols-2 gap-1.5">
+                ${ranks.map(r => {
+                  const isCur = r.lv === curGp.rank.lv;
+                  const reached = curGp.totalXp >= r.minXp;
+                  return `<div class="p-2.5 rounded-xl border ${isCur ? "border-[var(--accent)] bg-[var(--accent)]/8" : reached ? "border-[var(--ok)]/35 bg-[var(--ok)]/6" : "border-[var(--border)] bg-[var(--bg)] opacity-60"}">
+                    <div class="font-bold text-[var(--ink)]">${r.badge} Lv.${r.lv} ${r.name}</div>
+                    <div class="text-[11px] text-[var(--muted)] tabular-nums mt-0.5">${r.minXp.toLocaleString("id-ID")} XP ${isCur ? "· <strong class='text-[var(--accent)]'>Pangkat Anda</strong>" : reached ? "· ✓" : ""}</div>
+                  </div>`;
+                }).join("")}
+              </div>
+            </div>
+            <div class="space-y-2">
+              <div class="font-bold text-xs uppercase tracking-wider text-[var(--muted)]">3. 9 Lencana Berjenjang (${curGp.totalMedals}/${curGp.maxMedals} Medali · 🥉→🥈→🥇→💎)</div>
+              <div class="space-y-2">
+                ${curGp.badges.map(b => `
+                  <div class="p-3 rounded-xl border space-y-2 ${b.tierCls}">
+                    <div class="flex items-start justify-between gap-2">
+                      <div class="flex items-center gap-2">
+                        <span class="text-lg leading-none ${b.unlocked ? "" : "grayscale opacity-65"}">${b.icon}</span>
+                        <div>
+                          <div class="font-bold text-[var(--ink)]">${b.name} <span class="text-[11px] font-semibold">${b.tierIcon} ${b.tierLabel}</span></div>
+                          <div class="text-[11px] text-[var(--muted)] leading-snug">${b.desc}${b.extraNote ? ` · <strong class="text-[var(--ok)]">${b.extraNote}</strong>` : ""}</div>
+                        </div>
+                      </div>
+                      <span class="text-[10.5px] font-bold px-2 py-0.5 rounded-full bg-[var(--surface)] border border-[var(--border)] tabular-nums shrink-0">${b.shortProg}</span>
+                    </div>
+                    <div class="grid grid-cols-4 gap-1 text-[10px] tabular-nums">
+                      ${b.tiers.map((t, ti) => {
+                        const hit = b.tierLv > ti;
+                        return `<div class="px-1.5 py-1 rounded-lg text-center border ${hit ? "border-[var(--ok)]/40 bg-[var(--ok)]/10 text-[var(--ok)] font-bold" : "border-[var(--border)] bg-[var(--surface)] text-[var(--muted)]"}">${tierIcons[ti]} ${t} ${b.unit}</div>`;
+                      }).join("")}
+                    </div>
+                  </div>`).join("")}
+              </div>
+            </div>`;
+          gm.classList.remove("hidden");
+        };
+        const ogBtn = document.getElementById("openGamifyBtn");
+        if (ogBtn) ogBtn.addEventListener("click", openGamifyModal);
+        rxEl.querySelectorAll("[data-open-gamify]").forEach(b => b.addEventListener("click", openGamifyModal));
+      }
+
+      // Daily 1-Question Anti-Mager Challenge
+      const dcEl = document.getElementById("dailyChallengeCard");
+      if (dcEl && window.SKB_STAT_GAMIFY) {
+        const dc = window.SKB_STAT_GAMIFY.getTodayChallenge();
+        const it = dc.item;
+        const rec = dc.record;
+        dcEl.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-[10.5px] font-extrabold px-2 py-0.5 rounded-md bg-[var(--warn)]/15 text-[var(--warn)]">⚡ TANTANGAN 1 SOAL HARI INI</span>
+              <span class="text-[11px] font-bold text-[var(--muted)]">${it.sub}</span>
+            </div>
+            <span class="text-xs font-bold ${rec ? (rec.ok ? "text-[var(--ok)]" : "text-[var(--warn)]") : "text-[var(--accent)]"}">${rec ? (rec.ok ? "✓ +30 XP" : "+10 XP") : "+30 XP"}</span>
+          </div>
+          <div class="text-sm font-medium leading-snug">${it.q}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${it.opts.map((opt, idx) => {
+              let cls = "border-[var(--border)] bg-[var(--bg)] hover:border-[var(--accent)]";
+              if (rec) {
+                if (idx === it.ans) cls = "border-[var(--ok)] bg-[var(--ok)]/10 text-[var(--ok)] font-semibold";
+                else if (idx === rec.pickedIdx) cls = "border-[var(--bad)] bg-[var(--bad)]/10 text-[var(--bad)]";
+                else cls = "border-[var(--border)] bg-[var(--bg)] opacity-60";
+              }
+              return `<button data-dcopt="${idx}" ${rec ? "disabled" : ""} type="button" class="text-left px-3 py-2.5 rounded-xl border text-xs sm:text-sm transition ${cls}">${opt}</button>`;
+            }).join("")}
+          </div>
+          ${rec ? `<div class="p-3 rounded-xl bg-[var(--bg)] border border-[var(--border)] text-xs leading-relaxed"><strong class="${rec.ok ? "text-[var(--ok)]" : "text-[var(--warn)]"}">${rec.ok ? "Tepat! Pemanasan tuntas (+30 XP)." : "Hampir! Pelajari kuncinya (+10 XP):"}</strong> ${it.exp}</div>` : ""}`;
+
+        dcEl.querySelectorAll("[data-dcopt]").forEach(btn => btn.addEventListener("click", () => {
+          const res = window.SKB_STAT_GAMIFY.submitTodayChallenge(Number(btn.dataset.dcopt));
+          if (window.SKB_STAT_SFX) { if (res.ok) window.SKB_STAT_SFX.ok(); else window.SKB_STAT_SFX.bad(); }
+          renderWarRoomAndHeatmap();
+        }));
+      }
+    }
+
+    if (window.SKB_STAT_CLOUD) window.SKB_STAT_CLOUD.onChange(() => renderAccountUI());
+    window.addEventListener("skb_stat:cloud-merged", () => { renderHome(); renderWarRoomAndHeatmap(); });
+    window.addEventListener("resize", () => { if (mainChart) mainChart.resize(); });
+
+    renderAccountUI();
+    renderHome();
+    renderWarRoomAndHeatmap();
+
+    // Sync Beginner 0% Track Banner
+    (function () {
+      const ban = document.getElementById("beginner0Banner");
+      const bdg = document.getElementById("beg0ProgBadge");
+      const hBtn = document.getElementById("hideBeg0Btn");
+      if (!ban) return;
+      try {
+        if (localStorage.getItem("skb_stat_hide_beg0") === "1") ban.classList.add("hidden");
+        const p = JSON.parse(localStorage.getItem("skb_stat_sekolah_nol_v1") || "{}");
+        const done = Object.keys(p).length;
+        if (bdg) bdg.textContent = done >= 9 ? "✓ 9/9 Tuntas!" : `${done}/9 Tangga`;
+      } catch {}
+      if (hBtn) hBtn.addEventListener("click", () => {
+        ban.classList.add("hidden");
+        try { localStorage.setItem("skb_stat_hide_beg0", "1"); } catch {}
+      });
+    })();
+  </script>
+</body>
+</html>

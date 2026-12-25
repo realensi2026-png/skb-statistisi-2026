@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d9488" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <title>Kamus Visual Saku SKB Statistisi 2026 — Contekan Dari Nol &amp; 24 Flashcard</title>
+  <script src="./auth_gate.js"></script>
+  <script src="./sfx.js"></script>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #f6f9f9; --card: #ffffff; --border: #dce6e8; --foreground: #0f172a;
+      --muted-foreground: #5c6b7a; --primary: #0d9488; --primary-foreground: #ffffff;
+      --secondary: #ebf3f3; --accent: #e5f0f0; --success: #059669; --warning: #d97706; --error: #dc2626;
+    }
+    :root.dark {
+      --background: #071318; --card: #0f2027; --border: #1f3742; --foreground: #f0f7f7;
+      --muted-foreground: #94a3b8; --primary: #14b8a6; --primary-foreground: #042f2e;
+      --secondary: #162b34; --accent: #1d3540; --success: #10b981; --warning: #f59e0b; --error: #f87171;
+    }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 3px; line-height: 1.1; font-weight: 700; }
+    .frac > span:first-child { border-bottom: 2px solid currentColor; padding: 0 4px 2px; }
+    .frac > span:last-child { padding: 2px 4px 0; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen text-[15px] leading-relaxed">
+  <div class="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5">
+
+    <nav class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="./index.html" class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:bg-[var(--accent)] font-medium">&larr; Beranda SKB</a>
+        <a href="./Perpustakaan_Master_SKB_Statistisi_2026.html" class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:bg-[var(--accent)] font-medium">Perpustakaan 16 Bab</a>
+        <a href="./Sekolah_Statistika_Dari_Nol.html" class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:bg-[var(--accent)] font-medium">Statistika Dari Nol</a>
+      </div>
+      <button id="themeToggleBtn" type="button" class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:bg-[var(--accent)] font-medium">Mode Gelap</button>
+    </nav>
+
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 shadow-sm space-y-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-[var(--primary)] text-white">KAMUS VISUAL SAKU SKB STATISTISI 2026</span>
+        <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-[var(--secondary)] text-[var(--muted-foreground)]">12 Kartu Contekan Inti + 24 Flashcard FR BPS</span>
+      </div>
+      <div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Buku Saku Visual Statistisi Ahli Pertama (Bahasa Manusia, Dari Nol)</h1>
+        <p class="text-sm text-[var(--muted-foreground)] mt-1">Buka 5 menit sebelum tidur atau di perjalanan. Seluruh rumus kunci, GSBPM 8 fase, indikator resmi BPS (IHK 2022=100, IPM, P0–P2, Gini, TPT, PDB), hingga UU 16/1997, SDI &amp; EPSS diringkas rapi.</p>
+      </div>
+      <div class="flex flex-wrap gap-2 pt-3 border-t border-[var(--border)] text-sm">
+        <button data-tab="cards" type="button" class="tab-btn px-4 py-2 rounded-xl font-bold bg-[var(--primary)] text-white">1. Kartu Contekan Visual (12 Kartu)</button>
+        <button data-tab="flash" type="button" class="tab-btn px-4 py-2 rounded-xl font-semibold border border-[var(--border)] hover:bg-[var(--accent)]">2. Latih Kilat 3 Menit (24 Flashcard)</button>
+        <button data-tab="glossary" type="button" class="tab-btn px-4 py-2 rounded-xl font-semibold border border-[var(--border)] hover:bg-[var(--accent)]">3. Kamus Singkatan BPS A–Z (42 Istilah)</button>
+      </div>
+    </header>
+
+    <section id="sec-cards" class="space-y-4">
+      <div class="flex flex-wrap gap-2 text-xs sm:text-sm">
+        <button data-sub="ALL" type="button" class="sub-btn px-3.5 py-1.5 rounded-xl font-bold bg-[var(--primary)] text-white">Semua (12)</button>
+        <button data-sub="UMUM" type="button" class="sub-btn px-3.5 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)]">KU · Statistik Dasar (4)</button>
+        <button data-sub="PROSES" type="button" class="sub-btn px-3.5 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)]">KK · Proses &amp; Sampling (3)</button>
+        <button data-sub="ANALISIS" type="button" class="sub-btn px-3.5 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)]">KK · Indikator BPS (3)</button>
+        <button data-sub="REGULASI" type="button" class="sub-btn px-3.5 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)]">Regulasi &amp; SDI (2)</button>
+      </div>
+      <div id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <section id="sec-flash" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-7 shadow-sm max-w-2xl mx-auto space-y-5">
+        <div class="flex items-center justify-between text-xs sm:text-sm">
+          <span id="fcProgress" class="font-bold text-[var(--primary)]">Kartu 1 / 24</span>
+          <span id="fcScore" class="px-2.5 py-1 rounded-full bg-[var(--success)]/15 text-[var(--success)] font-bold">Hafal: 0 / 24</span>
+        </div>
+
+        <div id="fcCard" class="min-h-[210px] p-6 rounded-2xl bg-[var(--background)] border-2 border-[var(--border)] flex flex-col items-center justify-center text-center space-y-4 cursor-pointer hover:border-[var(--primary)] transition">
+          <span id="fcSubTag" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[var(--secondary)] text-[var(--muted-foreground)]">UMUM</span>
+          <div id="fcQuestion" class="text-lg sm:text-xl font-bold leading-snug"></div>
+          <div id="fcHint" class="text-xs text-[var(--muted-foreground)]">(Klik kartu atau tombol di bawah untuk membalik jawaban)</div>
+          <div id="fcAnswerBox" class="hidden w-full pt-4 border-t border-[var(--border)] space-y-1.5">
+            <div class="text-xs font-bold uppercase tracking-wide text-[var(--success)]">Jawaban Cepat</div>
+            <div id="fcAnswer" class="text-base sm:text-lg font-bold text-[var(--success)]"></div>
+            <div id="fcNote" class="text-sm text-[var(--muted-foreground)]"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
+          <button id="fcFlipBtn" type="button" class="px-4 py-2.5 rounded-xl bg-[var(--primary)] text-white font-bold hover:opacity-90">Balik Jawaban</button>
+          <div class="flex gap-2">
+            <button id="fcAgainBtn" type="button" class="px-4 py-2.5 rounded-xl border border-[var(--warning)] text-[var(--warning)] font-semibold hover:bg-[var(--warning)]/10">Ulangi Lagi</button>
+            <button id="fcKnownBtn" type="button" class="px-4 py-2.5 rounded-xl bg-[var(--success)] text-white font-bold hover:opacity-90">Sudah Hafal &#10003;</button>
+          </div>
+        </div>
+
+        <div class="flex justify-between pt-3 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+          <button id="fcPrevBtn" type="button" class="hover:underline">&larr; Kartu Sebelumnya</button>
+          <button id="fcResetBtn" type="button" class="hover:underline text-[var(--error)]">Reset Progres Hafalan</button>
+          <button id="fcNextBtn" type="button" class="hover:underline">Kartu Berikutnya &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-glossary" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 shadow-sm space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="font-bold text-base">Kamus Singkatan &amp; Istilah BPS untuk Pemula 0%</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Ketik singkatan yang bikin bingung saat baca materi/soal (mis. <em>GSBPM, ADHK, TPT, SDC, VIF, KBLI</em>).</p>
+          </div>
+          <span id="glosCount" class="text-xs font-bold text-[var(--primary)] shrink-0">42 istilah</span>
+        </div>
+        <input id="glosSearch" type="search" placeholder="Cari singkatan atau arti... (contoh: inflasi, CAPI, EPSS, VIF)" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] focus:outline-none focus:border-[var(--primary)] text-sm" />
+      </div>
+      <div id="glosGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+    </section>
+
+  </div>
+
+  <script>
+    const VISUAL_CARDS = [
+      {
+        sub: "UMUM", tag: "KU 1", title: "Tangga 4 Skala Pengukuran (NOIR) Anti-Tertukar",
+        body: `<div class="space-y-2 text-sm">
+          <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><strong>1. Nominal (Label):</strong> Cuma pembeda tanpa urutan. <em>Contoh:</em> Jenis kelamin, kode KBLI, agama, nomor punggung.</div>
+          <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><strong>2. Ordinal (Urutan):</strong> Ada peringkat, tapi jarak tidak sama pasti. <em>Contoh:</em> SD/SMP/SMA, Skala Likert 1–5, peringkat juara.</div>
+          <div class="p-2.5 rounded-xl bg-[var(--warning)]/10 border border-[var(--warning)]/40"><strong>3. Interval (Nol Relatif!):</strong> Jarak sama, <strong>0 BUKAN kosong mutlak</strong>. <em>Contoh:</em> Suhu &deg;C/&deg;F, tahun kalender, skor IQ.</div>
+          <div class="p-2.5 rounded-xl bg-[var(--success)]/10 border border-[var(--success)]/40"><strong>4. Rasio (Nol Mutlak!):</strong> Bisa dibuat kelipatan 2&times;. <em>Contoh:</em> Pendapatan (Rp), berat (kg), usia, jumlah anak, suhu Kelvin.</div>
+        </div>`
+      },
+      {
+        sub: "UMUM", tag: "KU 2", title: "Statistika Deskriptif: Mean/SD, Z-Score & Skewness",
+        body: `<div class="space-y-2 text-sm">
+          <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><strong>Varians Sampel vs Populasi:</strong> Sampel dibagi <strong>(n &minus; 1)</strong> (koreksi Bessel agar tak bias); Populasi dibagi <strong>N</strong>.</div>
+          <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><strong>Aturan Kurva Normal (68–95–99,7%):</strong> &plusmn;1 SD = 68%, &plusmn;2 SD = 95%, &plusmn;3 SD = 99,7%. <strong>Z = (X &minus; &mu;) / &sigma;</strong>.</div>
+          <div class="p-2.5 rounded-xl bg-[var(--primary)]/10 border border-[var(--primary)]/35"><strong>Arah Kemencengan (Skewness):</strong><br/>&bull; <strong>Menceng Kanan (+):</strong> Mean &gt; Median &gt; Modus (ekor panjang ke kanan, misal pendapatan).<br/>&bull; <strong>Menceng Kiri (&minus;):</strong> Mean &lt; Median &lt; Modus (ekor panjang ke kiri).</div>
+        </div>`
+      },
+      {
+        sub: "UMUM", tag: "KU 5", title: "Matriks Pilih Uji Statistik & Galat Tipe I (&alpha;) vs II (&beta;)",
+        body: `<div class="space-y-2 text-sm">
+          <div class="grid grid-cols-2 gap-2">
+            <div class="p-2.5 rounded-xl bg-[var(--error)]/10 border border-[var(--error)]/35"><strong>Galat Tipe I (&alpha;):</strong> Tolak H<sub>0</sub> padahal H<sub>0</sub> BENAR (False Positive).</div>
+            <div class="p-2.5 rounded-xl bg-[var(--warning)]/10 border border-[var(--warning)]/35"><strong>Galat Tipe II (&beta;):</strong> Gagal tolak H<sub>0</sub> padahal H<sub>0</sub> SALAH. Power = <strong>1 &minus; &beta;</strong>.</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><strong>Peta Uji Cepat (Parametrik &harr; Non-Parametrik):</strong><br/>&bull; 2 klp bebas: Uji t independen &harr; <strong>Mann-Whitney U</strong><br/>&bull; 2 klp berpasangan: Paired t-test &harr; <strong>Wilcoxon</strong><br/>&bull; &ge;3 klp bebas: One-Way ANOVA &harr; <strong>Kruskal-Wallis</strong><br/>&bull; 2 kategorik (tabel kontingensi): <strong>Chi-Square (&chi;&sup2;)</strong></div>
+        </div>`
+      },
+      {
+        sub: "UMUM", tag: "KU 6", title: "Regresi OLS, Asumsi Klasik & Indeks Laspeyres vs Paasche",
+        body: `<div class="space-y-2 text-sm">
+          <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><strong>Asumsi BLUE OLS:</strong> Linear, tak ada <strong>Multikolinearitas</strong> (cek VIF &lt; 10), <strong>Homoskedastisitas</strong> (ragam error konstan), tak ada <strong>Autokorelasi</strong> (cek Durbin-Watson), residual Normal.</div>
+          <div class="p-2.5 rounded-xl bg-[var(--success)]/10 border border-[var(--success)]/35"><strong>Jembatan Keledai Indeks Harga:</strong><br/>&bull; <strong>Laspeyres (I<sub>L</sub>):</strong> Timbang kuantitas <strong>awal (Q<sub>0</sub>)</strong> &rarr; cenderung <em>overestimate</em>.<br/>&bull; <strong>Paasche (I<sub>P</sub>):</strong> Timbang kuantitas <strong>sekarang (Q<sub>t</sub>)</strong> &rarr; cenderung <em>underestimate</em>.<br/>&bull; <strong>Fisher Ideal:</strong> <strong>&radic;(I<sub>L</sub> &times; I<sub>P</sub>)</strong> (rata-rata geometrik!).</div>
+        </div>`
+      },
+      {
+        sub: "PROSES", tag: "KK 1", title: "GSBPM v5.1 — 8 Fase Proses Bisnis Statistik BPS",
+        body: `<div class="grid grid-cols-2 gap-1.5 text-xs sm:text-sm">
+          <div class="p-2 rounded-lg bg-[var(--background)] border border-[var(--border)]"><strong>1. Specify Needs:</strong> Identifikasi kebutuhan</div>
+          <div class="p-2 rounded-lg bg-[var(--background)] border border-[var(--border)]"><strong>2. Design:</strong> Metodologi, kuesioner, frame</div>
+          <div class="p-2 rounded-lg bg-[var(--background)] border border-[var(--border)]"><strong>3. Build:</strong> Bangun CAPI/instrumen &amp; uji coba</div>
+          <div class="p-2 rounded-lg bg-[var(--background)] border border-[var(--border)]"><strong>4. Collect:</strong> Pilih sampel, latih, cacah</div>
+          <div class="p-2 rounded-lg bg-[var(--primary)]/10 border border-[var(--primary)]/35"><strong>5. Process:</strong> Edit, coding, imputasi, weight</div>
+          <div class="p-2 rounded-lg bg-[var(--warning)]/10 border border-[var(--warning)]/35"><strong>6. Analyse:</strong> Draft output, tafsir, <strong>SDC!</strong></div>
+          <div class="p-2 rounded-lg bg-[var(--background)] border border-[var(--border)]"><strong>7. Disseminate:</strong> Rilis BRS, publikasi, PST</div>
+          <div class="p-2 rounded-lg bg-[var(--background)] border border-[var(--border)]"><strong>8. Evaluate:</strong> Evaluasi &amp; rencana aksi</div>
+        </div>`
+      },
+      {
+        sub: "PROSES", tag: "KK 2", title: "Stratified vs Cluster vs PPS & Sampling vs Non-Sampling Error",
+        body: `<div class="space-y-2 text-sm">
+          <div class="p-2.5 rounded-xl bg-[var(--success)]/10 border border-[var(--success)]/35"><strong>Stratified:</strong> Dalam kelompok <strong>HOMOGEN</strong>, antarkelompok heterogen &rarr; ambil sampel dari <strong>SEMUA strata</strong> (varians mengecil!).</div>
+          <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><strong>Cluster:</strong> Dalam kelompok <strong>HETEROGEN</strong> (miniatur populasi) &rarr; pilih <strong>SEBAGIAN klaster</strong> (hemat biaya, DEFF &gt; 1).</div>
+          <div class="p-2.5 rounded-xl bg-[var(--error)]/10 border border-[var(--error)]/35"><strong>Jebakan Galat:</strong> Sensus punya <strong>Sampling Error = 0</strong>, tetapi <strong>Non-Sampling Error</strong> (salah cacah, undercoverage, non-response) tetap ada bahkan bisa lebih besar!</div>
+        </div>`
+      },
+      {
+        sub: "PROSES", tag: "KK 3–4", title: "Rumus Response Rate FR BPS & Missing Data (MCAR/MAR/MNAR)",
+        body: `<div class="space-y-2 text-sm">
+          <div class="p-3 rounded-xl bg-[var(--primary)]/10 border border-[var(--primary)]/40 text-center">
+            <strong>Response Rate</strong> = <span class="frac"><span>Berhasil Dicacah</span><span>Unit Layak Cacah (Eligible)</span></span> &times; 100%
+            <div class="text-xs text-[var(--muted-foreground)] mt-1">WAJIB keluarkan bangunan kosong/usaha tutup dari penyebut!</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><strong>Missing Data:</strong> <strong>MCAR</strong> (acak murni), <strong>MAR</strong> (tergantung variabel lain teramati), <strong>MNAR</strong> (tergantung nilai hilang itu sendiri, mis. orang kaya enggan isi pendapatan).</div>
+        </div>`
+      },
+      {
+        sub: "ANALISIS", tag: "KK 5", title: "Indikator Makro Resmi BPS: IHK 2022=100 & PDB/PDRB",
+        body: `<div class="space-y-2 text-sm">
+          <div class="p-2.5 rounded-xl bg-[var(--primary)]/10 border border-[var(--primary)]/35"><strong>IHK Terbaru (Jan 2024+):</strong> SBH 2022, <strong>Tahun Dasar 2022=100</strong>, <strong>150 kab/kota</strong>, <strong>847 komoditas</strong>, <strong>11 kelompok COICOP</strong>, rumus <strong>Modified Laspeyres</strong>.</div>
+          <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><strong>Inflasi:</strong> <strong>mtm</strong> (vs bulan lalu), <strong>ytd</strong> (vs Des tahun lalu), <strong>yoy</strong> (vs bulan sama tahun lalu).</div>
+          <div class="p-2.5 rounded-xl bg-[var(--success)]/10 border border-[var(--success)]/35"><strong>PDB/PDRB:</strong> 3 pendekatan (Produksi 17 LU, Pengeluaran, Pendapatan). <strong>Pertumbuhan</strong> = pakai <strong>ADHK</strong>; <strong>Struktur/Distribusi</strong> = pakai <strong>ADHB</strong>!</div>
+        </div>`
+      },
+      {
+        sub: "ANALISIS", tag: "KK 6", title: "IPM (Geometric Mean), Kemiskinan CBN (P0/P1/P2) & Sakernas",
+        body: `<div class="space-y-2 text-sm">
+          <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><strong>IPM = &sup3;&radic;(I<sub>kes</sub> &times; I<sub>pend</sub> &times; I<sub>peng</sub>) &times; 100</strong>.<br/>UHH (20–85 th), HLS 7+ (0–18 th), RLS 25+ (0–15 th), Pengeluaran PPP. Status: &lt;60 Rendah, 60–&lt;70 Sedang, 70–&lt;80 Tinggi, &ge;80 Sangat Tinggi.</div>
+          <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><strong>Kemiskinan CBN:</strong> GK = GKM (<strong>2.100 kkal</strong>) + GKNM. <strong>P<sub>0</sub></strong> = % miskin, <strong>P<sub>1</sub></strong> = kedalaman, <strong>P<sub>2</sub></strong> = keparahan/ketimpangan antar miskin.</div>
+          <div class="p-2.5 rounded-xl bg-[var(--warning)]/10 border border-[var(--warning)]/35"><strong>Sakernas (Usia 15+):</strong> <strong>TPT = Pengangguran &divide; Angkatan Kerja</strong> (BUKAN &divide; Penduduk 15+!). <strong>TPAK = AK &divide; Penduduk 15+</strong>.</div>
+        </div>`
+      },
+      {
+        sub: "ANALISIS", tag: "KK 8", title: "Gini Ratio, Visualisasi Anti-Distorsi & SDC",
+        body: `<div class="space-y-2 text-sm">
+          <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><strong>Gini Ratio (0–1):</strong> 0 = merata sempurna, 1 = timpang mutlak. Kriteria Bank Dunia (40% terbawah): &lt;12% tinggi, 12–17% sedang, &gt;17% rendah.</div>
+          <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><strong>Pilih Grafik:</strong> Tren waktu &rarr; <em>Line</em>; Banding kategori &rarr; <em>Bar</em> (sumbu Y wajib dari 0!); Hubungan 2 numerik &rarr; <em>Scatter</em>; Distribusi &rarr; <em>Histogram/Boxplot</em>.</div>
+          <div class="p-2.5 rounded-xl bg-[var(--success)]/10 border border-[var(--success)]/35"><strong>SDC (Kerahasiaan Data):</strong> Suppression sel kecil (&lt;3 unit), top-coding, rounding, anonimisasi sebelum mikrodata dirilis.</div>
+        </div>`
+      },
+      {
+        sub: "REGULASI", tag: "RG 1", title: "UU No. 16/1997 & PP No. 51/1999 (Kitab Hukum BPS)",
+        body: `<div class="space-y-2 text-sm">
+          <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><strong>3 Jenis Statistik:</strong> <strong>Dasar</strong> (BPS, makro lintas sektor), <strong>Sektoral</strong> (K/L/PD sesuai tupoksi), <strong>Khusus</strong> (masyarakat/swasta).</div>
+          <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><strong>4 Cara Pengumpulan (Ps. 5):</strong> Sensus, Survei, Kompilasi Produk Administrasi, Cara lain sesuai IPTEK. <strong>Sensus 10-tahunan:</strong> SP (akhir 0), ST (akhir 3), SE (akhir 6).</div>
+          <div class="p-2.5 rounded-xl bg-[var(--primary)]/10 border border-[var(--primary)]/35"><strong>Pasal 21:</strong> Wajib jamin <strong>kerahasiaan data individu</strong>! <strong>PP 51/1999 Ps. 26:</strong> Statistik sektoral wajib ajukan rekomendasi BPS via <strong>ROMANTIK</strong> &amp; serahkan hasil.</div>
+        </div>`
+      },
+      {
+        sub: "REGULASI", tag: "RG 2", title: "Satu Data Indonesia (Perpres 39/2019), EPSS & Jabfung",
+        body: `<div class="space-y-2 text-sm">
+          <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><strong>4 Prinsip SDI:</strong> (1) <strong>Standar Data</strong> (5 unsur: Konsep, Definisi, Klasifikasi, Ukuran, Satuan), (2) <strong>Metadata</strong> (MS-Keg, MS-Var, MS-Ind), (3) <strong>Interoperabilitas</strong>, (4) <strong>Kode Referensi &amp; Data Induk</strong>.</div>
+          <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><strong>Aktor SDI:</strong> BPS = <strong>Pembina Data Statistik</strong>; Diskominfo = <strong>Walidata</strong>; OPD = <strong>Produsen Data</strong>.</div>
+          <div class="p-2.5 rounded-xl bg-[var(--success)]/10 border border-[var(--success)]/35"><strong>EPSS (PerBPS 3/2022):</strong> <strong>5 Domain, 19 Aspek, 38 Indikator</strong> &rarr; Nilai IPS 1–5 (Ps. 18: Kurang &lt;1,8; Cukup 1,8–&lt;2,6; Baik 2,6–&lt;3,5; Sangat Baik 3,5–&lt;4,2; Memuaskan 4,2–5,0). <strong>PermenPANRB 1/2023:</strong> AK dari konversi SKP (Ahli Pertama = 12,5/th untuk Baik).</div>
+        </div>`
+      }
+    ];
+
+    const FLASHCARDS = [
+      { sub: "UMUM", q: "Suhu Celcius (°C) dan tahun kalender termasuk skala pengukuran apa?", a: "Skala Interval", note: "Jarak konsisten, tapi nol bukan kosong mutlak (0°C masih ada panas; 40°C bukan 2× 20°C)." },
+      { sub: "UMUM", q: "Mahasiswa mengunduh data kemiskinan dari bps.go.id untuk skripsi. Termasuk data primer atau sekunder?", a: "Data Sekunder", note: "Bagi BPS = primer (cacah langsung); bagi mahasiswa pengunduh = sekunder." },
+      { sub: "UMUM", q: "Timbangan selalu lebih berat +2 kg secara konsisten di setiap pengukuran. Valid atau Reliabel?", a: "Reliabel tetapi Tidak Valid", note: "Stabil/konsisten (reliabel), namun bias meleset dari nilai sebenarnya (tidak valid)." },
+      { sub: "UMUM", q: "Mengapa penyebut varians sampel memakai (n − 1), bukan n?", a: "Koreksi Bessel agar estimator tak bias (unbiased)", note: "Rata-rata sampel memakai 1 derajat bebas sehingga pembagian n akan underestimate varians populasi." },
+      { sub: "UMUM", q: "Jika distribusi pendapatan menceng kanan (positive skewness), bagaimana urutan Mean, Median, Modus?", a: "Mean > Median > Modus", note: "Ekor panjang di kanan (nilai ekstrem tinggi) menarik Mean ke kanan." },
+      { sub: "UMUM", q: "Menolak H0 padahal kenyataannya H0 benar disebut galat apa?", a: "Galat Tipe I (α / False Positive)", note: "Sedangkan gagal menolak H0 padahal H0 salah = Galat Tipe II (β). Kuasa uji = 1 − β." },
+      { sub: "UMUM", q: "Apa padanan uji non-parametrik untuk One-Way ANOVA (≥3 kelompok independen)?", a: "Uji Kruskal-Wallis", note: "2 bebas: Mann-Whitney U; 2 berpasangan: Wilcoxon; ≥3 bebas: Kruskal-Wallis; ≥3 berpasangan: Friedman." },
+      { sub: "UMUM", q: "Gejala korelasi sangat tinggi antar variabel independen dalam regresi berganda disebut apa & dideteksi dengan apa?", a: "Multikolinearitas · dideteksi dengan VIF (Variance Inflation Factor)", note: "Umumnya VIF > 10 menandakan multikolinearitas serius." },
+      { sub: "UMUM", q: "Indeks Harga Laspeyres menimbang harga dengan kuantitas periode mana?", a: "Kuantitas Tahun Dasar (Q0)", note: "Paasche memakai Qt (periode berjalan); Fisher = √(Laspeyres × Paasche)." },
+      { sub: "PROSES", q: "Dari 1.000 rumah tangga sampel, 50 bangunan kosong dan 855 berhasil dicacah. Berapa Response Rate?", a: "90,0% (855 ÷ 950 × 100%)", note: "Bangunan kosong (non-eligible) wajib dikeluarkan dari penyebut!" },
+      { sub: "PROSES", q: "Di GSBPM v5.1, fase mana yang mencakup editing, coding, imputasi, dan penghitungan penimbang (weighting)?", a: "Fase 5 · Process (Pengolahan)", note: "Fase 1 Specify Needs, 2 Design, 3 Build, 4 Collect, 5 Process, 6 Analyse (termasuk SDC), 7 Disseminate, 8 Evaluate." },
+      { sub: "PROSES", q: "Di GSBPM v5.1, penerapan Statistical Disclosure Control (SDC) untuk melindungi kerahasiaan data mikro berada di fase mana?", a: "Fase 6 · Analyse (Sub-proses 6.4)", note: "Sering jadi jebakan dikira Fase 7 (Disseminate) atau Fase 5 (Process)!" },
+      { sub: "PROSES", q: "Beda prinsip Stratified Random Sampling vs Cluster Sampling?", a: "Stratified: homogen dalam strata, ambil SEMUA strata; Cluster: heterogen dalam klaster, pilih SEBAGIAN klaster", note: "Stratified mengecilkan varians (DEFF < 1); Cluster menghemat biaya perjalanan (DEFF > 1)." },
+      { sub: "PROSES", q: "Apakah Sensus memiliki Sampling Error?", a: "TIDAK (Sampling Error = 0), tetapi tetap memiliki Non-Sampling Error", note: "Non-sampling error (undercoverage, salah cacah, kesalahan entry) tetap ada di sensus!" },
+      { sub: "PROSES", q: "Responden berpenghasilan tinggi sengaja tidak mengisi pertanyaan pendapatan. Mekanisme missing data apa ini?", a: "MNAR (Missing Not At Random)", note: "Hilangnya data bergantung langsung pada nilai variabel yang hilang itu sendiri." },
+      { sub: "ANALISIS", q: "Sejak Januari 2024, IHK BPS memakai tahun dasar berapa, berapa kab/kota, dan berapa kelompok pengeluaran?", a: "2022 = 100 · 150 kab/kota · 11 kelompok COICOP", note: "Berdasarkan SBH 2022 (38 kota provinsi + 112 kab/kota, 847 komoditas, Modified Laspeyres)." },
+      { sub: "ANALISIS", q: "Untuk menghitung Laju Pertumbuhan Ekonomi (PDB/PDRB) riil, gunakan ADHB atau ADHK?", a: "ADHK (Atas Dasar Harga Konstan)", note: "ADHK menghilangkan efek inflasi. ADHB dipakai untuk struktur/distribusi ekonomi dan PDB per kapita nominal." },
+      { sub: "ANALISIS", q: "Sebutkan 3 dimensi dan 4 indikator pembentuk IPM metode baru BPS serta jenis rata-ratanya!", a: "Kesehatan (UHH), Pendidikan (HLS & RLS), Hidup Layak (Pengeluaran PPP) · Geometric Mean", note: "Batas min-max: UHH 20–85, HLS 0–18 (usia 7+), RLS 0–15 (usia 25+)." },
+      { sub: "ANALISIS", q: "Apa arti naiknya Indeks Keparahan Kemiskinan (P2) meski Persentase Miskin (P0) turun?", a: "Ketimpangan pengeluaran di antara sesama penduduk miskin makin melebar", note: "P0 = Headcount, P1 = Poverty Gap (kedalaman), P2 = Poverty Severity (keparahan)." },
+      { sub: "ANALISIS", q: "Apa penyebut resmi rumus TPT (Tingkat Pengangguran Terbuka) pada Sakernas BPS?", a: "Jumlah Angkatan Kerja (Bekerja + Pengangguran), BUKAN Penduduk Usia Kerja 15+", note: "Penduduk Usia Kerja 15+ adalah penyebut untuk TPAK." },
+      { sub: "REGULASI", q: "Sebutkan 4 cara pengumpulan data resmi menurut Pasal 5 UU No. 16 Tahun 1997!", a: "Sensus, Survei, Kompilasi Produk Administrasi, dan cara lain sesuai perkembangan IPTEK", note: "Wawancara/observasi adalah teknik, bukan 4 cara resmi Pasal 5!" },
+      { sub: "REGULASI", q: "Kapan jadwal sensus 10-tahunan BPS untuk SP, ST, dan SE?", a: "SP tahun berakhiran 0 · ST tahun berakhiran 3 · SE tahun berakhiran 6", note: "SP2020, ST2023, SE2026 — amanat UU 16/1997 & PP 51/1999." },
+      { sub: "REGULASI", q: "Sebutkan 4 Prinsip Satu Data Indonesia (Perpres No. 39 Tahun 2019)!", a: "Standar Data, Metadata, Interoperabilitas Data, dan Kode Referensi/Data Induk", note: "Pembina Data Statistik = BPS; Walidata = Diskominfo/unit data; Produsen Data = OPD." },
+      { sub: "REGULASI", q: "Berapa jumlah Domain, Aspek, dan Indikator pada EPSS (PerBPS No. 3 Tahun 2022)?", a: "5 Domain · 19 Aspek · 38 Indikator (menghasilkan nilai IPS 1,00–5,00)", note: "Predikat Ps. 18: Kurang <1,8; Cukup 1,8–<2,6; Baik 2,6–<3,5; Sangat Baik 3,5–<4,2; Memuaskan ≥4,2." }
+    ];
+
+    const GLOSSARY_AZ = [
+      { k: "ADHB", f: "Atas Dasar Harga Berlaku", d: "Nilai PDB/PDRB memakai harga tahun berjalan (masih tercampur inflasi). Dipakai untuk melihat struktur/porsi ekonomi." },
+      { k: "ADHK", f: "Atas Dasar Harga Konstan", d: "Nilai PDB/PDRB memakai harga tahun dasar (bebas inflasi). WAJIB dipakai untuk menghitung laju pertumbuhan ekonomi riil." },
+      { k: "BLUE", f: "Best Linear Unbiased Estimator", d: "Sifat terbaik hasil regresi OLS jika semua asumsi klasik terpenuhi (tak bias dan varians terkecil)." },
+      { k: "BRS", f: "Berita Resmi Statistik", d: "Siaran pers resmi BPS yang dirilis rutin tiap bulan/triwulan (inflasi, ekspor-impor, kemiskinan, pertumbuhan ekonomi)." },
+      { k: "CAPI", f: "Computer-Assisted Personal Interviewing", d: "Wawancara tatap muka oleh petugas lapangan menggunakan HP/tablet (di BPS memakai aplikasi FASIH)." },
+      { k: "CATI / CAWI", f: "Telephone / Web Interviewing", d: "CATI = wawancara lewat telepon; CAWI = responden mengisi kuesioner sendiri lewat web/HP." },
+      { k: "CBN", f: "Cost of Basic Needs", d: "Metode resmi BPS menghitung Garis Kemiskinan berdasarkan biaya kebutuhan dasar makanan (2.100 kkal) + non-makanan." },
+      { k: "CLT", f: "Central Limit Theorem", d: "Teorema Limit Pusat: jika sampel cukup besar (n ≥ 30), sebaran rata-rata sampel otomatis berbentuk lonceng Normal." },
+      { k: "COICOP", f: "Classification of Individual Consumption by Purpose", d: "Klasifikasi baku internasional 11 kelompok pengeluaran rumah tangga yang dipakai BPS pada IHK 2022=100." },
+      { k: "CV", f: "Coefficient of Variation (Koefisien Variasi)", d: "Rumus (SD ÷ Mean) × 100%. Dipakai membandingkan kestabilan dua variabel yang beda satuan atau beda skala angka." },
+      { k: "DDA", f: "Daerah Dalam Angka", d: "Publikasi tahunan komprehensif BPS berisi kumpulan tabel statistik per provinsi/kabupaten/kecamatan." },
+      { k: "DEFF", f: "Design Effect", d: "Rasio varians desain sampling kompleks dibanding SRS. Stratified biasanya DEFF < 1 (efisien); Cluster biasanya DEFF > 1." },
+      { k: "EPSS", f: "Evaluasi Penyelenggaraan Statistik Sektoral", d: "Rapor penilaian kematangan tata kelola statistik di K/L/Pemda (PerBPS 3/2022: 5 Domain, 19 Aspek, 38 Indikator)." },
+      { k: "FMS", f: "Forum Masyarakat Statistik", d: "Wadah konsultasi non-struktural beranggotakan pakar/masyarakat yang memberi masukan ke BPS (amanat UU 16/1997)." },
+      { k: "GKM / GKNM", f: "Garis Kemiskinan Makanan / Non-Makanan", d: "GKM = nilai pengeluaran minimum 2.100 kkal/kapita/hari; GKNM = kebutuhan dasar sandang, papan, pendidikan, kesehatan." },
+      { k: "GSBPM", f: "Generic Statistical Business Process Model", d: "Standar 8 fase kerja survei BPS: 1.Specify Needs, 2.Design, 3.Build, 4.Collect, 5.Process, 6.Analyse, 7.Disseminate, 8.Evaluate." },
+      { k: "HLS / RLS", f: "Harapan Lama Sekolah / Rata-rata Lama Sekolah", d: "Dua indikator dimensi pendidikan pada IPM (HLS untuk penduduk usia 7+, RLS untuk penduduk usia 25+)." },
+      { k: "IHK", f: "Indeks Harga Konsumen", d: "Angka indeks 'keranjang belanja' rumah tangga (tahun dasar 2022=100, 150 kab/kota, 847 komoditas) untuk mengukur inflasi." },
+      { k: "IPM", f: "Indeks Pembangunan Manusia", d: "Rapor kualitas hidup warga gabungan 3 dimensi (Kesehatan, Pendidikan, Pengeluaran PPP) memakai rata-rata geometrik." },
+      { k: "IPS", f: "Indeks Pembangunan Statistik", d: "Skor akhir EPSS (skala 1,00–5,00) dari predikat Kurang (<1,8) hingga Memuaskan (≥4,2)." },
+      { k: "IQR", f: "Interquartile Range (Jangkauan Antarkuartil)", d: "Selisih Q3 − Q1 yang menangkap 50% data tengah dan kebal outlier. Dipakai untuk batas outlier Tukey (1,5×IQR)." },
+      { k: "KBLI / KBJI / KBKI", f: "Klasifikasi Baku Lapangan Usaha / Jabatan / Komoditas", d: "Kode standar nasional BPS: KBLI untuk jenis usaha/industri, KBJI untuk jenis pekerjaan, KBKI untuk jenis barang/jasa." },
+      { k: "Kompromin", f: "Kompilasi Produk Administrasi", d: "Cara pengumpulan data resmi (Pasal 5 UU 16/1997) dengan mengolah dokumen administrasi instansi lain (mis. Bea Cukai, KUA)." },
+      { k: "MCAR / MAR / MNAR", f: "Mekanisme Data Hilang (Missing Data)", d: "MCAR = hilang acak murni; MAR = terkait variabel lain teramati; MNAR = terkait nilai yang hilang itu sendiri (mis. gaji)." },
+      { k: "NOIR", f: "Nominal, Ordinal, Interval, Rasio", d: "Urutan 4 skala pengukuran data dari informasi paling rendah (sekadar label) sampai paling lengkap (punya nol mutlak)." },
+      { k: "OLS", f: "Ordinary Least Squares", d: "Metode regresi linear standar yang mencari garis lurus terbaik dengan meminimalkan jumlah kuadrat galat/error." },
+      { k: "P0 / P1 / P2", f: "Indeks Kemiskinan FGT", d: "P0 = persentase penduduk miskin; P1 = kedalaman kemiskinan; P2 = keparahan (ketimpangan di antara sesama miskin)." },
+      { k: "PAPI", f: "Paper-and-Pencil Interviewing", d: "Wawancara lapangan konvensional memakai kuesioner kertas dan pulpen." },
+      { k: "PDB / PDRB", f: "Produk Domestik Bruto / Regional Bruto", d: "Total nilai tambah barang & jasa akhir yang dihasilkan seluruh unit ekonomi di suatu negara (PDB) atau daerah (PDRB)." },
+      { k: "PES", f: "Post Enumeration Survey", d: "Survei evaluasi pascasensus untuk mengecek seberapa akurat cakupan (undercoverage) dan isi hasil sensus." },
+      { k: "PML / PPL", f: "Pengawas / Petugas Pendataan Lapangan", d: "PPL = petugas yang mewawancarai responden langsung; PML = pengawas yang memeriksa mutu kerja PPL di lapangan." },
+      { k: "PPP", f: "Purchasing Power Parity", d: "Paritas daya beli agar nilai pengeluaran per kapita di IPM bisa dibandingkan secara adil antardaerah dan antarnegara." },
+      { k: "PST", f: "Pelayanan Statistik Terpadu", d: "Loket/ruang layanan resmi BPS (fisik maupun online) untuk konsultasi statistik, permintaan data, dan penjualan publikasi." },
+      { k: "ROMANTIK", f: "Rekomendasi Kegiatan Statistik", d: "Aplikasi resmi BPS tempat K/L/Pemda mengajukan izin rekomendasi sebelum menggelar survei Statistik Sektoral." },
+      { k: "Sakernas", f: "Survei Angkatan Kerja Nasional", d: "Survei resmi BPS untuk memotret ketenagakerjaan penduduk usia 15+ (menghasilkan angka TPT dan TPAK)." },
+      { k: "SBH", f: "Survei Biaya Hidup", d: "Survei BPS untuk menyusun paket komoditas dan bobot timbangan IHK terbaru (SBH 2022 dipakai untuk IHK 2022=100)." },
+      { k: "SDC", f: "Statistical Disclosure Control", d: "Teknik melindungi kerahasiaan data individu (sensor sel <3 unit, anonimisasi) sebelum publikasi — ada di GSBPM Fase 6.4!" },
+      { k: "SDI", f: "Satu Data Indonesia (Perpres 39/2019)", d: "Kebijakan tata kelola data pemerintah berbasis 4 prinsip (Standar Data, Metadata, Interoperabilitas, Kode Referensi)." },
+      { k: "SKD", f: "Survei Kebutuhan Data", d: "Survei BPS untuk mengukur kepuasan pengguna data terhadap layanan PST dan kualitas data BPS." },
+      { k: "Susenas", f: "Survei Sosial Ekonomi Nasional", d: "Survei rumah tangga terbesar BPS untuk menghasilkan angka kemiskinan, Gini Ratio, pendidikan, kesehatan, dan perumahan." },
+      { k: "TPAK / TPT", f: "Tingkat Partisipasi Angkatan Kerja / Pengangguran Terbuka", d: "TPAK = Angkatan Kerja ÷ Penduduk 15+; TPT = Pengangguran ÷ Angkatan Kerja (ingat penyebutnya berbeda!)." },
+      { k: "UHH & VIF", f: "Umur Harapan Hidup & Variance Inflation Factor", d: "UHH = indikator kesehatan di IPM; VIF = alat deteksi Multikolinearitas pada regresi (VIF > 10 berarti ada masalah)." }
+    ];
+
+    const STORE_KNOWN = "skb_stat_kamus_flash_known_v1";
+    let curTab = "cards", curSub = "ALL", fcIdx = 0, flipped = false;
+    let known = {};
+    try {
+      known = JSON.parse(localStorage.getItem(STORE_KNOWN) || "{}");
+      if (localStorage.getItem("skb_stat_theme_pref") === "dark") {
+        document.documentElement.classList.add("dark");
+        document.getElementById("themeToggleBtn").textContent = "Mode Terang";
+      }
+    } catch {}
+
+    function renderCards() {
+      const list = curSub === "ALL" ? VISUAL_CARDS : VISUAL_CARDS.filter(c => c.sub === curSub);
+      document.getElementById("cardsGrid").innerHTML = list.map(c => `
+        <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[var(--primary)]/12 text-[var(--primary)]">${c.sub} · ${c.tag}</span>
+          </div>
+          <h2 class="font-bold text-base leading-snug">${c.title}</h2>
+          ${c.body}
+        </article>`).join("");
+    }
+
+    function renderFlash() {
+      const item = FLASHCARDS[fcIdx];
+      const knownCnt = Object.values(known).filter(Boolean).length;
+      document.getElementById("fcProgress").textContent = `Kartu ${fcIdx + 1} / ${FLASHCARDS.length}`;
+      document.getElementById("fcScore").textContent = `Hafal: ${knownCnt} / ${FLASHCARDS.length}`;
+      document.getElementById("fcSubTag").textContent = `${item.sub}${known[fcIdx] ? " · ✓ Hafal" : ""}`;
+      document.getElementById("fcQuestion").textContent = item.q;
+      document.getElementById("fcAnswer").textContent = item.a;
+      document.getElementById("fcNote").textContent = item.note;
+      document.getElementById("fcAnswerBox").classList.toggle("hidden", !flipped);
+      document.getElementById("fcHint").classList.toggle("hidden", flipped);
+    }
+
+    function renderGlossary(q = "") {
+      const term = (q || "").trim().toLowerCase();
+      const list = term
+        ? GLOSSARY_AZ.filter(x => x.k.toLowerCase().includes(term) || x.f.toLowerCase().includes(term) || x.d.toLowerCase().includes(term))
+        : GLOSSARY_AZ;
+      document.getElementById("glosCount").textContent = `${list.length} / ${GLOSSARY_AZ.length} istilah`;
+      document.getElementById("glosGrid").innerHTML = list.length
+        ? list.map(x => `
+          <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 shadow-sm space-y-1">
+            <div class="flex flex-wrap items-baseline gap-2">
+              <span class="px-2 py-0.5 rounded-lg bg-[var(--primary)]/12 text-[var(--primary)] font-extrabold text-xs">${x.k}</span>
+              <span class="font-bold text-xs sm:text-sm">${x.f}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${x.d}</p>
+          </article>`).join("")
+        : `<div class="col-span-full p-6 text-center text-sm text-[var(--muted-foreground)] bg-[var(--card)] border border-[var(--border)] rounded-2xl">Tidak ada singkatan yang cocok dengan "${q}".</div>`;
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => {
+      curTab = b.dataset.tab;
+      document.querySelectorAll(".tab-btn").forEach(x => {
+        const act = x.dataset.tab === curTab;
+        x.className = act ? "tab-btn px-4 py-2 rounded-xl font-bold bg-[var(--primary)] text-white" : "tab-btn px-4 py-2 rounded-xl font-semibold border border-[var(--border)] hover:bg-[var(--accent)]";
+      });
+      document.getElementById("sec-cards").classList.toggle("hidden", curTab !== "cards");
+      document.getElementById("sec-flash").classList.toggle("hidden", curTab !== "flash");
+      document.getElementById("sec-glossary").classList.toggle("hidden", curTab !== "glossary");
+      if (curTab === "flash") renderFlash();
+      if (curTab === "glossary") renderGlossary(document.getElementById("glosSearch").value);
+    }));
+    document.getElementById("glosSearch").addEventListener("input", e => renderGlossary(e.target.value));
+
+    document.querySelectorAll(".sub-btn").forEach(b => b.addEventListener("click", () => {
+      curSub = b.dataset.sub;
+      document.querySelectorAll(".sub-btn").forEach(x => {
+        const act = x.dataset.sub === curSub;
+        x.className = act ? "sub-btn px-3.5 py-1.5 rounded-xl font-bold bg-[var(--primary)] text-white" : "sub-btn px-3.5 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)]";
+      });
+      renderCards();
+    }));
+
+    const flipFn = () => { flipped = !flipped; renderFlash(); };
+    document.getElementById("fcCard").addEventListener("click", flipFn);
+    document.getElementById("fcFlipBtn").addEventListener("click", flipFn);
+    document.getElementById("fcKnownBtn").addEventListener("click", () => {
+      known[fcIdx] = true;
+      try { localStorage.setItem(STORE_KNOWN, JSON.stringify(known)); } catch {}
+      if (window.SKB_STAT_SFX) window.SKB_STAT_SFX.ok();
+      fcIdx = (fcIdx + 1) % FLASHCARDS.length; flipped = false; renderFlash();
+    });
+    document.getElementById("fcAgainBtn").addEventListener("click", () => {
+      known[fcIdx] = false;
+      try { localStorage.setItem(STORE_KNOWN, JSON.stringify(known)); } catch {}
+      fcIdx = (fcIdx + 1) % FLASHCARDS.length; flipped = false; renderFlash();
+    });
+    document.getElementById("fcPrevBtn").addEventListener("click", () => { fcIdx = (fcIdx - 1 + FLASHCARDS.length) % FLASHCARDS.length; flipped = false; renderFlash(); });
+    document.getElementById("fcNextBtn").addEventListener("click", () => { fcIdx = (fcIdx + 1) % FLASHCARDS.length; flipped = false; renderFlash(); });
+    document.getElementById("fcResetBtn").addEventListener("click", () => {
+      known = {}; try { localStorage.removeItem(STORE_KNOWN); } catch {}
+      fcIdx = 0; flipped = false; renderFlash();
+    });
+    document.getElementById("themeToggleBtn").addEventListener("click", () => {
+      const dark = document.documentElement.classList.toggle("dark");
+      document.getElementById("themeToggleBtn").textContent = dark ? "Mode Terang" : "Mode Gelap";
+      try { localStorage.setItem("skb_stat_theme_pref", dark ? "dark" : "light"); } catch {}
+    });
+
+    renderCards();
+    renderFlash();
+    renderGlossary();
+  </script>
+</body>
+</html>
