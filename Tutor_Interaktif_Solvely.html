@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d9488" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <title>Tutor Papan Tulis, Game Rakit Rumus &amp; Feynman Check — SKB Statistisi 2026</title>
+  <script src="./auth_gate.js"></script>
+  <script src="./sfx.js"></script>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --bg: #f6f9f9; --surface: #ffffff; --surface-2: #ebf3f3; --border: #dce6e8;
+      --ink: #0f172a; --muted: #5c6b7a; --accent: #0d9488; --accent-ink: #ffffff;
+      --ok: #059669; --warn: #d97706; --bad: #dc2626;
+    }
+    :root.dark {
+      --bg: #071318; --surface: #0f2027; --surface-2: #162b34; --border: #1f3742;
+      --ink: #f0f7f7; --muted: #94a3b8; --accent: #14b8a6; --accent-ink: #042f2e;
+      --ok: #10b981; --warn: #f59e0b; --bad: #f87171;
+    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+    .board {
+      background: #0d1f1d; color: #ecfdf5; border: 2px solid #1e3a36; border-radius: 18px;
+      background-image: radial-gradient(rgba(20,184,166,0.12) 1px, transparent 1px); background-size: 22px 22px;
+    }
+    .chalk-in { animation: chalkReveal 0.35s ease-out both; }
+    @keyframes chalkReveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .formula-slot { min-width: 110px; min-height: 36px; border: 2px dashed var(--accent); border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; padding: 4px 10px; font-weight: 800; font-size: 13px; background: var(--surface); }
+  </style>
+</head>
+<body class="antialiased min-h-screen text-[15px] leading-relaxed pb-16">
+
+  <header class="sticky top-0 z-30 h-14 bg-[var(--bg)]/90 backdrop-blur-md border-b border-[var(--border)]">
+    <div class="max-w-4xl mx-auto h-full px-3 sm:px-6 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a href="./index.html" aria-label="Beranda" class="w-9 h-9 rounded-xl bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center text-[var(--muted)] hover:text-[var(--ink)] shrink-0 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </a>
+        <div class="min-w-0">
+          <h1 class="font-bold text-sm sm:text-base tracking-tight truncate">🖍️ Tutor Papan Tulis, Rakit Rumus &amp; Feynman</h1>
+          <div class="text-[11px] text-[var(--muted)] truncate">Gaya Solvely AI · Brilliant.org · Active Recall (100% Offline)</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <a href="./Lab_Visual_Statistika.html" class="hidden sm:inline-flex px-3 py-1.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--accent)]">🎨 Lab Visual</a>
+        <button id="themeBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-xs font-semibold">Gelap</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-3 sm:px-6 pt-5 space-y-5">
+
+    <!-- 3 FLAGSHIP EDTECH MODE TABS -->
+    <section class="bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-3.5 sm:p-4 shadow-sm space-y-3">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs sm:text-sm font-bold">
+        <button data-ttab="board" type="button" class="ttab-btn px-3.5 py-2.5 rounded-xl bg-[var(--accent)] text-white text-left transition">
+          🖍️ 1. Papan Tulis Tutor (Ala Solvely)
+          <div class="text-[11px] font-normal opacity-85 mt-0.5">Tulis bertahap + 🔊 Suara + Checkpoint + ELI5</div>
+        </button>
+        <button data-ttab="build" type="button" class="ttab-btn px-3.5 py-2.5 rounded-xl bg-[var(--bg)] border border-[var(--border)] text-left transition">
+          🧩 2. Rakit Rumus &amp; GSBPM (Ala Brilliant)
+          <div class="text-[11px] font-normal text-[var(--muted)] mt-0.5">Susun pembilang/penyebut &amp; urutkan 8 fase</div>
+        </button>
+        <button data-ttab="feynman" type="button" class="ttab-btn px-3.5 py-2.5 rounded-xl bg-[var(--bg)] border border-[var(--border)] text-left transition">
+          🧠 3. Feynman Check (Kata Sendiri)
+          <div class="text-[11px] font-normal text-[var(--muted)] mt-0.5">Tutup catatan &rarr; uji paham lewat kata kunci</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 1: PAPAN TULIS TUTOR (SOLVELY AI STYLE) ==================== -->
+    <section id="tsec-board" class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-3.5">
+        <div class="flex flex-wrap gap-1.5 text-xs font-bold" id="wbLessonBar"></div>
+        <div class="flex items-center gap-1.5 text-xs shrink-0">
+          <button id="wbEli5Btn" type="button" class="px-2.5 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--bg)] font-bold transition">👶 ELI5: OFF</button>
+          <button id="wbVoiceBtn" type="button" class="px-2.5 py-1.5 rounded-xl border border-[var(--accent)]/45 bg-[var(--accent)]/10 text-[var(--accent)] font-bold transition">🔊 Suara: ON</button>
+        </div>
+      </div>
+
+      <div id="wbStage" class="board p-5 sm:p-6 shadow-md space-y-4 min-h-[340px]"></div>
+    </section>
+
+    <!-- ==================== TAB 2: RAKIT RUMUS & URUTKAN GSBPM (BRILLIANT STYLE) ==================== -->
+    <section id="tsec-build" class="hidden space-y-4">
+      <div class="inline-flex p-1 rounded-xl bg-[var(--surface-2)] text-xs font-bold gap-1">
+        <button data-bmode="rumus" type="button" class="bmode-btn px-3.5 py-2 rounded-lg bg-[var(--surface)] text-[var(--ink)] shadow-xs">🧩 Rakit 9 Rumus Wajib SKB</button>
+        <button data-bmode="gsbpm" type="button" class="bmode-btn px-3.5 py-2 rounded-lg text-[var(--muted)]">🏭 Urutkan 8 Fase GSBPM v5.1</button>
+      </div>
+      <div id="buildStage" class="bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 shadow-sm space-y-5"></div>
+    </section>
+
+    <!-- ==================== TAB 3: FEYNMAN CHECK (EXPLAIN IN OWN WORDS) ==================== -->
+    <section id="tsec-feynman" class="hidden space-y-4">
+      <div id="feynmanStage" class="bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 shadow-sm space-y-5"></div>
+    </section>
+
+  </main>
+
+  <script>
+    // Theme
+    try {
+      if (localStorage.getItem("skb_stat_theme_pref") === "dark") {
+        document.documentElement.classList.add("dark");
+        document.getElementById("themeBtn").textContent = "Terang";
+      }
+    } catch {}
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const dark = document.documentElement.classList.toggle("dark");
+      document.getElementById("themeBtn").textContent = dark ? "Terang" : "Gelap";
+      try { localStorage.setItem("skb_stat_theme_pref", dark ? "dark" : "light"); } catch {}
+    });
+
+    // Offline TTS Helper
+    let voiceOn = true;
+    function stopTts() { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); }
+    function speak(txt) {
+      if (!voiceOn || !("speechSynthesis" in window)) return;
+      stopTts();
+      const clean = (txt || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+      const u = new SpeechSynthesisUtterance(clean);
+      u.lang = "id-ID"; u.rate = 0.98;
+      const vs = window.speechSynthesis.getVoices() || [];
+      const idV = vs.find(v => (v.lang || "").toLowerCase().startsWith("id"));
+      if (idV) u.voice = idV;
+      window.speechSynthesis.speak(u);
+    }
+
+    // Main Tab Switcher
+    let activeTTab = "board";
+    function switchTTab(t) {
+      stopTts();
+      activeTTab = t;
+      document.querySelectorAll(".ttab-btn").forEach(b => {
+        const act = b.dataset.ttab === activeTTab;
+        b.className = act
+          ? "ttab-btn px-3.5 py-2.5 rounded-xl bg-[var(--accent)] text-white text-left transition"
+          : "ttab-btn px-3.5 py-2.5 rounded-xl bg-[var(--bg)] border border-[var(--border)] hover:border-[var(--accent)] text-left transition";
+      });
+      ["board","build","feynman"].forEach(k => document.getElementById(`tsec-${k}`).classList.toggle("hidden", k !== activeTTab));
+      if (activeTTab === "board") renderBoard();
+      if (activeTTab === "build") renderBuild();
+      if (activeTTab === "feynman") renderFeynman();
+    }
+    document.querySelectorAll(".ttab-btn").forEach(b => b.addEventListener("click", () => switchTTab(b.dataset.ttab)));
+
+    // ==================== TAB 1: PAPAN TULIS TUTOR (ALA SOLVELY AI) ====================
+    const WB_LESSONS = [
+      {
+        short: "1. Varians & SD",
+        title: "Hitung Varians Sampel (n−1) & SD dari Data [2, 4, 6]",
+        eli5: "Bayangkan 3 temanmu punya permen 2, 4, dan 6. Rata-ratanya 4 permen. Kita mau ukur seberapa 'berbeda-beda' jumlah permen mereka!",
+        steps: [
+          { eq: "Langkah 1 · Cari Rata-rata (Mean x̄) = (2 + 4 + 6) ÷ 3 = 4", say: "Langkah pertama, jumlahkan semua angka lalu bagi tiga: dua tambah empat tambah enam sama dengan dua belas, dibagi tiga hasilnya empat." },
+          { eq: "Langkah 2 · Hitung jarak ke Mean lalu kuadratkan: (2−4)²=4, (4−4)²=0, (6−4)²=4 → Total = 8", say: "Langkah kedua, cari jarak tiap angka ke rata-rata empat lalu kuadratkan supaya tanda minus hilang: empat tambah nol tambah empat sama dengan delapan." }
+        ],
+        checkpoint: {
+          q: "⏸️ CHECKPOINT TUTOR: Karena data [2, 4, 6] adalah SAMPEL (n = 3), angka 8 tadi harus dibagi berapa untuk dapat Varians Sampel (s²)?",
+          opts: ["Dibagi 3 (n)", "Dibagi 2 (n − 1)", "Dibagi 4 (n + 1)"],
+          ans: 1,
+          exp: "Tepat! Varians SAMPEL wajib dibagi (n − 1) = 3 − 1 = 2 (Koreksi Bessel agar tak bias)!"
+        },
+        finalSteps: [
+          { eq: "Langkah 3 · Varians Sampel s² = 8 ÷ (3 − 1) = 8 ÷ 2 = 4", say: "Karena sampel, delapan dibagi n kurang satu yaitu dua, hasilnya varians empat." },
+          { eq: "Langkah 4 · Simpangan Baku (SD) = √4 = 2  ✓ SELESAI!", say: "Terakhir, tarik akar dari empat untuk mendapat Simpangan Baku yaitu dua. Selesai!" }
+        ]
+      },
+      {
+        short: "2. Response Rate",
+        title: "Menghitung Response Rate FR BPS (Anti-Jebakan!)",
+        eli5: "Bayangkan kamu mengundang 100 rumah ke pesta, tapi ternyata 10 rumah sudah kosong/pindah. Jadi tamu yang memang ada cuma 90 rumah!",
+        steps: [
+          { eq: "Kasus: 1.000 sampel awal · 50 bangunan kosong (non-eligible) · 855 berhasil dicacah", say: "Kasus klasik FR BPS: seribu sampel awal, lima puluh bangunan kosong, dan delapan ratus lima puluh lima berhasil dicacah." },
+          { eq: "Langkah 1 · Buang dulu 50 bangunan kosong → Unit Eligible = 1.000 − 50 = 950", say: "Langkah pertama wajib buang dulu unit non-eligible alias bangunan kosong, sehingga unit layak cacah tinggal sembilan ratus lima puluh." }
+        ],
+        checkpoint: {
+          q: "⏸️ CHECKPOINT TUTOR: Sekarang mana pembagian yang BENAR untuk Response Rate?",
+          opts: ["855 ÷ 1.000 × 100% = 85,5%", "855 ÷ 950 × 100% = 90,0%", "950 ÷ 1.000 × 100% = 95,0%"],
+          ans: 1,
+          exp: "Mantap! Penyebut Response Rate SELALU Unit Eligible (950), bukan total sampel awal (1.000)!"
+        },
+        finalSteps: [
+          { eq: "Langkah 2 · Response Rate = (855 ÷ 950) × 100% = 90,0%  ✓ SELESAI!", say: "Delapan ratus lima puluh lima dibagi sembilan ratus lima puluh dikali seratus persen, tepat sembilan puluh persen!" }
+        ]
+      },
+      {
+        short: "3. p-Value & α",
+        title: "Mengambil Keputusan Uji Hipotesis dengan p-Value",
+        eli5: "Uji hipotesis itu sidang pengadilan: H0 = terdakwa tidak bersalah. Kita cuma boleh menghukum (Tolak H0) kalau peluang 'kebetulan' (p-value) lebih kecil dari batas risiko α!",
+        steps: [
+          { eq: "Diketahui: Hasil uji t memberi p-value = 0,028", say: "Misalkan komputer mengeluarkan hasil uji t dengan p-value nol koma nol dua delapan." },
+          { eq: "Aturan Emas: 'If p is LOW (< α), H₀ must GO (Tolak H₀)!'", say: "Ingat satu kalimat emas: jika p lebih kecil dari alfa, tolak H nol!" }
+        ],
+        checkpoint: {
+          q: "⏸️ CHECKPOINT TUTOR: Jika p-value = 0,028 dibandingkan dengan α = 5% (0,05) dan α = 1% (0,01), mana keputusan yang tepat?",
+          opts: ["Tolak H₀ di 5% DAN Tolak H₀ di 1%", "Tolak H₀ di 5%, tapi Gagal Tolak H₀ di 1%", "Gagal Tolak H₀ di keduanya"],
+          ans: 1,
+          exp: "Tepat! 0,028 < 0,05 (Tolak H₀ di 5%), tetapi 0,028 ≥ 0,01 (Gagal Tolak H₀ di 1%)!"
+        },
+        finalSteps: [
+          { eq: "Hasil Akhir: 0,01 < 0,028 < 0,05 → Signifikan di α=5%, BELUM signifikan di α=1% ✓", say: "Karena nol koma nol dua delapan berada di antara satu persen dan lima persen, maka signifikan di lima persen namun gagal tolak H nol di satu persen!" }
+        ]
+      },
+      {
+        short: "4. Teorema Bayes",
+        title: "Menghitung Teorema Bayes Tanpa Rumus Rumit",
+        eli5: "Bayangkan 100 barang pabrik: 60 dari Mesin A (3 barang cacat), 40 dari Mesin B (4 barang cacat). Total barang cacat cuma 7! Kalau kamu ambil 1 barang cacat, peluang dari Mesin B ya 4 dari 7!",
+        steps: [
+          { eq: "Kasus: Mesin A (60% produksi, 5% cacat) · Mesin B (40% produksi, 10% cacat)", say: "Mesin A memproduksi enam puluh persen barang dengan cacat lima persen. Mesin B empat puluh persen barang dengan cacat sepuluh persen." },
+          { eq: "Langkah 1 · Ubah jadi porsi cacat: A = 0,60×0,05 = 0,03 · B = 0,40×0,10 = 0,04", say: "Kalikan masing-masing: Mesin A menyumbang nol koma nol tiga cacat, dan Mesin B menyumbang nol koma nol empat cacat." }
+        ],
+        checkpoint: {
+          q: "⏸️ CHECKPOINT TUTOR: Total peluang cacat = 0,03 + 0,04 = 0,07. Jika barang yang diambil ternyata CACAT, berapa peluang berasal dari Mesin B?",
+          opts: ["0,04 ÷ 0,07 = 4/7 (~57,1%)", "0,03 ÷ 0,07 = 3/7 (~42,9%)", "0,40 × 0,10 = 4%"],
+          ans: 0,
+          exp: "Brilian! P(Mesin B | Cacat) = Porsi cacat B ÷ Total cacat = 0,04 ÷ 0,07 = 4/7!"
+        },
+        finalSteps: [
+          { eq: "Langkah 2 · P(B | Cacat) = 0,04 ÷ (0,03 + 0,04) = 4/7 ≈ 57,1%  ✓ SELESAI!", say: "Peluang barang cacat berasal dari Mesin B adalah empat per tujuh atau lima puluh tujuh koma satu persen. Jauh lebih mudah tanpa pusing simbol Bayes!" }
+        ]
+      },
+      {
+        short: "5. TPT & TPAK",
+        title: "Membedah Rumus TPT & TPAK Sakernas BPS",
+        eli5: "Di kampung ada 250 orang dewasa: 190 bekerja, 10 cari kerja (pengangguran), 50 lagi kuliah/ibu rumah tangga. Yang masuk 'pasar kerja' (Angkatan Kerja) cuma 200 orang — mahasiswa TIDAK ikut dihitung di TPT!",
+        steps: [
+          { eq: "Data Usia 15+: Bekerja = 190 · Pengangguran = 10 · Bukan AK (Pelajar/IRT) = 50", say: "Diketahui pekerja seratus sembilan puluh, pengangguran sepuluh, dan bukan angkatan kerja lima puluh." },
+          { eq: "Langkah 1 · Angkatan Kerja (AK) = 190 + 10 = 200 · Usia Kerja 15+ = 200 + 50 = 250", say: "Angkatan kerja adalah pekerja tambah pengangguran sama dengan dua ratus, sedangkan seluruh penduduk usia kerja lima belas plus adalah dua ratus lima puluh." }
+        ],
+        checkpoint: {
+          q: "⏸️ CHECKPOINT TUTOR: Berapakah TPT (Tingkat Pengangguran Terbuka) yang benar?",
+          opts: ["10 ÷ 250 × 100% = 4,0%", "10 ÷ 200 × 100% = 5,0%", "10 ÷ 190 × 100% = 5,26%"],
+          ans: 1,
+          exp: "Tepat sekali! Penyebut TPT WAJIB Angkatan Kerja (200), BUKAN seluruh penduduk 15+ (250)!"
+        },
+        finalSteps: [
+          { eq: "Langkah 2 · TPT = 10/200 = 5,0%  |  TPAK = 200/250 = 80,0%  ✓ SELESAI!", say: "Maka TPT sama dengan lima persen, dan TPAK sama dengan dua ratus dibagi dua ratus lima puluh yaitu delapan puluh persen!" }
+        ]
+      },
+      {
+        short: "6. Inflasi & PDB",
+        title: "Hitung Inflasi IHK & Pertumbuhan PDB ADHK",
+        eli5: "Kalau harga keranjang belanja naik dari 110 ke 113,3 (naik 3,3), membaginya SELALU pakai harga lama (110), bukan harga baru! Dan pertumbuhan ekonomi WAJIB pakai harga konstan (ADHK) biar bersih dari inflasi!",
+        steps: [
+          { eq: "Kasus Inflasi: IHK Okt 2025 = 110,0 · IHK Okt 2026 = 113,3 → Selisih = +3,3", say: "IHK tahun lalu seratus sepuluh, tahun ini seratus tiga belas koma tiga, selisihnya tiga koma tiga." },
+          { eq: "Aturan Emas: Penyebut Inflasi SELALU IHK Awal (110,0)!", say: "Ingat, penyebut inflasi selalu IHK periode awal pembanding." }
+        ],
+        checkpoint: {
+          q: "⏸️ CHECKPOINT TUTOR: Berapa persen inflasi tahunan (y-on-y) tersebut?",
+          opts: ["3,30%", "3,00% (3,3 ÷ 110 × 100%)", "2,91% (3,3 ÷ 113,3 × 100%)"],
+          ans: 1,
+          exp: "Jitu! 3,3 ÷ 110 × 100% = 3,00%! Jangan terkecoh 3,30% (selisih poin) atau 2,91% (salah penyebut akhir)."
+        },
+        finalSteps: [
+          { eq: "Hasil: Inflasi y-on-y = 3,00% | Ingat PDB: Pertumbuhan = ADHK, Struktur = ADHB ✓", say: "Inflasi tepat tiga persen. Dan untuk PDB, pertumbuhan selalu pakai ADHK sedangkan struktur selalu pakai ADHB!" }
+        ]
+      }
+    ];
+
+    let wbIdx = 0, wbStep = 1, wbEli5 = false, wbCheckAns = null;
+
+    function renderBoard() {
+      const L = WB_LESSONS[wbIdx];
+      document.getElementById("wbLessonBar").innerHTML = WB_LESSONS.map((x, i) => `
+        <button data-wbi="${i}" type="button" class="px-2.5 py-1.5 rounded-xl transition ${i === wbIdx ? "bg-[var(--accent)] text-white" : "bg-[var(--bg)] border border-[var(--border)] hover:border-[var(--accent)]"}">${x.short}</button>`).join("");
+      document.querySelectorAll("[data-wbi]").forEach(b => b.addEventListener("click", () => {
+        stopTts(); wbIdx = Number(b.dataset.wbi); wbStep = 1; wbCheckAns = null; renderBoard();
+      }));
+
+      const st = document.getElementById("wbStage");
+      const maxPre = L.steps.length;
+      const showCheck = wbStep > maxPre;
+      const unlockedFinal = wbCheckAns === L.checkpoint.ans;
+
+      let linesHtml = L.steps.slice(0, Math.min(wbStep, maxPre)).map((s, i) => `
+        <div class="chalk-in p-3.5 rounded-xl bg-white/8 border border-teal-400/25 flex items-start justify-between gap-2">
+          <div class="font-mono text-sm sm:text-[15px] font-bold text-teal-100 leading-relaxed">${s.eq}</div>
+          <button data-say="${i}" type="button" class="px-2 py-1 rounded-lg bg-teal-500/20 text-teal-200 text-xs font-bold shrink-0">🔊</button>
+        </div>`).join("");
+
+      let checkHtml = "";
+      if (showCheck) {
+        checkHtml = `
+          <div class="chalk-in p-4 rounded-2xl bg-amber-400/12 border border-amber-300/40 space-y-3">
+            <div class="font-bold text-amber-200 text-sm">${L.checkpoint.q}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              ${L.checkpoint.opts.map((o, oi) => {
+                let cls = "bg-white/8 border-white/20 text-white hover:border-teal-300";
+                if (wbCheckAns !== null) {
+                  if (oi === L.checkpoint.ans) cls = "bg-emerald-500/30 border-emerald-400 text-emerald-100 font-bold";
+                  else if (oi === wbCheckAns) cls = "bg-rose-500/30 border-rose-400 text-rose-100";
+                }
+                return `<button data-wbchk="${oi}" type="button" class="text-left px-3 py-2.5 rounded-xl border text-xs sm:text-sm transition ${cls}">${o}</button>`;
+              }).join("")}
+            </div>
+            ${wbCheckAns !== null ? `<div class="text-xs sm:text-sm ${unlockedFinal ? "text-emerald-200" : "text-amber-200"} font-medium">${unlockedFinal ? "✓ " : "Coba klik opsi tepat: "}${L.checkpoint.exp}</div>` : ""}
+          </div>`;
+      }
+
+      let finalHtml = "";
+      if (unlockedFinal) {
+        finalHtml = L.finalSteps.map(fs => `
+          <div class="chalk-in p-3.5 rounded-xl bg-emerald-500/20 border border-emerald-400/45 font-mono text-sm sm:text-[15px] font-extrabold text-emerald-100">${fs.eq}</div>`).join("");
+      }
+
+      st.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 pb-3">
+          <div>
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-teal-300">PAPAN TULIS TUTOR INTERAKTIF · TOPIK ${wbIdx + 1}/${WB_LESSONS.length}</div>
+            <h2 class="text-base sm:text-lg font-extrabold text-white mt-0.5">${L.title}</h2>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-white/10 text-xs font-bold text-teal-200">${unlockedFinal ? "✓ Tuntas!" : showCheck ? "Checkpoint" : `Langkah ${wbStep}/${maxPre}`}</span>
+        </div>
+        ${wbEli5 ? `<div class="chalk-in p-3.5 rounded-xl bg-sky-400/15 border border-sky-300/40 text-xs sm:text-sm text-sky-100"><strong>👶 Versi Anak 10 Tahun (ELI5):</strong> ${L.eli5}</div>` : ""}
+        <div class="space-y-2.5">${linesHtml}${checkHtml}${finalHtml}</div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-white/15 text-xs sm:text-sm">
+          <button id="wbReplayBtn" type="button" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold">↺ Ulangi dari Langkah 1</button>
+          ${!showCheck
+            ? `<button id="wbNextStepBtn" type="button" class="px-4 py-2 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold transition">${wbStep < maxPre ? "Tulis Langkah Berikutnya &rarr;" : "Buka Checkpoint Tutor &rarr;"}</button>`
+            : unlockedFinal
+              ? `<button id="wbNextLessonBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-400 text-slate-950 font-extrabold">Lanjut Topik Berikutnya &rarr;</button>`
+              : `<span class="text-xs text-amber-200 font-semibold">Jawab Checkpoint di atas untuk membuka jawaban akhir!</span>`}
+        </div>`;
+
+      st.querySelectorAll("[data-say]").forEach(b => b.addEventListener("click", () => speak(L.steps[Number(b.dataset.say)].say)));
+      st.querySelectorAll("[data-wbchk]").forEach(b => b.addEventListener("click", () => {
+        wbCheckAns = Number(b.dataset.wbchk);
+        if (window.SKB_STAT_SFX) { if (wbCheckAns === L.checkpoint.ans) window.SKB_STAT_SFX.ok(); else window.SKB_STAT_SFX.bad(); }
+        renderBoard();
+        if (wbCheckAns === L.checkpoint.ans) speak(L.finalSteps.map(x => x.say).join(" "));
+      }));
+      document.getElementById("wbReplayBtn").addEventListener("click", () => { stopTts(); wbStep = 1; wbCheckAns = null; renderBoard(); });
+      const ns = document.getElementById("wbNextStepBtn");
+      if (ns) ns.addEventListener("click", () => {
+        wbStep++;
+        renderBoard();
+        if (wbStep <= maxPre) speak(L.steps[wbStep - 1].say);
+        else speak(L.checkpoint.q);
+      });
+      const nl = document.getElementById("wbNextLessonBtn");
+      if (nl) nl.addEventListener("click", () => { stopTts(); wbIdx = (wbIdx + 1) % WB_LESSONS.length; wbStep = 1; wbCheckAns = null; renderBoard(); });
+    }
+
+    document.getElementById("wbEli5Btn").addEventListener("click", e => {
+      wbEli5 = !wbEli5;
+      e.currentTarget.textContent = wbEli5 ? "👶 ELI5: ON" : "👶 ELI5: OFF";
+      e.currentTarget.className = wbEli5 ? "px-2.5 py-1.5 rounded-xl bg-sky-600 text-white font-bold transition" : "px-2.5 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--bg)] font-bold transition";
+      renderBoard();
+      if (wbEli5) speak(WB_LESSONS[wbIdx].eli5);
+    });
+    document.getElementById("wbVoiceBtn").addEventListener("click", e => {
+      voiceOn = !voiceOn;
+      if (!voiceOn) stopTts();
+      e.currentTarget.textContent = voiceOn ? "🔊 Suara: ON" : "🔇 Suara: OFF";
+    });
+
+    // ==================== TAB 2: GAME RAKIT RUMUS & URUTKAN GSBPM (BRILLIANT STYLE) ====================
+    const FORMULAS = [
+      { name: "Response Rate Resmi BPS", num: "Unit Berhasil Dicacah", den: "Unit Layak Cacah (Eligible)", tail: "× 100%", traps: ["Total Sampel Awal", "Bangunan Kosong", "Populasi N"] },
+      { name: "TPT (Tingkat Pengangguran Terbuka)", num: "Jumlah Pengangguran", den: "Angkatan Kerja (Bekerja + Pengangguran)", tail: "× 100%", traps: ["Penduduk Usia Kerja 15+", "Jumlah Penduduk Bekerja", "Bukan Angkatan Kerja"] },
+      { name: "TPAK (Partisipasi Angkatan Kerja)", num: "Angkatan Kerja", den: "Penduduk Usia Kerja 15+", tail: "× 100%", traps: ["Jumlah Pengangguran", "Total Seluruh Penduduk 0+", "Bekerja Saja"] },
+      { name: "Laju Inflasi IHK (mtm / yoy)", num: "IHK_t − IHK_(t−1)", den: "IHK Periode Awal (t−1)", tail: "× 100%", traps: ["IHK Periode Akhir (t)", "100 (Tahun Dasar)", "IHK_t + IHK_(t−1)"] },
+      { name: "Z-Score (Skor Baku)", num: "X − μ", den: "σ (Simpangan Baku)", tail: "", traps: ["σ² (Varians)", "n − 1", "√n"] },
+      { name: "Varians Sampel (s²)", num: "Σ(x − x̄)²", den: "n − 1 (Koreksi Bessel)", tail: "", traps: ["N (Populasi)", "n (Tanpa Kurang 1)", "√n"] },
+      { name: "Standard Error Rata-Rata (SE)", num: "σ (Simpangan Baku)", den: "√n (Akar Ukuran Sampel)", tail: "", traps: ["n (Tanpa Akar)", "n − 1", "μ (Rata-Rata)"] },
+      { name: "Statistik F pada One-Way ANOVA", num: "MSB (Antar Kelompok)", den: "MSW (Dalam Kelompok)", tail: "", traps: ["SST (Total)", "SSB × SSW", "k − 1"] },
+      { name: "Ukuran Sampel Slovin (n)", num: "N (Ukuran Populasi)", den: "1 + N·e²", tail: "", traps: ["N·e² (Tanpa +1)", "1 + e²", "√N"] }
+    ];
+
+    const GSBPM_ORDER = [
+      "1. Specify Needs (Identifikasi Kebutuhan)",
+      "2. Design (Rancang Metodologi & Kuesioner)",
+      "3. Build (Bangun Aplikasi CAPI & Uji Coba)",
+      "4. Collect (Pilih Sampel & Cacah Lapangan)",
+      "5. Process (Edit, Coding, Imputasi & Weight)",
+      "6. Analyse (Tafsir Output & Terapkan SDC!)",
+      "7. Disseminate (Rilis BRS, Publikasi & PST)",
+      "8. Evaluate (Evaluasi & Rencana Perbaikan)"
+    ];
+
+    let buildMode = "rumus", fIdx = 0, fScore = 0, pickNum = null, pickDen = null, fChecked = false;
+    let gPool = [], gPicked = [];
+
+    function shuffle(a) { return a.slice().sort(() => Math.random() - 0.5); }
+    function resetGsbpm() { gPool = shuffle(GSBPM_ORDER); gPicked = []; }
+    resetGsbpm();
+
+    document.querySelectorAll(".bmode-btn").forEach(b => b.addEventListener("click", () => {
+      buildMode = b.dataset.bmode;
+      document.querySelectorAll(".bmode-btn").forEach(x => {
+        const act = x.dataset.bmode === buildMode;
+        x.className = act ? "bmode-btn px-3.5 py-2 rounded-lg bg-[var(--surface)] text-[var(--ink)] shadow-xs" : "bmode-btn px-3.5 py-2 rounded-lg text-[var(--muted)]";
+      });
+      renderBuild();
+    }));
+
+    function renderBuild() {
+      const el = document.getElementById("buildStage");
+      if (buildMode === "rumus") {
+        const F = FORMULAS[fIdx];
+        const choices = shuffle([F.num, F.den, ...F.traps]);
+        const isOk = fChecked && pickNum === F.num && pickDen === F.den;
+        el.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="px-2.5 py-1 rounded-full bg-[var(--accent)]/12 text-[var(--accent)] font-bold">🧩 RAKIT RUMUS ${fIdx + 1} / ${FORMULAS.length}</span>
+            <span class="px-2.5 py-1 rounded-full bg-[var(--ok)]/15 text-[var(--ok)] font-bold">Benar: ${fScore}</span>
+          </div>
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold">Rakit Rumus: ${F.name}</h2>
+            <p class="text-xs sm:text-sm text-[var(--muted)] mt-0.5">Klik blok di bawah untuk mengisi <strong>Pembilang (Atas)</strong> lalu <strong>Penyebut (Bawah)</strong>!</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-[var(--bg)] border border-[var(--border)] flex flex-wrap items-center justify-center gap-3">
+            <span class="font-extrabold text-sm sm:text-base">${F.name.split(" (")[0]} =</span>
+            <div class="inline-flex flex-col items-center gap-1.5">
+              <button id="slotNumBtn" type="button" class="formula-slot ${pickNum ? "border-solid text-[var(--accent)]" : "text-[var(--muted)]"}">${pickNum || "1. Pilih Pembilang (Atas)"}</button>
+              <div class="w-full h-[2.5px] bg-[var(--ink)] rounded"></div>
+              <button id="slotDenBtn" type="button" class="formula-slot ${pickDen ? "border-solid text-[var(--accent)]" : "text-[var(--muted)]"}">${pickDen || "2. Pilih Penyebut (Bawah)"}</button>
+            </div>
+            ${F.tail ? `<span class="font-extrabold text-sm sm:text-base">${F.tail}</span>` : ""}
+          </div>
+          <div class="flex flex-wrap gap-2">
+            ${choices.map(c => `<button data-chip="${c.replace(/"/g,'&quot;')}" type="button" class="px-3 py-2 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--accent)] hover:text-white text-xs sm:text-sm font-bold transition">${c}</button>`).join("")}
+          </div>
+          ${fChecked ? `<div class="p-3.5 rounded-xl border text-sm font-semibold ${isOk ? "bg-[var(--ok)]/12 border-[var(--ok)]/40 text-[var(--ok)]" : "bg-[var(--bad)]/10 border-[var(--bad)]/35 text-[var(--bad)]"}">${isOk ? "✓ SEMPURNA! Rumus terakit 100% akurat!" : `✗ Belum tepat! Yang benar: (${F.num}) ÷ (${F.den}) ${F.tail}`}</div>` : ""}
+          <div class="flex items-center justify-between pt-3 border-t border-[var(--border)] text-sm">
+            <button id="fResetSlot" type="button" class="px-3.5 py-2 rounded-xl border border-[var(--border)] font-semibold text-xs">Kosongkan Slot</button>
+            ${!fChecked
+              ? `<button id="fCheckBtn" type="button" ${!(pickNum && pickDen) ? "disabled" : ""} class="px-5 py-2 rounded-xl bg-[var(--accent)] text-white font-bold disabled:opacity-35">Periksa Rumus ✓</button>`
+              : `<button id="fNextBtn" type="button" class="px-5 py-2 rounded-xl bg-[var(--ok)] text-white font-bold">Rumus Berikutnya &rarr;</button>`}
+          </div>`;
+
+        el.querySelectorAll("[data-chip]").forEach(b => b.addEventListener("click", () => {
+          if (fChecked) return;
+          const val = b.dataset.chip;
+          if (!pickNum) pickNum = val;
+          else if (!pickDen) pickDen = val;
+          else { pickNum = val; pickDen = null; }
+          renderBuild();
+        }));
+        document.getElementById("slotNumBtn").addEventListener("click", () => { if (!fChecked) { pickNum = null; renderBuild(); } });
+        document.getElementById("slotDenBtn").addEventListener("click", () => { if (!fChecked) { pickDen = null; renderBuild(); } });
+        document.getElementById("fResetSlot").addEventListener("click", () => { pickNum = null; pickDen = null; fChecked = false; renderBuild(); });
+        const cb = document.getElementById("fCheckBtn");
+        if (cb) cb.addEventListener("click", () => {
+          fChecked = true;
+          const ok = pickNum === F.num && pickDen === F.den;
+          if (ok) fScore++;
+          if (window.SKB_STAT_SFX) { if (ok) window.SKB_STAT_SFX.ok(); else window.SKB_STAT_SFX.bad(); }
+          renderBuild();
+        });
+        const nb = document.getElementById("fNextBtn");
+        if (nb) nb.addEventListener("click", () => { fIdx = (fIdx + 1) % FORMULAS.length; pickNum = null; pickDen = null; fChecked = false; renderBuild(); });
+      } else {
+        const done = gPicked.length === 8;
+        el.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-lg font-extrabold">🏭 Tantangan Urutkan 8 Fase GSBPM v5.1 (1 &rarr; 8)</h2>
+              <p class="text-xs sm:text-sm text-[var(--muted)]">Klik fase secara berurutan dari <strong>Fase 1 sampai Fase 8</strong>!</p>
+            </div>
+            <button id="gResetBtn" type="button" class="px-3 py-1.5 rounded-xl border border-[var(--border)] text-xs font-bold">↺ Acak Ulang</button>
+          </div>
+          <div class="space-y-1.5">
+            ${gPicked.map(x => `<div class="p-2.5 rounded-xl bg-[var(--ok)]/12 border border-[var(--ok)]/40 text-xs sm:text-sm font-bold text-[var(--ok)]">✓ ${x}</div>`).join("")}
+            ${done ? `<div class="p-4 rounded-xl bg-[var(--accent)]/12 border border-[var(--accent)]/40 text-sm font-extrabold text-[var(--accent)] text-center">🏆 SEMPURNA! Anda hafal seluruh 8 Fase GSBPM v5.1 berurutan!</div>` : ""}
+          </div>
+          ${!done ? `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
+              ${gPool.filter(x => !gPicked.includes(x)).map(x => `<button data-gitem="${x.replace(/"/g,'&quot;')}" type="button" class="text-left p-3 rounded-xl bg-[var(--bg)] border border-[var(--border)] hover:border-[var(--accent)] text-xs sm:text-sm font-bold transition">${x.replace(/^\d+\.\s*/, "")}</button>`).join("")}
+            </div>` : ""}`;
+        document.getElementById("gResetBtn").addEventListener("click", () => { resetGsbpm(); renderBuild(); });
+        el.querySelectorAll("[data-gitem]").forEach(b => b.addEventListener("click", () => {
+          const expected = GSBPM_ORDER[gPicked.length];
+          if (b.dataset.gitem === expected) {
+            gPicked.push(expected);
+            if (window.SKB_STAT_SFX) window.SKB_STAT_SFX.ok();
+            renderBuild();
+          } else {
+            if (window.SKB_STAT_SFX) window.SKB_STAT_SFX.bad();
+            b.classList.add("border-[var(--bad)]", "text-[var(--bad)]");
+            setTimeout(() => b.classList.remove("border-[var(--bad)]", "text-[var(--bad)]"), 450);
+          }
+        }));
+      }
+    }
+
+    // ==================== TAB 3: FEYNMAN CHECK (EXPLAIN IN YOUR OWN WORDS) ====================
+    const FEYNMAN_ITEMS = [
+      { title: "Beda Populasi vs Sampel (Parameter vs Statistik)", prompt: "Tutup catatan! Jelaskan dalam 1–2 kalimat dengan bahasa Anda sendiri apa bedanya Populasi/Parameter dan Sampel/Statistik!",
+        checks: [
+          { label: "Populasi = seluruh objek/orang", rx: /seluruh|semua|keseluruhan|populasi/i },
+          { label: "Sampel = sebagian yang dicacah", rx: /sebagian|wakil|sampel|cicip/i },
+          { label: "Parameter (Yunani) vs Statistik (Latin)", rx: /parameter|statistik|yunani|latin|miu|x-?bar/i }
+        ],
+        model: "Populasi adalah keseluruhan objek yang ingin diketahui (ukurannya disebut Parameter, pakai huruf Yunani seperti μ), sedangkan Sampel adalah sebagian kecil yang dicacah untuk mewakili populasi (ukurannya disebut Statistik, pakai huruf Latin seperti x̄)." },
+      { title: "Beda Skala Interval vs Skala Rasio", prompt: "Bagaimana cara termudah membedakan Skala Interval (misal °C) dan Skala Rasio (misal Rupiah) ke teman awam?",
+        checks: [
+          { label: "Nol mutlak vs nol semu/relatif", rx: /nol|0|kosong|mutlak|semu/i },
+          { label: "Kelipatan 2× (rasio)", rx: /kali|kelipatan|2x|rasio|bagi/i },
+          { label: "Contoh nyata (°C / Rp / kg / Kelvin)", rx: /celcius|suhu|rupiah|uang|kg|kelvin|tahun|iq/i }
+        ],
+        model: "Skala Rasio punya angka 0 mutlak (Rp0 berarti benar-benar tidak punya uang sehingga Rp4 juta = 2× Rp2 juta), sedangkan Skala Interval nolnya semu (0°C masih ada suhu dan 40°C bukan 2× lebih panas dari 20°C)." },
+      { title: "Arti p-Value & Keputusan Tolak H₀", prompt: "Jelaskan aturan mengambil keputusan uji hipotesis dengan p-value serta miskonsepsi yang wajib dihindari!",
+        checks: [
+          { label: "p-value < α → Tolak H₀", rx: /kecil|<|tolak|signifikan|low/i },
+          { label: "p-value ≥ α → Gagal Tolak H₀", rx: /gagal|besar|>|belum cukup/i },
+          { label: "Bukan peluang H₀ benar", rx: /bukan peluang|jika h0|andaikan|asumsi|sidang/i }
+        ],
+        model: "Jika p-value < α (biasanya 0,05), kita Tolak H₀ (signifikan); jika p-value ≥ α, kita Gagal Tolak H₀. Ingat: p-value adalah peluang muncul data seekstrem ini ANDAIKAN H₀ benar, BUKAN peluang bahwa H₀ benar!" },
+      { title: "Beda Stratified vs Cluster Sampling", prompt: "Jelaskan dalam bahasa awam (boleh pakai analogi keranjang buah!) beda prinsip Stratified Sampling dan Cluster Sampling!",
+        checks: [
+          { label: "Stratified: homogen di dalam, ambil SEMUA strata", rx: /homogen|semua|seragam|stratif/i },
+          { label: "Cluster: heterogen di dalam, pilih SEBAGIAN klaster", rx: /heterogen|sebagian|campur|klaster|cluster/i },
+          { label: "Tujuan (efisien varians vs hemat biaya)", rx: /varians|biaya|ongkos|deff|presisi|hemat/i }
+        ],
+        model: "Stratified membagi populasi menjadi kelompok homogen lalu mengambil sampel dari SEMUA kelompok agar varians kecil (DEFF < 1). Cluster memakai kelompok yang sudah heterogen lalu memilih SEBAGIAN kelompok saja demi menghemat biaya lapangan (DEFF > 1)." },
+      { title: "Beda Rumus TPT dan TPAK Sakernas BPS", prompt: "Jelaskan perbedaan penyebut antara TPT dan TPAK serta status mahasiswa/ibu rumah tangga!",
+        checks: [
+          { label: "TPT dibagi Angkatan Kerja", rx: /angkatan kerja|bekerja.*penganggur/i },
+          { label: "TPAK dibagi Penduduk Usia Kerja 15+", rx: /usia kerja|15\+|lima belas/i },
+          { label: "Pelajar/IRT = Bukan Angkatan Kerja", rx: /bukan angkatan|mahasiswa|pelajar|ibu rumah|irt/i }
+        ],
+        model: "TPT = Pengangguran ÷ Angkatan Kerja (Bekerja + Pengangguran), sedangkan TPAK = Angkatan Kerja ÷ seluruh Penduduk Usia Kerja 15+. Mahasiswa penuh waktu dan ibu rumah tangga masuk Bukan Angkatan Kerja sehingga tidak dihitung di TPT." },
+      { title: "Beda PDB ADHK vs ADHB", prompt: "Kapan Statistisi BPS wajib memakai PDB ADHK dan kapan memakai PDB ADHB?",
+        checks: [
+          { label: "ADHK untuk pertumbuhan ekonomi riil", rx: /tumbuh|pertumbuhan|riil|konstan/i },
+          { label: "ADHK menghilangkan efek inflasi", rx: /inflasi|harga dasar|tetap/i },
+          { label: "ADHB untuk struktur/kontribusi/distribusi", rx: /struktur|distribusi|kontribusi|porsi|berlaku/i }
+        ],
+        model: "ADHK (Atas Dasar Harga Konstan) menghilangkan efek inflasi sehingga WAJIB dipakai untuk menghitung laju pertumbuhan ekonomi riil. ADHB (Harga Berlaku) memakai harga aktual sehingga dipakai untuk melihat struktur/kontribusi sektor ekonomi." }
+    ];
+
+    let fyIdx = 0, fyText = "", fyEvaluated = false;
+    function renderFeynman() {
+      const F = FEYNMAN_ITEMS[fyIdx];
+      const results = F.checks.map(c => ({ label: c.label, hit: c.rx.test(fyText) }));
+      const hitCnt = results.filter(r => r.hit).length;
+      const pct = Math.round((hitCnt / results.length) * 100);
+
+      document.getElementById("feynmanStage").innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="px-2.5 py-1 rounded-full bg-[var(--accent)]/12 text-[var(--accent)] font-bold">🧠 FEYNMAN CHECK ${fyIdx + 1} / ${FEYNMAN_ITEMS.length}</span>
+          <div class="flex gap-1.5">
+            <button id="fyPrev" type="button" class="px-2.5 py-1 rounded-lg border border-[var(--border)] font-bold">&larr;</button>
+            <button id="fyNext" type="button" class="px-2.5 py-1 rounded-lg border border-[var(--border)] font-bold">&rarr;</button>
+          </div>
+        </div>
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold">${F.title}</h2>
+          <p class="text-sm text-[var(--muted)] mt-1">${F.prompt}</p>
+        </div>
+        <textarea id="fyInput" rows="4" placeholder="Ketik penjelasan dengan kata-kata Anda sendiri di sini (boleh santai pakai analogi)..." class="w-full p-3.5 rounded-xl bg-[var(--bg)] border border-[var(--border)] focus:outline-none focus:border-[var(--accent)] text-sm">${fyText}</textarea>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <button id="fyCheckBtn" type="button" class="px-5 py-2.5 rounded-xl bg-[var(--accent)] text-white font-bold text-sm hover:opacity-95 transition">Periksa Pemahaman Saya ✓</button>
+          <button id="fyClearBtn" type="button" class="px-3.5 py-2 rounded-xl border border-[var(--border)] text-xs font-semibold">Reset Jawaban</button>
+        </div>
+        ${fyEvaluated ? `
+          <div class="space-y-3 pt-3 border-t border-[var(--border)]">
+            <div class="flex items-center justify-between">
+              <span class="font-extrabold text-sm">Kelengkapan Ide Inti Anda:</span>
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold ${pct === 100 ? "bg-[var(--ok)]/15 text-[var(--ok)]" : pct >= 60 ? "bg-[var(--warn)]/15 text-[var(--warn)]" : "bg-[var(--bad)]/12 text-[var(--bad)]"}">${hitCnt}/${results.length} Poin (${pct}%)</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+              ${results.map(r => `<div class="p-2.5 rounded-xl border ${r.hit ? "bg-[var(--ok)]/10 border-[var(--ok)]/40 text-[var(--ok)]" : "bg-[var(--bg)] border-[var(--border)] text-[var(--muted)]"} font-bold">${r.hit ? "✓ Tercakup:" : "○ Belum disebut:"} ${r.label}</div>`).join("")}
+            </div>
+            <div class="p-4 rounded-xl bg-[var(--accent)]/8 border border-[var(--accent)]/35 text-sm">
+              <div class="text-xs font-extrabold uppercase text-[var(--accent)] mb-1">Penjelasan Model (Versi Bahasa Manusia):</div>
+              <div>${F.model}</div>
+            </div>
+          </div>` : ""}`;
+
+      document.getElementById("fyInput").addEventListener("input", e => { fyText = e.target.value; });
+      document.getElementById("fyCheckBtn").addEventListener("click", () => {
+        fyText = document.getElementById("fyInput").value;
+        fyEvaluated = true;
+        const okCount = F.checks.filter(c => c.rx.test(fyText)).length;
+        if (window.SKB_STAT_SFX) { if (okCount >= 2) window.SKB_STAT_SFX.ok(); else window.SKB_STAT_SFX.bad(); }
+        renderFeynman();
+      });
+      document.getElementById("fyClearBtn").addEventListener("click", () => { fyText = ""; fyEvaluated = false; renderFeynman(); });
+      document.getElementById("fyPrev").addEventListener("click", () => { fyIdx = (fyIdx - 1 + FEYNMAN_ITEMS.length) % FEYNMAN_ITEMS.length; fyText = ""; fyEvaluated = false; renderFeynman(); });
+      document.getElementById("fyNext").addEventListener("click", () => { fyIdx = (fyIdx + 1) % FEYNMAN_ITEMS.length; fyText = ""; fyEvaluated = false; renderFeynman(); });
+    }
+
+    // Init
+    renderBoard();
+    if (location.hash === "#rakit") switchTTab("build");
+    else if (location.hash === "#feynman") switchTTab("feynman");
+  </script>
+</body>
+</html>
