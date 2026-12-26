@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d9488" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <title>🔍 Bedah Fundamental: Detektor Cerita, Anatomi Rumus &amp; Duel Kembar — SKB Statistisi 2026</title>
+  <script src="./auth_gate.js"></script>
+  <script src="./sfx.js"></script>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --bg: #f6f9f9; --surface: #ffffff; --surface-2: #ebf3f3; --border: #dce6e8;
+      --ink: #0f172a; --muted: #5c6b7a; --accent: #0d9488; --accent-ink: #ffffff;
+      --ok: #059669; --warn: #d97706; --bad: #dc2626; --blue: #2563eb;
+    }
+    :root.dark {
+      --bg: #071318; --surface: #0f2027; --surface-2: #162b34; --border: #1f3742;
+      --ink: #f0f7f7; --muted: #94a3b8; --accent: #14b8a6; --accent-ink: #042f2e;
+      --ok: #10b981; --warn: #f59e0b; --bad: #f87171; --blue: #60a5fa;
+    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+    .kw-tok { display: inline; padding: 1px 6px; border-radius: 6px; border: 1.5px dashed var(--accent); cursor: pointer; font-weight: 700; transition: all 0.15s; background: rgba(13,148,136,0.07); }
+    .kw-tok:hover { background: rgba(13,148,136,0.2); }
+    .kw-found { border-style: solid; background: rgba(5,150,105,0.18); border-color: var(--ok); color: var(--ok); }
+    .f-part { display: inline-flex; align-items: center; justify-content: center; padding: 5px 11px; border-radius: 10px; border: 2px solid var(--border); background: var(--surface); font-family: "Segoe UI", ui-monospace, monospace; font-weight: 800; font-size: 16px; cursor: pointer; transition: all 0.15s; }
+    .f-part:hover, .f-part-act { border-color: var(--accent); background: rgba(13,148,136,0.14); color: var(--accent); transform: translateY(-1px); }
+  </style>
+</head>
+<body class="antialiased min-h-screen text-[15px] leading-relaxed pb-16">
+
+  <header class="sticky top-0 z-30 h-14 bg-[var(--bg)]/90 backdrop-blur-md border-b border-[var(--border)]">
+    <div class="max-w-4xl mx-auto h-full px-3 sm:px-6 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a href="./index.html" aria-label="Beranda" class="w-9 h-9 rounded-xl bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center text-[var(--muted)] hover:text-[var(--ink)] shrink-0 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </a>
+        <div class="min-w-0">
+          <h1 class="font-bold text-sm sm:text-base tracking-tight truncate">🔍 Bedah Fundamental Anti-Lupa</h1>
+          <div class="text-[11px] text-[var(--muted)] truncate">Detektor Kata Kunci Cerita · Anatomi 10 Rumus · 15 Duel Konsep Kembar</div>
+        </div>
+      </div>
+      <button id="themeBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-xs font-semibold shrink-0">Gelap</button>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-3 sm:px-6 pt-5 space-y-5">
+
+    <!-- 3 DEEP-FUNDAMENTAL TABS -->
+    <section class="bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-3.5 shadow-sm">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs sm:text-sm font-bold">
+        <button data-ftab="decode" type="button" class="ftab-btn px-3.5 py-2.5 rounded-xl bg-[var(--accent)] text-white text-left transition">
+          🔍 1. Detektor Soal Cerita (15 Kasus)
+          <div class="text-[11px] font-normal opacity-85 mt-0.5">Klik kata kunci di cerita → langsung terjemah ke rumus!</div>
+        </button>
+        <button data-ftab="anatomy" type="button" class="ftab-btn px-3.5 py-2.5 rounded-xl bg-[var(--bg)] border border-[var(--border)] text-left transition">
+          🧬 2. Anatomi 10 Rumus Inti
+          <div class="text-[11px] font-normal text-[var(--muted)] mt-0.5">Klik tiap bagian rumus → tahu KENAPA bentuknya begitu!</div>
+        </button>
+        <button data-ftab="duel" type="button" class="ftab-btn px-3.5 py-2.5 rounded-xl bg-[var(--bg)] border border-[var(--border)] text-left transition">
+          ⚖️ 3. 15 Duel Konsep Kembar
+          <div class="text-[11px] font-normal text-[var(--muted)] mt-0.5">Banding kiri vs kanan + tes 3 detik anti-tertukar!</div>
+        </button>
+      </div>
+    </section>
+
+    <section id="fsec-decode" class="space-y-4"></section>
+    <section id="fsec-anatomy" class="hidden space-y-4"></section>
+    <section id="fsec-duel" class="hidden space-y-4"></section>
+
+  </main>
+
+  <script>
+    // Theme
+    try {
+      if (localStorage.getItem("skb_stat_theme_pref") === "dark") {
+        document.documentElement.classList.add("dark");
+        document.getElementById("themeBtn").textContent = "Terang";
+      }
+    } catch {}
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const dark = document.documentElement.classList.toggle("dark");
+      document.getElementById("themeBtn").textContent = dark ? "Terang" : "Gelap";
+      try { localStorage.setItem("skb_stat_theme_pref", dark ? "dark" : "light"); } catch {}
+    });
+
+    let activeFTab = "decode";
+    function switchFTab(t) {
+      activeFTab = t;
+      document.querySelectorAll(".ftab-btn").forEach(b => {
+        const act = b.dataset.ftab === activeFTab;
+        b.className = act
+          ? "ftab-btn px-3.5 py-2.5 rounded-xl bg-[var(--accent)] text-white text-left transition shadow-xs"
+          : "ftab-btn px-3.5 py-2.5 rounded-xl bg-[var(--bg)] border border-[var(--border)] hover:border-[var(--accent)] text-left transition";
+      });
+      ["decode","anatomy","duel"].forEach(k => document.getElementById(`fsec-${k}`).classList.toggle("hidden", k !== activeFTab));
+      if (activeFTab === "decode") renderDecode();
+      if (activeFTab === "anatomy") renderAnatomy();
+      if (activeFTab === "duel") renderDuel();
+    }
+    document.querySelectorAll(".ftab-btn").forEach(b => b.addEventListener("click", () => switchFTab(b.dataset.ftab)));
+
+    // ==================== TAB 1: DETEKTOR KATA KUNCI SOAL CERITA (15 KASUS) ====================
+    const STORIES = [
+      { tag: "KU 1 · Skala & Struktur", title: "Terjemahkan Cerita Susenas Lintas Tahun",
+        parts: [
+          "BPS menggabungkan data ",
+          { kw: "300.000 rumah tangga sampel", mean: "n < N → semua angka ringkasnya tetap STATISTIK (x̄, p̂), BUKAN Parameter!" },
+          " dari Susenas 2024 dan 2025 yang ",
+          { kw: "respondennya diundi baru tiap tahun", mean: "Unit BERBEDA antar waktu → Pooled Cross-Section (BUKAN Data Panel!)." },
+          ". Lalu seorang mahasiswa ",
+          { kw: "mengunduh tabel publikasinya dari bps.go.id", mean: "Diambil dari pihak lain → bagi mahasiswa ini DATA SEKUNDER!" },
+          "."
+        ],
+        takeaway: "3 kata kunci langsung membongkar 3 jebakan favorit CAT BKN sekaligus!"
+      },
+      { tag: "KU 2 · Outlier & Skewness", title: "Terjemahkan Cerita Pendapatan RT",
+        parts: [
+          "Pendapatan 9 warga di satu RT berkisar Rp2–6 juta, kecuali ",
+          { kw: "1 pengusaha besar berpendapatan Rp500 juta", mean: "Ada 1 OUTLIER ekstrem → Mean langsung menipu! Ukuran pemusatan wajib MEDIAN (dan sebaran: IQR)." },
+          " sehingga kurva distribusinya memiliki ",
+          { kw: "ekor memanjang jauh ke kanan", mean: "Skewness POSITIF (Menceng Kanan) → urutan pasti: Modus < Median < Mean!" },
+          "."
+        ],
+        takeaway: "Begitu lihat '1 nilai raksasa' + 'ekor kanan' → langsung kunci Median & Menceng Kanan!"
+      },
+      { tag: "KU 3 · Peluang", title: "Terjemahkan Cerita Tim Survei vs Kecelakaan",
+        parts: [
+          "Dari 6 statistisi BPS dipilih 2 orang untuk ",
+          { kw: "membentuk tim survei setara tanpa jabatan khusus", mean: "Urutan TIDAK penting → pakai KOMBINASI C(6,2) = (6×5)÷2 = 15 cara!" },
+          ". Sementara itu, jumlah keluhan sistem masuk ",
+          { kw: "kejadian langka rata-rata 9 kali per jam", mean: "Cacah kejadian langka per waktu → Distribusi POISSON (Mean = Varians = 9 → SD = √9 = 3)!" },
+          "."
+        ],
+        takeaway: "'Setara' = Kombinasi; 'Ketua & Wakil' = Permutasi; 'langka per waktu' = Poisson!"
+      },
+      { tag: "KU 4 · Sampling & CI", title: "Terjemahkan Cerita Ukuran Sampel",
+        parts: [
+          "Untuk menaksir rata-rata belanja, BPS menaikkan ukuran sampel ",
+          { kw: "menjadi 4 kali lipat (dari 25 ke 100)", mean: "SE = σ/√n → √4 = 2 → Standard Error mengecil jadi SETENGAHNYA (÷2)!" },
+          ", lalu peneliti menaikkan ",
+          { kw: "tingkat kepercayaan dari 95% menjadi 99%", mean: "Z kritis naik dari 1,96 ke 2,58 → Selang Kepercayaan (CI) menjadi LEBIH LEBAR!" },
+          "."
+        ],
+        takeaway: "Sampel naik 4× → error ÷2; Kepercayaan naik 95%→99% → jaring CI makin lebar!"
+      },
+      { tag: "KU 5 · Pilih Uji Statistik", title: "Terjemahkan Cerita Evaluasi Pelatihan CAPI",
+        parts: [
+          "Pusdiklat BPS membandingkan ",
+          { kw: "skor kepuasan skala Likert 1–5", mean: "Skala ORDINAL → wajib jalur NON-PARAMETRIK!" },
+          " dari ",
+          { kw: "25 petugas yang SAMA sebelum dan sesudah", mean: "2 pengukuran pada subjek SAMA (Berpasangan) → padanan non-parametrik Paired t-test = WILCOXON SIGNED-RANK!" },
+          " mengikuti pelatihan FASIH."
+        ],
+        takeaway: "Gabungan 'Likert/Ordinal' + 'Subjek SAMA sebelum–sesudah' = 100% Wilcoxon Signed-Rank!"
+      },
+      { tag: "KU 5 · p-Value & ANOVA", title: "Terjemahkan Cerita 4 Kabupaten",
+        parts: [
+          "Peneliti membandingkan rata-rata upah (Normal) di ",
+          { kw: "4 kabupaten yang berbeda", mean: "≥3 kelompok INDEPENDEN + Normal → wajib ONE-WAY ANOVA (Uji F), jangan uji t berkali-kali!" },
+          " dan memperoleh ",
+          { kw: "p-value = 0,012 pada α = 5%", mean: "0,012 < 0,05 → TOLAK H₀ (minimal 1 pasang berbeda) → wajib lanjut UJI POST-HOC (Tukey/Bonferroni)!" },
+          "."
+        ],
+        takeaway: "≥3 grup beda + Normal = ANOVA; jika p < α → minimal 1 pasang beda + lanjut Post-Hoc!"
+      },
+      { tag: "KU 6 · Regresi OLS", title: "Terjemahkan Cerita Output Regresi Berganda",
+        parts: [
+          "Model regresi data tahunan 1995–2025 memiliki ",
+          { kw: "VIF Luas Tanah = 18,4 dan Luas Bangunan = 17,9", mean: "VIF > 10 → kena MULTIKOLINEARITAS serius (2 variabel X terlalu kembar)!" },
+          " serta nilai ",
+          { kw: "Durbin-Watson = 0,62", mean: "DW mendekati 0 (jauh dari 2) → kena AUTOKORELASI POSITIF kuat khas time series!" },
+          "."
+        ],
+        takeaway: "VIF > 10 = Multikolinearitas; DW ≈ 0 = Autokorelasi (+); DW ≈ 2 = Aman!"
+      },
+      { tag: "KK 1–2 · Kerangka & Sampling", title: "Terjemahkan Cerita Desain Survei UMKM",
+        parts: [
+          "Direktori usaha lama menyebabkan ",
+          { kw: "puluhan usaha baru belum tercatat di daftar", mean: "Unit target hilang dari kerangka sampel → UNDERCOVERAGE!" },
+          ". Peneliti lalu membagi ke 3 strata homogen (Mikro, Kecil, Menengah) dan ",
+          { kw: "mengambil sampel dari KETIGA strata tersebut", mean: "Homogen di dalam + ambil SEMUA strata → STRATIFIED RANDOM SAMPLING (varians kecil, DEFF < 1)!" },
+          "."
+        ],
+        takeaway: "Hilang dari frame = Undercoverage; Homogen + ambil SEMUA grup = Stratified!"
+      },
+      { tag: "KK 3 · Response Rate & QA", title: "Terjemahkan Cerita Pengawasan Lapangan",
+        parts: [
+          "Dari 500 perusahaan sampel, ditemukan ",
+          { kw: "20 perusahaan sudah tutup permanen", mean: "Unit NON-ELIGIBLE → WAJIB dibuang dari penyebut (Eligible = 500 − 20 = 480)!" },
+          ". Sementara di dashboard FASIH, PML melihat ",
+          { kw: "durasi wawancara 2 menit dan GPS menumpuk di kafe", mean: "Jejak digital proses wawancara = PARADATA → indikasi kecurangan, wajib spot-check/re-interview!" },
+          "."
+        ],
+        takeaway: "Tutup permanen = buang dari penyebut RR; durasi & GPS FASIH = Paradata!"
+      },
+      { tag: "KK 4 · Pengolahan Data", title: "Terjemahkan Cerita Editing & Missing Data",
+        parts: [
+          "Pada tahap pengolahan, ",
+          { kw: "responden bergaji tinggi sengaja mengosongkan kolom gaji", mean: "Hilangnya data tergantung nilai hilang itu sendiri → MNAR (Missing Not At Random)!" },
+          ". Petugas juga memberi kode jenis usaha ",
+          { kw: "'Perdagangan Eceran' dan jabatan 'Kasir'", mean: "Lapangan Usaha = KBLI; Jabatan/Pekerjaan = KBJI (Fase 5 Process - Coding)!" },
+          "."
+        ],
+        takeaway: "Sengaja tak isi gaji = MNAR; Usaha = KBLI, Jabatan = KBJI!"
+      },
+      { tag: "KK 5 · Makro BPS", title: "Terjemahkan Cerita Rilis Inflasi & PDB",
+        parts: [
+          "BPS merilis ",
+          { kw: "inflasi tahun kalender (y-to-d) Agustus 2026", mean: "y-to-d SELALU dibandingkan terhadap IHK DESEMBER tahun lalu (Des 2025), BUKAN Jan 2026!" },
+          " serta ",
+          { kw: "laju pertumbuhan ekonomi riil Triwulan III", mean: "Pertumbuhan riil WAJIB pakai PDB ADHK (Harga Konstan, bebas inflasi); ADHB hanya untuk struktur!" },
+          "."
+        ],
+        takeaway: "ytd = vs Desember lalu; Pertumbuhan riil = ADHK; Struktur = ADHB!"
+      },
+      { tag: "KK 6 · IPM, Kemiskinan & Sakernas", title: "Terjemahkan Cerita Kesejahteraan",
+        parts: [
+          "Di provinsi X, persentase miskin (P₀) turun tetapi ",
+          { kw: "Indeks Keparahan (P₂) meningkat", mean: "Artinya ketimpangan pengeluaran DI ANTARA sesama penduduk miskin makin melebar!" },
+          ". Sementara di Sakernas, ",
+          { kw: "mahasiswa penuh waktu usia 21 tahun yang tidak mencari kerja", mean: "Masuk BUKAN ANGKATAN KERJA → TIDAK dihitung di pembilang maupun penyebut TPT!" },
+          "."
+        ],
+        takeaway: "P₂ naik = jurang antar miskin melebar; Mahasiswa penuh = Bukan Angkatan Kerja!"
+      },
+      { tag: "KK 8 · Diseminasi & SDC", title: "Terjemahkan Cerita Pra-Rilis Tabel BPS",
+        parts: [
+          "Sebelum publikasi dirilis, ",
+          { kw: "satu sel tabel hanya berisi 2 perusahaan besar", mean: "Sel < 3 unit rawan kebocoran omzet → wajib SDC Cell Suppression (primer + sekunder)!" },
+          ". Pengamanan data ini dalam GSBPM dilakukan pada ",
+          { kw: "tahap akhir analisis sebelum diseminasi", mean: "GSBPM Fase 6 (Analyse, Sub-proses 6.4 Apply Disclosure Control), BUKAN Fase 7!" },
+          "."
+        ],
+        takeaway: "Sel <3 unit = SDC Cell Suppression di GSBPM Fase 6 (6.4), bukan Fase 7!"
+      },
+      { tag: "RG 1 · UU 16/1997", title: "Terjemahkan Cerita Hukum Lapangan",
+        parts: [
+          "Sebuah dinas daerah akan menggelar ",
+          { kw: "survei besar sesuai tupoksinya", mean: "Statistik SEKTORAL → wajib ajukan rekomendasi BPS via ROMANTIK & serahkan hasil (PP 51/1999)!" },
+          ". Adapun aparat luar yang meminta ",
+          { kw: "data individu omzet perusahaan responden", mean: "WAJIB DITOLAK (Pasal 21 UU 16/1997; pembocor diancam maks 5 th / Rp100 jt di Ps. 36)!" },
+          "."
+        ],
+        takeaway: "Survei OPD = Sektoral (ROMANTIK); Data individu = Rahasia Mutlak Pasal 21!"
+      },
+      { tag: "RG 2 · SDI, EPSS & Jabfung", title: "Terjemahkan Cerita Tata Kelola Pemda",
+        parts: [
+          "Dalam Satu Data Indonesia, ",
+          { kw: "Diskominfo memeriksa kesesuaian data OPD dan merilisnya di portal", mean: "Diskominfo = WALIDATA; OPD = Produsen Data; BPS = Pembina Data Statistik!" },
+          ". Penilaian EPSS daerah meraih ",
+          { kw: "IPS = 2,85", mean: "Rentang 2,6–<3,5 (Ps. 18 PerBPS 3/2022) → Predikat BAIK (dari 5 Domain, 19 Aspek, 38 Indikator)!" },
+          "."
+        ],
+        takeaway: "Diskominfo = Walidata; IPS 2,85 = Baik; Jabfung Ahli Pertama = 12,5 AK/th (SKP)!"
+      }
+    ];
+
+    let stIdx = 0, stFound = {};
+    function renderDecode() {
+      const S = STORIES[stIdx];
+      const kwParts = S.parts.filter(p => typeof p === "object");
+      const foundSet = stFound[stIdx] || {};
+      const foundCnt = Object.keys(foundSet).length;
+      const allDone = foundCnt === kwParts.length;
+
+      let kwi = 0;
+      const storyHtml = S.parts.map(p => {
+        if (typeof p === "string") return p;
+        const myK = kwi++;
+        const isF = !!foundSet[myK];
+        return `<button data-kw="${myK}" type="button" class="kw-tok ${isF ? "kw-found" : ""}">${isF ? "✓ " : "🔍 "}${p.kw}</button>`;
+      }).join("");
+
+      const decodedList = kwParts.map((p, i) => foundSet[i] ? `
+        <div class="p-3 rounded-xl bg-[var(--ok)]/10 border border-[var(--ok)]/35 text-xs sm:text-sm">
+          <strong class="text-[var(--ok)]">&ldquo;${p.kw}&rdquo;</strong> &rarr; ${p.mean}
+        </div>` : "").join("");
+
+      document.getElementById("fsec-decode").innerHTML = `
+        <div class="bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+            <span class="px-2.5 py-1 rounded-full bg-[var(--accent)]/12 text-[var(--accent)]">KASUS ${stIdx + 1} / ${STORIES.length} · ${S.tag}</span>
+            <span class="text-[var(--ok)]">Terbongkar: ${foundCnt} / ${kwParts.length} Kata Kunci</span>
+          </div>
+          <div>
+            <h2 class="text-lg font-extrabold">${S.title}</h2>
+            <p class="text-xs text-[var(--muted)]">Klik semua <strong>frasa bergaris putus-putus</strong> di dalam paragraf untuk melihat terjemahan statistiknya!</p>
+          </div>
+          <div class="p-4 sm:p-5 rounded-2xl bg-[var(--bg)] border border-[var(--border)] text-base leading-[2.05]">${storyHtml}</div>
+          ${decodedList ? `<div class="space-y-2">${decodedList}</div>` : ""}
+          ${allDone ? `<div class="p-3.5 rounded-xl bg-[var(--accent)]/10 border-l-4 border-[var(--accent)] text-sm font-bold">💡 Inti Cepat: ${S.takeaway}</div>` : ""}
+          <div class="flex items-center justify-between pt-3 border-t border-[var(--border)] text-sm">
+            <button id="stPrev" type="button" class="px-3.5 py-2 rounded-xl border border-[var(--border)] font-bold">&larr; Sebelumnya</button>
+            <button id="stRevAll" type="button" class="px-3 py-2 rounded-xl text-xs font-bold text-[var(--muted)] underline">Buka Semua</button>
+            <button id="stNext" type="button" class="px-4 py-2 rounded-xl bg-[var(--accent)] text-white font-bold">Kasus Berikutnya &rarr;</button>
+          </div>
+        </div>`;
+
+      document.querySelectorAll("[data-kw]").forEach(b => b.addEventListener("click", () => {
+        if (!stFound[stIdx]) stFound[stIdx] = {};
+        stFound[stIdx][Number(b.dataset.kw)] = true;
+        if (window.SKB_STAT_SFX) window.SKB_STAT_SFX.ok();
+        renderDecode();
+      }));
+      document.getElementById("stRevAll").addEventListener("click", () => {
+        stFound[stIdx] = {};
+        kwParts.forEach((_, i) => { stFound[stIdx][i] = true; });
+        renderDecode();
+      });
+      document.getElementById("stPrev").addEventListener("click", () => { stIdx = (stIdx - 1 + STORIES.length) % STORIES.length; renderDecode(); });
+      document.getElementById("stNext").addEventListener("click", () => { stIdx = (stIdx + 1) % STORIES.length; renderDecode(); });
+    }
+
+    // ==================== TAB 2: ANATOMI 10 RUMUS INTI (KLIK BAGIAN RUMUS!) ====================
+    const ANATOMIES = [
+      { title: "1. Varians Sampel: s² = Σ(x − x̄)² ÷ (n − 1)",
+        parts: [
+          { sym: "x − x̄", why: "Mengukur seberapa jauh tiap data menyimpang dari rata-ratanya (bisa positif atau negatif)." },
+          { sym: "( ... )²", why: "WAJIB dikuadratkan! Karena kalau langsung dijumlahkan tanpa kuadrat, tanda plus dan minus saling meniadakan jadi 0!" },
+          { sym: "Σ", why: "Menjumlahkan seluruh kuadrat simpangan dari data pertama sampai terakhir." },
+          { sym: "÷ (n − 1)", why: "Koreksi Bessel! Karena rata-rata x̄ dihitung dari sampel itu sendiri (hilang 1 derajat bebas), membagi dengan n saja akan membuat varians terlalu kecil (underestimate). Membagi (n−1) menjadikannya TAK BIAS!" }
+        ]
+      },
+      { title: "2. Standard Error: SE = σ ÷ √n",
+        parts: [
+          { sym: "σ", why: "Keragaman data di populasi. Makin beragam warganya (σ besar), makin sulit menebak rata-rata sehingga error makin besar." },
+          { sym: "÷ √n", why: "Kenapa diakar (√n), bukan dibagi n langsung? Karena menurut hukum varians jumlah variabel acak independen, Var(x̄) = σ²/n → setelah diakar untuk jadi SD(x̄), penyebutnya menjadi √n! Akibatnya: untuk memotong error jadi setengah, sampel harus dinaikkan 4×!" }
+        ]
+      },
+      { title: "3. Skor Baku: Z = (X − μ) ÷ σ",
+        parts: [
+          { sym: "X − μ", why: "Menghitung selisih mentah posisimu di atas (+) atau di bawah (−) rata-rata kelas." },
+          { sym: "÷ σ", why: "Mengubah selisih mentah menjadi satuan 'jumlah langkah SD' agar ujian berbeda skala (misal skala 100 vs skala 500) bisa dibandingkan secara adil!" }
+        ]
+      },
+      { title: "4. Response Rate: RR = Tercacah ÷ Eligible × 100%",
+        parts: [
+          { sym: "Tercacah", why: "Jumlah rumah tangga/perusahaan yang benar-benar berhasil diwawancarai lengkap." },
+          { sym: "÷ Eligible", why: "Hanya membagi dengan unit yang LAYAK CACAH! Bangunan kosong atau usaha tutup permanen BUKAN kegagalan petugas lapangan, sehingga wajib dibuang dari penyebut!" }
+        ]
+      },
+      { title: "5. Rasio F ANOVA: F = MSB ÷ MSW",
+        parts: [
+          { sym: "MSB = SSB/(k−1)", why: "Sinyal perbedaan ANTAR kelompok (misal beda upah antar 4 provinsi). Makin besar MSB, makin kuat bukti kelompok memang beda." },
+          { sym: "÷ MSW = SSW/(N−k)", why: "Derau acak DI DALAM masing-masing kelompok. F adalah rasio 'Sinyal ÷ Derau' — jika Sinyal jauh lebih besar dari Derau, F besar → Tolak H₀!" }
+        ]
+      },
+      { title: "6. Inflasi IHK: (IHK_t − IHK_0) ÷ IHK_0 × 100%",
+        parts: [
+          { sym: "IHK_t − IHK_0", why: "Menghitung kenaikan (+) atau penurunan (−) poin indeks harga keranjang belanja." },
+          { sym: "÷ IHK_0", why: "Persentase perubahan SELALU diukur relatif terhadap titik AWAL (bulan lalu untuk mtm, Desember lalu untuk ytd, bulan sama tahun lalu untuk yoy), bukan titik akhir!" }
+        ]
+      },
+      { title: "7. IPM Metode Baru: ³√(I_kes × I_pend × I_peng) × 100",
+        parts: [
+          { sym: "I_kes × I_pend × I_peng", why: "Mengalikan 3 dimensi (Kesehatan, Pendidikan, Pengeluaran). Jika 1 dimensi sangat jeblok (misal 0,1), hasil perkaliannya langsung anjlok!" },
+          { sym: "³√ (Akar Pangkat 3)", why: "Inilah Rata-Rata Geometrik! Dipilih menggantikan rata-rata aritmetika agar daerah yang kaya ekonomi tapi pendidikannya jeblok tidak bisa 'menutupi' ketertinggalannya." }
+        ]
+      },
+      { title: "8. TPT Sakernas: Pengangguran ÷ Angkatan Kerja × 100%",
+        parts: [
+          { sym: "Pengangguran", why: "Penduduk 15+ yang tidak bekerja DAN sedang mencari kerja / mempersiapkan usaha / putus asa." },
+          { sym: "÷ Angkatan Kerja", why: "Kenapa BUKAN dibagi semua penduduk 15+? Karena pelajar penuh & ibu rumah tangga memang tidak masuk pasar kerja! Jadi TPT hanya mengukur mereka yang aktif di pasar kerja (Bekerja + Pengangguran)." }
+        ]
+      },
+      { title: "9. Ukuran Sampel Slovin: n = N ÷ (1 + N·e²)",
+        parts: [
+          { sym: "N", why: "Total ukuran populasi sasaran yang diketahui." },
+          { sym: "1 + N·e²", why: "Makin kecil batas galat e yang diminta (misal 5% = 0,05 → e² = 0,0025), penyebut makin kecil sehingga jumlah sampel n yang dibutuhkan melonjak besar! Angka '+1' memastikan sampel tidak pernah melebihi populasi N." }
+        ]
+      },
+      { title: "10. Indeks Fisher Ideal: √(I_Laspeyres × I_Paasche)",
+        parts: [
+          { sym: "I_Laspeyres", why: "Memakai bobot kuantitas awal Q₀ → cenderung terlalu tinggi (overestimate) karena abaikan substitusi konsumen." },
+          { sym: "I_Paasche", why: "Memakai bobot kuantitas sekarang Q_t → cenderung terlalu rendah (underestimate)." },
+          { sym: "√ ( ... × ... )", why: "Mengambil jalan tengah geometrik antara bias atas Laspeyres dan bias bawah Paasche sehingga memenuhi uji pembalikan waktu & faktor (Ideal)!" }
+        ]
+      }
+    ];
+
+    let anIdx = 0, anPartIdx = 0;
+    function renderAnatomy() {
+      const A = ANATOMIES[anIdx];
+      const P = A.parts[anPartIdx] || A.parts[0];
+      document.getElementById("fsec-anatomy").innerHTML = `
+        <div class="bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
+          <div class="flex flex-wrap gap-1.5 text-xs font-bold">
+            ${ANATOMIES.map((x, i) => `<button data-ani="${i}" type="button" class="px-2.5 py-1.5 rounded-xl transition ${i===anIdx?"bg-[var(--accent)] text-white":"bg-[var(--bg)] border border-[var(--border)] hover:border-[var(--accent)]"}">${x.title.split(":")[0]}</button>`).join("")}
+          </div>
+          <div>
+            <h2 class="text-lg sm:text-xl font-black">${A.title}</h2>
+            <p class="text-xs sm:text-sm text-[var(--muted)] mt-0.5">Klik setiap blok komponen rumus di bawah ini untuk tahu <strong>alasan logis KENAPA bagian itu ada!</strong></p>
+          </div>
+          <div class="p-5 rounded-2xl bg-[var(--bg)] border border-[var(--border)] flex flex-wrap items-center justify-center gap-2.5">
+            ${A.parts.map((pt, pi) => `<button data-anp="${pi}" type="button" class="f-part ${pi===anPartIdx?"f-part-act":""}">${pt.sym}</button>`).join("")}
+          </div>
+          <div class="p-4 sm:p-5 rounded-2xl bg-[var(--accent)]/10 border-l-4 border-[var(--accent)] space-y-1.5">
+            <div class="text-xs font-extrabold uppercase text-[var(--accent)]">🧬 Kenapa ada bagian &ldquo;${P.sym}&rdquo;?</div>
+            <div class="text-sm sm:text-[15px] font-medium leading-relaxed">${P.why}</div>
+          </div>
+        </div>`;
+      document.querySelectorAll("[data-ani]").forEach(b => b.addEventListener("click", () => { anIdx = Number(b.dataset.ani); anPartIdx = 0; renderAnatomy(); }));
+      document.querySelectorAll("[data-anp]").forEach(b => b.addEventListener("click", () => { anPartIdx = Number(b.dataset.anp); if (window.SKB_STAT_SFX) window.SKB_STAT_SFX.ok(); renderAnatomy(); }));
+    }
+
+    // ==================== TAB 3: 15 DUEL KONSEP KEMBAR ANTI-TERTUKAR ====================
+    const DUELS = [
+      { pair: "Parameter (μ, σ) vs Statistik (x̄, s)", leftT: "Parameter (Huruf Yunani)", leftD: "Milik seluruh POPULASI (N). Nilai tetap (konstan) pada 1 waktu, biasanya tak diketahui kecuali sensus.", rightT: "Statistik (Huruf Latin)", rightD: "Dihitung dari SAMPEL (n). Variabel acak (berubah jika sampel diganti), dipakai menduga parameter.", key: "Mnemonik mutlak: P-P (Populasi–Parameter) dan S-S (Sampel–Statistik)!" },
+      { pair: "Skala Interval vs Skala Rasio", leftT: "Interval (Nol Semu)", leftD: "Jarak sama, tapi 0 bukan kosong mutlak (°C/°F, tahun kalender, IQ). Kelipatan 2× TIDAK SAH.", rightT: "Rasio (Nol Mutlak)", rightD: "Jarak sama + 0 berarti benar-benar kosong (Rp, kg, usia, anak, Kelvin). Kelipatan 2× SAH.", key: "Tes 3 detik: 'Apakah angka 0 berarti benar-benar habis/kosong?' Ya = Rasio, Tidak = Interval!" },
+      { pair: "Data Panel vs Pooled Cross-Section", leftT: "Data Panel (Longitudinal)", leftD: "Banyak unit yang SAMA diamati berulang lintas waktu (mis. IPM 38 provinsi yang sama 2019–2026).", rightT: "Pooled Cross-Section", rightD: "Gabungan survei lintas tahun dengan sampel unit BARU/BERBEDA tiap tahun (mis. sampel RT Susenas beda tiap tahun).", key: "Cek 1 hal: apakah responden/unit antar waktunya IDENTIK?" },
+      { pair: "Permutasi vs Kombinasi", leftT: "Permutasi (Urutan PENTING)", leftD: "Ada jabatan/posisi berbeda (Ketua & Wakil, Juara 1-2-3): Andi–Budi BEDA dengan Budi–Andi.", rightT: "Kombinasi (Urutan ABAI)", rightD: "Anggota tim setara tanpa jabatan khusus: Andi–Budi SAMA dengan Budi–Andi (dibagi r!).", key: "Ada jabatan beda = Permutasi; Tim setara = Kombinasi!" },
+      { pair: "Binomial vs Poisson", leftT: "Binomial (n, p)", leftD: "n percobaan tetap, hasil 2 (Sukses/Gagal). Mean = np; Varians = np(1−p).", rightT: "Poisson (λ)", rightD: "Mencacah kejadian langka per waktu/ruang (kecelakaan/hari). Unik: Mean = Varians = λ!", key: "Ada n lemparan sukses/gagal = Binomial; kejadian langka per jam/hari = Poisson!" },
+      { pair: "Simpangan Baku (s) vs Standard Error (SE)", leftT: "Simpangan Baku (s)", leftD: "Mengukur sebaran ANTAR INDIVIDU data di dalam sampel. Tidak otomatis mengecil ke 0 walau n besar.", rightT: "Standard Error (SE = σ/√n)", rightD: "Mengukur ketidakpastian/sebaran RATA-RATA SAMPEL (x̄) terhadap μ. Makin besar n, SE makin kecil!", key: "s = sebaran individu; SE = ketajaman tebakan rata-rata sampel!" },
+      { pair: "Galat Tipe I (α) vs Galat Tipe II (β)", leftT: "Galat Tipe I (α)", leftD: "Menolak H₀ padahal H₀ BENAR (False Positive — menghukum orang tak bersalah!).", rightT: "Galat Tipe II (β)", rightD: "Gagal menolak H₀ padahal H₀ SALAH (False Negative — membebaskan pelaku bersalah!). Lawannya Power = 1−β.", key: "Trade-off (n tetap): α kecil → β besar! Satu-satunya cara kecilkan keduanya = tambah sampel n!" },
+      { pair: "Mann-Whitney U vs Wilcoxon Signed-Rank", leftT: "Mann-Whitney U", leftD: "Non-parametrik untuk 2 kelompok subjek BERBEDA (independen) — padanan Independent t-test.", rightT: "Wilcoxon Signed-Rank", rightD: "Non-parametrik untuk 2 pengukuran pada subjek SAMA (sebelum–sesudah) — padanan Paired t-test.", key: "Mnemonik: M-W = 2 Mandiri; Wilcoxon Signed = 2 Sepasang!" },
+      { pair: "Kruskal-Wallis vs Friedman", leftT: "Kruskal-Wallis H", leftD: "Non-parametrik untuk ≥3 kelompok subjek BERBEDA (independen) — padanan One-Way ANOVA.", rightT: "Uji Friedman", rightD: "Non-parametrik untuk ≥3 pengukuran berulang pada subjek SAMA — padanan Repeated Measures ANOVA.", key: "Kruskal = Kelompok ≥3 Mandiri; Friedman = Frekuensi berulang ≥3!" },
+      { pair: "Stratified vs Cluster Sampling", leftT: "Stratified Random Sampling", leftD: "Dalam grup HOMOGEN, antar grup heterogen → ambil sampel dari SEMUA strata (varians kecil, DEFF < 1).", rightT: "Cluster Sampling", rightD: "Dalam grup HETEROGEN (miniatur populasi) → pilih SEBAGIAN klaster (hemat biaya lapangan, DEFF > 1).", key: "Stratified = ambil SEMUA keranjang buah sejenis; Cluster = pilih SEBAGIAN keranjang buah campur!" },
+      { pair: "Undercoverage vs Overcoverage", leftT: "Undercoverage (Kurang)", leftD: "Unit target populasi (mis. pabrik baru berdiri) TIDAK TERCATAT di dalam kerangka sampel.", rightT: "Overcoverage (Lebih)", rightD: "Unit non-target (bangunan kosong / usaha sudah tutup permanen) IKUT MASUK ke kerangka sampel.", key: "Under = target kurang/hilang; Over = non-target ikut masuk!" },
+      { pair: "PDB ADHK vs PDB ADHB", leftT: "ADHK (Harga Konstan)", leftD: "Memakai harga tahun dasar (bebas inflasi) → WAJIB untuk menghitung Laju Pertumbuhan Ekonomi riil!", rightT: "ADHB (Harga Berlaku)", rightD: "Memakai harga aktual tahun berjalan → dipakai untuk Struktur/Kontribusi sektor & PDRB per kapita nominal.", key: "Pertumbuhan = ADHK; Struktur/Distribusi = ADHB!" },
+      { pair: "TPT vs TPAK (Sakernas)", leftT: "TPT (Pengangguran Terbuka)", leftD: "Pengangguran ÷ ANGKATAN KERJA × 100% (Bekerja + Pengangguran).", rightT: "TPAK (Partisipasi Kerja)", rightD: "Angkatan Kerja ÷ PENDUDUK USIA KERJA 15+ × 100%.", key: "Bedakan penyebutnya! Pelajar penuh & IRT tidak masuk Angkatan Kerja!" },
+      { pair: "Kemiskinan P₀ vs P₁ vs P₂", leftT: "P₀ & P₁ (Persentase & Kedalaman)", leftD: "P₀ = % penduduk di bawah Garis Kemiskinan; P₁ = rata-rata jarak pengeluaran miskin ke GK.", rightT: "P₂ (Keparahan Kemiskinan)", rightD: "Mengukur ketimpangan pengeluaran DI ANTARA sesama penduduk miskin! Jika P₀ turun tapi P₂ naik → jurang antar miskin melebar.", key: "P0 = Persentase; P1 = Kedalaman (jarak); P2 = Keparahan (ketimpangan antar miskin)!" },
+      { pair: "Tingkat Kematangan EPSS vs Predikat IPS", leftT: "Tingkat Kematangan (Level 1–5)", leftD: "Skor per indikator (38 indikator): 1. Rintisan → 2. Terkelola → 3. Terdefinisi → 4. Terpadu & Terukur → 5. Optimum.", rightT: "Predikat Akhir IPS (Ps. 18)", rightD: "Kategori nilai akhir IPS (1–5): Kurang (<1,8), Cukup (<2,6), Baik (<3,5), Sangat Baik (<4,2), Memuaskan (≥4,2).", key: "Jangan tertukar! Rintisan–Optimum = Kematangan indikator; Kurang–Memuaskan = Predikat IPS!" }
+    ];
+
+    let dIdx = 0;
+    function renderDuel() {
+      const D = DUELS[dIdx];
+      document.getElementById("fsec-duel").innerHTML = `
+        <div class="bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span class="px-2.5 py-1 rounded-full bg-[var(--accent)]/12 text-[var(--accent)]">⚖️ DUEL ${dIdx + 1} / ${DUELS.length}</span>
+            <div class="flex gap-1.5">
+              <button id="duPrev" type="button" class="px-3 py-1.5 rounded-xl border border-[var(--border)] font-bold">&larr; Prev</button>
+              <button id="duNext" type="button" class="px-3 py-1.5 rounded-xl bg-[var(--accent)] text-white font-bold">Next &rarr;</button>
+            </div>
+          </div>
+          <h2 class="text-lg sm:text-xl font-black text-center">${D.pair}</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-4 rounded-2xl bg-[var(--accent)]/8 border-2 border-[var(--accent)]/35 space-y-1.5">
+              <div class="text-xs font-extrabold uppercase text-[var(--accent)]">Sisi Kiri</div>
+              <div class="font-extrabold text-base">${D.leftT}</div>
+              <p class="text-sm leading-relaxed text-[var(--muted)]">${D.leftD}</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-[var(--blue)]/8 border-2 border-[var(--blue)]/35 space-y-1.5">
+              <div class="text-xs font-extrabold uppercase text-[var(--blue)]">Sisi Kanan</div>
+              <div class="font-extrabold text-base">${D.rightT}</div>
+              <p class="text-sm leading-relaxed text-[var(--muted)]">${D.rightD}</p>
+            </div>
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--ok)]/10 border-l-4 border-[var(--ok)] text-sm font-bold text-[var(--ok)]">🔑 Kunci Anti-Tertukar: ${D.key}</div>
+          <div class="flex flex-wrap gap-1.5 pt-2 border-t border-[var(--border)] text-[11px] font-bold">
+            ${DUELS.map((x, i) => `<button data-di="${i}" type="button" class="px-2.5 py-1 rounded-lg transition ${i===dIdx?"bg-[var(--accent)] text-white":"bg-[var(--bg)] border border-[var(--border)]"}">${i+1}. ${x.pair.split(" vs ")[0]}</button>`).join("")}
+          </div>
+        </div>`;
+      document.getElementById("duPrev").addEventListener("click", () => { dIdx = (dIdx - 1 + DUELS.length) % DUELS.length; renderDuel(); });
+      document.getElementById("duNext").addEventListener("click", () => { dIdx = (dIdx + 1) % DUELS.length; renderDuel(); });
+      document.querySelectorAll("[data-di]").forEach(b => b.addEventListener("click", () => { dIdx = Number(b.dataset.di); renderDuel(); }));
+    }
+
+    // Init
+    renderDecode();
+    if (location.hash === "#anatomi") switchFTab("anatomy");
+    else if (location.hash === "#duel") switchFTab("duel");
+  </script>
+</body>
+</html>
