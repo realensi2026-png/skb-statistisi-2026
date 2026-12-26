@@ -87,7 +87,7 @@
     <!-- ==================== TAB 2: RAKIT RUMUS & URUTKAN GSBPM (BRILLIANT STYLE) ==================== -->
     <section id="tsec-build" class="hidden space-y-4">
       <div class="inline-flex p-1 rounded-xl bg-[var(--surface-2)] text-xs font-bold gap-1">
-        <button data-bmode="rumus" type="button" class="bmode-btn px-3.5 py-2 rounded-lg bg-[var(--surface)] text-[var(--ink)] shadow-xs">🧩 Rakit 9 Rumus Wajib SKB</button>
+        <button data-bmode="rumus" type="button" class="bmode-btn px-3.5 py-2 rounded-lg bg-[var(--surface)] text-[var(--ink)] shadow-xs">🧩 Rakit 14 Rumus Wajib SKB</button>
         <button data-bmode="gsbpm" type="button" class="bmode-btn px-3.5 py-2 rounded-lg text-[var(--muted)]">🏭 Urutkan 8 Fase GSBPM v5.1</button>
       </div>
       <div id="buildStage" class="bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 shadow-sm space-y-5"></div>
@@ -257,6 +257,114 @@
         finalSteps: [
           { eq: "Hasil: Inflasi y-on-y = 3,00% | Ingat PDB: Pertumbuhan = ADHK, Struktur = ADHB ✓", say: "Inflasi tepat tiga persen. Dan untuk PDB, pertumbuhan selalu pakai ADHK sedangkan struktur selalu pakai ADHB!" }
         ]
+      },
+      {
+        short: "7. Data Kelompok",
+        title: "Menentukan Tepi Bawah (Tb) & Panjang Kelas (p) Data Berkelompok",
+        eli5: "Kalau kelas nilai ditulis 60 sampai 69, coba hitung pakai jari: 60, 61, 62, 63, 64, 65, 66, 67, 68, 69 — jumlahnya 10 angka, BUKAN 9!",
+        steps: [
+          { eq: "Kelas tabel frekuensi bulat: 50–59 | 60–69 | 70–79", say: "Perhatikan kelas enam puluh sampai enam puluh sembilan pada tabel distribusi frekuensi bilangan bulat." },
+          { eq: "Langkah 1 · Tepi Bawah Tb = 60 − 0,5 = 59,5 · Tepi Atas Ta = 69 + 0,5 = 69,5", say: "Kurangi batas bawah dengan nol koma lima jadi lima puluh sembilan koma lima, dan tambah batas atas dengan nol koma lima jadi enam puluh sembilan koma lima." }
+        ],
+        checkpoint: {
+          q: "⏸️ CHECKPOINT TUTOR: Berapakah Panjang Kelas (p = Ta − Tb) untuk kelas 60–69?",
+          opts: ["p = 9 (69 − 60)", "p = 10 (69,5 − 59,5)", "p = 11"],
+          ans: 1,
+          exp: "Tepat! 69,5 − 59,5 = 10! Kesalahan paling umum peserta CAT adalah menghitung 69 − 60 = 9."
+        },
+        finalSteps: [
+          { eq: "Hasil: Tb = 59,5 dan p = 10 → siap dipakai di rumus Median & Modus berkelompok ✓", say: "Tepi bawah lima puluh sembilan koma lima dan panjang kelas sepuluh. Ingat, hasil Median harus berada di dalam kelasnya!" }
+        ]
+      },
+      {
+        short: "8. CI 95% & SE",
+        title: "Menghitung Selang Kepercayaan (CI 95%) & Standard Error",
+        eli5: "Bayangkan menebar jaring ikan dari nilai rata-rata sampel x-bar ke kiri dan kanan sebesar 1,96 langkah Standard Error!",
+        steps: [
+          { eq: "Data: n = 100 rumah tangga · x̄ = Rp3.000.000 · σ = Rp500.000 · Z = 1,96", say: "Sampel seratus rumah tangga, rata-rata tiga juta, simpangan baku lima ratus ribu, dan Z sembilan puluh lima persen satu koma sembilan enam." },
+          { eq: "Langkah 1 · Standard Error SE = σ ÷ √n = 500.000 ÷ √100 = 500.000 ÷ 10 = Rp50.000", say: "Pertama hitung Standard Error: lima ratus ribu dibagi akar seratus yaitu sepuluh, hasilnya lima puluh ribu." }
+        ],
+        checkpoint: {
+          q: "⏸️ CHECKPOINT TUTOR: Berapakah Margin of Error (ME = 1,96 × SE) untuk CI 95%?",
+          opts: ["Rp50.000", "Rp98.000 (1,96 × 50.000)", "Rp980.000"],
+          ans: 1,
+          exp: "Brilian! 1,96 × 50.000 = Rp98.000 → CI 95% = 3.000.000 ± 98.000 = [2.902.000, 3.098.000]!"
+        },
+        finalSteps: [
+          { eq: "CI 95% = Rp2.902.000 s.d. Rp3.098.000 (Jika naik ke 99%, Z=2,58 → interval makin LEBAR!) ✓", say: "Selang kepercayaan sembilan puluh lima persen adalah dua juta sembilan ratus dua ribu sampai tiga juta sembilan puluh delapan ribu rupiah!" }
+        ]
+      },
+      {
+        short: "9. Tabel ANOVA",
+        title: "Menghitung Statistik F dari Tabel One-Way ANOVA",
+        eli5: "ANOVA membandingkan 'seberapa beda antar kelompok' (MSB) dibagi 'seberapa berantakan di dalam kelompok' (MSW). Makin besar rasio F, makin kuat bukti kelompoknya memang berbeda!",
+        steps: [
+          { eq: "Kasus: 3 kelompok (k=3) · Total 23 data (N=23) · SSB = 80 · SSW = 200", say: "Ada tiga kelompok dengan total dua puluh tiga data, SSB delapan puluh, dan SSW dua ratus." },
+          { eq: "Langkah 1 · Derajat bebas: df₁ = k − 1 = 2 · df₂ = N − k = 23 − 3 = 20", say: "Derajat bebas pembilang k kurang satu sama dengan dua, dan derajat bebas penyebut N kurang k sama dengan dua puluh." }
+        ],
+        checkpoint: {
+          q: "⏸️ CHECKPOINT TUTOR: MSB = 80 ÷ 2 = 40, MSW = 200 ÷ 20 = 10. Berapakah nilai F = MSB ÷ MSW?",
+          opts: ["F = 0,40", "F = 4,00 (40 ÷ 10)", "F = 8,00"],
+          ans: 1,
+          exp: "Mantap! F = MSB ÷ MSW = 40 ÷ 10 = 4,00! Jangan lupa membagi SSB & SSW dengan derajat bebasnya dulu!"
+        },
+        finalSteps: [
+          { eq: "F = 40 ÷ 10 = 4,00 (Jika F signifikan → wajib lanjut Uji Post-Hoc Tukey/Bonferroni!) ✓", say: "Nilai F hitung adalah empat koma nol nol. Jika signifikan, wajib lanjut ke uji Post-Hoc!" }
+        ]
+      },
+      {
+        short: "10. Indeks Harga",
+        title: "Menghitung Indeks Laspeyres (Q₀) & Fisher Ideal",
+        eli5: "Laspeyres itu seperti belanja pakai daftar jumlah barang TAHUN LALU (Q0); Fisher Ideal itu mengambil jalan tengah (akar perkalian Laspeyres kali Paasche)!",
+        steps: [
+          { eq: "Diketahui: Indeks Laspeyres (I_L) = 121 · Indeks Paasche (I_P) = 100", say: "Diketahui Indeks Laspeyres seratus dua puluh satu dan Indeks Paasche seratus." },
+          { eq: "Aturan: Laspeyres timbang Q₀ (overestimate) · Paasche timbang Q_t (underestimate)", say: "Ingat Laspeyres menimbang kuantitas awal Q nol, sedangkan Paasche menimbang kuantitas sekarang Q t." }
+        ],
+        checkpoint: {
+          q: "⏸️ CHECKPOINT TUTOR: Berapakah nilai Indeks Fisher Ideal = √(I_L × I_P)?",
+          opts: ["110,5 (rata-rata aritmetika)", "110,0 (√(121 × 100) = 11 × 10)", "121,0"],
+          ans: 1,
+          exp: "Jitu! Fisher memakai Rata-rata Geometrik √(121 × 100) = 11 × 10 = 110,0 (110,5 adalah Indeks Drobisch)!"
+        },
+        finalSteps: [
+          { eq: "Indeks Fisher Ideal = √(121 × 100) = 11 × 10 = 110,0  ✓ SELESAI!", say: "Akar seratus dua puluh satu kali seratus sama dengan sebelas kali sepuluh yaitu seratus sepuluh!" }
+        ]
+      },
+      {
+        short: "11. Bobot Sampel",
+        title: "Menghitung Design Weight & Penyesuaian Non-Response",
+        eli5: "Kalau 1 rumah tangga sampel mewakili 40 rumah tangga di desa, tapi 20% responden menolak (tinggal 80% tercacah), maka responden yang mau diwawancarai harus menanggung beban wakil lebih besar (40 ÷ 0,80 = 50)!",
+        steps: [
+          { eq: "Strata desa: N = 2.000 RT · Sampel n = 50 RT → Design Weight d = 2.000 ÷ 50 = 40", say: "Dua ribu rumah tangga diambil lima puluh sampel, jadi bobot dasarnya empat puluh." },
+          { eq: "Ternyata Response Rate lapangan hanya 80% (0,80)", say: "Karena hanya delapan puluh persen yang berhasil dicacah, bobot harus disesuaikan ke atas." }
+        ],
+        checkpoint: {
+          q: "⏸️ CHECKPOINT TUTOR: Berapakah bobot baru setelah penyesuaian Non-Response?",
+          opts: ["40 × 0,80 = 32", "40 ÷ 0,80 = 50", "40 + 8 = 48"],
+          ans: 1,
+          exp: "Sempurna! Bobot disesuaikan dengan MEMBAGI dengan Response Rate (40 ÷ 0,80 = 50) sehingga total tertimbang tetap 2.000!"
+        },
+        finalSteps: [
+          { eq: "Bobot Akhir = 40 ÷ 0,80 = 50 (Cek: 40 RT tercacah × 50 = 2.000 RT populasi!) ✓", say: "Empat puluh rumah tangga tercacah dikali bobot lima puluh tepat kembali menjadi dua ribu rumah tangga!" }
+        ]
+      },
+      {
+        short: "12. Sub-Indeks IPM",
+        title: "Menghitung Sub-Indeks Kesehatan IPM (UHH 20–85 Tahun)",
+        eli5: "Menghitung indeks IPM itu seperti mengubah nilai ujian ke skala 0 sampai 1: (Nilaimu − Nilai Minimal) dibagi (Nilai Maksimal − Nilai Minimal)!",
+        steps: [
+          { eq: "Batas baku UHH BPS/UNDP: Min = 20 tahun · Max = 85 tahun → Rentang = 65 tahun", say: "Batas minimum umur harapan hidup dua puluh tahun dan maksimum delapan puluh lima tahun, rentangnya enam puluh lima." },
+          { eq: "Diketahui Kota A memiliki UHH = 72 tahun → Selisih dari Min = 72 − 20 = 52", say: "Jika kota A punya umur harapan hidup tujuh puluh dua tahun, dikurangi dua puluh hasilnya lima puluh dua." }
+        ],
+        checkpoint: {
+          q: "⏸️ CHECKPOINT TUTOR: Berapakah nilai Indeks Kesehatan (52 ÷ 65)?",
+          opts: ["0,72", "0,80 (4/5)", "0,85"],
+          ans: 1,
+          exp: "Mantap! 52 dan 65 sama-sama kelipatan 13 (4×13 / 5×13) = 4/5 = 0,80!"
+        },
+        finalSteps: [
+          { eq: "Indeks Kesehatan = (72 − 20) ÷ (85 − 20) = 52 ÷ 65 = 0,80  ✓ SELESAI!", say: "Indeks kesehatan tepat nol koma delapan nol. Lalu digabung bersama indeks pendidikan dan pengeluaran memakai rata-rata geometrik!" }
+        ]
       }
     ];
 
@@ -367,7 +475,12 @@
       { name: "Varians Sampel (s²)", num: "Σ(x − x̄)²", den: "n − 1 (Koreksi Bessel)", tail: "", traps: ["N (Populasi)", "n (Tanpa Kurang 1)", "√n"] },
       { name: "Standard Error Rata-Rata (SE)", num: "σ (Simpangan Baku)", den: "√n (Akar Ukuran Sampel)", tail: "", traps: ["n (Tanpa Akar)", "n − 1", "μ (Rata-Rata)"] },
       { name: "Statistik F pada One-Way ANOVA", num: "MSB (Antar Kelompok)", den: "MSW (Dalam Kelompok)", tail: "", traps: ["SST (Total)", "SSB × SSW", "k − 1"] },
-      { name: "Ukuran Sampel Slovin (n)", num: "N (Ukuran Populasi)", den: "1 + N·e²", tail: "", traps: ["N·e² (Tanpa +1)", "1 + e²", "√N"] }
+      { name: "Ukuran Sampel Slovin (n)", num: "N (Ukuran Populasi)", den: "1 + N·e²", tail: "", traps: ["N·e² (Tanpa +1)", "1 + e²", "√N"] },
+      { name: "Koefisien Variasi (CV)", num: "s (Simpangan Baku)", den: "x̄ (Rata-Rata)", tail: "× 100%", traps: ["s² (Varians)", "n − 1", "Median"] },
+      { name: "Frekuensi Harapan Chi-Square (E_ij)", num: "Total Baris × Total Kolom", den: "N (Grand Total)", tail: "", traps: ["(r − 1)(c − 1)", "Total Baris + Kolom", "O − E"] },
+      { name: "Nilai Tukar Petani (NTP)", num: "It (Indeks Diterima Petani)", den: "Ib (Indeks Dibayar Petani)", tail: "× 100", traps: ["IHK Tahun Dasar", "PDB ADHK", "It − Ib"] },
+      { name: "Deflator PDB (Indeks Implisit)", num: "PDB ADHB (Harga Berlaku)", den: "PDB ADHK (Harga Konstan)", tail: "× 100", traps: ["IHK Sekarang", "PDB Tahun Lalu", "ADHB − ADHK"] },
+      { name: "Statistik Uji t Regresi (Tabel SPSS)", num: "b (Koefisien Regresi)", den: "SE(b) (Standard Error)", tail: "", traps: ["R² (Determinasi)", "VIF", "n − 2"] }
     ];
 
     const GSBPM_ORDER = [
@@ -530,7 +643,49 @@
           { label: "ADHK menghilangkan efek inflasi", rx: /inflasi|harga dasar|tetap/i },
           { label: "ADHB untuk struktur/kontribusi/distribusi", rx: /struktur|distribusi|kontribusi|porsi|berlaku/i }
         ],
-        model: "ADHK (Atas Dasar Harga Konstan) menghilangkan efek inflasi sehingga WAJIB dipakai untuk menghitung laju pertumbuhan ekonomi riil. ADHB (Harga Berlaku) memakai harga aktual sehingga dipakai untuk melihat struktur/kontribusi sektor ekonomi." }
+        model: "ADHK (Atas Dasar Harga Konstan) menghilangkan efek inflasi sehingga WAJIB dipakai untuk menghitung laju pertumbuhan ekonomi riil. ADHB (Harga Berlaku) memakai harga aktual sehingga dipakai untuk melihat struktur/kontribusi sektor ekonomi." },
+      { title: "Mengapa Varians Sampel Dibagi (n − 1)?", prompt: "Jelaskan dengan kalimat sederhana kenapa varians sampel dibagi (n − 1), bukan dibagi n!",
+        checks: [
+          { label: "Koreksi Bessel / derajat bebas", rx: /bessel|derajat bebas|df|hilang/i },
+          { label: "Agar penduga tak bias (unbiased)", rx: /tak bias|tidak bias|unbiased|underestimate/i },
+          { label: "Untuk menduga varians populasi σ²", rx: /populasi|sigma|menduga|estimasi/i }
+        ],
+        model: "Pembagi (n − 1) atau Koreksi Bessel mengompensasi hilangnya 1 derajat bebas (karena rata-rata x̄ dihitung dari sampel itu sendiri) agar varians sampel s² menjadi penduga tak bias bagi varians populasi σ²." },
+      { title: "Beda Galat Tipe I (α) vs Galat Tipe II (β)", prompt: "Pakai analogi sidang pengadilan! Apa bedanya Galat Tipe I (α) dan Galat Tipe II (β), serta bagaimana cara memperkecil keduanya sekaligus?",
+        checks: [
+          { label: "Tipe I (α): Tolak H₀ padahal benar (hukum tak bersalah)", rx: /tolak.*benar|tak bersalah|tidak bersalah|false positive/i },
+          { label: "Tipe II (β): Gagal tolak H₀ padahal salah (bebas bersalah)", rx: /gagal.*salah|bebas|false negative|melepas/i },
+          { label: "Cara turunkan keduanya: perbesar sampel (n)", rx: /sampel|perbesar n|tambah n|ukuran sampel/i }
+        ],
+        model: "Galat Tipe I (α) adalah menolak H₀ padahal H₀ benar (menghukum orang tak bersalah), sedangkan Galat Tipe II (β) adalah gagal menolak H₀ padahal H₀ salah (membebaskan pelaku bersalah). Satu-satunya cara menurunkan α dan β bersamaan adalah memperbesar ukuran sampel n." },
+      { title: "3 Penyakit Asumsi Klasik Regresi OLS", prompt: "Sebutkan 3 penyakit regresi OLS (Multikolinearitas, Heteroskedastisitas, Autokorelasi) dan ciri/alat deteksinya dalam bahasa awam!",
+        checks: [
+          { label: "Multikolinearitas (antar X kembar, cek VIF > 10)", rx: /multikolin|vif|kembar/i },
+          { label: "Heteroskedastisitas (ragam error tak konstan)", rx: /heteros|konstan|ragam|melebar/i },
+          { label: "Autokorelasi (error menular antar waktu, Durbin-Watson)", rx: /autokorel|durbin|watson|time series|menular/i }
+        ],
+        model: "Multikolinearitas terjadi saat antar variabel X berkorelasi terlalu kuat (cek VIF > 10). Heteroskedastisitas berarti ragam error tidak konstan. Autokorelasi berarti error hari ini berkorelasi dengan error besok pada data time series (cek Durbin-Watson mendekati 2)." },
+      { title: "Rumus Response Rate BPS & Jebakannya", prompt: "Jelaskan cara menghitung Response Rate resmi BPS dan jebakan bangunan kosong!",
+        checks: [
+          { label: "Berhasil dicacah dibagi Unit Eligible", rx: /eligible|layak cacah|tercacah/i },
+          { label: "Wajib buang bangunan kosong/tutup", rx: /kosong|tutup|buang|keluarkan|non-?eligible/i },
+          { label: "Dinyatakan dalam persen (× 100%)", rx: /100|persen|%/i }
+        ],
+        model: "Response Rate = (Unit Berhasil Dicacah ÷ Unit Layak Cacah/Eligible) × 100%. Jebakan paling sering: bangunan kosong atau usaha tutup permanen (non-eligible) WAJIB dikeluarkan dari penyebut!" },
+      { title: "Beda GSBPM Fase 5, Fase 6, dan Fase 7", prompt: "Banyak peserta tertukar antara Fase 5 (Process), Fase 6 (Analyse), dan Fase 7 (Disseminate) — termasuk posisi SDC! Jelaskan bedanya!",
+        checks: [
+          { label: "Fase 5 Process: editing, coding, imputasi, weighting", rx: /process|edit|coding|imputasi|weight|bobot/i },
+          { label: "Fase 6 Analyse: tafsir output & SDC (6.4)", rx: /analyse|analisis|sdc|disclosure|rahasia|6\.4/i },
+          { label: "Fase 7 Disseminate: rilis BRS, publikasi & PST", rx: /disseminate|rilis|brs|publikasi|pst/i }
+        ],
+        model: "Fase 5 (Process) mengolah data mentah (editing, coding, imputasi, weighting). Fase 6 (Analyse) menyiapkan & menafsirkan output sekaligus menerapkan SDC (Sub-proses 6.4). Fase 7 (Disseminate) merilis BRS, publikasi, dan melayani pengguna di PST." },
+      { title: "Kerahasiaan Pasal 21 UU 16/1997 & ROMANTIK", prompt: "Jelaskan kewajiban Pasal 21 UU 16/1997 saat pihak luar meminta data individu perusahaan, serta fungsi ROMANTIK bagi OPD/Kementerian!",
+        checks: [
+          { label: "Pasal 21: wajib jamin rahasia data individu", rx: /rahasia|individu|tolak|pidana/i },
+          { label: "Hanya boleh rilis data agregat", rx: /agregat|anonim|bukan individu/i },
+          { label: "ROMANTIK: rekomendasi BPS untuk Statistik Sektoral", rx: /romantik|rekomendasi|sektoral|duplikasi/i }
+        ],
+        model: "Pasal 21 UU 16/1997 mewajibkan BPS menjaga kerahasiaan data individu responden secara mutlak (hanya boleh memberi data agregat). Sementara itu, ROMANTIK adalah aplikasi BPS tempat K/L/Pemda mengajukan rekomendasi sebelum menggelar Statistik Sektoral agar tidak terjadi duplikasi." }
     ];
 
     let fyIdx = 0, fyText = "", fyEvaluated = false;

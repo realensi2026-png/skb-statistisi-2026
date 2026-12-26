@@ -54,8 +54,8 @@
     <section class="bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-3.5 shadow-sm">
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-bold">
         <button data-atab="boss" type="button" class="atab-btn px-3 py-2.5 rounded-xl bg-[var(--accent)] text-white text-left transition">⚔️ 1. Boss Battle<div class="text-[10.5px] font-normal opacity-85 mt-0.5">Kalahkan 4 Bos BPS!</div></button>
-        <button data-atab="swipe" type="button" class="atab-btn px-3 py-2.5 rounded-xl bg-[var(--bg)] border border-[var(--border)] text-left transition">🃏 2. Swipe Fakta/Jebakan<div class="text-[10.5px] font-normal text-[var(--muted)] mt-0.5">40 kartu radar CAT</div></button>
-        <button data-atab="radio" type="button" class="atab-btn px-3 py-2.5 rounded-xl bg-[var(--bg)] border border-[var(--border)] text-left transition">📻 3. Radio / Podcast<div class="text-[10.5px] font-normal text-[var(--muted)] mt-0.5">Auto-play rebahan</div></button>
+        <button data-atab="swipe" type="button" class="atab-btn px-3 py-2.5 rounded-xl bg-[var(--bg)] border border-[var(--border)] text-left transition">🃏 2. Swipe Fakta/Jebakan<div class="text-[10.5px] font-normal text-[var(--muted)] mt-0.5">60 kartu radar CAT</div></button>
+        <button data-atab="radio" type="button" class="atab-btn px-3 py-2.5 rounded-xl bg-[var(--bg)] border border-[var(--border)] text-left transition">📻 3. Radio / Podcast<div class="text-[10.5px] font-normal text-[var(--muted)] mt-0.5">40 episode rebahan</div></button>
         <button data-atab="detective" type="button" class="atab-btn px-3 py-2.5 rounded-xl bg-[var(--bg)] border border-[var(--border)] text-left transition">🕵️ 4. Detektif BPS<div class="text-[10.5px] font-normal text-[var(--muted)] mt-0.5">6 kasus lapangan nyata</div></button>
       </div>
     </section>
@@ -311,7 +311,28 @@
       { stmt: "Wawancara tatap muka merupakan salah satu dari 4 cara pengumpulan data resmi Pasal 5 UU 16/1997.", truth: false, exp: "JEBAKAN! 4 cara Ps. 5 adalah Sensus, Survei, Kompromin, dan Cara lain IPTEK. Wawancara hanyalah teknik!" },
       { stmt: "Dalam Satu Data Indonesia (Perpres 39/2019), Diskominfo daerah berperan sebagai Walidata.", truth: true, exp: "FAKTA SAHIH! BPS = Pembina Data Statistik; Diskominfo = Walidata; OPD = Produsen Data." },
       { stmt: "EPSS (PerBPS 3/2022) menilai kematangan statistik sektoral melalui 5 Domain, 19 Aspek, dan 38 Indikator.", truth: true, exp: "FAKTA SAHIH! Menghasilkan Indeks Pembangunan Statistik (IPS) skala 1,00–5,00." },
-      { stmt: "Sejak PermenPANRB 1/2023, Statistisi Ahli Pertama masih wajib menyusun berkas DUPAK butir per butir setiap semester.", truth: false, exp: "JEBAKAN! DUPAK konvensional sudah dihapus — Angka Kredit langsung dikonversi dari predikat SKP tahunan!" }
+      { stmt: "Sejak PermenPANRB 1/2023, Statistisi Ahli Pertama masih wajib menyusun berkas DUPAK butir per butir setiap semester.", truth: false, exp: "JEBAKAN! DUPAK konvensional sudah dihapus — Angka Kredit langsung dikonversi dari predikat SKP tahunan!" },
+      // ===== +20 KARTU SWIPE BARU (TOTAL 60 KARTU RADAR CAT!) =====
+      { stmt: "Suhu dalam satuan Kelvin berskala Rasio karena memiliki titik nol mutlak (0 K).", truth: true, exp: "FAKTA SAHIH! Berbeda dengan Celcius/Fahrenheit (Interval), Kelvin punya nol mutlak (Rasio)." },
+      { stmt: "Menggabungkan data Susenas 2024 dan 2025 dengan sampel rumah tangga yang diundi baru tiap tahun disebut Data Panel.", truth: false, exp: "JEBAKAN! Jika respondennya berganti tiap tahun, itu Pooled Cross-Section, bukan Data Panel!" },
+      { stmt: "Rata-rata laju pertumbuhan majemuk tahunan (mis. +25% lalu +80%) paling tepat dihitung memakai Mean Geometrik.", truth: true, exp: "FAKTA SAHIH! √(1,25 × 1,80) − 1 = 50% (bukan aritmetika 52,5%)." },
+      { stmt: "Makin besar nilai Koefisien Variasi (CV), berarti data harga komoditas tersebut semakin stabil.", truth: false, exp: "JEBAKAN! Makin KECIL nilai CV (s/x̄ × 100%), makin homogen/stabil datanya!" },
+      { stmt: "Pengambilan sampel tanpa pengembalian dari populasi terbatas (mis. 4 dari 10 kuesioner) mengikuti Distribusi Hipergeometrik.", truth: true, exp: "FAKTA SAHIH! Binomial mensyaratkan peluang sukses konstan (dengan pengembalian)." },
+      { stmt: "Jika tidak punya gambaran proporsi awal (p) dalam rumus Cochran, nilai p paling aman (konservatif) adalah 0,50.", truth: true, exp: "FAKTA SAHIH! p(1−p) mencapai nilai maksimum 0,25 tepat saat p = 0,50." },
+      { stmt: "Untuk membandingkan model regresi berganda dengan jumlah variabel X berbeda, lebih tepat memakai Adjusted R² daripada R² biasa.", truth: true, exp: "FAKTA SAHIH! Adjusted R² memberi penalti atas penambahan variabel X yang tidak relevan." },
+      { stmt: "Jika korelasi Pearson r = 0, dipastikan tidak ada hubungan fungsional apa pun antara X dan Y.", truth: false, exp: "JEBAKAN! Pearson hanya mengukur hubungan LINEAR (garis lurus). Hubungan melengkung simetris Y = X² bisa punya r = 0!" },
+      { stmt: "Penarikan sampel (Select Sample) dalam GSBPM v5.1 berada pada Fase 4 (Collect), bukan Fase 2 (Design).", truth: true, exp: "FAKTA SAHIH! Fase 2 merancang metodologi/frame, sedangkan eksekusi pemilihan sampel ada di Fase 4 (Collect)." },
+      { stmt: "Jika pada uji coba kuesioner terdapat usaha tutup permanen masuk di kerangka sampel, itu disebut Undercoverage.", truth: false, exp: "JEBAKAN! Unit non-target/tutup masuk ke kerangka sampel disebut Overcoverage (Undercoverage = unit target tidak tercatat)!" },
+      { stmt: "Mengganti nilai hilang dengan nilai responden lain yang mirip di dalam survei yang SAMA disebut Hot-Deck Imputation.", truth: true, exp: "FAKTA SAHIH! Jika mengambil dari survei/sumber lama disebut Cold-Deck." },
+      { stmt: "Bila Response Rate hanya 80%, bobot dasar (Design Weight) 40 harus dikali 0,80 menjadi 32.", truth: false, exp: "JEBAKAN! Harus DIBAGI 0,80 → 40 ÷ 0,80 = 50 (bobot naik agar total populasi tetap terjaga)!" },
+      { stmt: "Kode wilayah kerja statistik baku BPS sepanjang 10 digit tersusun atas 2 Prov · 2 Kab/Kota · 3 Kec · 3 Desa.", truth: true, exp: "FAKTA SAHIH! Contoh: 32-04-010-005 (2-2-3-3)." },
+      { stmt: "Pertumbuhan ekonomi c-to-c membandingkan Triwulan III tahun ini terhadap Triwulan II tahun ini.", truth: false, exp: "JEBAKAN! Q3 vs Q2 adalah q-to-q; c-to-c adalah perbandingan KUMULATIF (mis. Q1–Q3 tahun ini vs Q1–Q3 tahun lalu)!" },
+      { stmt: "Batas minimal seseorang dikategorikan 'Bekerja' pada Sakernas BPS adalah minimal 1 jam berturut-turut dalam seminggu terakhir.", truth: true, exp: "FAKTA SAHIH! Sesuai standar ILO/Sakernas (35 jam adalah batas pekerja penuh waktu)." },
+      { stmt: "Semakin dekat Kurva Lorenz ke garis diagonal 45°, semakin mendekati 1 nilai Gini Ratio-nya.", truth: false, exp: "JEBAKAN! Makin dekat ke garis 45° berarti makin merata → Gini makin mendekati 0!" },
+      { stmt: "Pada uji stasioneritas ADF (Augmented Dickey-Fuller), p-value < 0,05 berarti Tolak H₀ dan data SUDAH stasioner.", truth: true, exp: "FAKTA SAHIH! H₀ uji ADF = ada akar unit (tidak stasioner)." },
+      { stmt: "Pada kriteria pemilihan model AIC/BIC, model terbaik adalah yang memiliki nilai AIC PALING BESAR.", truth: false, exp: "JEBAKAN! Aturan AIC/BIC adalah 'Smaller is Better' (makin KECIL makin baik)!" },
+      { stmt: "Pada UU 16/1997 Pasal 36 ayat (1), petugas yang sengaja membocorkan rahasia responden diancam pidana penjara maksimal 5 tahun.", truth: true, exp: "FAKTA SAHIH! Dan denda paling banyak Rp100 juta." },
+      { stmt: "Dalam penilaian EPSS, urutan 5 Tingkat Kematangan indikator dari terendah ke tertinggi adalah Rintisan → Terkelola → Terdefinisi → Terpadu & Terukur → Optimum.", truth: true, exp: "FAKTA SAHIH! Jangan tertukar dengan predikat IPS (Kurang s.d. Memuaskan)!" }
     ];
 
     let swIdx = 0, swScore = 0, swStreak = 0, swFeedback = null, touchStartX = 0;
@@ -393,7 +414,23 @@
       { sub: "REGULASI", q: "Kapan jadwal sensus sepuluh tahunan BPS untuk SP, ST, dan SE?", a: "Pola nol tiga enam: Sensus Penduduk akhir nol, Sensus Pertanian akhir tiga, dan Sensus Ekonomi akhir enam seperti SE 2026." },
       { sub: "REGULASI", q: "Apa isi penting Pasal 21 dan Pasal 25 UU 16 Tahun 1997?", a: "Pasal 21 menjamin kerahasiaan data individu responden, dan Pasal 25 mewajibkan petugas membawa surat tugas resmi." },
       { sub: "REGULASI", q: "Sebutkan 4 prinsip Satu Data Indonesia dalam Perpres 39 Tahun 2019!", a: "Standar Data, Metadata, Interoperabilitas Data, serta Kode Referensi dan Data Induk." },
-      { sub: "REGULASI", q: "Berapa jumlah domain, aspek, dan indikator pada EPSS PerBPS 3 Tahun 2022?", a: "Lima Domain, 19 Aspek, dan 38 Indikator yang menghasilkan nilai Indeks Pembangunan Statistik skala 1 sampai 5." }
+      { sub: "REGULASI", q: "Berapa jumlah domain, aspek, dan indikator pada EPSS PerBPS 3 Tahun 2022?", a: "Lima Domain, 19 Aspek, dan 38 Indikator yang menghasilkan nilai Indeks Pembangunan Statistik skala 1 sampai 5." },
+      // ===== +15 EPISODE RADIO BARU (TOTAL 40 EPISODE!) =====
+      { sub: "UMUM", q: "Apa beda Data Panel dengan Pooled Cross-Section?", a: "Data Panel mengamati unit yang sama secara berulang antar waktu, sedangkan Pooled Cross-Section memakai sampel responden baru yang berbeda tiap tahun." },
+      { sub: "UMUM", q: "Bagaimana efek transformasi linear Y sama dengan a X tambah b pada Mean dan Simpangan Baku?", a: "Mean dikali a lalu ditambah b, sedangkan Simpangan Baku hanya dikali mutlak a, dan konstanta tambah b sama sekali tidak mengubah Simpangan Baku." },
+      { sub: "UMUM", q: "Apa ciri khas Distribusi Binomial dan Distribusi Poisson?", a: "Binomial mencacah sukses dari n percobaan dengan rata-rata n kali p. Poisson mencacah kejadian langka per waktu dengan rata-rata sama dengan varians yaitu lambda." },
+      { sub: "UMUM", q: "Apa inti dari Teorema Limit Pusat atau Central Limit Theorem?", a: "Jika ukuran sampel cukup besar minimal 30, distribusi rata-rata sampel akan mendekati kurva lonceng Normal meskipun populasi aslinya miring." },
+      { sub: "UMUM", q: "Bagaimana cara menurunkan Galat Tipe 1 alfa dan Galat Tipe 2 beta secara bersamaan?", a: "Satu-satunya cara adalah memperbesar ukuran sampel n. Jika n tetap, memperkecil alfa justru membuat beta membesar." },
+      { sub: "UMUM", q: "Kapan harus memakai Fisher Exact Test sebagai pengganti Chi-Square?", a: "Apabila pada tabel kontingensi 2 kali 2 terdapat sel dengan frekuensi harapan E kurang dari 5." },
+      { sub: "UMUM", q: "Apa beda Indeks Harga Laspeyres, Paasche, dan Fisher Ideal?", a: "Laspeyres menimbang kuantitas tahun dasar Q nol dan cenderung overestimate. Paasche menimbang kuantitas berjalan Q t. Fisher adalah akar perkalian keduanya." },
+      { sub: "PROSES", q: "Apa bedanya Undercoverage dan Overcoverage pada kerangka sampel?", a: "Undercoverage berarti unit populasi target tidak tercatat di daftar, sedangkan Overcoverage berarti unit kosong atau non-target ikut masuk daftar." },
+      { sub: "PROSES", q: "Apa fungsi Paradata dan Post Enumeration Survey atau PES?", a: "Paradata adalah jejak digital wawancara seperti GPS dan durasi klik untuk pengawasan mutu lapangan. PES adalah survei pascasensus untuk mengukur cakupan dan akurasi sensus." },
+      { sub: "PROSES", q: "Apa bedanya MCAR, MAR, dan MNAR pada data hilang?", a: "MCAR hilang acak murni, MAR terkait variabel lain yang teramati, dan MNAR bergantung langsung pada nilai hilang itu sendiri seperti orang kaya enggan mengisi gaji." },
+      { sub: "ANALISIS", q: "Sebutkan tiga komponen disagregasi inflasi resmi BPS!", a: "Inflasi Inti atau Core, Harga Diatur Pemerintah atau Administered, dan Harga Bergejolak atau Volatile Food." },
+      { sub: "ANALISIS", q: "Apa beda laju pertumbuhan PDB q-to-q, y-on-y, dan c-to-c?", a: "q-to-q dibanding triwulan sebelumnya, y-on-y dibanding triwulan sama tahun lalu, dan c-to-c dibanding kumulatif periode yang sama tahun lalu." },
+      { sub: "ANALISIS", q: "Apa batas usia Harapan Lama Sekolah dan Rata-rata Lama Sekolah di IPM?", a: "Harapan Lama Sekolah atau HLS dihitung untuk penduduk usia 7 tahun ke atas, sedangkan Rata-rata Lama Sekolah atau RLS untuk usia 25 tahun ke atas." },
+      { sub: "REGULASI", q: "Sebutkan lima unsur Standar Data Statistik menurut PerBPS 4 Tahun 2020!", a: "Konsep, Definisi, Klasifikasi, Ukuran, dan Satuan." },
+      { sub: "REGULASI", q: "Berapa koefisien Angka Kredit tahunan Statistisi Ahli Pertama menurut PermenPANRB 1 Tahun 2023?", a: "12 koma 5 per tahun untuk predikat kinerja Baik, dan 18 koma 75 jika meraih predikat Sangat Baik 150 persen, tanpa menyusun DUPAK." }
     ];
 
     let radSub = "ALL", radIdx = 0, radPlaying = false, radRate = 1.0, radGapSec = 3, radStage = "idle", radTimer = null;
@@ -456,7 +493,7 @@
             <span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${radPlaying ? "bg-[var(--ok)]/15 text-[var(--ok)]" : "bg-[var(--surface-2)] text-[var(--muted)]"}">${radPlaying ? "● ON AIR" : "STANDBY"}</span>
           </div>
           <div class="flex flex-wrap gap-1.5 text-xs font-bold">
-            ${["ALL","UMUM","PROSES","ANALISIS","REGULASI"].map(s => `<button data-rsub="${s}" type="button" class="px-2.5 py-1.5 rounded-xl ${radSub===s?"bg-[var(--accent)] text-white":"bg-[var(--bg)] border border-[var(--border)]"}">${s==="ALL"?"Semua (25)":s}</button>`).join("")}
+            ${["ALL","UMUM","PROSES","ANALISIS","REGULASI"].map(s => `<button data-rsub="${s}" type="button" class="px-2.5 py-1.5 rounded-xl ${radSub===s?"bg-[var(--accent)] text-white":"bg-[var(--bg)] border border-[var(--border)]"}">${s==="ALL"?"Semua (40)":s}</button>`).join("")}
           </div>
           <div class="p-5 rounded-2xl bg-[var(--bg)] border border-[var(--border)] space-y-3 text-center">
             <div class="text-xs font-bold text-[var(--accent)]">EPISODE ${radIdx + 1} / ${list.length} · ${ep.sub}</div>

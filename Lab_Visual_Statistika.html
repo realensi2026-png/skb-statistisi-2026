@@ -52,15 +52,17 @@
     <!-- 5 VISUAL LAB SELECTOR PILLS -->
     <section class="bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-3.5 sm:p-4 shadow-sm space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[var(--accent)]/12 text-[var(--accent)] uppercase tracking-wide">5 SIMULATOR VISUAL REAL-TIME · 100% OFFLINE</span>
+        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[var(--accent)]/12 text-[var(--accent)] uppercase tracking-wide">7 SIMULATOR VISUAL REAL-TIME · 100% OFFLINE</span>
         <span class="text-xs text-[var(--muted)]">Cocok untuk 0% paham tanpa hafal rumus!</span>
       </div>
-      <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 text-xs font-bold" id="labTabs">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-xs font-bold" id="labTabs">
         <button data-vtab="normal" type="button" class="vtab-btn px-3 py-2.5 rounded-xl bg-[var(--accent)] text-white text-left transition">🔔 1. Kurva Normal &amp; p-Value</button>
         <button data-vtab="ols" type="button" class="vtab-btn px-3 py-2.5 rounded-xl bg-[var(--bg)] border border-[var(--border)] text-left transition">📈 2. Playground Regresi OLS</button>
         <button data-vtab="skew" type="button" class="vtab-btn px-3 py-2.5 rounded-xl bg-[var(--bg)] border border-[var(--border)] text-left transition">⚖️ 3. Outlier &amp; Skewness</button>
         <button data-vtab="lorenz" type="button" class="vtab-btn px-3 py-2.5 rounded-xl bg-[var(--bg)] border border-[var(--border)] text-left transition">🍩 4. Kurva Lorenz &amp; Gini</button>
         <button data-vtab="distort" type="button" class="vtab-btn px-3 py-2.5 rounded-xl bg-[var(--bg)] border border-[var(--border)] text-left transition">📊 5. Distorsi Sumbu Y</button>
+        <button data-vtab="clt" type="button" class="vtab-btn px-3 py-2.5 rounded-xl bg-[var(--bg)] border border-[var(--border)] text-left transition">🎲 6. Bukti Visual CLT</button>
+        <button data-vtab="target" type="button" class="vtab-btn px-3 py-2.5 rounded-xl bg-[var(--bg)] border border-[var(--border)] text-left transition">🎯 7. Valid vs Reliabel</button>
       </div>
     </section>
 
@@ -214,6 +216,53 @@
       <div id="distReadout" class="p-3.5 rounded-xl border text-sm"></div>
     </section>
 
+    <!-- ==================== LAB 6: CENTRAL LIMIT THEOREM (CLT) SIMULATOR ==================== -->
+    <section id="vsec-clt" class="hidden bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-extrabold">🎲 Simulator Central Limit Theorem (CLT) — Lihat Lonceng Muncul Sendiri!</h2>
+          <p class="text-xs sm:text-sm text-[var(--muted)]">Populasi aslinya <strong>sangat miring (bukan Normal!)</strong>. Pilih ukuran sampel <strong>n</strong> lalu tekan <strong>Ambil 500 Sampel</strong> — lihat histogram rata-rata sampel berubah jadi lonceng Normal &amp; menyempit!</p>
+        </div>
+        <button id="cltRunBtn" type="button" class="px-4 py-2 rounded-xl bg-[var(--accent)] text-white text-xs font-extrabold hover:opacity-95 transition">🎲 Ambil 500 Sampel Acak!</button>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+        <span class="text-[var(--muted)]">Ukuran Sampel (n):</span>
+        <button data-cltn="1" type="button" class="cltn-btn px-3 py-1.5 rounded-xl bg-[var(--bg)] border border-[var(--border)]">n = 1 (Asli Miring)</button>
+        <button data-cltn="3" type="button" class="cltn-btn px-3 py-1.5 rounded-xl bg-[var(--bg)] border border-[var(--border)]">n = 3</button>
+        <button data-cltn="10" type="button" class="cltn-btn px-3 py-1.5 rounded-xl bg-[var(--bg)] border border-[var(--border)]">n = 10</button>
+        <button data-cltn="30" type="button" class="cltn-btn px-3 py-1.5 rounded-xl bg-[var(--accent)] text-white">n = 30 (Syarat CLT!)</button>
+      </div>
+      <div class="rounded-2xl bg-[var(--bg)] border border-[var(--border)] p-3">
+        <svg id="svgClt" viewBox="0 0 640 230" class="w-full h-auto block"></svg>
+      </div>
+      <div id="cltReadout" class="p-3.5 rounded-xl bg-[var(--accent)]/8 border-l-4 border-[var(--accent)] text-xs sm:text-sm"></div>
+    </section>
+
+    <!-- ==================== LAB 7: VALIDITAS VS RELIABILITAS (PAPAN PANAH) ==================== -->
+    <section id="vsec-target" class="hidden bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-extrabold">🎯 Simulator Validitas vs Reliabilitas (Papan Panah Interaktif!)</h2>
+          <p class="text-xs sm:text-sm text-[var(--muted)]">Pilih salah satu kondisi alat ukur &amp; klik <strong>🏹 Tembak 8 Panah</strong> — beda Valid (tepat sasaran) vs Reliabel (konsisten rapat) langsung nempel seumur hidup!</p>
+        </div>
+        <button id="tgtShootBtn" type="button" class="px-4 py-2 rounded-xl bg-[var(--accent)] text-white text-xs font-extrabold hover:opacity-95 transition">🏹 Tembak Ulang 8 Panah!</button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+        <div class="rounded-2xl bg-[var(--bg)] border border-[var(--border)] p-3">
+          <svg id="svgTarget" viewBox="0 0 280 280" class="w-full max-w-[270px] mx-auto block"></svg>
+        </div>
+        <div class="space-y-3">
+          <div class="grid grid-cols-2 gap-2 text-xs font-bold">
+            <button data-tmode="vr" type="button" class="tmode-btn p-2.5 rounded-xl bg-[var(--ok)]/15 border-2 border-[var(--ok)] text-[var(--ok)] text-left">✓ Valid &amp; Reliabel<div class="text-[10.5px] font-normal opacity-80">Rapat di tengah!</div></button>
+            <button data-tmode="rv" type="button" class="tmode-btn p-2.5 rounded-xl bg-[var(--bg)] border border-[var(--border)] text-left">⚠️ Reliabel, Tak Valid<div class="text-[10.5px] font-normal text-[var(--muted)]">Rapat tapi meleset!</div></button>
+            <button data-tmode="nv" type="button" class="tmode-btn p-2.5 rounded-xl bg-[var(--bg)] border border-[var(--border)] text-left">✗ Tidak Keduanya<div class="text-[10.5px] font-normal text-[var(--muted)]">Menyebar acak liar</div></button>
+            <button data-tmode="nr" type="button" class="tmode-btn p-2.5 rounded-xl bg-[var(--bg)] border border-[var(--border)] text-left">○ Rata2 Tengah, Tak Reliabel<div class="text-[10.5px] font-normal text-[var(--muted)]">Menyebar di sekitar pusat</div></button>
+          </div>
+          <div id="tgtReadout" class="p-3.5 rounded-xl bg-[var(--bg)] border border-[var(--border)] text-sm space-y-1.5"></div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <script>
@@ -242,7 +291,7 @@
           ? "vtab-btn px-3 py-2.5 rounded-xl bg-[var(--accent)] text-white text-left transition shadow-xs"
           : "vtab-btn px-3 py-2.5 rounded-xl bg-[var(--bg)] border border-[var(--border)] hover:border-[var(--accent)] text-left transition";
       });
-      ["normal","ols","skew","lorenz","distort"].forEach(k => document.getElementById(`vsec-${k}`).classList.toggle("hidden", k !== activeVTab));
+      ["normal","ols","skew","lorenz","distort","clt","target"].forEach(k => document.getElementById(`vsec-${k}`).classList.toggle("hidden", k !== activeVTab));
     }
     document.querySelectorAll(".vtab-btn").forEach(b => b.addEventListener("click", () => switchVTab(b.dataset.vtab)));
 
@@ -577,12 +626,107 @@
       document.getElementById("distSlider").value = b.dataset.dpre; drawDistort();
     }));
 
-    // Initial render of all 5 labs
-    drawNormal(); drawOls(); drawSkew(); drawLorenz(); drawDistort();
+    // ==================== LAB 6: CLT SIMULATOR ====================
+    let cltN = 30;
+    function drawClt() {
+      // Skewed population: exponential-like discrete values [1..10] heavily right-skewed
+      const sampleOne = () => {
+        const u = Math.random();
+        return -Math.log(1 - u * 0.99) * 2.0; // skewed right, theoretical mean ~ 2.0
+      };
+      const means = [];
+      for (let s = 0; s < 500; s++) {
+        let sum = 0;
+        for (let j = 0; j < cltN; j++) sum += sampleOne();
+        means.push(sum / cltN);
+      }
+      const bins = 24, xMin = 0, xMax = 8;
+      const counts = new Array(bins).fill(0);
+      means.forEach(m => {
+        const bi = Math.min(bins - 1, Math.max(0, Math.floor(((m - xMin) / (xMax - xMin)) * bins)));
+        counts[bi]++;
+      });
+      const maxC = Math.max(...counts, 1);
+      const meanAll = means.reduce((a, b) => a + b, 0) / means.length;
+      const sdAll = Math.sqrt(means.reduce((a, b) => a + (b - meanAll) ** 2, 0) / (means.length - 1));
+
+      const W = 640, H = 230, padL = 36, padR = 20, baseY = 195, topY = 22;
+      const bw = (W - padL - padR) / bins;
+      const bars = counts.map((c, i) => {
+        const h = (c / maxC) * (baseY - topY);
+        return `<rect x="${(padL + i * bw + 1).toFixed(1)}" y="${(baseY - h).toFixed(1)}" width="${(bw - 2).toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${cltN >= 30 ? "#059669" : "#0d9488"}" opacity="0.82"/>`;
+      }).join("");
+      const ticks = [0, 2, 4, 6, 8].map(v => {
+        const x = padL + ((v - xMin) / (xMax - xMin)) * (W - padL - padR);
+        return `<text x="${x.toFixed(1)}" y="${baseY + 18}" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor" opacity="0.7">${v}</text>`;
+      }).join("");
+
+      document.getElementById("svgClt").innerHTML = `
+        <line x1="${padL}" y1="${baseY}" x2="${W - padR}" y2="${baseY}" stroke="currentColor" opacity="0.35" stroke-width="1.5"/>
+        ${bars}${ticks}
+        <text x="${W - padR}" y="20" text-anchor="end" font-size="12" font-weight="800" fill="${cltN >= 30 ? "#059669" : "#d97706"}">500 Sampel · n = ${cltN} · Mean ≈ ${fmt(meanAll,2)} · SE ≈ ${fmt(sdAll,2)}</text>`;
+
+      document.getElementById("cltReadout").innerHTML = cltN === 1
+        ? `<strong>n = 1 (Data Asli):</strong> Lihat bentuknya <strong>sangat menceng kanan</strong> dan sebarannya lebar (SD ≈ ${fmt(sdAll,2)}). Sekarang klik <strong>n = 10</strong> lalu <strong>n = 30</strong>!`
+        : cltN < 30
+          ? `<strong>n = ${cltN}:</strong> Mulai melengkung simetris dan Standard Error menyempit jadi <strong>${fmt(sdAll,2)}</strong>! Klik <strong>n = 30</strong> untuk melihat keajaiban CLT penuh!`
+          : `<strong>✓ BUKTI NYATA CLT (n = 30):</strong> Walau data aslinya miring parah, histogram 500 rata-rata sampel otomatis berbentuk <strong>Lonceng Normal simetris</strong> dan Standard Error menyempit tajam (SE ≈ <strong>${fmt(sdAll,2)}</strong> = σ/√30)!`;
+    }
+    document.querySelectorAll(".cltn-btn").forEach(b => b.addEventListener("click", () => {
+      cltN = Number(b.dataset.cltn);
+      document.querySelectorAll(".cltn-btn").forEach(x => {
+        const act = Number(x.dataset.cltn) === cltN;
+        x.className = act ? "cltn-btn px-3 py-1.5 rounded-xl bg-[var(--accent)] text-white" : "cltn-btn px-3 py-1.5 rounded-xl bg-[var(--bg)] border border-[var(--border)]";
+      });
+      drawClt();
+    }));
+    document.getElementById("cltRunBtn").addEventListener("click", () => { if (window.SKB_STAT_SFX) window.SKB_STAT_SFX.ok(); drawClt(); });
+
+    // ==================== LAB 7: VALIDITY VS RELIABILITY TARGET ====================
+    let tgtMode = "vr";
+    const TGT_CFG = {
+      vr: { cx: 140, cy: 140, spread: 14, title: "✓ VALID & RELIABEL (Ideal BPS!)", note: "Panah menumpuk rapat (konsisten/reliabel) DAN tepat mengenai titik tengah target (akurat/valid). Contoh: timbangan digital terkalibrasi baik." },
+      rv: { cx: 196, cy: 96, spread: 13, title: "⚠️ RELIABEL TETAPI TIDAK VALID (Jebakan CAT #1!)", note: "Panah menumpuk rapat di satu titik (konsisten/reliabel), NAMUN meleset jauh dari tengah (bias sistematis/tidak valid)! Contoh: timbangan selalu lebih +2 kg setiap ditimbang." },
+      nv: { cx: 185, cy: 175, spread: 58, title: "✗ TIDAK VALID & TIDAK RELIABEL", note: "Panah menyebar acak dan meleset dari pusat. Instrumen rusak parah — hasil pengukuran tidak bisa dipercaya." },
+      nr: { cx: 140, cy: 140, spread: 58, title: "○ TIDAK RELIABEL (Juga Dianggap Tidak Valid!)", note: "Meski rata-rata posisinya di sekitar tengah, panah menyebar terlalu acak (tidak konsisten). Ingat kaidah CAT: instrumen TIDAK MUNGKIN valid tanpa reliabel!" }
+    };
+    function drawTarget() {
+      const cfg = TGT_CFG[tgtMode];
+      const shots = [];
+      for (let i = 0; i < 8; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const rad = Math.random() * cfg.spread;
+        const x = Math.max(18, Math.min(262, cfg.cx + Math.cos(ang) * rad));
+        const y = Math.max(18, Math.min(262, cfg.cy + Math.sin(ang) * rad));
+        shots.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.5" fill="#0f172a" stroke="#ffffff" stroke-width="1.8"/>`);
+      }
+      document.getElementById("svgTarget").innerHTML = `
+        <circle cx="140" cy="140" r="122" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+        <circle cx="140" cy="140" r="90" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+        <circle cx="140" cy="140" r="58" fill="#bfdbfe" stroke="#3b82f6" stroke-width="1.5"/>
+        <circle cx="140" cy="140" r="28" fill="#fca5a5" stroke="#dc2626" stroke-width="1.5"/>
+        <circle cx="140" cy="140" r="8" fill="#dc2626"/>
+        ${shots.join("")}`;
+      document.getElementById("tgtReadout").innerHTML = `<div class="font-extrabold text-[var(--accent)]">${cfg.title}</div><div class="text-xs sm:text-sm text-[var(--muted)] leading-relaxed">${cfg.note}</div>`;
+    }
+    document.querySelectorAll(".tmode-btn").forEach(b => b.addEventListener("click", () => {
+      tgtMode = b.dataset.tmode;
+      document.querySelectorAll(".tmode-btn").forEach(x => {
+        const act = x.dataset.tmode === tgtMode;
+        x.className = act ? "tmode-btn p-2.5 rounded-xl bg-[var(--accent)]/12 border-2 border-[var(--accent)] text-[var(--accent)] text-left" : "tmode-btn p-2.5 rounded-xl bg-[var(--bg)] border border-[var(--border)] text-left";
+      });
+      drawTarget();
+    }));
+    document.getElementById("tgtShootBtn").addEventListener("click", () => { if (window.SKB_STAT_SFX) window.SKB_STAT_SFX.ok(); drawTarget(); });
+
+    // Initial render of all 7 labs
+    drawNormal(); drawOls(); drawSkew(); drawLorenz(); drawDistort(); drawClt(); drawTarget();
     if (location.hash === "#ols") switchVTab("ols");
     else if (location.hash === "#skew") switchVTab("skew");
     else if (location.hash === "#lorenz") switchVTab("lorenz");
     else if (location.hash === "#distort") switchVTab("distort");
+    else if (location.hash === "#clt") switchVTab("clt");
+    else if (location.hash === "#target") switchVTab("target");
   </script>
 </body>
 </html>
