@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>🎧 Podcast Fundamental 0% Statistika — SKB Statistisi Ahli Pertama 2026</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b1120">
+<script src="auth_gate.js"></script>
+<script src="cloud_sync.js"></script>
+<script src="auto_tracker.js"></script>
+<script src="gamify.js"></script>
+<style>
+  :root{
+    --bg:#0b1120;--panel:#111a2e;--panel2:#16223b;--border:#233354;
+    --text:#eef4ff;--muted:#94a3b8;--accent:#14b8a6;--accent2:#38bdf8;
+    --warn:#f59e0b;--ok:#22c55e;--ardi:#38bdf8;--gadis:#f472b6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    background:radial-gradient(circle at top right,#162647 0%,#0b1120 55%);
+    color:var(--text);min-height:100vh;padding-bottom:110px;line-height:1.55;
+  }
+  .topbar{
+    position:sticky;top:0;z-index:30;backdrop-filter:blur(12px);
+    background:rgba(11,17,32,.88);border-bottom:1px solid var(--border);
+    padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  }
+  .topbar a{color:var(--accent2);text-decoration:none;font-weight:600;font-size:.92rem}
+  .topbar .badge{
+    background:rgba(20,184,166,.15);color:var(--accent);border:1px solid rgba(20,184,166,.35);
+    padding:4px 10px;border-radius:999px;font-size:.78rem;font-weight:700;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:20px 16px}
+  .hero{
+    background:linear-gradient(135deg,rgba(20,184,166,.16),rgba(56,189,248,.12));
+    border:1px solid rgba(56,189,248,.28);border-radius:20px;padding:22px;margin-bottom:20px;
+  }
+  .hero h1{font-size:1.55rem;line-height:1.25;margin-bottom:8px}
+  .hero p{color:#cbd5e1;font-size:.95rem;margin-bottom:14px}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:10px}
+  .pill{
+    background:rgba(15,23,42,.75);border:1px solid var(--border);
+    padding:6px 12px;border-radius:999px;font-size:.82rem;color:#e2e8f0;
+  }
+  .pill b{color:var(--accent)}
+
+  /* Active Player Card */
+  .player-card{
+    background:var(--panel);border:1px solid var(--border);border-radius:22px;
+    padding:22px;margin-bottom:22px;box-shadow:0 18px 40px rgba(0,0,0,.35);
+  }
+  .now-meta{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:14px}
+  .now-tag{font-size:.78rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.05em}
+  .now-title{font-size:1.25rem;font-weight:800;margin:4px 0}
+  .now-sub{font-size:.9rem;color:var(--muted)}
+  .wave{display:flex;align-items:flex-end;gap:3px;height:26px;padding-top:4px}
+  .wave span{width:4px;height:8px;background:var(--accent);border-radius:4px;opacity:.45;transition:.2s}
+  .wave.playing span{opacity:1;animation:eq 1s infinite ease-in-out}
+  .wave.playing span:nth-child(2){animation-delay:.18s}
+  .wave.playing span:nth-child(3){animation-delay:.36s}
+  .wave.playing span:nth-child(4){animation-delay:.54s}
+  @keyframes eq{0%,100%{height:7px}50%{height:24px}}
+
+  .progress-wrap{margin:14px 0 8px}
+  .seek{
+    width:100%;accent-color:var(--accent);cursor:pointer;height:6px;
+  }
+  .time-row{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+
+  .controls{
+    display:flex;align-items:center;justify-content:center;gap:12px;margin:16px 0;flex-wrap:wrap;
+  }
+  .btn-ctrl{
+    background:var(--panel2);color:var(--text);border:1px solid var(--border);
+    border-radius:999px;padding:10px 15px;font-weight:700;font-size:.88rem;cursor:pointer;
+    transition:.15s;
+  }
+  .btn-ctrl:hover{border-color:var(--accent);color:var(--accent)}
+  .btn-play{
+    background:linear-gradient(135deg,var(--accent),var(--accent2));color:#04131c;
+    border:none;border-radius:999px;padding:13px 28px;font-size:1rem;font-weight:800;cursor:pointer;
+    box-shadow:0 8px 22px rgba(20,184,166,.35);min-width:150px;
+  }
+  .btn-play:hover{filter:brightness(1.08)}
+
+  .tools-row{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+    padding-top:14px;border-top:1px solid var(--border);font-size:.84rem;
+  }
+  .tool-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  select, .toggle-btn{
+    background:var(--panel2);color:var(--text);border:1px solid var(--border);
+    border-radius:10px;padding:6px 10px;font-size:.82rem;cursor:pointer;
+  }
+  .toggle-btn.active{border-color:var(--accent);color:var(--accent);background:rgba(20,184,166,.12)}
+  .dl-link{
+    color:var(--warn);text-decoration:none;font-weight:700;padding:6px 10px;
+    border:1px solid rgba(245,158,11,.35);border-radius:10px;background:rgba(245,158,11,.1);
+  }
+
+  .takeaways{
+    margin-top:14px;background:rgba(15,23,42,.65);border:1px solid var(--border);
+    border-radius:14px;padding:14px 16px;
+  }
+  .takeaways h3{font-size:.88rem;color:var(--warn);margin-bottom:8px}
+  .takeaways ul{padding-left:18px;font-size:.88rem;color:#dbeafe}
+  .takeaways li{margin-bottom:4px}
+
+  .transcript-box{margin-top:12px}
+  .transcript-box summary{
+    cursor:pointer;font-size:.88rem;font-weight:700;color:var(--accent2);
+    padding:8px 0;user-select:none;
+  }
+  .dialogue-list{
+    max-height:360px;overflow-y:auto;margin-top:8px;display:flex;flex-direction:column;gap:8px;
+    padding-right:6px;
+  }
+  .line{
+    padding:10px 12px;border-radius:12px;background:rgba(15,23,42,.7);border:1px solid var(--border);
+    font-size:.88rem;
+  }
+  .line .sp{font-weight:800;margin-right:6px}
+  .line.ardi .sp{color:var(--ardi)}
+  .line.gadis .sp{color:var(--gadis)}
+
+  /* Playlist */
+  .section-head{display:flex;align-items:center;justify-content:space-between;margin:18px 0 12px}
+  .section-head h2{font-size:1.1rem}
+  .ep-list{display:flex;flex-direction:column;gap:10px}
+  .ep-item{
+    background:var(--panel);border:1px solid var(--border);border-radius:16px;
+    padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:14px;
+    cursor:pointer;transition:.15s;
+  }
+  .ep-item:hover{border-color:var(--accent2);transform:translateY(-1px)}
+  .ep-item.active{border-color:var(--accent);background:linear-gradient(90deg,rgba(20,184,166,.14),var(--panel))}
+  .ep-left{display:flex;align-items:center;gap:14px;min-width:0}
+  .ep-num{
+    width:40px;height:40px;border-radius:12px;background:var(--panel2);border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--accent2);flex-shrink:0;
+  }
+  .ep-item.active .ep-num{background:var(--accent);color:#04131c;border-color:var(--accent)}
+  .ep-item.done .ep-num{border-color:var(--ok);color:var(--ok)}
+  .ep-info{min-width:0}
+  .ep-title{font-weight:700;font-size:.96rem;margin-bottom:2px}
+  .ep-sub{font-size:.82rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:540px}
+  .ep-meta{font-size:.76rem;color:#94a3b8;margin-top:4px;display:flex;gap:8px;flex-wrap:wrap}
+  .ep-right{text-align:right;flex-shrink:0;font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+  .done-tag{color:var(--ok);font-weight:700;font-size:.75rem;display:block;margin-top:3px}
+
+  .tip-box{
+    margin-top:20px;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.25);
+    border-radius:16px;padding:14px 16px;font-size:.86rem;color:#cbd5e1;
+  }
+  .tip-box b{color:var(--accent2)}
+
+  @media (max-width:640px){
+    .ep-sub{max-width:210px}
+    .hero h1{font-size:1.3rem}
+    .now-title{font-size:1.08rem}
+  }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="index.html">← Kembali ke Beranda Portal</a>
+  <span class="badge">🎧 Audio MP3 Natural · Hands-Free</span>
+</div>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>🎧 Podcast Fundamental 0% Statistika</h1>
+    <p>Obrolan santai dua host (<b>Mas Ardi</b> sang mentor &amp; <b>Gadis</b> teman belajar 0% statistika) dengan suara manusia natural. Dirancang khusus <b>tanpa rumus rumit</b> agar enak didengar panjang sambil kerja, nyetir, beres-beres, atau istirahat — <b>tetap jalan saat layar HP mati!</b></p>
+    <div class="hero-stats">
+      <span class="pill">🎙️ <b id="statEps">8 Episode</b></span>
+      <span class="pill">⏱️ Total <b id="statDur">~55 Menit</b> Nonstop</span>
+      <span class="pill">✅ Selesai: <b id="statDone">0 / 8</b></span>
+      <span class="pill">📱 Support <b>Layar Kunci &amp; Bluetooth</b></span>
+    </div>
+  </div>
+
+  <div class="player-card">
+    <div class="now-meta">
+      <div>
+        <div class="now-tag" id="nowTag">EPISODE 1 · FONDASI DATA</div>
+        <div class="now-title" id="nowTitle">Memuat daftar podcast...</div>
+        <div class="now-sub" id="nowSub"></div>
+      </div>
+      <div class="wave" id="waveAnim" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <audio id="audioEl" preload="metadata"></audio>
+
+    <div class="progress-wrap">
+      <input type="range" id="seekBar" class="seek" min="0" max="100" value="0" step="0.5">
+      <div class="time-row">
+        <span id="curTime">00:00</span>
+        <span id="totTime">00:00</span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="btn-ctrl" id="btnPrev" title="Episode Sebelumnya">⏮ Prev</button>
+      <button class="btn-ctrl" id="btnBack15" title="Mundur 15 detik">↺ 15s</button>
+      <button class="btn-play" id="btnPlay">▶ Putar</button>
+      <button class="btn-ctrl" id="btnFwd15" title="Maju 15 detik">15s ↻</button>
+      <button class="btn-ctrl" id="btnNext" title="Episode Berikutnya">Next ⏭</button>
+    </div>
+
+    <div class="tools-row">
+      <div class="tool-group">
+        <label for="rateSel">Kecepatan:</label>
+        <select id="rateSel">
+          <option value="0.85">0.85x (Santai)</option>
+          <option value="1" selected>1.0x (Normal)</option>
+          <option value="1.15">1.15x</option>
+          <option value="1.25">1.25x</option>
+          <option value="1.5">1.5x (Cepat)</option>
+        </select>
+
+        <label for="sleepSel">Sleep Timer:</label>
+        <select id="sleepSel">
+          <option value="0" selected>Off</option>
+          <option value="15">15 menit</option>
+          <option value="30">30 menit</option>
+          <option value="45">45 menit</option>
+          <option value="60">60 menit</option>
+          <option value="end">Akhir Episode</option>
+        </select>
+        <span id="sleepBadge" style="color:var(--warn);font-weight:700;font-size:.8rem"></span>
+      </div>
+
+      <div class="tool-group">
+        <button class="toggle-btn active" id="btnAutoNext" title="Otomatis lanjut ke episode berikutnya">🔁 Maraton Nonstop: ON</button>
+        <a class="dl-link" id="btnDownload" download>⬇ Unduh MP3</a>
+      </div>
+    </div>
+
+    <div class="takeaways">
+      <h3>💡 3 Poin Emas Episode Ini</h3>
+      <ul id="takeawayList"></ul>
+    </div>
+
+    <details class="transcript-box">
+      <summary>📝 Buka Transkrip Dialog Lengkap (Opsional — bisa didengar tanpa melihat layar)</summary>
+      <div class="dialogue-list" id="dialogueList"></div>
+    </details>
+  </div>
+
+  <div class="section-head">
+    <h2>📻 Daftar Episode Maraton Fundamental (0% Statistika)</h2>
+    <button class="btn-ctrl" id="btnMarathon" style="padding:7px 14px;font-size:.82rem">▶ Mulai Maraton dari Ep 1</button>
+  </div>
+  <div class="ep-list" id="epList"></div>
+
+  <div class="tip-box">
+    <b>Tips Mendengar Sambil Sibuk (Hands-Free):</b> Tekan <b>▶ Putar</b>, lalu kunci layar HP seperti biasa — audio MP3 akan tetap menyala di latar belakang dan otomatis lanjut ke episode berikutnya. Posisi detik terakhir tersimpan otomatis sehingga kamu bisa lanjut kapan saja tanpa mengulang dari awal.
+  </div>
+</div>
+
+<script src="audio_podcast/podcast_manifest.js"></script>
+<script>
+(function(){
+  const EPS = window.SKB_PODCAST_MANIFEST || [];
+  const KEY_POS = 'skb_stat_podcast_pos_v1';
+  const KEY_DONE = 'skb_stat_podcast_done_v1';
+
+  const audio = document.getElementById('audioEl');
+  const seekBar = document.getElementById('seekBar');
+  const curTimeEl = document.getElementById('curTime');
+  const totTimeEl = document.getElementById('totTime');
+  const btnPlay = document.getElementById('btnPlay');
+  const btnPrev = document.getElementById('btnPrev');
+  const btnNext = document.getElementById('btnNext');
+  const btnBack15 = document.getElementById('btnBack15');
+  const btnFwd15 = document.getElementById('btnFwd15');
+  const rateSel = document.getElementById('rateSel');
+  const sleepSel = document.getElementById('sleepSel');
+  const sleepBadge = document.getElementById('sleepBadge');
+  const btnAutoNext = document.getElementById('btnAutoNext');
+  const btnDownload = document.getElementById('btnDownload');
+  const btnMarathon = document.getElementById('btnMarathon');
+  const waveAnim = document.getElementById('waveAnim');
+  const epListEl = document.getElementById('epList');
+
+  let curIdx = 0;
+  let autoNext = true;
+  let sleepEndAt = 0;
+  let sleepStopAtEnd = false;
+  let sleepInterval = null;
+  let lastSavedSec = 0;
+
+  function loadDone(){
+    try{ return JSON.parse(localStorage.getItem(KEY_DONE) || '[]'); }catch(e){ return []; }
+  }
+  function saveDone(arr){
+    try{ localStorage.setItem(KEY_DONE, JSON.stringify(arr)); }catch(e){}
+  }
+  function loadPos(){
+    try{ return JSON.parse(localStorage.getItem(KEY_POS) || '{}'); }catch(e){ return {}; }
+  }
+  function savePos(idx, sec){
+    try{
+      const p = loadPos();
+      p.lastIdx = idx;
+      p[EPS[idx].id] = Math.floor(sec || 0);
+      localStorage.setItem(KEY_POS, JSON.stringify(p));
+    }catch(e){}
+  }
+
+  function fmt(sec){
+    sec = Math.max(0, Math.floor(sec || 0));
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+  }
+
+  function updateStats(){
+    const done = loadDone();
+    const totalSec = EPS.reduce((a,b) => a + (b.durationSec || 0), 0);
+    document.getElementById('statEps').textContent = EPS.length + ' Episode';
+    document.getElementById('statDur').textContent = Math.round(totalSec / 60) + ' Menit';
+    document.getElementById('statDone').textContent = done.length + ' / ' + EPS.length;
+  }
+
+  function renderList(){
+    const done = loadDone();
+    const pos = loadPos();
+    epListEl.innerHTML = EPS.map((ep, i) => {
+      const isActive = i === curIdx;
+      const isDone = done.includes(ep.id);
+      const saved = pos[ep.id] || 0;
+      return `
+        <div class="ep-item ${isActive ? 'active' : ''} ${isDone ? 'done' : ''}" data-idx="${i}">
+          <div class="ep-left">
+            <div class="ep-num">${isDone ? '✓' : ep.num}</div>
+            <div class="ep-info">
+              <div class="ep-title">Ep ${ep.num}: ${ep.title}</div>
+              <div class="ep-sub">${ep.subtitle}</div>
+              <div class="ep-meta">
+                <span>🎯 ${ep.pillar}</span>
+                <span>📘 ${ep.bab}</span>
+                ${saved > 10 && !isDone ? `<span style="color:var(--warn)">⏯ Lanjut di ${fmt(saved)}</span>` : ''}
+              </div>
+            </div>
+          </div>
+          <div class="ep-right">
+            <div>${fmt(ep.durationSec)}</div>
+            ${isDone ? '<span class="done-tag">Selesai</span>' : (isActive ? '<span style="color:var(--accent);font-weight:700;font-size:.75rem">Dipilih</span>' : '')}
+          </div>
+        </div>
+      `;
+    }).join('');
+    epListEl.querySelectorAll('.ep-item').forEach(el => {
+      el.addEventListener('click', () => {
+        const idx = parseInt(el.dataset.idx, 10);
+        loadEpisode(idx, true);
+      });
+    });
+  }
+
+  function updateMediaSession(ep){
+    if(!('mediaSession' in navigator)) return;
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: `Ep ${ep.num}: ${ep.title}`,
+      artist: 'Ardi & Gadis · Statistika 0%',
+      album: 'SKB Statistisi Ahli Pertama 2026'
+    });
+    navigator.mediaSession.setActionHandler('play', () => audio.play());
+    navigator.mediaSession.setActionHandler('pause', () => audio.pause());
+    navigator.mediaSession.setActionHandler('seekbackward', () => { audio.currentTime = Math.max(0, audio.currentTime - 15); });
+    navigator.mediaSession.setActionHandler('seekforward', () => { audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 15); });
+    navigator.mediaSession.setActionHandler('previoustrack', () => { if(curIdx > 0) loadEpisode(curIdx - 1, true); });
+    navigator.mediaSession.setActionHandler('nexttrack', () => { if(curIdx < EPS.length - 1) loadEpisode(curIdx + 1, true); });
+  }
+
+  function loadEpisode(idx, autoplay){
+    if(!EPS[idx]) return;
+    curIdx = idx;
+    const ep = EPS[idx];
+    document.getElementById('nowTag').textContent = `EPISODE ${ep.num} · ${ep.pillar.toUpperCase()} (${ep.bab})`;
+    document.getElementById('nowTitle').textContent = ep.title;
+    document.getElementById('nowSub').textContent = ep.subtitle;
+    btnDownload.href = ep.file;
+    btnDownload.setAttribute('download', `Podcast_SKB_Statistisi_Ep${ep.num}.mp3`);
+
+    document.getElementById('takeawayList').innerHTML = (ep.keyTakeaways || [])
+      .map(t => `<li>${t}</li>`).join('');
+    document.getElementById('dialogueList').innerHTML = (ep.dialogue || [])
+      .map(d => `<div class="line ${d.speaker.toLowerCase()}"><span class="sp">${d.speaker}:</span>${d.text}</div>`).join('');
+
+    audio.src = ep.file;
+    audio.playbackRate = parseFloat(rateSel.value || '1');
+    totTimeEl.textContent = fmt(ep.durationSec);
+    seekBar.value = 0;
+
+    const pos = loadPos();
+    const savedSec = pos[ep.id] || 0;
+    audio.onloadedmetadata = () => {
+      totTimeEl.textContent = fmt(audio.duration || ep.durationSec);
+      if(savedSec > 5 && savedSec < (audio.duration - 10)){
+        audio.currentTime = savedSec;
+      }
+      if(autoplay){
+        audio.play().catch(()=>{});
+      }
+    };
+    updateMediaSession(ep);
+    renderList();
+  }
+
+  btnPlay.addEventListener('click', () => {
+    if(audio.paused){ audio.play().catch(()=>{}); }
+    else { audio.pause(); }
+  });
+  btnPrev.addEventListener('click', () => { if(curIdx > 0) loadEpisode(curIdx - 1, true); });
+  btnNext.addEventListener('click', () => { if(curIdx < EPS.length - 1) loadEpisode(curIdx + 1, true); });
+  btnBack15.addEventListener('click', () => { audio.currentTime = Math.max(0, audio.currentTime - 15); });
+  btnFwd15.addEventListener('click', () => { audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 15); });
+  btnMarathon.addEventListener('click', () => {
+    const p = loadPos(); p[EPS[0].id] = 0; localStorage.setItem(KEY_POS, JSON.stringify(p));
+    loadEpisode(0, true);
+  });
+
+  rateSel.addEventListener('change', () => {
+    audio.playbackRate = parseFloat(rateSel.value || '1');
+  });
+
+  btnAutoNext.addEventListener('click', () => {
+    autoNext = !autoNext;
+    btnAutoNext.classList.toggle('active', autoNext);
+    btnAutoNext.textContent = autoNext ? '🔁 Maraton Nonstop: ON' : '🔁 Maraton Nonstop: OFF';
+  });
+
+  sleepSel.addEventListener('change', () => {
+    clearInterval(sleepInterval);
+    sleepEndAt = 0; sleepStopAtEnd = false; sleepBadge.textContent = '';
+    const v = sleepSel.value;
+    if(v === 'end'){
+      sleepStopAtEnd = true;
+      sleepBadge.textContent = '🌙 Berhenti di akhir episode';
+    } else if(parseInt(v, 10) > 0){
+      sleepEndAt = Date.now() + parseInt(v, 10) * 60000;
+      sleepInterval = setInterval(() => {
+        const rem = Math.max(0, Math.ceil((sleepEndAt - Date.now()) / 1000));
+        if(rem <= 0){
+          clearInterval(sleepInterval);
+          audio.pause();
+          sleepSel.value = '0';
+          sleepBadge.textContent = '🌙 Sleep timer selesai';
+        } else {
+          sleepBadge.textContent = '🌙 ' + fmt(rem);
+        }
+      }, 1000);
+    }
+  });
+
+  seekBar.addEventListener('input', () => {
+    if(audio.duration){
+      audio.currentTime = (parseFloat(seekBar.value) / 100) * audio.duration;
+    }
+  });
+
+  audio.addEventListener('play', () => {
+    btnPlay.textContent = '⏸ Jeda';
+    waveAnim.classList.add('playing');
+  });
+  audio.addEventListener('pause', () => {
+    btnPlay.textContent = '▶ Putar';
+    waveAnim.classList.remove('playing');
+    if(EPS[curIdx]) savePos(curIdx, audio.currentTime);
+  });
+  audio.addEventListener('timeupdate', () => {
+    const dur = audio.duration || (EPS[curIdx] ? EPS[curIdx].durationSec : 1);
+    curTimeEl.textContent = fmt(audio.currentTime);
+    seekBar.value = Math.min(100, (audio.currentTime / dur) * 100);
+    if(Math.abs(audio.currentTime - lastSavedSec) >= 5){
+      lastSavedSec = audio.currentTime;
+      savePos(curIdx, audio.currentTime);
+    }
+  });
+  audio.addEventListener('ended', () => {
+    const ep = EPS[curIdx];
+    const done = loadDone();
+    if(ep && !done.includes(ep.id)){
+      done.push(ep.id);
+      saveDone(done);
+      if(window.SKB_GAMIFY && typeof window.SKB_GAMIFY.addXP === 'function'){
+        window.SKB_GAMIFY.addXP(25, 'Selesai Podcast ' + ep.id);
+      }
+    }
+    savePos(curIdx, 0);
+    updateStats();
+    renderList();
+    if(sleepStopAtEnd){
+      sleepStopAtEnd = false;
+      sleepSel.value = '0';
+      sleepBadge.textContent = '🌙 Berhenti sesuai timer';
+      return;
+    }
+    if(autoNext && curIdx < EPS.length - 1){
+      loadEpisode(curIdx + 1, true);
+    }
+  });
+
+  if(EPS.length){
+    const pos = loadPos();
+    const startIdx = (typeof pos.lastIdx === 'number' && EPS[pos.lastIdx]) ? pos.lastIdx : 0;
+    updateStats();
+    loadEpisode(startIdx, false);
+  }
+})();
+</script>
+</body>
+</html>
