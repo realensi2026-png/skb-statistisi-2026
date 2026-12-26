@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d9488" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <title>🎮 Arena Seru SKB Statistisi 2026 — Boss Battle, Swipe, Radio &amp; Detektif BPS</title>
+  <script src="./auth_gate.js"></script>
+  <script src="./sfx.js"></script>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --bg: #f6f9f9; --surface: #ffffff; --surface-2: #ebf3f3; --border: #dce6e8;
+      --ink: #0f172a; --muted: #5c6b7a; --accent: #0d9488; --accent-ink: #ffffff;
+      --ok: #059669; --warn: #d97706; --bad: #dc2626; --purple: #7c3aed;
+    }
+    :root.dark {
+      --bg: #071318; --surface: #0f2027; --surface-2: #162b34; --border: #1f3742;
+      --ink: #f0f7f7; --muted: #94a3b8; --accent: #14b8a6; --accent-ink: #042f2e;
+      --ok: #10b981; --warn: #f59e0b; --bad: #f87171; --purple: #a78bfa;
+    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .shake { animation: shakeAnim 0.32s ease; }
+    @keyframes shakeAnim { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-7px)} 75%{transform:translateX(7px)} }
+    .pop { animation: popAnim 0.28s ease-out; }
+    @keyframes popAnim { 0%{transform:scale(0.95);opacity:0.5} 100%{transform:scale(1);opacity:1} }
+  </style>
+</head>
+<body class="antialiased min-h-screen text-[15px] leading-relaxed pb-16">
+
+  <header class="sticky top-0 z-30 h-14 bg-[var(--bg)]/90 backdrop-blur-md border-b border-[var(--border)]">
+    <div class="max-w-4xl mx-auto h-full px-3 sm:px-6 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a href="./index.html" aria-label="Beranda" class="w-9 h-9 rounded-xl bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center text-[var(--muted)] hover:text-[var(--ink)] shrink-0 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </a>
+        <div class="min-w-0">
+          <h1 class="font-bold text-sm sm:text-base tracking-tight truncate">🎮 Arena Seru SKB Statistisi</h1>
+          <div class="text-[11px] text-[var(--muted)] truncate">Boss Battle · Swipe Fakta/Jebakan · Radio Podcast · Detektif BPS</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="themeBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-xs font-semibold">Gelap</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-3 sm:px-6 pt-5 space-y-5">
+
+    <!-- 4 FUN ARENA TABS -->
+    <section class="bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-3.5 shadow-sm">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-bold">
+        <button data-atab="boss" type="button" class="atab-btn px-3 py-2.5 rounded-xl bg-[var(--accent)] text-white text-left transition">⚔️ 1. Boss Battle<div class="text-[10.5px] font-normal opacity-85 mt-0.5">Kalahkan 4 Bos BPS!</div></button>
+        <button data-atab="swipe" type="button" class="atab-btn px-3 py-2.5 rounded-xl bg-[var(--bg)] border border-[var(--border)] text-left transition">🃏 2. Swipe Fakta/Jebakan<div class="text-[10.5px] font-normal text-[var(--muted)] mt-0.5">40 kartu radar CAT</div></button>
+        <button data-atab="radio" type="button" class="atab-btn px-3 py-2.5 rounded-xl bg-[var(--bg)] border border-[var(--border)] text-left transition">📻 3. Radio / Podcast<div class="text-[10.5px] font-normal text-[var(--muted)] mt-0.5">Auto-play rebahan</div></button>
+        <button data-atab="detective" type="button" class="atab-btn px-3 py-2.5 rounded-xl bg-[var(--bg)] border border-[var(--border)] text-left transition">🕵️ 4. Detektif BPS<div class="text-[10.5px] font-normal text-[var(--muted)] mt-0.5">6 kasus lapangan nyata</div></button>
+      </div>
+    </section>
+
+    <section id="asec-boss" class="space-y-4"></section>
+    <section id="asec-swipe" class="hidden space-y-4"></section>
+    <section id="asec-radio" class="hidden space-y-4"></section>
+    <section id="asec-detective" class="hidden space-y-4"></section>
+
+  </main>
+
+  <script>
+    // Theme
+    try {
+      if (localStorage.getItem("skb_stat_theme_pref") === "dark") {
+        document.documentElement.classList.add("dark");
+        document.getElementById("themeBtn").textContent = "Terang";
+      }
+    } catch {}
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const dark = document.documentElement.classList.toggle("dark");
+      document.getElementById("themeBtn").textContent = dark ? "Terang" : "Gelap";
+      try { localStorage.setItem("skb_stat_theme_pref", dark ? "dark" : "light"); } catch {}
+    });
+
+    const ARENA_KEY = "skb_stat_arena_v1";
+    let arenaSave = { defeated: {}, swipeBest: 0, detBest: 0 };
+    try { arenaSave = { ...arenaSave, ...JSON.parse(localStorage.getItem(ARENA_KEY) || "{}") }; } catch {}
+    function persistArena() { try { localStorage.setItem(ARENA_KEY, JSON.stringify(arenaSave)); } catch {} }
+
+    let activeATab = "boss";
+    function switchATab(t) {
+      stopRadio();
+      activeATab = t;
+      document.querySelectorAll(".atab-btn").forEach(b => {
+        const act = b.dataset.atab === activeATab;
+        b.className = act
+          ? "atab-btn px-3 py-2.5 rounded-xl bg-[var(--accent)] text-white text-left transition shadow-xs"
+          : "atab-btn px-3 py-2.5 rounded-xl bg-[var(--bg)] border border-[var(--border)] hover:border-[var(--accent)] text-left transition";
+      });
+      ["boss","swipe","radio","detective"].forEach(k => document.getElementById(`asec-${k}`).classList.toggle("hidden", k !== activeATab));
+      if (activeATab === "boss") renderBoss();
+      if (activeATab === "swipe") renderSwipe();
+      if (activeATab === "radio") renderRadio();
+      if (activeATab === "detective") renderDetective();
+    }
+    document.querySelectorAll(".atab-btn").forEach(b => b.addEventListener("click", () => switchATab(b.dataset.atab)));
+
+    // ==================== 1. BOSS BATTLE SKB (4 BOS RPG) ====================
+    const BOSSES = [
+      { id: "b1", emoji: "👑", name: "Raja Simbol & Skala", sub: "KU 1–3 · Dasar, Deskriptif & Peluang", maxHp: 100,
+        qs: [
+          { q: "Simbol μ (miu) dan σ (sigma) selalu merujuk pada...", opts: ["Parameter Populasi", "Statistik Sampel", "Skala Nominal", "Derajat Bebas"], ans: 0, exp: "Huruf Yunani = Populasi (Parameter); huruf Latin (x̄, s) = Sampel." },
+          { q: "Suhu Celcius (°C) dan Tahun Kalender termasuk skala...", opts: ["Nominal", "Ordinal", "Interval", "Rasio"], ans: 2, exp: "Jarak sama, tapi nol semu (0°C bukan kosong mutlak) → Interval." },
+          { q: "Semua angka data ditambah +15. Bagaimana nasib Mean dan SD?", opts: ["Mean +15, SD +15", "Mean +15, SD TETAP", "Mean tetap, SD +15", "Keduanya dikali 15"], ans: 1, exp: "Penambahan konstanta menggeser Mean, TIDAK mengubah SD/Varians." },
+          { q: "Data sampel [2, 4, 6] (n=3). Pembagi rumus Varians Sampel adalah...", opts: ["3 (n)", "2 (n − 1)", "4 (n + 1)", "√3"], ans: 1, exp: "Koreksi Bessel: Varians sampel wajib dibagi (n − 1) agar tak bias." },
+          { q: "Distribusi pendapatan menceng kanan (+). Urutan yang benar adalah...", opts: ["Mean < Median < Modus", "Modus < Median < Mean", "Mean = Median = Modus", "Median < Mean < Modus"], ans: 1, exp: "Ekor panjang di kanan menarik Mean menjadi yang paling besar." },
+          { q: "Memilih Ketua & Wakil dari 5 orang (urutan penting) memakai...", opts: ["Kombinasi (10 cara)", "Permutasi (20 cara)", "Poisson (5 cara)", "Binomial (25 cara)"], ans: 1, exp: "Jabatan berbeda = urutan penting → Permutasi 5×4 = 20 cara." },
+          { q: "Pada Distribusi Poisson dengan rata-rata λ = 9, nilai SD-nya adalah...", opts: ["81", "9", "3", "4,5"], ans: 2, exp: "Poisson: Varians = Mean = λ = 9 → SD = √9 = 3." },
+          { q: "Aturan empiris Kurva Normal ±2 SD mencakup sekitar berapa persen data?", opts: ["68%", "90%", "95%", "99,7%"], ans: 2, exp: "68% di ±1 SD, 95% di ±2 SD (±1,96), dan 99,7% di ±3 SD." }
+        ]
+      },
+      { id: "b2", emoji: "🔮", name: "Dukun p-Value & Regresi", sub: "KU 4–6 · Sampling, Uji Hipotesis & OLS", maxHp: 100,
+        qs: [
+          { q: "Jika ukuran sampel (n) diperbesar 4× lipat, Standard Error (σ/√n) akan...", opts: ["Jadi 1/4-nya", "Jadi 1/2-nya (setengah)", "Naik 2× lipat", "Tetap sama"], ans: 1, exp: "Karena √4 = 2 di penyebut, SE mengecil menjadi setengahnya!" },
+          { q: "Hasil uji menghasilkan p-value = 0,021 pada α = 5%. Keputusan tepat...", opts: ["Tolak H₀ (Signifikan)", "Gagal Tolak H₀", "Terima H₀ mutlak", "Tidak bisa diputuskan"], ans: 0, exp: "p-value (0,021) < α (0,05) → Tolak H₀!" },
+          { q: "Menolak H₀ padahal kenyataannya H₀ BENAR disebut...", opts: ["Galat Tipe I (α)", "Galat Tipe II (β)", "Kuasa Uji (1−β)", "Standard Error"], ans: 0, exp: "Tipe I (α) = menghukum orang tak bersalah (False Positive)." },
+          { q: "Padanan Non-Parametrik untuk Paired t-test (2 ukur pada subjek sama) adalah...", opts: ["Mann-Whitney U", "Wilcoxon Signed-Rank", "Kruskal-Wallis", "Friedman"], ans: 1, exp: "Paired (2 sepasang) ↔ Wilcoxon Signed-Rank; 2 independen ↔ Mann-Whitney U." },
+          { q: "Padanan Non-Parametrik untuk One-Way ANOVA (≥3 grup berbeda) adalah...", opts: ["Mann-Whitney U", "Wilcoxon", "Kruskal-Wallis", "Chi-Square GoF"], ans: 2, exp: "≥3 kelompok independen + Ordinal/Non-Normal → Kruskal-Wallis." },
+          { q: "Nilai VIF > 10 pada regresi berganda menandakan penyakit...", opts: ["Autokorelasi", "Heteroskedastisitas", "Multikolinearitas", "Ketidaknormalan"], ans: 2, exp: "VIF (Variance Inflation Factor) > 10 = Multikolinearitas serius." },
+          { q: "Jika korelasi sederhana r = −0,80, maka Koefisien Determinasi R² adalah...", opts: ["−64%", "64% (0,64)", "80% (0,80)", "16%"], ans: 1, exp: "R² = r² = (−0,80)² = +0,64 = 64% (selalu positif!)." },
+          { q: "Indeks Harga Fisher Ideal merupakan rata-rata geometrik dari...", opts: ["Laspeyres × Paasche (√(IL×IP))", "Mean × Median", "ADHB × ADHK", "IHK × PDB"], ans: 0, exp: "Fisher Ideal = √(Laspeyres × Paasche)." }
+        ]
+      },
+      { id: "b3", emoji: "🏭", name: "Inspektur GSBPM & BPS", sub: "KK 1–8 · Sampling, Indikator & SDC", maxHp: 100,
+        qs: [
+          { q: "Penerapan Statistical Disclosure Control (SDC) ada di GSBPM Fase...", opts: ["Fase 4 · Collect", "Fase 5 · Process", "Fase 6 · Analyse (6.4)", "Fase 7 · Disseminate"], ans: 2, exp: "Jebakan legendaris: SDC ada di Fase 6 (Analyse, Sub-proses 6.4)!" },
+          { q: "Dari 1.000 sampel, 50 bangunan kosong & 855 tercacah. Response Rate-nya...", opts: ["85,5%", "90,0%", "95,0%", "80,0%"], ans: 1, exp: "Buang 50 kosong → Eligible = 950 → 855 ÷ 950 × 100% = 90,0%!" },
+          { q: "Apakah Sensus Penduduk memiliki Non-Sampling Error?", opts: ["TIDAK (nol semua)", "YA, tetap ada (meski Sampling Error = 0)", "Hanya ada Sampling Error", "Hanya jika pakai CAPI"], ans: 1, exp: "Sensus punya Sampling Error = 0, tapi Non-Sampling Error tetap ada!" },
+          { q: "IHK resmi BPS terbaru (Jan 2024+) memakai Tahun Dasar & cakupan...", opts: ["2018=100 · 90 kota", "2022=100 · 150 kab/kota · 11 COICOP", "2020=100 · 100 kota", "2022=100 · 38 provinsi saja"], ans: 1, exp: "SBH 2022: 2022=100, 150 kab/kota, 847 komoditas, 11 kelompok COICOP." },
+          { q: "Untuk menghitung Laju Pertumbuhan Ekonomi (PDB) riil, WAJIB memakai...", opts: ["PDB ADHB", "PDB ADHK", "Gini Ratio", "Indeks Laspeyres"], ans: 1, exp: "Pertumbuhan = ADHK (bebas inflasi); Struktur/kontribusi = ADHB." },
+          { q: "Penyebut resmi rumus TPT (Tingkat Pengangguran Terbuka) Sakernas adalah...", opts: ["Penduduk Usia Kerja 15+", "Angkatan Kerja (Bekerja + Pengangguran)", "Total Penduduk Indonesia", "Penduduk Bekerja saja"], ans: 1, exp: "TPT dibagi Angkatan Kerja; Penduduk 15+ adalah penyebut TPAK!" },
+          { q: "Standar energi Garis Kemiskinan Makanan (GKM) BPS adalah...", opts: ["1.800 kkal/kapita/hari", "2.100 kkal/kapita/hari", "2.500 kkal/kapita/hari", "2.100 kkal/rumah tangga"], ans: 1, exp: "GKM metode CBN = 2.100 kilokalori per KAPITA per hari." },
+          { q: "Grafik Batang (Bar Chart) dilarang memotong sumbu Y tidak dari 0 agar...", opts: ["Warna lebih cerah", "Tidak mendistorsi rasio tinggi batang secara menyesatkan", "Bisa jadi grafik 3D", "Hemat tinta"], ans: 1, exp: "Truncated Y-Axis membuat selisih kecil tampak seolah melonjak berkali-kali lipat." }
+        ]
+      },
+      { id: "b4", emoji: "⚖️", name: "Hakim UU 16/1997 & EPSS", sub: "RG 1–2 · Hukum Statistik, SDI & Jabfung", maxHp: 100,
+        qs: [
+          { q: "Jadwal sensus 10-tahunan BPS untuk SP, ST, dan SE berakhir di angka tahun...", opts: ["0, 5, dan 8", "0, 3, dan 6", "1, 4, dan 7", "2, 5, dan 9"], ans: 1, exp: "SP (akhir 0: SP2020), ST (akhir 3: ST2023), SE (akhir 6: SE2026)." },
+          { q: "Yang BUKAN 4 cara pengumpulan data resmi Pasal 5 UU 16/1997 adalah...", opts: ["Sensus", "Survei", "Kompilasi Produk Administrasi", "Wawancara Mendalam"], ans: 3, exp: "Wawancara adalah teknik; 4 cara Ps. 5 adalah Sensus, Survei, Kompromin, IPTEK." },
+          { q: "Kewajiban menjaga kerahasiaan data individu responden diatur di UU 16/1997...", opts: ["Pasal 5", "Pasal 21", "Pasal 25", "Pasal 28"], ans: 1, exp: "Pasal 21 = rahasia data individu; Pasal 25 = surat tugas; Pasal 28 = FMS." },
+          { q: "Aplikasi BPS untuk pengajuan rekomendasi Statistik Sektoral K/L/Pemda adalah...", opts: ["FASIH", "ROMANTIK", "SAKERNAS", "SUSENAS"], ans: 1, exp: "ROMANTIK (Rekomendasi Kegiatan Statistik) — amanat PP 51/1999." },
+          { q: "Dalam Satu Data Indonesia (Perpres 39/2019), peran BPS adalah...", opts: ["Produsen Data", "Walidata", "Pembina Data Statistik", "Auditor Keuangan"], ans: 2, exp: "BPS = Pembina Data Statistik; Diskominfo = Walidata; OPD = Produsen Data." },
+          { q: "Struktur penilaian EPSS (PerBPS 3/2022) terdiri dari...", opts: ["4 Domain · 16 Aspek · 32 Indikator", "5 Domain · 19 Aspek · 38 Indikator", "6 Domain · 20 Aspek · 40 Indikator", "3 Domain · 12 Aspek · 24 Indikator"], ans: 1, exp: "EPSS = 5 Domain, 19 Aspek, 38 Indikator (menghasilkan nilai IPS 1–5)." },
+          { q: "Nilai IPS = 2,85 pada EPSS (Ps. 18 PerBPS 3/2022) meraih predikat...", opts: ["Cukup (1,8–<2,6)", "Baik (2,6–<3,5)", "Sangat Baik (3,5–<4,2)", "Memuaskan (≥4,2)"], ans: 1, exp: "Rentang Baik = 2,60 s.d. < 3,50." },
+          { q: "Koefisien Angka Kredit tahunan Statistisi Ahli Pertama (predikat SKP Baik) adalah...", opts: ["6,25", "12,5", "25,0", "37,5"], ans: 1, exp: "PermenPANRB 1/2023 (tanpa DUPAK): Ahli Pertama = 12,5/th (Baik 100%)." }
+        ]
+      }
+    ];
+
+    let curBoss = null, bossHp = 100, myHp = 3, bqIdx = 0, bCombo = 0, bStartMs = 0, bLog = "", bLocked = false;
+
+    function startBoss(bId) {
+      curBoss = BOSSES.find(b => b.id === bId);
+      bossHp = curBoss.maxHp; myHp = 3; bqIdx = 0; bCombo = 0; bLog = `⚔️ Pertarungan melawan ${curBoss.name} dimulai! Jawab cepat (<12d) untuk ⚡ CRITICAL HIT!`; bLocked = false;
+      bStartMs = Date.now();
+      renderBoss();
+    }
+
+    function renderBoss() {
+      const box = document.getElementById("asec-boss");
+      const wins = BOSSES.filter(b => arenaSave.defeated[b.id]).length;
+      if (!curBoss) {
+        box.innerHTML = `
+          <div class="bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-5 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-lg font-extrabold">⚔️ Pilih Bos SKB untuk Dilawan!</h2>
+                <p class="text-xs sm:text-sm text-[var(--muted)]">Jawab benar &le;12 detik = <strong>⚡ Critical Hit (−30 HP)</strong> · Benar biasa = <strong>−20 HP</strong> · Salah = <strong>−1 ❤️</strong></p>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold ${wins===4?"bg-[var(--ok)]/15 text-[var(--ok)]":"bg-[var(--accent)]/12 text-[var(--accent)]"}">🏆 Trofi: ${wins} / 4 Bos</span>
+            </div>
+            ${wins === 4 ? `<div class="p-3.5 rounded-xl bg-[var(--ok)]/12 border border-[var(--ok)]/40 text-sm font-extrabold text-[var(--ok)] text-center">👑 SELAMAT! Anda telah mengalahkan seluruh 4 Bos SKB Statistisi!</div>` : ""}
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${BOSSES.map(b => {
+                const won = !!arenaSave.defeated[b.id];
+                return `
+                  <div class="p-4 rounded-2xl bg-[var(--bg)] border ${won ? "border-[var(--ok)]/50" : "border-[var(--border)]"} flex flex-col justify-between gap-3">
+                    <div class="flex items-start justify-between gap-2">
+                      <div class="flex items-center gap-2.5">
+                        <div class="text-3xl">${b.emoji}</div>
+                        <div>
+                          <div class="font-extrabold text-sm sm:text-base">${b.name}</div>
+                          <div class="text-xs text-[var(--muted)]">${b.sub}</div>
+                        </div>
+                      </div>
+                      ${won ? `<span class="px-2 py-0.5 rounded-full bg-[var(--ok)]/15 text-[var(--ok)] text-[10px] font-extrabold shrink-0">✓ KALAH</span>` : `<span class="px-2 py-0.5 rounded-full bg-[var(--bad)]/12 text-[var(--bad)] text-[10px] font-extrabold shrink-0">100 HP</span>`}
+                    </div>
+                    <button data-fight="${b.id}" type="button" class="w-full py-2.5 rounded-xl bg-[var(--accent)] text-white text-xs sm:text-sm font-extrabold hover:opacity-95 transition">${won ? "⚔️ Lawan Ulang" : "⚔️ Tantang Bos!"}</button>
+                  </div>`;
+              }).join("")}
+            </div>
+          </div>`;
+        box.querySelectorAll("[data-fight]").forEach(btn => btn.addEventListener("click", () => startBoss(btn.dataset.fight)));
+        return;
+      }
+
+      if (bossHp <= 0 || myHp <= 0) {
+        const win = bossHp <= 0;
+        if (win) { arenaSave.defeated[curBoss.id] = true; persistArena(); }
+        box.innerHTML = `
+          <div class="bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-6 text-center space-y-4 pop">
+            <div class="text-5xl">${win ? "🏆" : "💀"}</div>
+            <h2 class="text-xl font-black ${win ? "text-[var(--ok)]" : "text-[var(--bad)]"}">${win ? `${curBoss.name} BERHASIL DIKALAHKAN!` : `Anda Tumbang Melawan ${curBoss.name}!`}</h2>
+            <p class="text-sm text-[var(--muted)]">${bLog}</p>
+            <div class="flex flex-wrap justify-center gap-2 pt-2">
+              <button id="bossRetryBtn" type="button" class="px-4 py-2.5 rounded-xl bg-[var(--accent)] text-white font-bold text-sm">⚔️ Main Lagi</button>
+              <button id="bossMenuBtn" type="button" class="px-4 py-2.5 rounded-xl border border-[var(--border)] font-bold text-sm">Pilih Bos Lain</button>
+            </div>
+          </div>`;
+        document.getElementById("bossRetryBtn").addEventListener("click", () => startBoss(curBoss.id));
+        document.getElementById("bossMenuBtn").addEventListener("click", () => { curBoss = null; renderBoss(); });
+        return;
+      }
+
+      const Q = curBoss.qs[bqIdx % curBoss.qs.length];
+      box.innerHTML = `
+        <div class="bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <button id="bossBackBtn" type="button" class="px-2.5 py-1 rounded-lg border border-[var(--border)] font-bold">&larr; Kabur</button>
+            <span class="font-extrabold text-[var(--warn)]">${bCombo >= 2 ? `🔥 COMBO ${bCombo}x` : "Mode Pertarungan"}</span>
+            <span class="text-sm tracking-tight">${"❤️".repeat(myHp)}${"🖤".repeat(3 - myHp)}</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-[var(--bg)] border border-[var(--border)] space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2"><span class="text-2xl">${curBoss.emoji}</span><span class="font-extrabold text-sm sm:text-base">${curBoss.name}</span></div>
+              <span class="font-mono font-extrabold text-sm text-[var(--bad)]">${bossHp} / ${curBoss.maxHp} HP</span>
+            </div>
+            <div class="h-3 w-full rounded-full bg-[var(--surface-2)] overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-rose-600 to-amber-500 transition-all duration-300" style="width:${Math.max(0, bossHp)}%"></div>
+            </div>
+            <div class="text-xs text-[var(--muted)] font-medium">${bLog}</div>
+          </div>
+          <div class="text-base sm:text-lg font-extrabold leading-snug">${Q.q}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${Q.opts.map((o, i) => `<button data-bopt="${i}" type="button" class="text-left p-3.5 rounded-xl bg-[var(--bg)] border border-[var(--border)] hover:border-[var(--accent)] hover:bg-[var(--accent)]/8 font-semibold text-sm transition">${o}</button>`).join("")}
+          </div>
+        </div>`;
+
+      document.getElementById("bossBackBtn").addEventListener("click", () => { curBoss = null; renderBoss(); });
+      box.querySelectorAll("[data-bopt]").forEach(btn => btn.addEventListener("click", () => {
+        if (bLocked) return;
+        bLocked = true;
+        const pick = Number(btn.dataset.bopt);
+        const sec = (Date.now() - bStartMs) / 1000;
+        if (pick === Q.ans) {
+          bCombo++;
+          const dmg = sec <= 12 ? 30 : 20;
+          bossHp = Math.max(0, bossHp - dmg);
+          bLog = `${sec <= 12 ? "⚡ CRITICAL HIT!" : "⚔️ TEPAT!"} (−${dmg} HP Bos dalam ${sec.toFixed(1)}d) · ${Q.exp}`;
+          if (window.SKB_STAT_SFX) window.SKB_STAT_SFX.ok();
+        } else {
+          bCombo = 0;
+          myHp = Math.max(0, myHp - 1);
+          bLog = `💥 MELESET! Bos menyerang (−1 ❤️). Jawaban benar: ${Q.opts[Q.ans]} — ${Q.exp}`;
+          if (window.SKB_STAT_SFX) window.SKB_STAT_SFX.bad();
+        }
+        bqIdx++;
+        bStartMs = Date.now();
+        bLocked = false;
+        renderBoss();
+      }));
+    }
+
+    // ==================== 2. SWIPE CEPAT: FAKTA SAHIH vs JEBAKAN MITOS (40 KARTU!) ====================
+    const SWIPE_CARDS = [
+      { stmt: "Suhu 40°C berarti dua kali lipat lebih panas daripada suhu 20°C.", truth: false, exp: "JEBAKAN! Celcius berskala Interval (nol semu), sehingga perbandingan kelipatan 2× tidak sah. Yang sah adalah Kelvin (Rasio)." },
+      { stmt: "Kode KBLI (47111) dan Nomor Blok Sensus berbentuk angka, tetapi berskala Nominal.", truth: true, exp: "FAKTA SAHIH! Kode identitas hanya label pembeda dan tidak boleh dirata-ratakan." },
+      { stmt: "Publikasi resmi BPS yang diunduh mahasiswa untuk skripsi termasuk Data Primer karena tepercaya.", truth: false, exp: "JEBAKAN! Bagi BPS = Primer; bagi mahasiswa/dinas pengunduh = Data Sekunder!" },
+      { stmt: "Rata-rata pengeluaran dari 300.000 sampel Susenas tetap disebut Statistik (x̄), bukan Parameter (μ).", truth: true, exp: "FAKTA SAHIH! Sebesar apa pun sampelnya, selama n < N itu tetap Statistik sampel." },
+      { stmt: "Sensus Penduduk memiliki Sampling Error = 0, tetapi tetap memiliki Non-Sampling Error.", truth: true, exp: "FAKTA SAHIH! Undercoverage, salah cacah, dan salah entri tetap terjadi pada sensus." },
+      { stmt: "Jika semua data ditambah konstanta +10, maka Simpangan Baku (SD) ikut bertambah +10.", truth: false, exp: "JEBAKAN! Menambah konstanta hanya menggeser Mean (+10), sedangkan SD dan Varians TETAP SAMA!" },
+      { stmt: "Varians sampel wajib dibagi (n − 1) agar menjadi penduga tak bias bagi varians populasi σ².", truth: true, exp: "FAKTA SAHIH! Disebut Koreksi Bessel karena kehilangan 1 derajat bebas." },
+      { stmt: "Pada distribusi menceng kanan (seperti pendapatan), nilai Mean lebih kecil dari Median.", truth: false, exp: "JEBAKAN! Ekor panjang di kanan menarik Mean paling besar: Modus < Median < Mean!" },
+      { stmt: "Median dan IQR lebih disarankan daripada Mean dan SD saat data memiliki outlier ekstrem.", truth: true, exp: "FAKTA SAHIH! Median dan IQR bersifat robust (kebal terhadap nilai ekstrem)." },
+      { stmt: "Panjang kelas interval bulat 60–69 adalah 9.", truth: false, exp: "JEBAKAN! Tepi bawah 59,5 dan tepi atas 69,5 → panjang kelas p = 69,5 − 59,5 = 10!" },
+      { stmt: "Pada Distribusi Poisson(λ), nilai Mean selalu sama dengan nilai Varians-nya (= λ).", truth: true, exp: "FAKTA SAHIH! Sedangkan Simpangan Bakunya adalah √λ." },
+      { stmt: "Jika ukuran sampel diperbesar 4 kali lipat, Standard Error (SE) mengecil jadi seperempatnya.", truth: false, exp: "JEBAKAN! Karena SE = σ/√n, √4 = 2 → SE mengecil menjadi SETENGAHNYA (÷2), bukan seperempat!" },
+      { stmt: "Menaikkan tingkat kepercayaan dari 95% ke 99% (n tetap) membuat Selang Kepercayaan makin sempit.", truth: false, exp: "JEBAKAN! Makin yakin butuh 'jaring' makin lebar (Z naik dari 1,96 ke 2,58)!" },
+      { stmt: "p-value = 0,03 berarti ada peluang 3% bahwa Hipotesis Nol (H₀) benar.", truth: false, exp: "JEBAKAN KLASIK! p-value adalah peluang muncul data seekstrem ini ANDAIKAN H₀ benar — BUKAN peluang H₀ benar!" },
+      { stmt: "Jika p-value = 0,025 pada taraf nyata α = 0,05, keputusan statistiknya adalah Tolak H₀.", truth: true, exp: "FAKTA SAHIH! 'If p is low (< α), H₀ must go!'" },
+      { stmt: "Menolak H₀ padahal kenyataannya H₀ benar disebut Galat Tipe I (α).", truth: true, exp: "FAKTA SAHIH! Lawannya: gagal menolak H₀ padahal H₀ salah = Galat Tipe II (β)." },
+      { stmt: "Pada Paired t-test dengan 25 pegawai (sebelum & sesudah), derajat bebas df = 24.", truth: true, exp: "FAKTA SAHIH! n adalah banyaknya PASANGAN (25), sehingga df = n − 1 = 24." },
+      { stmt: "Uji Mann-Whitney U adalah padanan non-parametrik untuk Paired t-test (berpasangan).", truth: false, exp: "JEBAKAN! Mann-Whitney = 2 Mandiri (Independen); pasangan Paired t-test adalah Wilcoxon Signed-Rank!" },
+      { stmt: "Jika hasil One-Way ANOVA signifikan, berarti dipastikan SEMUA pasang kelompok berbeda nyata.", truth: false, exp: "JEBAKAN! ANOVA hanya menyatakan 'MINIMAL 1 pasang berbeda' — wajib lanjut Uji Post-Hoc!" },
+      { stmt: "Nilai VIF > 10 pada regresi berganda menandakan adanya gejala Multikolinearitas serius.", truth: true, exp: "FAKTA SAHIH! Antar variabel independen X berkorelasi terlalu kuat." },
+      { stmt: "Nilai Durbin-Watson mendekati 2 menandakan model bebas dari autokorelasi residual.", truth: true, exp: "FAKTA SAHIH! Mendekati 0 = autokorelasi positif; mendekati 4 = autokorelasi negatif." },
+      { stmt: "Indeks Harga Laspeyres menimbang harga dengan kuantitas periode berjalan (Q_t).", truth: false, exp: "JEBAKAN! Laspeyres pakai kuantitas TAHUN DASAR (Q₀); yang pakai Q_t adalah Paasche!" },
+      { stmt: "Instrumen ukur bisa Reliabel tetapi Tidak Valid (konsisten tapi meleset terus).", truth: true, exp: "FAKTA SAHIH! Namun instrumen tidak mungkin Valid tanpa Reliabel." },
+      { stmt: "Penerapan Statistical Disclosure Control (SDC) berada pada GSBPM Fase 7 (Disseminate).", truth: false, exp: "JEBAKAN FR BPS! SDC berada pada GSBPM Fase 6 (Analyse, Sub-proses 6.4)!" },
+      { stmt: "Stratified Sampling mensyaratkan anggota DI DALAM tiap strata bersifat homogen dan diambil dari SEMUA strata.", truth: true, exp: "FAKTA SAHIH! Kebalikannya: Cluster heterogen di dalam dan dipilih SEBAGIAN klaster." },
+      { stmt: "Dalam menghitung Response Rate BPS, bangunan kosong (non-eligible) wajib dikeluarkan dari penyebut.", truth: true, exp: "FAKTA SAHIH! Response Rate = Tercacah ÷ Unit Layak Cacah (Eligible) × 100%." },
+      { stmt: "Responden kaya sengaja tidak mengisi kolom pendapatan termasuk mekanisme MCAR.", truth: false, exp: "JEBAKAN! Karena hilangnya bergantung langsung pada nilai pendapatan itu sendiri, itu adalah MNAR!" },
+      { stmt: "KBLI digunakan untuk mengkodekan jenis pekerjaan/jabatan responden.", truth: false, exp: "JEBAKAN! KBLI = Lapangan Usaha/Industri; Jabatan/Pekerjaan memakai KBJI!" },
+      { stmt: "Sejak Januari 2024, IHK resmi BPS memakai Tahun Dasar 2022 = 100 di 150 kab/kota dengan 11 kelompok COICOP.", truth: true, exp: "FAKTA SAHIH! Berdasarkan hasil Survei Biaya Hidup (SBH) 2022." },
+      { stmt: "Inflasi year-to-date (y-to-d) bulan Agustus 2026 dibandingkan terhadap IHK bulan Januari 2026.", truth: false, exp: "JEBAKAN! Inflasi y-to-d SELALU dibandingkan terhadap bulan DESEMBER tahun sebelumnya (Des 2025)!" },
+      { stmt: "Laju Pertumbuhan Ekonomi (PDB/PDRB) riil wajib dihitung menggunakan harga konstan (ADHK).", truth: true, exp: "FAKTA SAHIH! ADHK bebas inflasi; ADHB dipakai untuk struktur/distribusi ekonomi." },
+      { stmt: "IPM metode baru BPS diagregasi memakai Rata-rata Geometrik agar dimensi lemah tidak tertutupi.", truth: true, exp: "FAKTA SAHIH! IPM = ³√(I_kes × I_pend × I_peng) × 100." },
+      { stmt: "Penyebut resmi rumus TPT Sakernas adalah seluruh Penduduk Usia Kerja 15+.", truth: false, exp: "JEBAKAN! Penyebut TPT adalah ANGKATAN KERJA; Penduduk 15+ adalah penyebut TPAK!" },
+      { stmt: "Mahasiswa penuh waktu yang tidak bekerja dan tidak mencari kerja dikategorikan sebagai Pengangguran Terbuka.", truth: false, exp: "JEBAKAN! Mahasiswa penuh waktu & ibu rumah tangga masuk kategori BUKAN Angkatan Kerja!" },
+      { stmt: "Grafik Batang (Bar Chart) sebaiknya memulai sumbu Y dari angka 0 agar perbandingan tinggi batang jujur.", truth: true, exp: "FAKTA SAHIH! Memotong sumbu Y menimbulkan distorsi visual (Truncated Y-Axis)." },
+      { stmt: "Sensus Ekonomi (SE) dilaksanakan BPS setiap 10 tahun sekali pada tahun berakhiran angka 6.", truth: true, exp: "FAKTA SAHIH! Pola 0–3–6: SP (0), ST (3), SE (6 → SE2026)." },
+      { stmt: "Wawancara tatap muka merupakan salah satu dari 4 cara pengumpulan data resmi Pasal 5 UU 16/1997.", truth: false, exp: "JEBAKAN! 4 cara Ps. 5 adalah Sensus, Survei, Kompromin, dan Cara lain IPTEK. Wawancara hanyalah teknik!" },
+      { stmt: "Dalam Satu Data Indonesia (Perpres 39/2019), Diskominfo daerah berperan sebagai Walidata.", truth: true, exp: "FAKTA SAHIH! BPS = Pembina Data Statistik; Diskominfo = Walidata; OPD = Produsen Data." },
+      { stmt: "EPSS (PerBPS 3/2022) menilai kematangan statistik sektoral melalui 5 Domain, 19 Aspek, dan 38 Indikator.", truth: true, exp: "FAKTA SAHIH! Menghasilkan Indeks Pembangunan Statistik (IPS) skala 1,00–5,00." },
+      { stmt: "Sejak PermenPANRB 1/2023, Statistisi Ahli Pertama masih wajib menyusun berkas DUPAK butir per butir setiap semester.", truth: false, exp: "JEBAKAN! DUPAK konvensional sudah dihapus — Angka Kredit langsung dikonversi dari predikat SKP tahunan!" }
+    ];
+
+    let swIdx = 0, swScore = 0, swStreak = 0, swFeedback = null, touchStartX = 0;
+
+    function answerSwipe(choice) {
+      if (swFeedback) return;
+      const C = SWIPE_CARDS[swIdx];
+      const ok = choice === C.truth;
+      if (ok) { swScore++; swStreak++; if (swStreak > arenaSave.swipeBest) { arenaSave.swipeBest = swStreak; persistArena(); } if (window.SKB_STAT_SFX) window.SKB_STAT_SFX.ok(); }
+      else { swStreak = 0; if (window.SKB_STAT_SFX) window.SKB_STAT_SFX.bad(); }
+      swFeedback = { ok, exp: C.exp, truth: C.truth };
+      renderSwipe();
+    }
+
+    function renderSwipe() {
+      const box = document.getElementById("asec-swipe");
+      const C = SWIPE_CARDS[swIdx];
+      box.innerHTML = `
+        <div class="bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 shadow-sm max-w-2xl mx-auto space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+            <span class="text-[var(--accent)]">🃏 KARTU ${swIdx + 1} / ${SWIPE_CARDS.length}</span>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-[var(--warn)]/15 text-[var(--warn)]">🔥 Streak: ${swStreak} (Rekor: ${arenaSave.swipeBest})</span>
+              <span class="px-2.5 py-1 rounded-full bg-[var(--ok)]/15 text-[var(--ok)]">Skor: ${swScore}</span>
+            </div>
+          </div>
+          <div id="swipeCardEl" class="min-h-[190px] p-6 rounded-2xl bg-[var(--bg)] border-2 border-[var(--border)] flex flex-col items-center justify-center text-center space-y-3 pop select-none">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-[var(--muted)]">Tentukan Cepat: Fakta Sahih atau Jebakan Mitos CAT?</span>
+            <p class="text-lg sm:text-xl font-extrabold leading-snug">&ldquo;${C.stmt}&rdquo;</p>
+            <span class="text-[11px] text-[var(--muted)]">(Klik tombol di bawah atau geser kiri/kanan di HP!)</span>
+          </div>
+          ${!swFeedback ? `
+            <div class="grid grid-cols-2 gap-3 text-sm font-extrabold">
+              <button id="swTrapBtn" type="button" class="py-3.5 rounded-xl bg-[var(--bad)]/12 border-2 border-[var(--bad)]/40 text-[var(--bad)] hover:bg-[var(--bad)] hover:text-white transition">🚨 JEBAKAN MITOS</button>
+              <button id="swFactBtn" type="button" class="py-3.5 rounded-xl bg-[var(--ok)]/12 border-2 border-[var(--ok)]/40 text-[var(--ok)] hover:bg-[var(--ok)] hover:text-white transition">✅ FAKTA SAHIH</button>
+            </div>` : `
+            <div class="p-4 rounded-xl border space-y-3 ${swFeedback.ok ? "bg-[var(--ok)]/10 border-[var(--ok)]/40" : "bg-[var(--bad)]/10 border-[var(--bad)]/40"}">
+              <div class="font-extrabold text-sm ${swFeedback.ok ? "text-[var(--ok)]" : "text-[var(--bad)]"}">${swFeedback.ok ? "✓ RADAR ANTI-JEBAKAN MANTAP!" : "✗ TERTIPU JEBAKAN CAT!"}</div>
+              <div class="text-sm">${swFeedback.exp}</div>
+              <button id="swNextBtn" type="button" class="w-full py-2.5 rounded-xl bg-[var(--accent)] text-white font-bold text-sm">Kartu Berikutnya &rarr;</button>
+            </div>`}
+        </div>`;
+
+      const scEl = document.getElementById("swipeCardEl");
+      scEl.addEventListener("touchstart", e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+      scEl.addEventListener("touchend", e => {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 55) answerSwipe(dx > 0);
+      }, { passive: true });
+
+      const tb = document.getElementById("swTrapBtn"); if (tb) tb.addEventListener("click", () => answerSwipe(false));
+      const fb = document.getElementById("swFactBtn"); if (fb) fb.addEventListener("click", () => answerSwipe(true));
+      const nb = document.getElementById("swNextBtn"); if (nb) nb.addEventListener("click", () => { swIdx = (swIdx + 1) % SWIPE_CARDS.length; swFeedback = null; renderSwipe(); });
+    }
+
+    // ==================== 3. RADIO / PODCAST SKB (AUTO-PLAY AUDIO) ====================
+    const RADIO_EPS = [
+      { sub: "UMUM", q: "Apa bedanya simbol huruf Yunani seperti miu dan sigma dengan huruf Latin seperti eks bar dan es?", a: "Huruf Yunani selalu untuk Populasi atau Parameter, sedangkan huruf Latin selalu untuk Sampel atau Statistik." },
+      { sub: "UMUM", q: "Mengapa suhu derajat Celcius masuk skala Interval, bukan Rasio?", a: "Karena nol derajat Celcius bukan ketiadaan panas mutlak, masih bisa minus, sehingga 40 derajat bukan dua kali lebih panas dari 20 derajat." },
+      { sub: "UMUM", q: "Mengapa penyebut rumus varians sampel memakai n kurang 1, bukan n?", a: "Koreksi Bessel agar varians sampel menjadi penduga tak bias bagi varians populasi." },
+      { sub: "UMUM", q: "Jika ada satu nilai gaji konglomerat ekstrem, lebih baik pakai Mean atau Median?", a: "Pakai Median beserta pasangannya IQR, karena Median kebal terhadap nilai ekstrem." },
+      { sub: "UMUM", q: "Bagaimana aturan empiris 68, 95, 99 koma 7 persen pada kurva lonceng Normal?", a: "68 persen data di plus minus 1 SD, 95 persen di plus minus 2 SD, dan 99 koma 7 persen di plus minus 3 SD." },
+      { sub: "UMUM", q: "Apa terjadi pada Standard Error jika ukuran sampel dinaikkan 4 kali lipat?", a: "Standard Error mengecil menjadi setengahnya, karena akar dari 4 adalah 2 di penyebut." },
+      { sub: "UMUM", q: "Apa aturan emas mengambil keputusan uji hipotesis dengan p-value?", a: "Jika p-value lebih kecil dari alfa, tolak H nol alias signifikan. Ingat, p-value bukan peluang H nol benar." },
+      { sub: "UMUM", q: "Apa bedanya Galat Tipe 1 alfa dan Galat Tipe 2 beta?", a: "Tipe 1 alfa menolak H nol padahal benar, seperti menghukum orang tak bersalah. Tipe 2 beta gagal menolak H nol padahal salah." },
+      { sub: "UMUM", q: "Sebutkan padanan non-parametrik dari uji t independen, paired t-test, dan One-Way ANOVA!", a: "T independen padanannya Mann-Whitney U, paired t-test padanannya Wilcoxon Signed-Rank, dan One-Way ANOVA padanannya Kruskal-Wallis." },
+      { sub: "UMUM", q: "Apa tiga penyakit utama asumsi klasik regresi OLS?", a: "Multikolinearitas dicek dengan VIF di atas 10, Heteroskedastisitas ragam error tak konstan, dan Autokorelasi dicek dengan Durbin-Watson." },
+      { sub: "PROSES", q: "Sebutkan urutan 8 fase GSBPM versi 5 titik 1!", a: "Satu Specify Needs, dua Design, tiga Build, empat Collect, lima Process, enam Analyse termasuk SDC, tujuh Disseminate, dan delapan Evaluate." },
+      { sub: "PROSES", q: "Di fase GSBPM ke berapa letak Statistical Disclosure Control atau SDC?", a: "Di Fase 6 Analyse sub-proses 6 titik 4, bukan di Fase 7 Disseminate!" },
+      { sub: "PROSES", q: "Apa beda prinsip Stratified Random Sampling dan Cluster Sampling?", a: "Stratified homogen di dalam strata dan diambil dari semua strata agar varians kecil. Cluster heterogen di dalam klaster dan dipilih sebagian klaster untuk hemat biaya." },
+      { sub: "PROSES", q: "Bagaimana rumus resmi Response Rate BPS?", a: "Unit berhasil dicacah dibagi unit layak cacah atau eligible dikali seratus persen. Wajib buang dulu bangunan kosong dari penyebut!" },
+      { sub: "PROSES", q: "Apa beda kode KBLI, KBJI, dan KBKI di BPS?", a: "KBLI untuk lapangan usaha atau industri, KBJI untuk jabatan atau pekerjaan, dan KBKI untuk komoditas barang dan jasa." },
+      { sub: "ANALISIS", q: "Bagaimana parameter IHK resmi BPS sejak Januari 2024?", a: "Berdasarkan SBH 2022, tahun dasar 2022 sama dengan 100, mencakup 150 kabupaten kota, 847 komoditas, dan 11 kelompok pengeluaran COICOP." },
+      { sub: "ANALISIS", q: "Kapan memakai PDB ADHK dan kapan memakai PDB ADHB?", a: "ADHK harga konstan wajib untuk menghitung laju pertumbuhan ekonomi riil karena bebas inflasi. ADHB harga berlaku untuk struktur dan distribusi sektor ekonomi." },
+      { sub: "ANALISIS", q: "Mengapa IPM metode baru memakai rata-rata geometrik?", a: "Agar ketertinggalan pada satu dimensi tidak dapat ditutupi sepenuhnya oleh capaian tinggi pada dimensi lainnya." },
+      { sub: "ANALISIS", q: "Apa penyebut resmi TPT dan TPAK pada Sakernas BPS?", a: "TPT dibagi jumlah Angkatan Kerja, sedangkan TPAK dibagi seluruh Penduduk Usia Kerja 15 tahun ke atas. Mahasiswa penuh dan ibu rumah tangga masuk Bukan Angkatan Kerja." },
+      { sub: "ANALISIS", q: "Apa standar kalori Garis Kemiskinan Makanan BPS dan arti P0, P1, P2?", a: "Standar GKM adalah 2100 kilokalori per kapita per hari. P0 persentase miskin, P1 kedalaman kemiskinan, dan P2 keparahan atau ketimpangan di antara sesama penduduk miskin." },
+      { sub: "REGULASI", q: "Sebutkan 4 cara pengumpulan data resmi Pasal 5 UU Nomor 16 Tahun 1997!", a: "Sensus, Survei, Kompilasi Produk Administrasi, dan cara lain sesuai perkembangan IPTEK. Wawancara adalah teknik, bukan empat cara Pasal 5." },
+      { sub: "REGULASI", q: "Kapan jadwal sensus sepuluh tahunan BPS untuk SP, ST, dan SE?", a: "Pola nol tiga enam: Sensus Penduduk akhir nol, Sensus Pertanian akhir tiga, dan Sensus Ekonomi akhir enam seperti SE 2026." },
+      { sub: "REGULASI", q: "Apa isi penting Pasal 21 dan Pasal 25 UU 16 Tahun 1997?", a: "Pasal 21 menjamin kerahasiaan data individu responden, dan Pasal 25 mewajibkan petugas membawa surat tugas resmi." },
+      { sub: "REGULASI", q: "Sebutkan 4 prinsip Satu Data Indonesia dalam Perpres 39 Tahun 2019!", a: "Standar Data, Metadata, Interoperabilitas Data, serta Kode Referensi dan Data Induk." },
+      { sub: "REGULASI", q: "Berapa jumlah domain, aspek, dan indikator pada EPSS PerBPS 3 Tahun 2022?", a: "Lima Domain, 19 Aspek, dan 38 Indikator yang menghasilkan nilai Indeks Pembangunan Statistik skala 1 sampai 5." }
+    ];
+
+    let radSub = "ALL", radIdx = 0, radPlaying = false, radRate = 1.0, radGapSec = 3, radStage = "idle", radTimer = null;
+
+    function getRadioList() { return radSub === "ALL" ? RADIO_EPS : RADIO_EPS.filter(x => x.sub === radSub); }
+    function stopRadio() {
+      radPlaying = false; radStage = "idle";
+      if (radTimer) { clearTimeout(radTimer); radTimer = null; }
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+    function speakRadio(text, onDone) {
+      if (!("speechSynthesis" in window)) { alert("Browser belum mendukung audio TTS."); stopRadio(); renderRadio(); return; }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "id-ID"; u.rate = radRate;
+      const vs = window.speechSynthesis.getVoices() || [];
+      const idV = vs.find(v => (v.lang || "").toLowerCase().startsWith("id"));
+      if (idV) u.voice = idV;
+      u.onend = () => { if (radPlaying && onDone) onDone(); };
+      u.onerror = () => { stopRadio(); renderRadio(); };
+      window.speechSynthesis.speak(u);
+    }
+    function playCurrentEpisode() {
+      const list = getRadioList();
+      if (!list.length || !radPlaying) return;
+      if (radIdx >= list.length) radIdx = 0;
+      const ep = list[radIdx];
+      radStage = "question";
+      renderRadio();
+      speakRadio(`Episode ${radIdx + 1}. Pertanyaan: ${ep.q}`, () => {
+        radStage = "thinking";
+        renderRadio();
+        radTimer = setTimeout(() => {
+          if (!radPlaying) return;
+          radStage = "answer";
+          renderRadio();
+          speakRadio(`Jawaban: ${ep.a}`, () => {
+            radTimer = setTimeout(() => {
+              if (!radPlaying) return;
+              radIdx = (radIdx + 1) % list.length;
+              playCurrentEpisode();
+            }, 1300);
+          });
+        }, radGapSec * 1000);
+      });
+    }
+
+    function renderRadio() {
+      const box = document.getElementById("asec-radio");
+      const list = getRadioList();
+      if (radIdx >= list.length) radIdx = 0;
+      const ep = list[radIdx];
+      box.innerHTML = `
+        <div class="bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 shadow-sm max-w-2xl mx-auto space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-lg font-extrabold">📻 Radio Podcast SKB (Auto-Play Rebahan)</h2>
+              <p class="text-xs text-[var(--muted)]">Tekan <strong>Putar</strong> → dengar Pertanyaan → jeda ${radGapSec}d (tebak di kepala!) → dengar Jawaban otomatis beruntun!</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${radPlaying ? "bg-[var(--ok)]/15 text-[var(--ok)]" : "bg-[var(--surface-2)] text-[var(--muted)]"}">${radPlaying ? "● ON AIR" : "STANDBY"}</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-xs font-bold">
+            ${["ALL","UMUM","PROSES","ANALISIS","REGULASI"].map(s => `<button data-rsub="${s}" type="button" class="px-2.5 py-1.5 rounded-xl ${radSub===s?"bg-[var(--accent)] text-white":"bg-[var(--bg)] border border-[var(--border)]"}">${s==="ALL"?"Semua (25)":s}</button>`).join("")}
+          </div>
+          <div class="p-5 rounded-2xl bg-[var(--bg)] border border-[var(--border)] space-y-3 text-center">
+            <div class="text-xs font-bold text-[var(--accent)]">EPISODE ${radIdx + 1} / ${list.length} · ${ep.sub}</div>
+            <div class="text-base sm:text-lg font-extrabold leading-snug">${ep.q}</div>
+            ${radStage === "thinking" ? `<div class="px-3 py-1.5 inline-block rounded-full bg-[var(--warn)]/15 text-[var(--warn)] text-xs font-extrabold">⏳ Tebak di kepalamu (${radGapSec} detik)...</div>` : ""}
+            <div class="p-3.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-sm ${radStage==="question"||radStage==="thinking"?"blur-sm select-none":""}">
+              <strong class="text-[var(--ok)]">Jawaban:</strong> ${ep.a}
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-xs font-bold">
+              <button id="radPrevBtn" type="button" class="px-3 py-2 rounded-xl border border-[var(--border)]">&larr; Prev</button>
+              <button id="radPlayBtn" type="button" class="px-5 py-2.5 rounded-xl ${radPlaying ? "bg-[var(--bad)]" : "bg-[var(--accent)]"} text-white text-sm font-extrabold">${radPlaying ? "⏹ Hentikan" : "▶️ Putar Otomatis"}</button>
+              <button id="radNextBtn" type="button" class="px-3 py-2 rounded-xl border border-[var(--border)]">Next &rarr;</button>
+            </div>
+            <div class="flex items-center gap-2 text-xs">
+              <select id="radSpeedSel" class="px-2 py-1.5 rounded-lg bg-[var(--bg)] border border-[var(--border)] font-bold">
+                <option value="0.85" ${radRate===0.85?"selected":""}>0,85× Pelan</option>
+                <option value="1" ${radRate===1?"selected":""}>1,0× Normal</option>
+                <option value="1.15" ${radRate===1.15?"selected":""}>1,15× Cepat</option>
+              </select>
+              <select id="radGapSel" class="px-2 py-1.5 rounded-lg bg-[var(--bg)] border border-[var(--border)] font-bold">
+                <option value="2" ${radGapSec===2?"selected":""}>Jeda 2d</option>
+                <option value="3" ${radGapSec===3?"selected":""}>Jeda 3d</option>
+                <option value="5" ${radGapSec===5?"selected":""}>Jeda 5d</option>
+              </select>
+            </div>
+          </div>
+        </div>`;
+
+      box.querySelectorAll("[data-rsub]").forEach(b => b.addEventListener("click", () => { stopRadio(); radSub = b.dataset.rsub; radIdx = 0; renderRadio(); }));
+      document.getElementById("radPlayBtn").addEventListener("click", () => {
+        if (radPlaying) { stopRadio(); renderRadio(); }
+        else { radPlaying = true; playCurrentEpisode(); }
+      });
+      document.getElementById("radPrevBtn").addEventListener("click", () => { const was = radPlaying; stopRadio(); radIdx = (radIdx - 1 + list.length) % list.length; if (was) { radPlaying = true; playCurrentEpisode(); } else renderRadio(); });
+      document.getElementById("radNextBtn").addEventListener("click", () => { const was = radPlaying; stopRadio(); radIdx = (radIdx + 1) % list.length; if (was) { radPlaying = true; playCurrentEpisode(); } else renderRadio(); });
+      document.getElementById("radSpeedSel").addEventListener("change", e => { radRate = parseFloat(e.target.value); });
+      document.getElementById("radGapSel").addEventListener("change", e => { radGapSec = parseInt(e.target.value, 10); });
+    }
+
+    // ==================== 4. DETEKTIF HARI PERTAMA CPNS BPS (6 KASUS CERITA) ====================
+    const DETECTIVE_CASES = [
+      { title: "Kasus 1: Dinas Kesehatan Mau Gelar Survei Kembar",
+        story: "Hari pertama Anda di BPS Kabupaten. Dinas Kesehatan mengabarkan akan turun besok menggelar survei kesehatan rumah tangga se-kabupaten tanpa pernah melapor ke BPS. Apa langkah Statistisi Ahli Pertama yang paling tepat?",
+        opts: [
+          { t: "Biarkan saja karena itu anggaran dan urusan internal Dinas Kesehatan", ok: false, res: "Kurang tepat! Tanpa koordinasi, survei berisiko duplikasi & metodologi tak standar." },
+          { t: "Dampingi Dinas mengajukan pemberitahuan rancangan & rekomendasi statistik sektoral ke BPS melalui aplikasi ROMANTIK (PP 51/1999)", ok: true, res: "✓ SEMPURNA! Sesuai PP 51/1999 Ps. 26 & peran Pembina Data SDI, statistik sektoral wajib mendapat rekomendasi BPS via ROMANTIK dan menyerahkan hasilnya!" },
+          { t: "Langsung laporkan Kepala Dinas ke polisi atas pelanggaran pidana", ok: false, res: "Berlebihan! Peran BPS adalah pembinaan & pemberian rekomendasi melalui ROMANTIK." }
+        ]
+      },
+      { title: "Kasus 2: Anomali GPS Kafe di Dashboard Paradata FASIH",
+        story: "Saat memantau dashboard FASIH sebagai pengawas, Anda melihat PPL Budi menyelesaikan 15 wawancara Susenas panjang masing-masing hanya dalam 2 menit pada titik koordinat GPS yang persis sama di sebuah kedai kopi!",
+        opts: [
+          { t: "Langsung approve semua data agar target progres cepat mencapai 100%", ok: false, res: "Fatal! Anda meloloskan data fiktif (curbstoning) yang merusak angka kemiskinan kabupaten!" },
+          { t: "Tolak approval sementara, lakukan klarifikasi & spot-check / re-interview lapangan ke rumah tangga sampel tersebut", ok: true, res: "✓ MANTAP! Itulah fungsi utama Paradata (durasi & GPS) dan spot-check PML dalam Quality Assurance pengumpulan data!" },
+          { t: "Hapus ke-15 rumah tangga tersebut diam-diam agar Response Rate terlihat 100%", ok: false, res: "Melanggar prosedur! Unit eligible tidak boleh dihapus diam-diam." }
+        ]
+      },
+      { title: "Kasus 3: Permintaan Data Individu Perusahaan untuk Pajak",
+        story: "Seorang pejabat instansi lain datang membawa surat resmi meminta daftar nama, alamat, dan omzet rinci 10 pabrik besar dari hasil Sensus Ekonomi untuk kepentingan pemeriksaan pajak daerah.",
+        opts: [
+          { t: "Berikan saja karena sesama instansi pemerintah dan ada surat resminya", ok: false, res: "BAHAYA PIDANA! Pasal 36 ayat (1) UU 16/1997 mengancam pidana penjara maks 5 tahun & denda Rp100 juta bagi pembocor rahasia responden!" },
+          { t: "Tolak dengan sopan untuk data individu (Pasal 21 UU 16/1997), dan tawarkan data agregat publik yang tidak mengidentifikasi perusahaan tertentu", ok: true, res: "✓ INTEGRITAS 100%! Pasal 21 UU 16/1997 melindungi kerahasiaan data individu responden secara mutlak." },
+          { t: "Minta izin lisan kepada PPL yang dulu mencacah pabrik tersebut", ok: false, res: "Salah! Tidak ada petugas yang berhak membuka rahasia responden." }
+        ]
+      },
+      { title: "Kasus 4: Sel Sensitif Hanya Berisi 2 Pabrik Sebelum Rilis",
+        story: "Anda sedang memfinalisasi tabel publikasi industri (GSBPM Fase 6 Analyse). Di Kecamatan Mawar, sel 'Industri Semen' hanya berisi 2 perusahaan sehingga pabrik A bisa menebak omzet pabrik B dengan mengurangi total kecamatan!",
+        opts: [
+          { t: "Terapkan SDC Cell Suppression (sensor sel primer dan sel pelengkap sekunder) sebelum masuk Fase 7 Disseminate", ok: true, res: "✓ BRILIAN! Statistical Disclosure Control (GSBPM Sub-proses 6.4) wajib menyensor sel <3 unit + sel sekunder agar tidak bisa dihitung balik!" },
+          { t: "Tetap tampilkan apa adanya supaya tabel terlihat lengkap tanpa tanda bintang", ok: false, res: "Melanggar kerahasiaan data (disclosure risk)!" },
+          { t: "Ganti angkanya dengan angka tebakan acak agar tidak bisa ditebak", ok: false, res: "Merusak integritas statistik resmi!" }
+        ]
+      },
+      { title: "Kasus 5: Pidato Bupati Besok Minta Pertumbuhan Ekonomi Riil",
+        story: "Besok pagi Bupati akan berpidato soal Laju Pertumbuhan Ekonomi riil kabupaten. Staf baru menyerahkan hitungan pertumbuhan sebesar 10,2% yang ternyata dihitung dari PDRB Atas Dasar Harga Berlaku (ADHB)!",
+        opts: [
+          { t: "Langsung serahkan ke Bupati karena angka 10,2% terlihat sangat membanggakan", ok: false, res: "Menyesatkan! Angka ADHB masih tercampur inflasi sehingga membesar-besarkan pertumbuhan riil." },
+          { t: "Hitung ulang memakai PDRB Atas Dasar Harga Konstan (ADHK) untuk pertumbuhan riil, dan gunakan ADHB hanya untuk menjelaskan struktur sektor", ok: true, res: "✓ TEPAT SEKALI! Pertumbuhan ekonomi riil WAJIB memakai ADHK (bebas inflasi), sementara ADHB untuk struktur/kontribusi sektor!" },
+          { t: "Ganti saja memakai angka Indeks Harga Konsumen (IHK)", ok: false, res: "IHK mengukur inflasi konsumen, bukan pertumbuhan PDRB." }
+        ]
+      },
+      { title: "Kasus 6: Warung Mikro Tercatat Beromzet Rp950 Juta/Bulan",
+        story: "Di tahap pengolahan (GSBPM Fase 5 Process), editor menemukan 1 warung mikro tercatat beromzet Rp950 juta/bulan padahal warung sejenis cuma Rp5–15 juta. Staf mengusulkan langsung menghapus baris datanya.",
+        opts: [
+          { t: "Setujui hapus langsung agar rata-rata tidak melesat tinggi", ok: false, res: "Salah! Menghapus outlier tanpa cek berisiko membuang unit sah atau menyembunyikan salah ketik nol." },
+          { t: "Tahan penghapusan — lakukan verifikasi/konfirmasi lapangan dulu apakah salah ketik nol (seharusnya Rp9,5 jt) atau memang agen besar valid", ok: true, res: "✓ PROFESIONAL! Kaidah pengolahan data BPS: setiap outlier wajib diverifikasi sumbernya sebelum koreksi/imputasi!" },
+          { t: "Ganti langsung dengan rata-rata seluruh warung (Mean Imputation) tanpa verifikasi", ok: false, res: "Salah! Tanpa verifikasi kita tidak tahu penyebabnya, dan Mean Imputation menekan varians secara semu." }
+        ]
+      }
+    ];
+
+    let detIdx = 0, detScore = 0, detPick = null;
+    function renderDetective() {
+      const box = document.getElementById("asec-detective");
+      if (detIdx >= DETECTIVE_CASES.length) {
+        const pct = Math.round((detScore / DETECTIVE_CASES.length) * 100);
+        if (pct > arenaSave.detBest) { arenaSave.detBest = pct; persistArena(); }
+        box.innerHTML = `
+          <div class="bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-6 text-center space-y-4 pop">
+            <div class="text-5xl">${pct >= 80 ? "🌟" : "🕵️"}</div>
+            <h2 class="text-xl font-black">${pct >= 80 ? "STATISTISI TELADAN BPS!" : "MISI HARI PERTAMA SELESAI"}</h2>
+            <div class="text-3xl font-black font-mono text-[var(--accent)]">${detScore} / ${DETECTIVE_CASES.length} (${pct}%)</div>
+            <p class="text-sm text-[var(--muted)]">Rekor terbaik Anda: <strong>${arenaSave.detBest}%</strong>. Semua skenario di atas adalah inti kasus nyata CAT SKB Statistisi Ahli Pertama!</p>
+            <button id="detRestartBtn" type="button" class="px-5 py-2.5 rounded-xl bg-[var(--accent)] text-white font-bold text-sm">↺ Mainkan Ulang 6 Kasus</button>
+          </div>`;
+        document.getElementById("detRestartBtn").addEventListener("click", () => { detIdx = 0; detScore = 0; detPick = null; renderDetective(); });
+        return;
+      }
+
+      const C = DETECTIVE_CASES[detIdx];
+      box.innerHTML = `
+        <div class="bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span class="px-2.5 py-1 rounded-full bg-[var(--accent)]/12 text-[var(--accent)]">🕵️ KASUS ${detIdx + 1} / ${DETECTIVE_CASES.length}</span>
+            <span class="text-[var(--ok)]">Skor Integritas: ${detScore}/${DETECTIVE_CASES.length}</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-[var(--bg)] border border-[var(--border)] space-y-1.5">
+            <h2 class="text-base sm:text-lg font-extrabold">${C.title}</h2>
+            <p class="text-sm leading-relaxed">${C.story}</p>
+          </div>
+          <div class="space-y-2.5">
+            ${C.opts.map((o, i) => {
+              let cls = "bg-[var(--bg)] border-[var(--border)] hover:border-[var(--accent)]";
+              if (detPick !== null) {
+                if (o.ok) cls = "bg-[var(--ok)]/12 border-[var(--ok)] text-[var(--ok)] font-bold";
+                else if (i === detPick) cls = "bg-[var(--bad)]/12 border-[var(--bad)] text-[var(--bad)]";
+                else cls = "bg-[var(--bg)] border-[var(--border)] opacity-55";
+              }
+              return `<button data-dopt="${i}" ${detPick!==null?"disabled":""} type="button" class="w-full text-left p-3.5 rounded-xl border text-sm transition ${cls}">${o.t}</button>`;
+            }).join("")}
+          </div>
+          ${detPick !== null ? `
+            <div class="p-4 rounded-xl border space-y-3 ${C.opts[detPick].ok ? "bg-[var(--ok)]/10 border-[var(--ok)]/40" : "bg-[var(--warn)]/10 border-[var(--warn)]/40"}">
+              <div class="text-sm font-medium">${C.opts[detPick].res}</div>
+              <button id="detNextBtn" type="button" class="w-full py-2.5 rounded-xl bg-[var(--accent)] text-white font-bold text-sm">${detIdx < DETECTIVE_CASES.length - 1 ? "Lanjut Kasus Berikutnya &rarr;" : "Lihat Rapor Statistisi &rarr;"}</button>
+            </div>` : ""}
+        </div>`;
+
+      box.querySelectorAll("[data-dopt]").forEach(b => b.addEventListener("click", () => {
+        detPick = Number(b.dataset.dopt);
+        const ok = C.opts[detPick].ok;
+        if (ok) detScore++;
+        if (window.SKB_STAT_SFX) { if (ok) window.SKB_STAT_SFX.ok(); else window.SKB_STAT_SFX.bad(); }
+        renderDetective();
+      }));
+      const nb = document.getElementById("detNextBtn");
+      if (nb) nb.addEventListener("click", () => { detIdx++; detPick = null; renderDetective(); });
+    }
+
+    // Init
+    renderBoss();
+    if (location.hash === "#swipe") switchATab("swipe");
+    else if (location.hash === "#radio") switchATab("radio");
+    else if (location.hash === "#detektif") switchATab("detective");
+  </script>
+</body>
+</html>

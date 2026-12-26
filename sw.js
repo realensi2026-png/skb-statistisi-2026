@@ -1,5 +1,5 @@
 // SKB Statistisi Ahli Pertama 2026 PWA Service Worker (Isolated Cache — Zero Conflict with SKD)
-const CACHE_NAME = "skb-statistisi-2026-v4";
+const CACHE_NAME = "skb-statistisi-2026-v5";
 
 self.addEventListener("install", () => { self.skipWaiting(); });
 
