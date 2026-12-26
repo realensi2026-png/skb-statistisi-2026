@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d9488" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <title>🩺 Diagnostik Fundamental 0% &amp; 🗺️ Peta Pikiran 16 Bab — SKB Statistisi 2026</title>
+  <script src="./auth_gate.js"></script>
+  <script src="./sfx.js"></script>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --bg: #f6f9f9; --surface: #ffffff; --surface-2: #ebf3f3; --border: #dce6e8;
+      --ink: #0f172a; --muted: #5c6b7a; --accent: #0d9488; --accent-ink: #ffffff;
+      --ok: #059669; --warn: #d97706; --bad: #dc2626; --blue: #2563eb; --purple: #7c3aed;
+    }
+    :root.dark {
+      --bg: #071318; --surface: #0f2027; --surface-2: #162b34; --border: #1f3742;
+      --ink: #f0f7f7; --muted: #94a3b8; --accent: #14b8a6; --accent-ink: #042f2e;
+      --ok: #10b981; --warn: #f59e0b; --bad: #f87171; --blue: #60a5fa; --purple: #a78bfa;
+    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .node-card { transition: all 0.2s ease; cursor: pointer; }
+    .node-card:hover { transform: translateY(-2px); }
+    .node-active { border-color: var(--accent) !important; box-shadow: 0 0 0 2px rgba(13,148,136,0.22); }
+  </style>
+</head>
+<body class="antialiased min-h-screen text-[15px] leading-relaxed pb-16">
+
+  <header class="sticky top-0 z-30 h-14 bg-[var(--bg)]/90 backdrop-blur-md border-b border-[var(--border)]">
+    <div class="max-w-4xl mx-auto h-full px-3 sm:px-6 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a href="./index.html" aria-label="Beranda" class="w-9 h-9 rounded-xl bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center text-[var(--muted)] hover:text-[var(--ink)] shrink-0 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </a>
+        <div class="min-w-0">
+          <h1 class="font-bold text-sm sm:text-base tracking-tight truncate">🩺 Diagnostik Fundamental &amp; 🗺️ Peta Pikiran</h1>
+          <div class="text-[11px] text-[var(--muted)] truncate">Deteksi lubang 6 pilar 0% &amp; lihat 1 gambar besar seluruh 16 bab!</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="themeBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-xs font-semibold">Gelap</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-3 sm:px-6 pt-5 space-y-5">
+
+    <!-- 2 MAIN TABS -->
+    <section class="bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-3.5 shadow-sm">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm font-bold">
+        <button data-ptab="diag" type="button" class="ptab-btn px-4 py-3 rounded-xl bg-[var(--accent)] text-white text-left transition">
+          🩺 1. Tes Diagnostik Fundamental 0% (18 Soal · 5 Mnt)
+          <div class="text-[11px] font-normal opacity-85 mt-0.5">Pindai 6 pilar → Rapor Radar SVG + Resep Perbaikan Otomatis</div>
+        </button>
+        <button data-ptab="mindmap" type="button" class="ptab-btn px-4 py-3 rounded-xl bg-[var(--bg)] border border-[var(--border)] text-left transition">
+          🗺️ 2. Peta Pikiran Interaktif (Mind Map 16 Bab Terhubung)
+          <div class="text-[11px] font-normal text-[var(--muted)] mt-0.5">Lihat cara semua konsep nyambung dari Skala Data sampai UU 16/1997</div>
+        </button>
+      </div>
+    </section>
+
+    <section id="psec-diag" class="space-y-4"></section>
+    <section id="psec-mindmap" class="hidden space-y-4"></section>
+
+  </main>
+
+  <script>
+    // Theme
+    try {
+      if (localStorage.getItem("skb_stat_theme_pref") === "dark") {
+        document.documentElement.classList.add("dark");
+        document.getElementById("themeBtn").textContent = "Terang";
+      }
+    } catch {}
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const dark = document.documentElement.classList.toggle("dark");
+      document.getElementById("themeBtn").textContent = dark ? "Terang" : "Gelap";
+      try { localStorage.setItem("skb_stat_theme_pref", dark ? "dark" : "light"); } catch {}
+    });
+
+    const DIAG_STORE = "skb_stat_diag_fundamental_v1";
+    let savedDiag = null;
+    try { savedDiag = JSON.parse(localStorage.getItem(DIAG_STORE) || "null"); } catch {}
+
+    let activePTab = "diag";
+    function switchPTab(t) {
+      activePTab = t;
+      document.querySelectorAll(".ptab-btn").forEach(b => {
+        const act = b.dataset.ptab === activePTab;
+        b.className = act
+          ? "ptab-btn px-4 py-3 rounded-xl bg-[var(--accent)] text-white text-left transition shadow-xs"
+          : "ptab-btn px-4 py-3 rounded-xl bg-[var(--bg)] border border-[var(--border)] hover:border-[var(--accent)] text-left transition";
+      });
+      document.getElementById("psec-diag").classList.toggle("hidden", activePTab !== "diag");
+      document.getElementById("psec-mindmap").classList.toggle("hidden", activePTab !== "mindmap");
+      if (activePTab === "diag") renderDiag();
+      if (activePTab === "mindmap") renderMindMap();
+    }
+    document.querySelectorAll(".ptab-btn").forEach(b => b.addEventListener("click", () => switchPTab(b.dataset.ptab)));
+
+    // ==================== 6 FUNDAMENTAL PILLARS ====================
+    const PILLARS = [
+      { id: 0, short: "1. Bahasa & Data", title: "Pilar 1 · Bahasa Simbol & Kasta Data (NOIR)", babs: "KU 1",
+        why: "Kalau salah mengenali skala data (Nominal/Ordinal/Interval/Rasio), Anda akan salah memilih rumus, salah memilih grafik, dan salah memilih uji statistik di seluruh bab berikutnya!",
+        connects: "Menentukan ukuran pemusatan (Pilar 2), jenis grafik (Pilar 5), dan pemilihan uji Parametrik vs Non-Parametrik (Pilar 4).",
+        links: [
+          { label: "Sekolah Dari Nol (Tangga 0–1)", href: "./Sekolah_Statistika_Dari_Nol.html" },
+          { label: "Bab KU 1 (Materi)", href: "./Perpustakaan_Master_SKB_Statistisi_2026.html#umum_01:kitab" },
+          { label: "Drill Skala 3m", href: "./Drill_Refleks_Statistisi.html?cat=SKALA&min=3" }
+        ]
+      },
+      { id: 1, short: "2. Deskriptif", title: "Pilar 2 · Ringkasan, Sebaran, Z-Score & Skewness", babs: "KU 2",
+        why: "Statistika Deskriptif adalah bahasa untuk membaca 'bentuk cerita' data: titik tengahnya di mana (Mean/Median), seberapa seragam (SD/IQR/CV), dan apakah miring oleh outlier.",
+        connects: "Simpangan baku (SD) & Z-Score menjadi fondasi Kurva Normal (Pilar 3) dan statistik uji Z/t (Pilar 4).",
+        links: [
+          { label: "🎨 Lab Outlier & Skewness", href: "./Lab_Visual_Statistika.html#skew" },
+          { label: "🖍️ Papan Tulis Varians (n−1)", href: "./Tutor_Interaktif_Solvely.html" },
+          { label: "Bab KU 2 (Materi)", href: "./Perpustakaan_Master_SKB_Statistisi_2026.html#umum_02:kitab" }
+        ]
+      },
+      { id: 2, short: "3. Peluang & SE", title: "Pilar 3 · Peluang, Distribusi, CLT & Sampling", babs: "KU 3–4",
+        why: "Menjelaskan 'keajaiban statistika': kenapa mencacah sebagian kecil rumah tangga (sampel) bisa menebak kondisi seluruh Indonesia secara akurat lewat CLT & Standard Error!",
+        connects: "Standard Error (σ/√n) dan Kurva Normal langsung dipakai sebagai penyebut di Uji Hipotesis & Selang Kepercayaan (Pilar 4).",
+        links: [
+          { label: "🎨 Lab Kurva Normal", href: "./Lab_Visual_Statistika.html" },
+          { label: "🧮 Kalkulator Slovin & SE", href: "./Sekolah_Statistika_Dari_Nol.html#lab-hitung" },
+          { label: "Bab KU 3–4 (Materi)", href: "./Perpustakaan_Master_SKB_Statistisi_2026.html#umum_04:kitab" }
+        ]
+      },
+      { id: 3, short: "4. Uji & OLS", title: "Pilar 4 · Uji Hipotesis, Pohon 15 Uji & Regresi OLS", babs: "KU 5–6",
+        why: "Inilah inti pengambilan keputusan ilmiah: membuktikan apakah perbedaan atau pengaruh benar-benar nyata (p-value < α) atau cuma kebetulan semata, serta memprediksi Y dari X.",
+        connects: "Bergantung pada Skala Data (Pilar 1) & Normalitas (Pilar 2–3), dan dipakai pada GSBPM Fase 6 Analyse (Pilar 5).",
+        links: [
+          { label: "🌳 Pohon Pilih 15 Uji", href: "./Sekolah_Statistika_Dari_Nol.html#lab-uji" },
+          { label: "📈 Playground Regresi OLS", href: "./Lab_Visual_Statistika.html#ols" },
+          { label: "Bab KU 5–6 (Materi)", href: "./Perpustakaan_Master_SKB_Statistisi_2026.html#umum_05:kitab" }
+        ]
+      },
+      { id: 4, short: "5. Dapur BPS", title: "Pilar 5 · GSBPM 8 Fase, Sampling & Indikator Resmi BPS", babs: "KK 1–8",
+        why: "Ini pembeda terbesar ujian SKB BPS dibanding ujian statistika kampus biasa: bagaimana BPS merancang survei, menghitung Response Rate, IHK 2022=100, PDB ADHK, IPM, Kemiskinan, Gini & TPT.",
+        connects: "Seluruh siklus GSBPM 1–8 & rilis BRS wajib patuh pada aturan hukum kerahasiaan & standar data (Pilar 6).",
+        links: [
+          { label: "🧩 Game Rakit Rumus & GSBPM", href: "./Tutor_Interaktif_Solvely.html#rakit" },
+          { label: "🍩 Lab Kurva Lorenz & Gini", href: "./Lab_Visual_Statistika.html#lorenz" },
+          { label: "Bab KK 5–6 (Indikator BPS)", href: "./Perpustakaan_Master_SKB_Statistisi_2026.html#analisis_01:kitab" }
+        ]
+      },
+      { id: 5, short: "6. Regulasi", title: "Pilar 6 · UU 16/1997, PP 51/1999, SDI, EPSS & Jabfung", babs: "RG 1–2",
+        why: "Payung hukum kerja Statistisi Ahli Pertama: menjaga rahasia responden (Ps. 21), jadwal Sensus 0-3-6, rekomendasi ROMANTIK, 4 prinsip SDI, rapor EPSS (5-19-38), dan konversi SKP 12,5/th.",
+        connects: "Menjadi 'aturan main' hukum bagi seluruh proses produksi & diseminasi data di Pilar 5.",
+        links: [
+          { label: "🕵️ Detektif Kasus BPS", href: "./Arena_Seru_SKB.html#detektif" },
+          { label: "Bab RG 1 (UU 16/1997)", href: "./Perpustakaan_Master_SKB_Statistisi_2026.html#regulasi_01:kitab" },
+          { label: "Bab RG 2 (SDI & EPSS)", href: "./Perpustakaan_Master_SKB_Statistisi_2026.html#regulasi_02:kitab" }
+        ]
+      }
+    ];
+
+    const DIAG_QS = [
+      // Pilar 0: Bahasa & Data
+      { p: 0, q: "Simbol μ (miu) dan x̄ (x-bar) sama-sama berarti rata-rata. Apa perbedaan mendasarnya?", opts: ["μ = rata-rata Populasi (Parameter); x̄ = rata-rata Sampel (Statistik)", "μ = rata-rata Sampel; x̄ = rata-rata Populasi", "μ selalu lebih besar dari x̄", "μ untuk data ordinal, x̄ untuk rasio"], ans: 0, exp: "Huruf Yunani (μ, σ) selalu Populasi; huruf Latin (x̄, s) selalu Sampel." },
+      { p: 0, q: "Manakah variabel berikut yang berskala pengukuran INTERVAL (jarak sama, tetapi nol TIDAK mutlak)?", opts: ["Pendapatan rumah tangga (Rupiah)", "Suhu ruangan dalam derajat Celcius (°C)", "Jenis lapangan usaha (KBLI)", "Tingkat pendidikan (SD/SMP/SMA)"], ans: 1, exp: "0°C bukan ketiadaan panas mutlak (masih bisa −5°C) → Interval. Rupiah = Rasio; KBLI = Nominal; Pendidikan = Ordinal." },
+      { p: 0, q: "Mahasiswa mengunduh tabel angka kemiskinan dari situs resmi bps.go.id untuk skripsinya. Bagi mahasiswa tersebut, data itu adalah...", opts: ["Data Primer karena dari BPS", "Data Sekunder karena dikumpulkan pihak lain (BPS)", "Data Kualitatif Nominal", "Data Panel otomatis"], ans: 1, exp: "Bagi BPS yang mencacah langsung = Primer; bagi mahasiswa/dinas pengunduh = Data Sekunder!" },
+      // Pilar 1: Deskriptif
+      { p: 1, q: "Pendapatan 9 warga (juta Rp): 2, 3, 3, 4, 4, 5, 5, 6, dan 500. Ukuran pemusatan terbaik untuk menggambarkan warga umum adalah...", opts: ["Mean (59,1 juta)", "Median (4 juta)", "Range (498 juta)", "Varians"], ans: 1, exp: "Median bersifat robust (kebal terhadap nilai ekstrem 500 juta), sedangkan Mean terseret jauh." },
+      { p: 1, q: "Jika seluruh nilai ujian 40 peserta ditambah bonus +10 poin, dampak yang tepat pada Rata-rata dan Simpangan Baku (SD) adalah...", opts: ["Rata-rata naik +10 dan SD naik +10", "Rata-rata naik +10 dan SD TETAP sama", "Rata-rata tetap dan SD naik +10", "Rata-rata dan SD keduanya dikali 10"], ans: 1, exp: "Menambah konstanta hanya menggeser posisi kurva (+10 pada Mean) tanpa mengubah lebar sebaran (SD tetap!)." },
+      { p: 1, q: "Skor ujian berdistribusi Normal dengan μ = 70 dan σ = 10. Nilai 85 memiliki skor baku Z sebesar...", opts: ["+1,0", "+1,5", "+2,0", "+15,0"], ans: 1, exp: "Z = (85 − 70) ÷ 10 = 15 ÷ 10 = +1,5 SD di atas rata-rata." },
+      // Pilar 2: Peluang & Sampling
+      { p: 2, q: "Dari 5 pegawai akan dipilih 2 anggota tim setara (tanpa jabatan khusus). Rumus & banyaknya cara adalah...", opts: ["Kombinasi · 10 cara", "Permutasi · 20 cara", "Kombinasi · 20 cara", "Permutasi · 10 cara"], ans: 0, exp: "Tim setara = urutan tidak penting → Kombinasi C(5,2) = (5×4)÷2 = 10 cara." },
+      { p: 2, q: "Banyaknya panggilan masuk berdistribusi Poisson dengan rata-rata λ = 16 per jam. Berapakah Simpangan Baku (SD)-nya?", opts: ["256", "16", "4", "8"], ans: 2, exp: "Pada Distribusi Poisson, Varians = Mean = λ = 16 → Simpangan Baku SD = √16 = 4." },
+      { p: 2, q: "Jika ukuran sampel (n) diperbesar 4 kali lipat (mis. dari 25 ke 100), apa yang terjadi pada Standard Error (SE = σ/√n)?", opts: ["Mengecil jadi seperempatnya (÷4)", "Mengecil jadi setengahnya (÷2)", "Membesar 2 kali lipat", "Tetap tidak berubah"], ans: 1, exp: "Karena √4 = 2 di penyebut, SE mengecil menjadi setengahnya!" },
+      // Pilar 3: Uji Hipotesis & Regresi
+      { p: 3, q: "Hasil uji t menghasilkan p-value = 0,024 pada taraf signifikansi α = 0,05 (5%). Keputusan statistik yang tepat adalah...", opts: ["Gagal Tolak H₀", "Tolak H₀ (Signifikan karena p-value < α)", "Peluang H₀ benar adalah 2,4%", "Mengubah α menjadi 0,01"], ans: 1, exp: "Karena p-value (0,024) < α (0,05) → Tolak H₀! Ingat: p-value BUKAN peluang H₀ benar." },
+      { p: 3, q: "Untuk membandingkan skor kepuasan (Skala Ordinal Likert) pada 20 responden yang SAMA sebelum vs sesudah pelatihan, uji yang paling tepat adalah...", opts: ["Uji Mann-Whitney U", "Uji Wilcoxon Signed-Rank", "One-Way ANOVA", "Uji Chi-Square"], ans: 1, exp: "2 pengukuran pada subjek SAMA (berpasangan) + data Ordinal = Wilcoxon Signed-Rank." },
+      { p: 3, q: "Pada regresi linear berganda diperoleh VIF = 19,2 untuk variabel X₁ dan X₂. Gejala pelanggaran asumsi klasik yang terjadi adalah...", opts: ["Autokorelasi", "Heteroskedastisitas", "Multikolinearitas serius", "Ketidaknormalan residual"], ans: 2, exp: "VIF > 10 menandakan Multikolinearitas serius antar variabel independen." },
+      // Pilar 4: Dapur & Indikator BPS
+      { p: 4, q: "Dari 1.000 rumah tangga sampel awal, 50 bangunan kosong (non-eligible) dan 855 berhasil dicacah. Response Rate resmi BPS adalah...", opts: ["85,5%", "90,0% (855 ÷ 950 × 100%)", "95,0%", "80,5%"], ans: 1, exp: "Unit non-eligible (50 kosong) wajib dikeluarkan dari penyebut → 855 ÷ 950 = 90,0%!" },
+      { p: 4, q: "Di GSBPM v5.1, penerapan Statistical Disclosure Control (SDC) untuk melindungi kerahasiaan data sebelum rilis berada pada fase...", opts: ["Fase 4 · Collect", "Fase 5 · Process", "Fase 6 · Analyse (Sub-proses 6.4)", "Fase 7 · Disseminate"], ans: 2, exp: "Jebakan klasik FR BPS: SDC berada di Fase 6 (Analyse, Sub-proses 6.4), bukan Fase 7!" },
+      { p: 4, q: "Untuk menghitung Laju Pertumbuhan Ekonomi riil dan Tingkat Pengangguran Terbuka (TPT), acuan wajib BPS secara berurutan adalah...", opts: ["PDB ADHB & penyebut Penduduk 15+", "PDB ADHK & penyebut Angkatan Kerja", "PDB ADHK & penyebut Penduduk 15+", "PDB ADHB & penyebut Angkatan Kerja"], ans: 1, exp: "Pertumbuhan riil WAJIB memakai ADHK (bebas inflasi), dan penyebut TPT adalah Angkatan Kerja!" },
+      // Pilar 5: Regulasi
+      { p: 5, q: "Jadwal Sensus 10-tahunan BPS untuk Sensus Penduduk (SP), Sensus Pertanian (ST), dan Sensus Ekonomi (SE) berakhir pada angka tahun...", opts: ["0, 5, dan 8", "0, 3, dan 6", "1, 4, dan 7", "2, 5, dan 9"], ans: 1, exp: "Pola wajib 0–3–6: SP (akhir 0), ST (akhir 3), SE (akhir 6 → SE2026)." },
+      { p: 5, q: "Dalam tata kelola Satu Data Indonesia (Perpres 39/2019), peran BPS, Diskominfo, dan OPD secara berurutan adalah...", opts: ["Pembina Data Statistik · Walidata · Produsen Data", "Walidata · Pembina Data · Produsen Data", "Produsen Data · Pembina Data · Walidata", "Auditor · Walidata · Pembina Data"], ans: 0, exp: "BPS = Pembina Data Statistik; Diskominfo = Walidata; OPD = Produsen Data." },
+      { p: 5, q: "Struktur penilaian EPSS (PerBPS 3/2022) terdiri dari berapa Domain, Aspek, dan Indikator?", opts: ["4 Domain · 16 Aspek · 32 Indikator", "5 Domain · 19 Aspek · 38 Indikator", "6 Domain · 20 Aspek · 40 Indikator", "5 Domain · 15 Aspek · 30 Indikator"], ans: 1, exp: "EPSS = 5 Domain, 19 Aspek, 38 Indikator (menghasilkan nilai IPS 1,00–5,00)." }
+    ];
+
+    let diagRun = null; // { idx, answers: [] }
+
+    function buildRadarSvg(scoresPct) {
+      const cx = 165, cy = 148, R = 98;
+      const labels = ["1. Bahasa/NOIR", "2. Deskriptif", "3. Peluang/SE", "4. Uji & OLS", "5. Dapur BPS", "6. Regulasi"];
+      const pt = (i, frac) => {
+        const ang = (-Math.PI / 2) + (i * 2 * Math.PI) / 6;
+        return [cx + R * frac * Math.cos(ang), cy + R * frac * Math.sin(ang)];
+      };
+      const rings = [0.33, 0.67, 1.0].map(f => {
+        const pts = labels.map((_, i) => pt(i, f).map(v => v.toFixed(1)).join(",")).join(" ");
+        return `<polygon points="${pts}" fill="none" stroke="currentColor" opacity="0.16" stroke-width="1"/>`;
+      }).join("");
+      const axes = labels.map((lbl, i) => {
+        const [x2, y2] = pt(i, 1);
+        const [lx, ly] = pt(i, 1.24);
+        return `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="currentColor" opacity="0.16"/>
+                <text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="800" fill="currentColor" opacity="0.82">${lbl}</text>`;
+      }).join("");
+      const polyPts = scoresPct.map((pct, i) => pt(i, Math.max(0.12, pct / 100)).map(v => v.toFixed(1)).join(",")).join(" ");
+      const dots = scoresPct.map((pct, i) => {
+        const [x, y] = pt(i, Math.max(0.12, pct / 100));
+        return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="#0d9488" stroke="#fff" stroke-width="1.5"/>`;
+      }).join("");
+      return `<svg viewBox="0 0 330 296" class="w-full max-w-[330px] mx-auto block">${rings}${axes}<polygon points="${polyPts}" fill="#0d9488" fill-opacity="0.28" stroke="#0d9488" stroke-width="2.5"/>${dots}</svg>`;
+    }
+
+    function renderDiag() {
+      const box = document.getElementById("psec-diag");
+      if (diagRun) {
+        const Q = DIAG_QS[diagRun.idx];
+        const P = PILLARS[Q.p];
+        const pct = Math.round((diagRun.idx / DIAG_QS.length) * 100);
+        box.innerHTML = `
+          <div class="bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 shadow-sm max-w-2xl mx-auto space-y-5">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="px-2.5 py-1 rounded-full bg-[var(--accent)]/12 text-[var(--accent)]">${P.short}</span>
+              <span class="text-[var(--muted)] tabular-nums">Soal ${diagRun.idx + 1} / ${DIAG_QS.length}</span>
+            </div>
+            <div class="h-1.5 w-full rounded-full bg-[var(--surface-2)] overflow-hidden"><div class="h-full bg-[var(--accent)] transition-all" style="width:${pct}%"></div></div>
+            <div class="text-base sm:text-lg font-extrabold leading-snug">${Q.q}</div>
+            <div class="space-y-2.5">
+              ${Q.opts.map((o, oi) => `<button data-dopt="${oi}" type="button" class="w-full text-left p-3.5 rounded-xl bg-[var(--bg)] border border-[var(--border)] hover:border-[var(--accent)] hover:bg-[var(--accent)]/8 text-sm font-semibold transition">${o}</button>`).join("")}
+            </div>
+            <div class="flex justify-between items-center pt-2 border-t border-[var(--border)] text-xs text-[var(--muted)]">
+              <span>Tanpa timer — jawab jujur (boleh tebak jika belum tahu).</span>
+              <button id="diagCancelBtn" type="button" class="underline">Batal</button>
+            </div>
+          </div>`;
+        document.getElementById("diagCancelBtn").addEventListener("click", () => { diagRun = null; renderDiag(); });
+        box.querySelectorAll("[data-dopt]").forEach(btn => btn.addEventListener("click", () => {
+          diagRun.answers.push(Number(btn.dataset.dopt));
+          if (window.SKB_STAT_SFX) window.SKB_STAT_SFX.ok();
+          if (diagRun.idx < DIAG_QS.length - 1) {
+            diagRun.idx++;
+            renderDiag();
+          } else {
+            // Compute scores per pillar
+            const pRight = [0,0,0,0,0,0];
+            let tot = 0;
+            DIAG_QS.forEach((q, i) => {
+              if (diagRun.answers[i] === q.ans) { pRight[q.p]++; tot++; }
+            });
+            savedDiag = { date: new Date().toLocaleDateString("id-ID"), tot, totalQ: DIAG_QS.length, pRight, answers: diagRun.answers };
+            try { localStorage.setItem(DIAG_STORE, JSON.stringify(savedDiag)); } catch {}
+            diagRun = null;
+            renderDiag();
+          }
+        }));
+        return;
+      }
+
+      if (!savedDiag) {
+        box.innerHTML = `
+          <div class="bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 shadow-sm text-center max-w-2xl mx-auto space-y-4">
+            <div class="text-4xl">🩺</div>
+            <h2 class="text-xl font-black">Cek Ketebalan Fundamental 0% Anda (18 Soal · Tanpa Timer)</h2>
+            <p class="text-sm text-[var(--muted)] leading-relaxed">Sebelum mulai menyicil 15 menit/hari di Bulan 1, pindai dulu <strong>6 Pilar Fundamental SKB Statistisi</strong>. Di akhir tes, Anda langsung mendapat <strong>Rapor Radar Hexagon</strong> dan <strong>Resep Perbaikan Otomatis</strong> tepat di pilar yang masih bolong!</p>
+            <button id="startDiagBtn" type="button" class="px-6 py-3 rounded-xl bg-[var(--accent)] text-white font-extrabold text-sm hover:opacity-95 transition shadow-sm">Mulai Tes Diagnostik (18 Soal) &rarr;</button>
+          </div>`;
+        document.getElementById("startDiagBtn").addEventListener("click", () => { diagRun = { idx: 0, answers: [] }; renderDiag(); });
+        return;
+      }
+
+      // Render Diagnostic Radar + Auto Prescription
+      const scoresPct = savedDiag.pRight.map(c => Math.round((c / 3) * 100));
+      const overallPct = Math.round((savedDiag.tot / savedDiag.totalQ) * 100);
+      const ranked = PILLARS.map((p, i) => ({ ...p, right: savedDiag.pRight[i], pct: scoresPct[i] })).sort((a, b) => a.pct - b.pct);
+
+      box.innerHTML = `
+        <div class="bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-extrabold uppercase text-[var(--accent)]">RAPOR KETEBALAN FUNDAMENTAL · ${savedDiag.date}</div>
+              <h2 class="text-xl font-black mt-0.5">Skor Fundamental: ${savedDiag.tot} / ${savedDiag.totalQ} (${overallPct}%)</h2>
+            </div>
+            <button id="retakeDiagBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[var(--accent)] text-white text-xs font-extrabold">↺ Tes Ulang</button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+            <div class="rounded-2xl bg-[var(--bg)] border border-[var(--border)] p-3">${buildRadarSvg(scoresPct)}</div>
+            <div class="space-y-2.5">
+              <div class="text-xs font-extrabold uppercase text-[var(--muted)]">🎯 Resep Perbaikan Otomatis (Diurutkan dari Paling Bolong!)</div>
+              ${ranked.map(r => {
+                const st = r.pct === 100 ? { tag: "✅ TEBAL", cls: "text-[var(--ok)] bg-[var(--ok)]/12 border-[var(--ok)]/40" }
+                  : r.pct >= 60 ? { tag: "⚠️ PERLU TEBALKAN", cls: "text-[var(--warn)] bg-[var(--warn)]/12 border-[var(--warn)]/40" }
+                  : { tag: "🚨 PRIORITAS 1", cls: "text-[var(--bad)] bg-[var(--bad)]/10 border-[var(--bad)]/35" };
+                return `
+                  <div class="p-3 rounded-xl bg-[var(--bg)] border border-[var(--border)] space-y-2">
+                    <div class="flex items-center justify-between gap-2 text-xs">
+                      <span class="font-extrabold">${r.short} (${r.babs})</span>
+                      <span class="px-2 py-0.5 rounded-full border font-extrabold ${st.cls}">${st.tag} · ${r.right}/3</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
+                      ${r.links.map(lk => `<a href="${lk.href}" class="px-2.5 py-1 rounded-lg bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] text-[var(--accent)] transition">${lk.label} &rarr;</a>`).join("")}
+                    </div>
+                  </div>`;
+              }).join("")}
+            </div>
+          </div>
+
+          <details class="pt-3 border-t border-[var(--border)]">
+            <summary class="cursor-pointer text-xs sm:text-sm font-bold text-[var(--accent)]">Lihat Bedah Semua 18 Soal Diagnostik</summary>
+            <div class="mt-3 space-y-2">
+              ${DIAG_QS.map((q, i) => {
+                const myA = savedDiag.answers[i];
+                const ok = myA === q.ans;
+                return `<div class="p-3 rounded-xl bg-[var(--bg)] border ${ok ? "border-[var(--ok)]/35" : "border-[var(--bad)]/35"} text-xs space-y-1">
+                  <div class="font-bold">${i+1}. ${q.q}</div>
+                  <div class="${ok ? "text-[var(--ok)]" : "text-[var(--bad)]"} font-semibold">${ok ? "✓ Benar" : `✗ Jawabanmu: ${q.opts[myA] || "-"} · Kunci: ${q.opts[q.ans]}`}</div>
+                  <div class="text-[var(--muted)]">${q.exp}</div>
+                </div>`;
+              }).join("")}
+            </div>
+          </details>
+        </div>`;
+
+      document.getElementById("retakeDiagBtn").addEventListener("click", () => { diagRun = { idx: 0, answers: [] }; renderDiag(); });
+    }
+
+    // ==================== TAB 2: INTERACTIVE MIND MAP (16 BAB TERHUBUNG) ====================
+    const DATA_PATHS = {
+      all: { label: "Semua Alur (Utuh)", desc: "Klik salah satu dari 6 Pilar di bawah untuk melihat bagaimana seluruh 16 bab saling tersambung dari hulu (Skala Data) hingga hilir (Rilis BPS & UU 16/1997)!", highlight: [0,1,2,3,4,5],
+        chain: "Skala Data (KU 1) → Ringkas & Sebaran (KU 2) → Peluang & Sampel (KU 3–4) → Uji & Prediksi (KU 5–6) → Produksi Survei & Indikator BPS (KK 1–8) → Payung Hukum & SDI/EPSS (RG 1–2)" },
+      nom: { label: "Jalur Data Kategori (Nominal)", desc: "Misal: Jenis Kelamin, Kode KBLI, Status Kerja (Bekerja/Menganggur). Lihat jalur sahnya:", highlight: [0,1,3,4,5],
+        chain: "Skala Nominal → Ukuran sah: Modus & % → Grafik: Bar Chart (Y=0!) → Uji: Chi-Square (χ²) / Fisher Exact → Pengolahan: Coding KBLI/KBJI (GSBPM 5) → SDC: Sensor sel <3 unit (GSBPM 6.4)!" },
+      ord: { label: "Jalur Data Peringkat (Ordinal)", desc: "Misal: Skala Likert Kepuasan 1–5, Jenjang SD/SMP/SMA, Peringkat Wilayah. Lihat jalur sahnya:", highlight: [0,1,3,4],
+        chain: "Skala Ordinal → Ukuran sah: Median, Kuartil & IQR → Grafik: Bar/Boxplot → Uji Non-Parametrik: Mann-Whitney (2 beda), Wilcoxon (2 sama), Kruskal-Wallis (≥3 beda), Friedman (≥3 sama), Korelasi Spearman!" },
+      num: { label: "Jalur Data Angka (Interval/Rasio)", desc: "Misal: Pendapatan Rp, IHK, PDRB, Usia, Luas Panen. Lihat jalur sahnya:", highlight: [0,1,2,3,4,5],
+        chain: "Interval/Rasio → Mean/SD/Z-Score (atau Median/IQR jika Outlier!) → Grafik: Histogram/Scatter/Line → Uji Parametrik: Z, t, ANOVA, Korelasi Pearson, Regresi OLS → Indikator BPS: Inflasi, PDB ADHK, IPM, Gini, TPT!" }
+    };
+
+    let mapPath = "all", mapNode = 0;
+
+    function renderMindMap() {
+      const box = document.getElementById("psec-mindmap");
+      const DP = DATA_PATHS[mapPath];
+      const N = PILLARS[mapNode];
+      box.innerHTML = `
+        <div class="bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
+          <div>
+            <div class="text-xs font-extrabold uppercase text-[var(--accent)]">🗺️ PETA BESAR 16 BAB SKB STATISTISI (ANTI-HAPALAN TERPISAH!)</div>
+            <h2 class="text-lg sm:text-xl font-black mt-0.5">Telusuri Jalur Keterkaitan Konsep</h2>
+            <p class="text-xs sm:text-sm text-[var(--muted)] mt-0.5">Pilih jenis data di bawah untuk melihat bagaimana <strong>1 jenis data menentukan rumus, grafik, uji statistik, hingga proses BPS-nya!</strong></p>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5 text-xs font-bold">
+            ${Object.entries(DATA_PATHS).map(([k, v]) => `<button data-mpath="${k}" type="button" class="px-3 py-1.5 rounded-xl transition ${mapPath===k ? "bg-[var(--accent)] text-white" : "bg-[var(--bg)] border border-[var(--border)] hover:border-[var(--accent)]"}">${v.label}</button>`).join("")}
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-[var(--accent)]/8 border-l-4 border-[var(--accent)] text-xs sm:text-sm space-y-1">
+            <div class="font-bold text-[var(--accent)]">${DP.desc}</div>
+            <div class="font-mono font-bold text-xs sm:text-[13px] pt-1">${DP.chain}</div>
+          </div>
+
+          <!-- 6 INTERACTIVE CONNECTED PILLAR NODES -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            ${PILLARS.map((p, i) => {
+              const lit = DP.highlight.includes(i);
+              const sel = i === mapNode;
+              return `
+                <button data-mnode="${i}" type="button" class="node-card text-left p-4 rounded-2xl border-2 bg-[var(--bg)] ${sel ? "node-active" : "border-[var(--border)]"} ${lit ? "" : "opacity-40"} space-y-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2 py-0.5 rounded-lg bg-[var(--accent)]/12 text-[var(--accent)] text-[11px] font-extrabold">${p.babs}</span>
+                    <span class="text-[11px] text-[var(--muted)] font-bold">${i < 5 ? "Nyambung &rarr;" : "Payung Hukum ⚖️"}</span>
+                  </div>
+                  <div class="font-extrabold text-sm">${p.short}</div>
+                  <div class="text-xs text-[var(--muted)] line-clamp-2">${p.why}</div>
+                </button>`;
+            }).join("")}
+          </div>
+
+          <!-- SELECTED NODE DETAIL PANEL -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-[var(--bg)] border-2 border-[var(--accent)]/40 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-black text-base text-[var(--accent)]">${N.title}</h3>
+              <span class="px-2.5 py-0.5 rounded-full bg-[var(--accent)]/12 text-[var(--accent)] text-xs font-extrabold">Cakupan: ${N.babs}</span>
+            </div>
+            <div class="text-sm space-y-2">
+              <div><strong>💡 Kenapa Pilar Ini Ada?</strong> ${N.why}</div>
+              <div><strong>🔗 Sambungan ke Pilar Lain:</strong> ${N.connects}</div>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-2 border-t border-[var(--border)] text-xs font-bold">
+              ${N.links.map(lk => `<a href="${lk.href}" class="px-3 py-2 rounded-xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] text-[var(--accent)] transition">${lk.label} &rarr;</a>`).join("")}
+            </div>
+          </div>
+        </div>`;
+
+      box.querySelectorAll("[data-mpath]").forEach(b => b.addEventListener("click", () => { mapPath = b.dataset.mpath; renderMindMap(); }));
+      box.querySelectorAll("[data-mnode]").forEach(b => b.addEventListener("click", () => { mapNode = Number(b.dataset.mnode); renderMindMap(); }));
+    }
+
+    // Init
+    renderDiag();
+    if (location.hash === "#mindmap") switchPTab("mindmap");
+  </script>
+</body>
+</html>
