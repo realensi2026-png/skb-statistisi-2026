@@ -365,6 +365,24 @@
         finalSteps: [
           { eq: "Indeks Kesehatan = (72 − 20) ÷ (85 − 20) = 52 ÷ 65 = 0,80  ✓ SELESAI!", say: "Indeks kesehatan tepat nol koma delapan nol. Lalu digabung bersama indeks pendidikan dan pengeluaran memakai rata-rata geometrik!" }
         ]
+      },
+      {
+        short: "13. PPS MOS",
+        title: "Memilih Sampel Desa dengan PPS Systematic (Tabel MOS Kumulatif)",
+        eli5: "Bayangkan tiap desa diberi nomor kupon undian sebanyak jumlah rumahnya (MOS): Desa A dapat kupon 1–120, Desa B dapat 121–400, Desa C 401–600, Desa D 601–750, Desa E 751–1000. Lalu kita tarik kupon pertama (r) dan lompat sejauh k!",
+        steps: [
+          { eq: "Tabel MOS Kumulatif (N=1.000): A(1–120) | B(121–400) | C(401–600) | D(601–750) | E(751–1000)", say: "Lihat rentang MOS kumulatif tiap desa: A satu sampai seratus dua puluh, B seratus dua puluh satu sampai empat ratus, C empat ratus satu sampai enam ratus, D enam ratus satu sampai tujuh ratus lima puluh, dan E tujuh ratus lima puluh satu sampai seribu." },
+          { eq: "Langkah 1 · Angka acak awal r = 210 & interval k = 500 → Angka sampel: 210 dan (210 + 500) = 710", say: "Dengan angka acak awal dua ratus sepuluh dan interval lima ratus, maka dua angka sampel yang terpilih adalah dua ratus sepuluh dan tujuh ratus sepuluh." }
+        ],
+        checkpoint: {
+          q: "⏸️ CHECKPOINT TUTOR: Angka 210 dan 710 jatuh pada rentang MOS Kumulatif desa mana saja?",
+          opts: ["Desa B (210) dan Desa C (710)", "Desa B (210) dan Desa D (710)", "Desa A (210) dan Desa E (710)"],
+          ans: 1,
+          exp: "Tepat! 210 masuk rentang 121–400 (Desa B), dan 710 masuk rentang 601–750 (Desa D)!"
+        },
+        finalSteps: [
+          { eq: "Hasil: Desa B (210 ∈ 121–400) dan Desa D (710 ∈ 601–750)  ✓ SELESAI!", say: "Desa B dan Desa D terpilih! Caranya semudah mencari nomor undian jatuh di rentang kumulatif desa yang mana!" }
+        ]
       }
     ];
 

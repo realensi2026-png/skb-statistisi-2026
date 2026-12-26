@@ -85,7 +85,7 @@
           <li><strong>CLT:</strong> Jika <code>n ≥ 30</code>, distribusi rata-rata sampel mendekati Normal.</li>
           <li><strong>Standard Error:</strong> <code>SE = σ ÷ √n</code> (sampel 4× → SE jadi setengahnya!).</li>
           <li><strong>CI 95%:</strong> <code>x̄ ± 1,96·SE</code> (99% pakai <code>2,58</code> → interval makin lebar!).</li>
-          <li><strong>Slovin:</strong> <code>n = N ÷ (1 + N·e²)</code>.</li>
+          <li><strong>Slovin &amp; Cochran:</strong> <code>n = N ÷ (1 + N·e²)</code> | Proporsi 95% (z=1,96, E=5%, p=0,5) = <code>384,16 → 385</code> (<strong>selalu bulatkan KE ATAS!</strong>).</li>
         </ul>
       </section>
 
@@ -96,7 +96,7 @@
           <li><strong>Aturan p-value:</strong> <code>p &lt; α → Tolak H0</code> (Signifikan). p-value BUKAN peluang H0 benar!</li>
           <li><strong>2 Grup Beda:</strong> t Independen ↔ <strong>Mann-Whitney U</strong>.</li>
           <li><strong>2 Ukur Sama:</strong> Paired t (<code>df=n−1</code>) ↔ <strong>Wilcoxon Signed-Rank</strong>.</li>
-          <li><strong>≥3 Grup Beda:</strong> One-Way ANOVA (<code>F=MSB/MSW</code> + Post-Hoc) ↔ <strong>Kruskal-Wallis</strong>.</li>
+          <li><strong>≥3 Grup Beda:</strong> One-Way ANOVA (<code>F=MSB/MSW</code>; <code>F_hit &gt; F_tab → Tolak H0: MINIMAL 1 beda</code> + Post-Hoc!) ↔ <strong>Kruskal-Wallis</strong>.</li>
           <li><strong>≥3 Ukur Sama:</strong> RM-ANOVA ↔ <strong>Friedman</strong>.</li>
           <li><strong>2 Kategori:</strong> <strong>Chi-Square</strong> <code>df=(r−1)(c−1)</code> (sel 2×2 E&lt;5 → <strong>Fisher's Exact</strong>).</li>
         </ul>
@@ -117,7 +117,7 @@
         <ul>
           <li><strong>GSBPM v5.1:</strong> 1.Specify Needs → 2.Design → 3.Build (CAPI) → 4.Collect (Select Sample &amp; Cacah) → 5.Process (Edit, Code, Imputasi, Weight) → 6.Analyse (<strong>6.4 SDC!</strong>) → 7.Disseminate → 8.Evaluate.</li>
           <li><strong>Stratified:</strong> Homogen dlm strata, ambil <em>SEMUA</em> strata (DEFF &lt; 1).</li>
-          <li><strong>Cluster:</strong> Heterogen dlm klaster, pilih <em>SEBAGIAN</em> klaster (DEFF &gt; 1).</li>
+          <li><strong>Cluster &amp; PPS MOS:</strong> Cluster pilih <em>SEBAGIAN</em> klaster (DEFF &gt; 1). PPS Systematic: cari angka <code>r, r+k</code> jatuh di rentang <strong>MOS Kumulatif</strong> desa mana!</li>
           <li><strong>Sensus:</strong> Sampling Error = 0, tapi <strong>Non-Sampling Error tetap ada</strong>!</li>
           <li><strong>Response Rate:</strong> <code>Tercacah ÷ Unit Eligible × 100%</code> (WAJIB buang kosong/tutup!).</li>
           <li><strong>Missing Data:</strong> MCAR (acak), MAR (terkait var lain), MNAR (terkait nilai hilang).</li>
@@ -144,7 +144,7 @@
           <li><strong>Kemiskinan CBN:</strong> GKM (<strong>2.100 kkal</strong>) + GKNM. <code>P0</code> = %, <code>P1</code> = kedalaman, <code>P2</code> = keparahan/ketimpangan antar miskin.</li>
           <li><strong>Gini (0–1) &amp; Bank Dunia (40% terbawah):</strong> &lt;12% tinggi, 12–17% sedang, &gt;17% rendah.</li>
           <li><strong>Sakernas (15+):</strong> <code>TPT = Pengangguran ÷ Angkatan Kerja</code>; <code>TPAK = AK ÷ Penduduk 15+</code>. Pelajar/IRT = Bukan AK!</li>
-          <li><strong>Grafik &amp; SDC:</strong> Bar Chart WAJIB sumbu Y dari 0! SDC sel &lt;3 unit = Primary + Secondary Suppression.</li>
+          <li><strong>Grafik, ARC &amp; SDC:</strong> Bar Chart WAJIB sumbu Y dari 0! <strong>ARC</strong> (Advance Release Calendar) jamin transparansi &amp; independensi waktu rilis. SDC sel &lt;3 unit = Cell Suppression.</li>
         </ul>
       </section>
 

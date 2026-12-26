@@ -52,7 +52,7 @@
       <div class="flex flex-wrap gap-2 pt-3 border-t border-[var(--border)] text-sm">
         <button data-tab="cards" type="button" class="tab-btn px-4 py-2 rounded-xl font-bold bg-[var(--primary)] text-white">1. Kartu Contekan Visual (12 Kartu)</button>
         <button data-tab="flash" type="button" class="tab-btn px-4 py-2 rounded-xl font-semibold border border-[var(--border)] hover:bg-[var(--accent)]">2. Latih Kilat 5 Menit (60 Flashcard)</button>
-        <button data-tab="glossary" type="button" class="tab-btn px-4 py-2 rounded-xl font-semibold border border-[var(--border)] hover:bg-[var(--accent)]">3. Kamus Singkatan BPS A–Z (42 Istilah)</button>
+        <button data-tab="glossary" type="button" class="tab-btn px-4 py-2 rounded-xl font-semibold border border-[var(--border)] hover:bg-[var(--accent)]">3. Kamus Singkatan BPS A–Z (44 Istilah)</button>
       </div>
     </header>
 
@@ -303,6 +303,7 @@
     const GLOSSARY_AZ = [
       { k: "ADHB", f: "Atas Dasar Harga Berlaku", d: "Nilai PDB/PDRB memakai harga tahun berjalan (masih tercampur inflasi). Dipakai untuk melihat struktur/porsi ekonomi." },
       { k: "ADHK", f: "Atas Dasar Harga Konstan", d: "Nilai PDB/PDRB memakai harga tahun dasar (bebas inflasi). WAJIB dipakai untuk menghitung laju pertumbuhan ekonomi riil." },
+      { k: "ARC", f: "Advance Release Calendar", d: "Jadwal resmi rilis indikator strategis BPS yang diumumkan jauh hari sebelumnya untuk menjamin transparansi, independensi waktu rilis, dan akses setara (Impartiality)." },
       { k: "BLUE", f: "Best Linear Unbiased Estimator", d: "Sifat terbaik hasil regresi OLS jika semua asumsi klasik terpenuhi (tak bias dan varians terkecil)." },
       { k: "BRS", f: "Berita Resmi Statistik", d: "Siaran pers resmi BPS yang dirilis rutin tiap bulan/triwulan (inflasi, ekspor-impor, kemiskinan, pertumbuhan ekonomi)." },
       { k: "CAPI", f: "Computer-Assisted Personal Interviewing", d: "Wawancara tatap muka oleh petugas lapangan menggunakan HP/tablet (di BPS memakai aplikasi FASIH)." },
@@ -325,6 +326,7 @@
       { k: "KBLI / KBJI / KBKI", f: "Klasifikasi Baku Lapangan Usaha / Jabatan / Komoditas", d: "Kode standar nasional BPS: KBLI untuk jenis usaha/industri, KBJI untuk jenis pekerjaan, KBKI untuk jenis barang/jasa." },
       { k: "Kompromin", f: "Kompilasi Produk Administrasi", d: "Cara pengumpulan data resmi (Pasal 5 UU 16/1997) dengan mengolah dokumen administrasi instansi lain (mis. Bea Cukai, KUA)." },
       { k: "MCAR / MAR / MNAR", f: "Mekanisme Data Hilang (Missing Data)", d: "MCAR = hilang acak murni; MAR = terkait variabel lain teramati; MNAR = terkait nilai yang hilang itu sendiri (mis. gaji)." },
+      { k: "MOS", f: "Measure of Size (PPS Systematic)", d: "Ukuran besarnya unit (mis. jumlah rumah tangga desa) yang dikumulatifkan pada tabel PPS Systematic untuk menentukan unit terpilih lewat angka r, r+k, r+2k." },
       { k: "NOIR", f: "Nominal, Ordinal, Interval, Rasio", d: "Urutan 4 skala pengukuran data dari informasi paling rendah (sekadar label) sampai paling lengkap (punya nol mutlak)." },
       { k: "OLS", f: "Ordinary Least Squares", d: "Metode regresi linear standar yang mencari garis lurus terbaik dengan meminimalkan jumlah kuadrat galat/error." },
       { k: "P0 / P1 / P2", f: "Indeks Kemiskinan FGT", d: "P0 = persentase penduduk miskin; P1 = kedalaman kemiskinan; P2 = keparahan (ketimpangan di antara sesama miskin)." },
