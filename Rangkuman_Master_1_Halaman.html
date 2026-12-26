@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d9488" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <title>Rangkuman Master 1 Halaman — SKB Statistisi Ahli Pertama 2026 (Siap Cetak PDF)</title>
+  <script src="./auth_gate.js"></script>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root { --bg: #f8f9fb; --card: #ffffff; --border: #d8e2e6; --ink: #0f172a; --muted: #475569; --accent: #0d9488; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+    .box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 11px 13px; break-inside: avoid; }
+    .box h2 { font-size: 12.5px; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+    .box ul { font-size: 12px; line-height: 1.48; space-y: 3px; list-style: none; padding: 0; margin: 0; }
+    .box li { margin-bottom: 3.5px; }
+    .box li:last-child { margin-bottom: 0; }
+    @media print {
+      @page { size: A4 landscape; margin: 8mm; }
+      body { background: #ffffff !important; font-size: 10.5px !important; }
+      .no-print { display: none !important; }
+      .print-grid { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 7px !important; }
+      .box { padding: 7px 9px !important; border-radius: 6px !important; border-color: #cbd5e1 !important; }
+      .box h2 { font-size: 10.5px !important; margin-bottom: 4px !important; }
+      .box ul { font-size: 9.8px !important; line-height: 1.35 !important; }
+      .box li { margin-bottom: 2px !important; }
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen py-4 px-3 sm:px-6">
+  <div class="max-w-6xl mx-auto space-y-4">
+
+    <div class="no-print flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+      <div class="flex flex-wrap gap-2">
+        <a href="./index.html" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-teal-600 font-semibold">&larr; Beranda SKB</a>
+        <a href="./Kamus_Visual_Saku_SKB_Statistisi_2026.html" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-teal-600 font-semibold">Kamus &amp; 60 Flashcard</a>
+        <a href="./Sekolah_Statistika_Dari_Nol.html" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-teal-600 font-semibold">Sekolah Dari Nol</a>
+      </div>
+      <button onclick="window.print()" type="button" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold shadow-xs transition">🖨️ Cetak / Simpan PDF (A4)</button>
+    </div>
+
+    <header class="bg-white border border-slate-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <div class="text-[11px] font-extrabold uppercase tracking-wider text-teal-700">LEMBER CONTEKAN FUNDAMENTAL 0% &rarr; MASTER · SKB CPNS STATISTISI AHLI PERTAMA 2026</div>
+        <h1 class="text-lg sm:text-xl font-black tracking-tight mt-0.5">Rangkuman Master 1 Halaman (KU 1–6 · KK 1–8 · RG 1–2)</h1>
+      </div>
+      <div class="text-xs text-slate-500 font-semibold">CAT BKN: 100 Soal / 90 Menit (54d/soal) · Target Aman 400+/500</div>
+    </header>
+
+    <main class="print-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+
+      <section class="box">
+        <h2>1. Simbol Yunani vs Latin &amp; Skala NOIR</h2>
+        <ul>
+          <li><strong>Aturan Emas:</strong> Populasi = <strong>Parameter</strong> = Huruf Yunani (<code>μ, σ, P, N</code>); Sampel = <strong>Statistik</strong> = Huruf Latin (<code>x̄, s, p̂, n</code>).</li>
+          <li><strong>Nominal:</strong> Label tanpa urutan (kode KBLI, gender, nomor kamar).</li>
+          <li><strong>Ordinal:</strong> Peringkat, jarak tak sama (SD/SMP/SMA, Likert 1–5, Bintang hotel).</li>
+          <li><strong>Interval:</strong> Jarak sama, <strong>0 bukan kosong</strong> (°C/°F, tahun kalender, IQ).</li>
+          <li><strong>Rasio:</strong> Jarak sama + <strong>0 mutlak</strong> (Rp, kg, usia, anak, suhu Kelvin).</li>
+          <li><strong>Data BPS:</strong> Primer bagi BPS; <strong>Sekunder</strong> bagi mahasiswa/dinas pengunduh!</li>
+          <li><strong>Panel vs Pooled:</strong> Panel = unit <em>SAMA</em> antar waktu; Pooled = unit <em>BARU</em> tiap tahun.</li>
+        </ul>
+      </section>
+
+      <section class="box">
+        <h2>2. Deskriptif, Varians, Z-Score &amp; Skewness</h2>
+        <ul>
+          <li><strong>Outlier:</strong> Pakai <strong>Median + IQR</strong> (Q3−Q1); batas Tukey: <code>Q1−1,5·IQR</code> &amp; <code>Q3+1,5·IQR</code>.</li>
+          <li><strong>Varians Sampel:</strong> Bagi <strong>(n−1)</strong> (Koreksi Bessel, tak bias); Populasi bagi <strong>N</strong>.</li>
+          <li><strong>Y = aX + b:</strong> <code>ȳ = a·x̄ + b</code> | <code>s_y = |a|·s_x</code> | <code>s_y² = a²·s_x²</code> (<code>+b</code> tak ubah SD!).</li>
+          <li><strong>CV = (SD ÷ Mean) × 100%:</strong> Makin kecil = makin stabil/homogen.</li>
+          <li><strong>Z-Score:</strong> <code>Z = (X − μ) ÷ σ</code>. Kurva Normal: ±1 SD = <strong>68%</strong>, ±2 SD = <strong>95%</strong>, ±3 SD = <strong>99,7%</strong>.</li>
+          <li><strong>Skewness (+ Kanan):</strong> Ekor kanan panjang → <code>Modus &lt; Median &lt; Mean</code>.</li>
+          <li><strong>Skewness (− Kiri):</strong> Ekor kiri panjang → <code>Mean &lt; Median &lt; Modus</code>.</li>
+        </ul>
+      </section>
+
+      <section class="box">
+        <h2>3. Peluang, Distribusi, CLT &amp; Sampling</h2>
+        <ul>
+          <li><strong>Permutasi</strong> (urutan PENTING: Ketua-Wakil) vs <strong>Kombinasi</strong> (urutan ABAI: tim setara).</li>
+          <li><strong>Binomial (n,p):</strong> <code>Mean = np</code>, <code>Var = np(1−p)</code>.</li>
+          <li><strong>Poisson (λ):</strong> Kejadian langka/waktu → <code>Mean = Var = λ</code>, <code>SD = √λ</code>.</li>
+          <li><strong>CLT:</strong> Jika <code>n ≥ 30</code>, distribusi rata-rata sampel mendekati Normal.</li>
+          <li><strong>Standard Error:</strong> <code>SE = σ ÷ √n</code> (sampel 4× → SE jadi setengahnya!).</li>
+          <li><strong>CI 95%:</strong> <code>x̄ ± 1,96·SE</code> (99% pakai <code>2,58</code> → interval makin lebar!).</li>
+          <li><strong>Slovin:</strong> <code>n = N ÷ (1 + N·e²)</code>.</li>
+        </ul>
+      </section>
+
+      <section class="box">
+        <h2>4. Uji Hipotesis, p-Value &amp; Peta 15 Uji</h2>
+        <ul>
+          <li><strong>Galat Tipe I (α):</strong> Tolak H0 padahal benar; <strong>Tipe II (β):</strong> Gagal tolak H0 salah; <strong>Power = 1−β</strong>.</li>
+          <li><strong>Aturan p-value:</strong> <code>p &lt; α → Tolak H0</code> (Signifikan). p-value BUKAN peluang H0 benar!</li>
+          <li><strong>2 Grup Beda:</strong> t Independen ↔ <strong>Mann-Whitney U</strong>.</li>
+          <li><strong>2 Ukur Sama:</strong> Paired t (<code>df=n−1</code>) ↔ <strong>Wilcoxon Signed-Rank</strong>.</li>
+          <li><strong>≥3 Grup Beda:</strong> One-Way ANOVA (<code>F=MSB/MSW</code> + Post-Hoc) ↔ <strong>Kruskal-Wallis</strong>.</li>
+          <li><strong>≥3 Ukur Sama:</strong> RM-ANOVA ↔ <strong>Friedman</strong>.</li>
+          <li><strong>2 Kategori:</strong> <strong>Chi-Square</strong> <code>df=(r−1)(c−1)</code> (sel 2×2 E&lt;5 → <strong>Fisher's Exact</strong>).</li>
+        </ul>
+      </section>
+
+      <section class="box">
+        <h2>5. Regresi OLS, Multivariat &amp; Angka Indeks</h2>
+        <ul>
+          <li><strong>Regresi OLS:</strong> <code>Ŷ = a + bX</code>; <code>R² = r²</code> (sederhana, selalu positif 0–1).</li>
+          <li><strong>3 Penyakit OLS:</strong> <strong>Multikolinearitas</strong> (cek <code>VIF &gt; 10</code>), <strong>Heteroskedastisitas</strong> (ragam error tak konstan), <strong>Autokorelasi</strong> (cek <code>Durbin-Watson</code>).</li>
+          <li><strong>Indeks Harga:</strong> <strong>Laspeyres</strong> (bobot Q0, overestimate), <strong>Paasche</strong> (bobot Qt, underestimate), <strong>Fisher Ideal = √(IL × IP)</strong>.</li>
+          <li><strong>Lanjutan:</strong> <strong>Logit</strong> (Y = 0/1, Odds Ratio), <strong>PCA</strong> (reduksi dimensi), <strong>Klaster</strong> (tanpa label), <strong>ARIMA(p,d,q)</strong> (d = differencing stasioner).</li>
+        </ul>
+      </section>
+
+      <section class="box">
+        <h2>6. GSBPM 8 Fase, Sampling &amp; Pengolahan BPS</h2>
+        <ul>
+          <li><strong>GSBPM v5.1:</strong> 1.Specify Needs → 2.Design → 3.Build (CAPI) → 4.Collect (Select Sample &amp; Cacah) → 5.Process (Edit, Code, Imputasi, Weight) → 6.Analyse (<strong>6.4 SDC!</strong>) → 7.Disseminate → 8.Evaluate.</li>
+          <li><strong>Stratified:</strong> Homogen dlm strata, ambil <em>SEMUA</em> strata (DEFF &lt; 1).</li>
+          <li><strong>Cluster:</strong> Heterogen dlm klaster, pilih <em>SEBAGIAN</em> klaster (DEFF &gt; 1).</li>
+          <li><strong>Sensus:</strong> Sampling Error = 0, tapi <strong>Non-Sampling Error tetap ada</strong>!</li>
+          <li><strong>Response Rate:</strong> <code>Tercacah ÷ Unit Eligible × 100%</code> (WAJIB buang kosong/tutup!).</li>
+          <li><strong>Missing Data:</strong> MCAR (acak), MAR (terkait var lain), MNAR (terkait nilai hilang).</li>
+          <li><strong>Kode Baku:</strong> KBLI (Usaha), KBJI (Jabatan), KBKI (Komoditas). Design Weight = <code>N/n</code>.</li>
+        </ul>
+      </section>
+
+      <section class="box">
+        <h2>7. Indikator Makro Resmi BPS (IHK &amp; PDB)</h2>
+        <ul>
+          <li><strong>IHK Terbaru (Jan 2024+):</strong> SBH 2022, <strong>2022 = 100</strong>, <strong>150 kab/kota</strong>, <strong>847 komoditas</strong>, <strong>11 kelompok COICOP</strong>, Modified Laspeyres.</li>
+          <li><strong>Inflasi:</strong> <code>(IHK_t − IHK_0) ÷ IHK_0 × 100%</code> (mtm: bln lalu; ytd: Des lalu; yoy: bln sama th lalu).</li>
+          <li><strong>PDB/PDRB:</strong> 3 pendekatan (Produksi <strong>17 LU</strong>, Pengeluaran, Pendapatan).</li>
+          <li><strong>ADHK vs ADHB:</strong> Pertumbuhan riil = <strong>ADHK</strong>; Struktur/kontribusi = <strong>ADHB</strong>.</li>
+          <li><strong>Laju PDB:</strong> <code>q-to-q</code> (vs triwulan lalu), <code>y-on-y</code> (vs triwulan sama th lalu), <code>c-to-c</code> (kumulatif vs kumulatif th lalu).</li>
+          <li><strong>NTP = (It ÷ Ib) × 100:</strong> &gt;100 berarti surplus daya tukar petani.</li>
+        </ul>
+      </section>
+
+      <section class="box">
+        <h2>8. Kesejahteraan, Sakernas &amp; Visualisasi/SDC</h2>
+        <ul>
+          <li><strong>IPM = ³√(I_kes × I_pend × I_peng) × 100:</strong> UHH (20–85), HLS 7+ (0–18), RLS 25+ (0–15), PPP. Status: &lt;60 Rendah, 60–&lt;70 Sedang, 70–&lt;80 Tinggi, ≥80 Sangat Tinggi.</li>
+          <li><strong>Kemiskinan CBN:</strong> GKM (<strong>2.100 kkal</strong>) + GKNM. <code>P0</code> = %, <code>P1</code> = kedalaman, <code>P2</code> = keparahan/ketimpangan antar miskin.</li>
+          <li><strong>Gini (0–1) &amp; Bank Dunia (40% terbawah):</strong> &lt;12% tinggi, 12–17% sedang, &gt;17% rendah.</li>
+          <li><strong>Sakernas (15+):</strong> <code>TPT = Pengangguran ÷ Angkatan Kerja</code>; <code>TPAK = AK ÷ Penduduk 15+</code>. Pelajar/IRT = Bukan AK!</li>
+          <li><strong>Grafik &amp; SDC:</strong> Bar Chart WAJIB sumbu Y dari 0! SDC sel &lt;3 unit = Primary + Secondary Suppression.</li>
+        </ul>
+      </section>
+
+      <section class="box">
+        <h2>9. Regulasi Inti: UU 16/1997, SDI, EPSS &amp; Jabfung</h2>
+        <ul>
+          <li><strong>3 Jenis Statistik:</strong> Dasar (BPS), Sektoral (K/L/PD), Khusus (Swasta/Masyarakat).</li>
+          <li><strong>4 Cara Ps. 5:</strong> Sensus, Survei, Kompromin, Cara lain IPTEK (wawancara = teknik!).</li>
+          <li><strong>Sensus 10-th:</strong> SP (akhir <strong>0</strong>), ST (akhir <strong>3</strong>), SE (akhir <strong>6</strong>).</li>
+          <li><strong>Ps. 21 &amp; 25–26:</strong> Wajib rahasia data individu; wajib Surat Tugas (tanpa surat tugas → responden berhak menolak). Sektoral wajib rekomendasi <strong>ROMANTIK</strong>.</li>
+          <li><strong>SDI (Perpres 39/2019):</strong> 4 Prinsip (Standar Data [5 unsur: K-D-K-U-S], Metadata [MS-Keg/Var/Ind], Interoperabilitas, Kode Referensi). BPS = Pembina, Diskominfo = Walidata, OPD = Produsen.</li>
+          <li><strong>EPSS (PerBPS 3/2022):</strong> <strong>5 Domain, 19 Aspek, 38 Indikator</strong> → IPS (Kurang &lt;1,8; Cukup &lt;2,6; Baik &lt;3,5; SB &lt;4,2; Memuaskan ≥4,2).</li>
+          <li><strong>Jabfung (PermenPANRB 12/2022 &amp; 1/2023):</strong> Ahli Pertama = III/a–III/b; AK dari SKP (<strong>12,5/th</strong> predikat Baik, tanpa DUPAK).</li>
+        </ul>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>

@@ -3246,5 +3246,1505 @@ window.SKB_STAT_MINI_BANK_REGISTER("REGULASI", [
       }
     ],
     "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>BPS, Kementerian Pendidikan, dan Kementerian Dalam Negeri</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah; Kemendikdasmen adalah Produsen Data pendidikan dan Kemendagri bukan Pembina Data Keuangan Negara.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>Kementerian ATR/BPN, BPS, dan Bank Indonesia</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah; Pembina Data Geospasial adalah BIG (bukan ATR/BPN) dan Keuangan Negara adalah Kemenkeu (bukan BI).</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>BIG, Bappenas, dan Badan Pemeriksa Keuangan</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah; Bappenas adalah Ketua Dewan Pengarah SDI dan BPK bukan Pembina Data Keuangan dalam Perpres 39/2019.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Kementerian Kominfo, BPS, dan Kementerian Keuangan</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah pada posisi pertama; Pembina Data Geospasial adalah BIG, bukan Kementerian Kominfo.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>E &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Badan Informasi Geospasial, Badan Pusat Statistik, dan Kementerian Keuangan</div></div><div class='text-xs text-[var(--muted-foreground)]'>Benar 100% mencocokkan urutan Geospasial (BIG), Statistik (BPS), dan Keuangan Negara (Kemenkeu).</div></div></div>"
+  },
+  {
+    "babId": "regulasi_01",
+    "babCode": "RG 1",
+    "babTitle": "UU 16/1997, PP 51/1999 & ROMANTIK",
+    "sub": "REGULASI",
+    "id": "MR31",
+    "topic": "Siklus Sensus 10-Tahunan UU 16/1997",
+    "stem": "Berdasarkan amanat UU No. 16 Tahun 1997 dan PP No. 51 Tahun 1999, BPS menyelenggarakan Sensus Penduduk (SP), Sensus Pertanian (ST), dan Sensus Ekonomi (SE) setiap 10 tahun sekali secara berurutan pada tahun berakhiran angka ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "0, 5, dan 8"
+      },
+      {
+        "key": "B",
+        "text": "0, 3, dan 6"
+      },
+      {
+        "key": "C",
+        "text": "1, 4, dan 7"
+      },
+      {
+        "key": "D",
+        "text": "2, 5, dan 8"
+      },
+      {
+        "key": "E",
+        "text": "0, 2, dan 5"
+      }
+    ],
+    "answer": "B",
+    "humanSummary": "Pola jadwal sensus 10-tahunan BPS: SP pada tahun berakhiran 0 (SP2020), ST pada tahun berakhiran 3 (ST2023), dan SE pada tahun berakhiran 6 (SE2026).",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "SP2020 (akhir 0), ST2023 (akhir 3), SE2026 (akhir 6)",
+                  "why": "Pola wajib hafal 0–3–6"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Urutan SP, ST, SE = tahun berakhiran 0, 3, dan 6",
+                  "why": "Kunci Opsi B"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi B",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "0, 3, dan 6 (Opsi B).",
+                  "why": "Kunci sahih: Opsi B"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>RG 1</div><div class='vblock-sub'>Siklus Sensus 10-Tahunan U</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Pola jadwal sensus 10-tahunan BPS: SP pada tahun berakhiran 0 (SP2020), ST pada tahun berakhiran 3 (ST2023), dan SE pada tahun berakhiran 6 (SE2026).</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "SP-ST-SE = 0-3-6 (SP2020, ST2023, SE2026) -> B.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi B — 0, 3, dan 6",
+                  "why": "Opsi B ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>RG 1</div><div class='vblock-sub'>Siklus Sensus 10-Tahunan U</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Pola jadwal sensus 10-tahunan BPS: SP pada tahun berakhiran 0 (SP2020), ST pada tahun berakhiran 3 (ST2023), dan SE pada tahun berakhiran 6 (SE2026).</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>0, 5, dan 8</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Bukan pola resmi sensus BPS.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>B &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>0, 3, dan 6</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. SP akhir 0, ST akhir 3, SE akhir 6.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>1, 4, dan 7</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Bukan jadwal sensus Indonesia.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>2, 5, dan 8</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Bukan jadwal sensus Indonesia.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>0, 2, dan 5</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Tahun berakhiran 5 adalah SUPAS (Survei Penduduk Antar Sensus), bukan sensus.</div></div></div>"
+  },
+  {
+    "babId": "regulasi_01",
+    "babCode": "RG 1",
+    "babTitle": "UU 16/1997, PP 51/1999 & ROMANTIK",
+    "sub": "REGULASI",
+    "id": "MR32",
+    "topic": "Statistik Dasar vs Sektoral vs Khusus",
+    "stem": "Sebuah lembaga riset swasta nasional menggelar survei kepuasan pelanggan e-commerce untuk kepentingan strategi bisnis internal dan publikasi mandiri. Menurut UU No. 16 Tahun 1997, kegiatan tersebut termasuk ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Statistik Dasar"
+      },
+      {
+        "key": "B",
+        "text": "Statistik Sektoral"
+      },
+      {
+        "key": "C",
+        "text": "Statistik Khusus"
+      },
+      {
+        "key": "D",
+        "text": "Statistik Administratif Negara"
+      },
+      {
+        "key": "E",
+        "text": "Statistik Prioritas Nasional"
+      }
+    ],
+    "answer": "C",
+    "humanSummary": "UU 16/1997 membagi 3 jenis statistik: Dasar (oleh BPS, makro lintas sektor), Sektoral (oleh instansi pemerintah sesuai tupoksi), dan Khusus (oleh masyarakat/swasta/lembaga mandiri).",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Penyelenggara: lembaga riset swasta untuk kepentingan khusus/mandiri",
+                  "why": "Bukan BPS dan bukan instansi pemerintah"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Diselenggarakan masyarakat/swasta = Statistik Khusus",
+                  "why": "Kunci Opsi C"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi C",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Statistik Khusus (Opsi C).",
+                  "why": "Kunci sahih: Opsi C"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>RG 1</div><div class='vblock-sub'>Statistik Dasar vs Sektora</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>UU 16/1997 membagi 3 jenis statistik: Dasar (oleh BPS, makro lintas sektor), Sektoral (oleh instansi pemerintah sesuai tupoksi), dan Khusus (oleh masyarakat/swasta/lembaga mandiri).</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "BPS = Dasar; K/L/Pemda = Sektoral; Swasta/Masyarakat = Khusus -> C.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi C — Statistik Khusus",
+                  "why": "Opsi C ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>RG 1</div><div class='vblock-sub'>Statistik Dasar vs Sektora</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>UU 16/1997 membagi 3 jenis statistik: Dasar (oleh BPS, makro lintas sektor), Sektoral (oleh instansi pemerintah sesuai tupoksi), dan Khusus (oleh masyarakat/swasta/lembaga mandiri).</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>Statistik Dasar</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Statistik Dasar hanya diselenggarakan oleh BPS.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>Statistik Sektoral</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Statistik Sektoral diselenggarakan oleh instansi pemerintah (K/L/Pemda).</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>C &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Statistik Khusus</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. Statistik yang diselenggarakan masyarakat/swasta adalah Statistik Khusus.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Statistik Administratif Negara</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Bukan nomenklatur jenis statistik UU 16/1997.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Statistik Prioritas Nasional</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Bukan 3 jenis resmi UU 16/1997.</div></div></div>"
+  },
+  {
+    "babId": "regulasi_01",
+    "babCode": "RG 1",
+    "babTitle": "UU 16/1997, PP 51/1999 & ROMANTIK",
+    "sub": "REGULASI",
+    "id": "MR33",
+    "topic": "Kerahasiaan Data Individu (Pasal 21 UU 16/1997)",
+    "stem": "Aparat instansi lain meminta data individu (nama, alamat, dan omzet rinci) milik salah satu perusahaan responden Sensus Ekonomi BPS untuk keperluan pemeriksaan pajak. Sikap hukum yang wajib diambil Statistisi BPS berdasarkan Pasal 21 UU No. 16 Tahun 1997 adalah ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Menyerahkan data individu tersebut karena diminta sesama instansi pemerintah"
+      },
+      {
+        "key": "B",
+        "text": "Menolak memberikan data individu responden dan hanya dapat menyediakan data agregat yang tidak mengidentifikasi responden"
+      },
+      {
+        "key": "C",
+        "text": "Menyerahkan data individu asalkan disertai surat permohonan resmi"
+      },
+      {
+        "key": "D",
+        "text": "Mengunggah data mentah perusahaan ke portal terbuka agar transparan"
+      },
+      {
+        "key": "E",
+        "text": "Meminta izin lisan kepada petugas pencacah lapangan sebelum menyerahkan"
+      }
+    ],
+    "answer": "B",
+    "humanSummary": "Pasal 21 UU 16/1997 mewajibkan penyelenggara statistik menjamin kerahasiaan keterangan individu responden secara mutlak; BPS hanya boleh merilis data agregat atau mikrodata teranonimisasi.",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Permintaan data individu (nama + omzet rinci) untuk tujuan non-statistik (pajak)",
+                  "why": "Melanggar jaminan kerahasiaan"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Pasal 21 UU 16/1997: WAJIB menjaga kerahasiaan data individu responden",
+                  "why": "Pembocoran diancam sanksi pidana"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi B",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Menolak memberikan data individu responden dan hanya dapat menyediakan data agregat yang tidak mengidentifikasi responden (Opsi B).",
+                  "why": "Kunci sahih: Opsi B"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>RG 1</div><div class='vblock-sub'>Kerahasiaan Data Individu </div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Pasal 21 UU 16/1997 mewajibkan penyelenggara statistik menjamin kerahasiaan keterangan individu responden secara mutlak; BPS hanya boleh merilis data agregat atau mikrodata teranonimisasi.</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Pasal 21 = Rahasia data individu mutlak, hanya boleh rilis agregat -> B.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi B — Menolak memberikan data individu responden dan hanya dapat menyediakan data agregat yang tidak mengidentifikasi responden",
+                  "why": "Opsi B ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>RG 1</div><div class='vblock-sub'>Kerahasiaan Data Individu </div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Pasal 21 UU 16/1997 mewajibkan penyelenggara statistik menjamin kerahasiaan keterangan individu responden secara mutlak; BPS hanya boleh merilis data agregat atau mikrodata teranonimisasi.</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>Menyerahkan data individu tersebut karena diminta sesama instansi pemerintah</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Sesama instansi pemerintah pun tidak berhak mengakses data individu responden BPS.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>B &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Menolak memberikan data individu responden dan hanya dapat menyediakan data agregat yang tidak mengidentifikasi responden</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. Pasal 21 melarang keras pembocoran data individu; hanya data agregat yang boleh diberikan.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>Menyerahkan data individu asalkan disertai surat permohonan resmi</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Surat permohonan tidak dapat mengalahkan amanat undang-undang.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Mengunggah data mentah perusahaan ke portal terbuka agar transparan</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Pelanggaran berat Pasal 21 UU 16/1997.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Meminta izin lisan kepada petugas pencacah lapangan sebelum menyerahkan</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Petugas tidak berwenang membuka rahasia responden.</div></div></div>"
+  },
+  {
+    "babId": "regulasi_01",
+    "babCode": "RG 1",
+    "babTitle": "UU 16/1997, PP 51/1999 & ROMANTIK",
+    "sub": "REGULASI",
+    "id": "MR34",
+    "topic": "Hak Responden Menolak (Pasal 25–26 UU 16/1997)",
+    "stem": "Menurut Pasal 25 dan Pasal 26 UU No. 16 Tahun 1997, responden berhak menolak memberikan keterangan apabila petugas statistik yang datang ke rumah/perusahaan ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Menanyakan jumlah anggota keluarga"
+      },
+      {
+        "key": "B",
+        "text": "Menggunakan perangkat HP/tablet CAPI"
+      },
+      {
+        "key": "C",
+        "text": "Tidak dapat memperlihatkan Surat Tugas resmi dan/atau tanda pengenal dari penyelenggara statistik"
+      },
+      {
+        "key": "D",
+        "text": "Datang pada hari kerja antara pukul 09.00–16.00"
+      },
+      {
+        "key": "E",
+        "text": "Menanyakan jenis lapangan usaha responden"
+      }
+    ],
+    "answer": "C",
+    "humanSummary": "Pasal 25 mewajibkan petugas membawa surat tugas/tanda pengenal, dan Pasal 26 memberi hak kepada responden untuk menolak jika petugas tidak memenuhi ketentuan tersebut.",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Pasal 25 = wajib surat tugas; Pasal 26 = hak menolak jika tanpa surat tugas",
+                  "why": "Perlindungan hukum responden"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Tanpa Surat Tugas/tanda pengenal → responden sah menolak",
+                  "why": "Kunci Opsi C"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi C",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Tidak dapat memperlihatkan Surat Tugas resmi dan/atau tanda pengenal dari penyelenggara statistik (Opsi C).",
+                  "why": "Kunci sahih: Opsi C"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>RG 1</div><div class='vblock-sub'>Hak Responden Menolak (Pas</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Pasal 25 mewajibkan petugas membawa surat tugas/tanda pengenal, dan Pasal 26 memberi hak kepada responden untuk menolak jika petugas tidak memenuhi ketentuan tersebut.</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Pasal 25–26 = tanpa Surat Tugas resmi, responden berhak menolak -> C.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi C — Tidak dapat memperlihatkan Surat Tugas resmi dan/atau tanda pengenal dari penyelenggara statistik",
+                  "why": "Opsi C ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>RG 1</div><div class='vblock-sub'>Hak Responden Menolak (Pas</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Pasal 25 mewajibkan petugas membawa surat tugas/tanda pengenal, dan Pasal 26 memberi hak kepada responden untuk menolak jika petugas tidak memenuhi ketentuan tersebut.</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>Menanyakan jumlah anggota keluarga</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Jumlah anggota keluarga adalah pertanyaan wajar sensus/survei.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>Menggunakan perangkat HP/tablet CAPI</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. CAPI adalah moda pencacahan resmi BPS.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>C &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Tidak dapat memperlihatkan Surat Tugas resmi dan/atau tanda pengenal dari penyelenggara statistik</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. Responden berhak menolak jika petugas tidak membawa surat tugas/tanda pengenal.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Datang pada hari kerja antara pukul 09.00–16.00</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Jam kerja adalah waktu wajar pencacahan.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Menanyakan jenis lapangan usaha responden</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Lapangan usaha adalah variabel standar survei.</div></div></div>"
+  },
+  {
+    "babId": "regulasi_01",
+    "babCode": "RG 1",
+    "babTitle": "UU 16/1997, PP 51/1999 & ROMANTIK",
+    "sub": "REGULASI",
+    "id": "MR35",
+    "topic": "Rekomendasi Statistik Sektoral (ROMANTIK)",
+    "stem": "Sebuah Kementerian akan menyelenggarakan survei nasional berskala besar di 38 provinsi. Berdasarkan PP No. 51 Tahun 1999, kewajiban Kementerian tersebut sebelum dan sesudah survei adalah ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Langsung jalan tanpa koordinasi agar cepat selesai"
+      },
+      {
+        "key": "B",
+        "text": "Memberitahukan rancangan ke BPS untuk mendapat rekomendasi (via ROMANTIK), mengikuti rekomendasi, dan menyerahkan hasilnya ke BPS"
+      },
+      {
+        "key": "C",
+        "text": "Menyerahkan seluruh anggaran survei untuk dikelola BPS"
+      },
+      {
+        "key": "D",
+        "text": "Mengubah status surveinya menjadi Statistik Khusus"
+      },
+      {
+        "key": "E",
+        "text": "Meminta persetujuan Forum Masyarakat Statistik sebelum penganggaran"
+      }
+    ],
+    "answer": "B",
+    "humanSummary": "PP 51/1999 Pasal 26 mewajibkan penyelenggara Statistik Sektoral memberitahukan rancangan survei ke BPS (melalui ROMANTIK), mengikuti rekomendasi guna mencegah duplikasi, dan menyerahkan hasilnya ke BPS.",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Kementerian menggelar survei = Statistik Sektoral",
+                  "why": "Diatur PP 51/1999"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Wajib: lapor rancangan → rekomendasi BPS (ROMANTIK) → serahkan hasil",
+                  "why": "Mencegah duplikasi survei & jaga standar metodologi"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi B",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Memberitahukan rancangan ke BPS untuk mendapat rekomendasi (via ROMANTIK), mengikuti rekomendasi, dan menyerahkan hasilnya ke BPS (Opsi B).",
+                  "why": "Kunci sahih: Opsi B"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>RG 1</div><div class='vblock-sub'>Rekomendasi Statistik Sekt</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>PP 51/1999 Pasal 26 mewajibkan penyelenggara Statistik Sektoral memberitahukan rancangan survei ke BPS (melalui ROMANTIK), mengikuti rekomendasi guna mencegah duplikasi, dan menyerahkan hasilnya ke BPS.</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Statistik Sektoral wajib rekomendasi BPS (ROMANTIK) + serahkan hasil -> B.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi B — Memberitahukan rancangan ke BPS untuk mendapat rekomendasi (via ROMANTIK), mengikuti rekomendasi, dan menyerahkan hasilnya ke BPS",
+                  "why": "Opsi B ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>RG 1</div><div class='vblock-sub'>Rekomendasi Statistik Sekt</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>PP 51/1999 Pasal 26 mewajibkan penyelenggara Statistik Sektoral memberitahukan rancangan survei ke BPS (melalui ROMANTIK), mengikuti rekomendasi guna mencegah duplikasi, dan menyerahkan hasilnya ke BPS.</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>Langsung jalan tanpa koordinasi agar cepat selesai</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Berpotensi menimbulkan duplikasi survei dan pemborosan APBN.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>B &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Memberitahukan rancangan ke BPS untuk mendapat rekomendasi (via ROMANTIK), mengikuti rekomendasi, dan menyerahkan hasilnya ke BPS</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. Amanat PP 51/1999: ajukan rekomendasi BPS (ROMANTIK) dan serahkan hasilnya.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>Menyerahkan seluruh anggaran survei untuk dikelola BPS</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Anggaran tetap dikelola Kementerian penyelenggara.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Mengubah status surveinya menjadi Statistik Khusus</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Survei Kementerian tetap Statistik Sektoral.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Meminta persetujuan Forum Masyarakat Statistik sebelum penganggaran</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. FMS adalah wadah konsultasi, bukan pemberi izin survei.</div></div></div>"
+  },
+  {
+    "babId": "regulasi_01",
+    "babCode": "RG 1",
+    "babTitle": "UU 16/1997, PP 51/1999 & ROMANTIK",
+    "sub": "REGULASI",
+    "id": "MR36",
+    "topic": "Forum Masyarakat Statistik (FMS)",
+    "stem": "Wadah konsultasi non-struktural dan independen yang dibentuk berdasarkan UU No. 16 Tahun 1997, beranggotakan unsur pemerintah, pakar, dan masyarakat untuk memberi saran pertimbangan kepada BPS disebut ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Dewan Pengarah Satu Data"
+      },
+      {
+        "key": "B",
+        "text": "Forum Masyarakat Statistik (FMS)"
+      },
+      {
+        "key": "C",
+        "text": "Komisi Statistik Nasional"
+      },
+      {
+        "key": "D",
+        "text": "Badan Pengawas Sensus"
+      },
+      {
+        "key": "E",
+        "text": "Majelis Kode Etik Statistisi"
+      }
+    ],
+    "answer": "B",
+    "humanSummary": "Pasal 28 UU 16/1997 mengamanatkan pembentukan Forum Masyarakat Statistik (FMS) sebagai wadah non-struktural yang independen untuk memberi saran dan pertimbangan kepada BPS.",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Wadah non-struktural independen pemberi saran ke BPS (UU 16/1997)",
+                  "why": "Anggota: pemerintah, pakar, masyarakat"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Nama resmi di UU 16/1997 = Forum Masyarakat Statistik (FMS)",
+                  "why": "Kunci Opsi B"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi B",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Forum Masyarakat Statistik (FMS) (Opsi B).",
+                  "why": "Kunci sahih: Opsi B"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>RG 1</div><div class='vblock-sub'>Forum Masyarakat Statistik</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Pasal 28 UU 16/1997 mengamanatkan pembentukan Forum Masyarakat Statistik (FMS) sebagai wadah non-struktural yang independen untuk memberi saran dan pertimbangan kepada BPS.</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Wadah konsultasi non-struktural UU 16/1997 = FMS -> B.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi B — Forum Masyarakat Statistik (FMS)",
+                  "why": "Opsi B ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>RG 1</div><div class='vblock-sub'>Forum Masyarakat Statistik</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Pasal 28 UU 16/1997 mengamanatkan pembentukan Forum Masyarakat Statistik (FMS) sebagai wadah non-struktural yang independen untuk memberi saran dan pertimbangan kepada BPS.</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>Dewan Pengarah Satu Data</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Dewan Pengarah SDI adalah lembaga di Perpres 39/2019.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>B &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Forum Masyarakat Statistik (FMS)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. FMS adalah wadah konsultasi non-struktural dalam UU 16/1997.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>Komisi Statistik Nasional</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Bukan nomenklatur UU 16/1997.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Badan Pengawas Sensus</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Bukan nomenklatur UU 16/1997.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Majelis Kode Etik Statistisi</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Bukan lembaga dalam UU 16/1997.</div></div></div>"
+  },
+  {
+    "babId": "regulasi_01",
+    "babCode": "RG 1",
+    "babTitle": "UU 16/1997, PP 51/1999 & ROMANTIK",
+    "sub": "REGULASI",
+    "id": "MR37",
+    "topic": "4 Cara Pengumpulan Data Pasal 5 UU 16/1997",
+    "stem": "Manakah di antara daftar berikut yang BUKAN termasuk 4 cara pengumpulan data resmi dalam Pasal 5 UU No. 16 Tahun 1997?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Sensus"
+      },
+      {
+        "key": "B",
+        "text": "Survei"
+      },
+      {
+        "key": "C",
+        "text": "Kompilasi Produk Administrasi"
+      },
+      {
+        "key": "D",
+        "text": "Cara lain sesuai dengan perkembangan ilmu pengetahuan dan teknologi"
+      },
+      {
+        "key": "E",
+        "text": "Wawancara mendalam (In-depth Interview)"
+      }
+    ],
+    "answer": "E",
+    "humanSummary": "Pasal 5 UU 16/1997 menetapkan 4 cara pengumpulan data: (1) Sensus, (2) Survei, (3) Kompilasi Produk Administrasi, (4) Cara lain sesuai IPTEK. Wawancara adalah teknik, bukan 4 cara Pasal 5.",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "4 Cara Pasal 5: Sensus, Survei, Kompromin, Cara lain IPTEK",
+                  "why": "Hafal mati FR wajib"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Wawancara mendalam = teknik pengumpulan, bukan 4 cara resmi Pasal 5",
+                  "why": "Kunci Opsi E"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi E",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Wawancara mendalam (In-depth Interview) (Opsi E).",
+                  "why": "Kunci sahih: Opsi E"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>RG 1</div><div class='vblock-sub'>4 Cara Pengumpulan Data Pa</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi E &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Pasal 5 UU 16/1997 menetapkan 4 cara pengumpulan data: (1) Sensus, (2) Survei, (3) Kompilasi Produk Administrasi, (4) Cara lain sesuai IPTEK. Wawancara adalah teknik, bukan 4 cara Pasal 5.</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "4 Cara Pasal 5 = Sensus, Survei, Kompromin, IPTEK → Wawancara BUKAN -> E.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi E — Wawancara mendalam (In-depth Interview)",
+                  "why": "Opsi E ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>RG 1</div><div class='vblock-sub'>4 Cara Pengumpulan Data Pa</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi E &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Pasal 5 UU 16/1997 menetapkan 4 cara pengumpulan data: (1) Sensus, (2) Survei, (3) Kompilasi Produk Administrasi, (4) Cara lain sesuai IPTEK. Wawancara adalah teknik, bukan 4 cara Pasal 5.</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>Sensus</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Sensus adalah cara ke-1 Pasal 5.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>Survei</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Survei adalah cara ke-2 Pasal 5.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>Kompilasi Produk Administrasi</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Kompromin adalah cara ke-3 Pasal 5.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Cara lain sesuai dengan perkembangan ilmu pengetahuan dan teknologi</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Cara lain sesuai IPTEK adalah cara ke-4 Pasal 5.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>E &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Wawancara mendalam (In-depth Interview)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. Wawancara adalah teknik pencacahan, bukan salah satu dari 4 cara resmi Pasal 5.</div></div></div>"
+  },
+  {
+    "babId": "regulasi_02",
+    "babCode": "RG 2",
+    "babTitle": "Satu Data (SDI), EPSS & Jabfung Statistisi",
+    "sub": "REGULASI",
+    "id": "MR38",
+    "topic": "4 Prinsip Satu Data Indonesia (Perpres 39/2019)",
+    "stem": "Menurut Perpres No. 39 Tahun 2019 tentang Satu Data Indonesia (SDI), data yang dihasilkan Produsen Data wajib memenuhi 4 prinsip utama, yaitu ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Standar Data, Metadata, Interoperabilitas Data, serta Kode Referensi dan/atau Data Induk"
+      },
+      {
+        "key": "B",
+        "text": "Validitas, Reliabilitas, Objektivitas, dan Kerahasiaan"
+      },
+      {
+        "key": "C",
+        "text": "Sensus, Survei, Kompromin, dan Big Data"
+      },
+      {
+        "key": "D",
+        "text": "Cepat, Murah, Akurat, dan Terbuka"
+      },
+      {
+        "key": "E",
+        "text": "Desain, Pengumpulan, Pengolahan, dan Diseminasi"
+      }
+    ],
+    "answer": "A",
+    "humanSummary": "Empat prinsip wajib Satu Data Indonesia (Perpres 39/2019): (1) Standar Data, (2) Metadata, (3) Interoperabilitas Data, dan (4) Kode Referensi dan/atau Data Induk.",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Perpres 39/2019 → 4 Prinsip SDI",
+                  "why": "Pilar tata kelola data pemerintah"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Standar Data + Metadata + Interoperabilitas + Kode Referensi/Data Induk",
+                  "why": "Kunci Opsi A"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi A",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Standar Data, Metadata, Interoperabilitas Data, serta Kode Referensi dan/atau Data Induk (Opsi A).",
+                  "why": "Kunci sahih: Opsi A"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>RG 2</div><div class='vblock-sub'>4 Prinsip Satu Data Indone</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi A &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Empat prinsip wajib Satu Data Indonesia (Perpres 39/2019): (1) Standar Data, (2) Metadata, (3) Interoperabilitas Data, dan (4) Kode Referensi dan/atau Data Induk.</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "4 Prinsip SDI = Standar Data, Metadata, Interoperabilitas, Kode Referensi -> A.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi A — Standar Data, Metadata, Interoperabilitas Data, serta Kode Referensi dan/atau Data Induk",
+                  "why": "Opsi A ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>RG 2</div><div class='vblock-sub'>4 Prinsip Satu Data Indone</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi A &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Empat prinsip wajib Satu Data Indonesia (Perpres 39/2019): (1) Standar Data, (2) Metadata, (3) Interoperabilitas Data, dan (4) Kode Referensi dan/atau Data Induk.</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>A &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Standar Data, Metadata, Interoperabilitas Data, serta Kode Referensi dan/atau Data Induk</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. Keempatnya adalah 4 prinsip resmi Satu Data Indonesia dalam Perpres 39/2019.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>Validitas, Reliabilitas, Objektivitas, dan Kerahasiaan</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Itu prinsip umum kualitas penelitian, bukan 4 prinsip SDI.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>Sensus, Survei, Kompromin, dan Big Data</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Itu 4 cara pengumpulan data UU 16/1997.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Cepat, Murah, Akurat, dan Terbuka</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Bukan prinsip resmi Perpres 39/2019.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Desain, Pengumpulan, Pengolahan, dan Diseminasi</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Itu tahapan proses bisnis GSBPM.</div></div></div>"
+  },
+  {
+    "babId": "regulasi_02",
+    "babCode": "RG 2",
+    "babTitle": "Satu Data (SDI), EPSS & Jabfung Statistisi",
+    "sub": "REGULASI",
+    "id": "MR39",
+    "topic": "Aktor Tata Kelola Satu Data Indonesia",
+    "stem": "Dalam penyelenggaraan Satu Data Indonesia di tingkat Pemerintah Daerah, unit yang bertugas memeriksa kesesuaian data dari OPD terhadap prinsip SDI dan mempublikasikannya di Portal Satu Data Daerah adalah ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Pembina Data (BPS)"
+      },
+      {
+        "key": "B",
+        "text": "Walidata (Diskominfo / unit pengelola data)"
+      },
+      {
+        "key": "C",
+        "text": "Produsen Data (OPD teknis)"
+      },
+      {
+        "key": "D",
+        "text": "Forum Masyarakat Statistik"
+      },
+      {
+        "key": "E",
+        "text": "Inspektorat Daerah"
+      }
+    ],
+    "answer": "B",
+    "humanSummary": "Pembagian peran SDI: OPD = Produsen Data (menghasilkan data), Diskominfo = Walidata (memeriksa kesesuaian prinsip SDI & menyebarluaskan), BPS = Pembina Data Statistik.",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Tugas: periksa kesesuaian prinsip SDI & sebarluaskan data OPD",
+                  "why": "Peran sentral Walidata"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Pemeriksa & pengelola portal data daerah = Walidata (Diskominfo)",
+                  "why": "Kunci Opsi B"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi B",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Walidata (Diskominfo / unit pengelola data) (Opsi B).",
+                  "why": "Kunci sahih: Opsi B"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>RG 2</div><div class='vblock-sub'>Aktor Tata Kelola Satu Dat</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Pembagian peran SDI: OPD = Produsen Data (menghasilkan data), Diskominfo = Walidata (memeriksa kesesuaian prinsip SDI & menyebarluaskan), BPS = Pembina Data Statistik.</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "OPD = Produsen; Diskominfo = Walidata (cek & rilis); BPS = Pembina -> B.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi B — Walidata (Diskominfo / unit pengelola data)",
+                  "why": "Opsi B ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>RG 2</div><div class='vblock-sub'>Aktor Tata Kelola Satu Dat</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Pembagian peran SDI: OPD = Produsen Data (menghasilkan data), Diskominfo = Walidata (memeriksa kesesuaian prinsip SDI & menyebarluaskan), BPS = Pembina Data Statistik.</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>Pembina Data (BPS)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. BPS berperan sebagai Pembina Data Statistik (pembinaan metodologi/standar).</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>B &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Walidata (Diskominfo / unit pengelola data)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. Walidata bertugas mengumpulkan, memeriksa kesesuaian prinsip SDI, dan menyebarluaskan data.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>Produsen Data (OPD teknis)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Produsen Data adalah OPD penghasil data.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Forum Masyarakat Statistik</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. FMS tidak masuk struktur pelaksana SDI.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Inspektorat Daerah</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Inspektorat bukan aktor pengelola portal SDI.</div></div></div>"
+  },
+  {
+    "babId": "regulasi_02",
+    "babCode": "RG 2",
+    "babTitle": "Satu Data (SDI), EPSS & Jabfung Statistisi",
+    "sub": "REGULASI",
+    "id": "MR40",
+    "topic": "5 Unsur Standar Data (PerBPS 4/2020)",
+    "stem": "Berdasarkan Peraturan BPS No. 4 Tahun 2020 tentang Petunjuk Teknis Standar Data Statistik, lima unsur pembentuk Standar Data adalah ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Konsep, Definisi, Klasifikasi, Ukuran, dan Satuan"
+      },
+      {
+        "key": "B",
+        "text": "Nama, Alamat, Kode Pos, Wilayah, dan Tahun"
+      },
+      {
+        "key": "C",
+        "text": "Input, Proses, Output, Outcome, dan Impact"
+      },
+      {
+        "key": "D",
+        "text": "Mean, Median, Modus, Varians, dan Simpangan Baku"
+      },
+      {
+        "key": "E",
+        "text": "Variabel, Indikator, Kuesioner, Sampel, dan Bobot"
+      }
+    ],
+    "answer": "A",
+    "humanSummary": "PerBPS No. 4/2020 menetapkan 5 unsur wajib Standar Data Statistik: Konsep, Definisi, Klasifikasi, Ukuran, dan Satuan.",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "PerBPS 4/2020 → 5 unsur Standar Data",
+                  "why": "Hafal mnemonik: K-D-K-U-S"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Konsep, Definisi, Klasifikasi, Ukuran, Satuan",
+                  "why": "Kunci Opsi A"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi A",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Konsep, Definisi, Klasifikasi, Ukuran, dan Satuan (Opsi A).",
+                  "why": "Kunci sahih: Opsi A"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>RG 2</div><div class='vblock-sub'>5 Unsur Standar Data (PerB</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi A &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>PerBPS No. 4/2020 menetapkan 5 unsur wajib Standar Data Statistik: Konsep, Definisi, Klasifikasi, Ukuran, dan Satuan.</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "5 Unsur Standar Data = Konsep, Definisi, Klasifikasi, Ukuran, Satuan -> A.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi A — Konsep, Definisi, Klasifikasi, Ukuran, dan Satuan",
+                  "why": "Opsi A ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>RG 2</div><div class='vblock-sub'>5 Unsur Standar Data (PerB</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi A &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>PerBPS No. 4/2020 menetapkan 5 unsur wajib Standar Data Statistik: Konsep, Definisi, Klasifikasi, Ukuran, dan Satuan.</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>A &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Konsep, Definisi, Klasifikasi, Ukuran, dan Satuan</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. Kelima unsur resmi PerBPS 4/2020 adalah Konsep, Definisi, Klasifikasi, Ukuran, Satuan.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>Nama, Alamat, Kode Pos, Wilayah, dan Tahun</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Itu komponen identitas alamat, bukan Standar Data.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>Input, Proses, Output, Outcome, dan Impact</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Itu kerangka evaluasi program.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Mean, Median, Modus, Varians, dan Simpangan Baku</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Itu ukuran statistika deskriptif.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Variabel, Indikator, Kuesioner, Sampel, dan Bobot</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Bukan 5 unsur resmi PerBPS 4/2020.</div></div></div>"
+  },
+  {
+    "babId": "regulasi_02",
+    "babCode": "RG 2",
+    "babTitle": "Satu Data (SDI), EPSS & Jabfung Statistisi",
+    "sub": "REGULASI",
+    "id": "MR41",
+    "topic": "3 Jenis Metadata Statistik (PerBPS 5/2020)",
+    "stem": "Peraturan BPS No. 5 Tahun 2020 tentang Petunjuk Teknis Metadata Statistik membagi formulir metadata statistik menjadi tiga jenis baku, yaitu ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "MS-Kegiatan (MS-Keg), MS-Variabel (MS-Var), dan MS-Indikator (MS-Ind)"
+      },
+      {
+        "key": "B",
+        "text": "MS-Primer, MS-Sekunder, dan MS-Tersier"
+      },
+      {
+        "key": "C",
+        "text": "MS-Dasar, MS-Sektoral, dan MS-Khusus"
+      },
+      {
+        "key": "D",
+        "text": "MS-Input, MS-Proses, dan MS-Output"
+      },
+      {
+        "key": "E",
+        "text": "MS-Nasional, MS-Provinsi, dan MS-Kabupaten"
+      }
+    ],
+    "answer": "A",
+    "humanSummary": "Tiga jenis Metadata Statistik resmi BPS (PerBPS 5/2020) adalah Metadata Kegiatan (MS-Keg), Metadata Variabel (MS-Var), dan Metadata Indikator (MS-Ind).",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "PerBPS 5/2020 → 3 formulir Metadata Statistik",
+                  "why": "Kegiatan, Variabel, Indikator"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "MS-Keg, MS-Var, dan MS-Ind",
+                  "why": "Kunci Opsi A"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi A",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "MS-Kegiatan (MS-Keg), MS-Variabel (MS-Var), dan MS-Indikator (MS-Ind) (Opsi A).",
+                  "why": "Kunci sahih: Opsi A"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>RG 2</div><div class='vblock-sub'>3 Jenis Metadata Statistik</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi A &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Tiga jenis Metadata Statistik resmi BPS (PerBPS 5/2020) adalah Metadata Kegiatan (MS-Keg), Metadata Variabel (MS-Var), dan Metadata Indikator (MS-Ind).</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "3 Metadata PerBPS 5/2020 = MS-Keg, MS-Var, MS-Ind -> A.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi A — MS-Kegiatan (MS-Keg), MS-Variabel (MS-Var), dan MS-Indikator (MS-Ind)",
+                  "why": "Opsi A ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>RG 2</div><div class='vblock-sub'>3 Jenis Metadata Statistik</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi A &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Tiga jenis Metadata Statistik resmi BPS (PerBPS 5/2020) adalah Metadata Kegiatan (MS-Keg), Metadata Variabel (MS-Var), dan Metadata Indikator (MS-Ind).</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>A &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>MS-Kegiatan (MS-Keg), MS-Variabel (MS-Var), dan MS-Indikator (MS-Ind)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. Ketiga jenis metadata resmi BPS adalah MS-Keg, MS-Var, dan MS-Ind.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>MS-Primer, MS-Sekunder, dan MS-Tersier</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Bukan pembagian metadata BPS.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>MS-Dasar, MS-Sektoral, dan MS-Khusus</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Itu 3 jenis statistik UU 16/1997.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>MS-Input, MS-Proses, dan MS-Output</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Bukan nomenklatur PerBPS 5/2020.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>MS-Nasional, MS-Provinsi, dan MS-Kabupaten</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Metadata tidak dibagi berdasarkan level wilayah.</div></div></div>"
+  },
+  {
+    "babId": "regulasi_02",
+    "babCode": "RG 2",
+    "babTitle": "Satu Data (SDI), EPSS & Jabfung Statistisi",
+    "sub": "REGULASI",
+    "id": "MR42",
+    "topic": "Struktur EPSS (PerBPS 3/2022)",
+    "stem": "Evaluasi Penyelenggaraan Statistik Sektoral (EPSS) berdasarkan Peraturan BPS No. 3 Tahun 2022 menilai kematangan statistik K/L/Pemda melalui struktur penilaian sebanyak ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "4 Domain, 16 Aspek, 32 Indikator"
+      },
+      {
+        "key": "B",
+        "text": "5 Domain, 19 Aspek, 38 Indikator"
+      },
+      {
+        "key": "C",
+        "text": "6 Domain, 20 Aspek, 40 Indikator"
+      },
+      {
+        "key": "D",
+        "text": "3 Domain, 12 Aspek, 24 Indikator"
+      },
+      {
+        "key": "E",
+        "text": "5 Domain, 15 Aspek, 30 Indikator"
+      }
+    ],
+    "answer": "B",
+    "humanSummary": "Angka wajib hafal EPSS (PerBPS 3/2022): 5 Domain, 19 Aspek, dan 38 Indikator (menghasilkan nilai IPS skala 1,00–5,00).",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "PerBPS 3/2022 → EPSS: 5 – 19 – 38",
+                  "why": "5 Domain, 19 Aspek, 38 Indikator"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "5 Domain, 19 Aspek, 38 Indikator → Kunci Opsi B",
+                  "why": "19 × 2 = 38 mudah diingat!"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi B",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "5 Domain, 19 Aspek, 38 Indikator (Opsi B).",
+                  "why": "Kunci sahih: Opsi B"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>RG 2</div><div class='vblock-sub'>Struktur EPSS (PerBPS 3/20</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Angka wajib hafal EPSS (PerBPS 3/2022): 5 Domain, 19 Aspek, dan 38 Indikator (menghasilkan nilai IPS skala 1,00–5,00).</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "EPSS = 5 Domain · 19 Aspek · 38 Indikator -> B.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi B — 5 Domain, 19 Aspek, 38 Indikator",
+                  "why": "Opsi B ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>RG 2</div><div class='vblock-sub'>Struktur EPSS (PerBPS 3/20</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Angka wajib hafal EPSS (PerBPS 3/2022): 5 Domain, 19 Aspek, dan 38 Indikator (menghasilkan nilai IPS skala 1,00–5,00).</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>4 Domain, 16 Aspek, 32 Indikator</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Angka struktur tidak sesuai PerBPS 3/2022.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>B &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>5 Domain, 19 Aspek, 38 Indikator</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. Struktur resmi EPSS adalah 5 Domain, 19 Aspek, dan 38 Indikator.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>6 Domain, 20 Aspek, 40 Indikator</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Angka struktur tidak sesuai PerBPS 3/2022.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>3 Domain, 12 Aspek, 24 Indikator</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Angka struktur tidak sesuai PerBPS 3/2022.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>5 Domain, 15 Aspek, 30 Indikator</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Angka struktur tidak sesuai PerBPS 3/2022.</div></div></div>"
+  },
+  {
+    "babId": "regulasi_02",
+    "babCode": "RG 2",
+    "babTitle": "Satu Data (SDI), EPSS & Jabfung Statistisi",
+    "sub": "REGULASI",
+    "id": "MR43",
+    "topic": "Predikat Indeks Pembangunan Statistik (IPS)",
+    "stem": "Hasil penilaian EPSS suatu Pemerintah Kabupaten memperoleh nilai Indeks Pembangunan Statistik (IPS) sebesar 2,85. Berdasarkan Pasal 18 PerBPS No. 3 Tahun 2022, predikat capaian IPS tersebut adalah ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Kurang"
+      },
+      {
+        "key": "B",
+        "text": "Cukup"
+      },
+      {
+        "key": "C",
+        "text": "Baik"
+      },
+      {
+        "key": "D",
+        "text": "Sangat Baik"
+      },
+      {
+        "key": "E",
+        "text": "Memuaskan"
+      }
+    ],
+    "answer": "C",
+    "humanSummary": "Batas predikat IPS (Pasal 18 PerBPS 3/2022): Kurang (<1,8), Cukup (1,8–<2,6), Baik (2,6–<3,5), Sangat Baik (3,5–<4,2), Memuaskan (4,2–5,0). Maka 2,85 = Baik.",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Nilai IPS = 2,85; Rentang Baik = 2,60 s.d. < 3,50",
+                  "why": "Pasal 18 PerBPS 3/2022"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "2,6 ≤ 2,85 < 3,5 → Predikat Baik",
+                  "why": "Kunci Opsi C"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi C",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Baik (Opsi C).",
+                  "why": "Kunci sahih: Opsi C"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>RG 2</div><div class='vblock-sub'>Predikat Indeks Pembanguna</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Batas predikat IPS (Pasal 18 PerBPS 3/2022): Kurang (<1,8), Cukup (1,8–<2,6), Baik (2,6–<3,5), Sangat Baik (3,5–<4,2), Memuaskan (4,2–5,0). Maka 2,85 = Baik.</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "IPS 2,6–<3,5 = Baik -> C.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi C — Baik",
+                  "why": "Opsi C ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>RG 2</div><div class='vblock-sub'>Predikat Indeks Pembanguna</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Batas predikat IPS (Pasal 18 PerBPS 3/2022): Kurang (<1,8), Cukup (1,8–<2,6), Baik (2,6–<3,5), Sangat Baik (3,5–<4,2), Memuaskan (4,2–5,0). Maka 2,85 = Baik.</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>Kurang</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Kurang adalah < 1,8.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>Cukup</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Cukup adalah 1,8 s.d. < 2,6.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>C &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Baik</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. Nilai 2,85 berada di rentang 2,6–<3,5 (Baik).</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Sangat Baik</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Sangat Baik adalah 3,5 s.d. < 4,2.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Memuaskan</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Memuaskan adalah 4,2 s.d. 5,0.</div></div></div>"
+  },
+  {
+    "babId": "regulasi_02",
+    "babCode": "RG 2",
+    "babTitle": "Satu Data (SDI), EPSS & Jabfung Statistisi",
+    "sub": "REGULASI",
+    "id": "MR44",
+    "topic": "Konversi Angka Kredit SKP (PermenPANRB 1/2023)",
+    "stem": "Berdasarkan PermenPANRB No. 1 Tahun 2023 tentang Jabatan Fungsional, seorang Statistisi Ahli Pertama yang meraih predikat kinerja tahunan SKP 'Baik' (koefisien 100%) akan memperoleh Angka Kredit tahunan sebesar ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "6,25"
+      },
+      {
+        "key": "B",
+        "text": "12,5"
+      },
+      {
+        "key": "C",
+        "text": "25,0"
+      },
+      {
+        "key": "D",
+        "text": "37,5"
+      },
+      {
+        "key": "E",
+        "text": "50,0"
+      }
+    ],
+    "answer": "B",
+    "humanSummary": "Koefisien Angka Kredit tahunan Jabfung kategori Keahlian: Ahli Pertama = 12,5/tahun (Baik 100%), Ahli Muda = 25/tahun, Ahli Madya = 37,5/tahun, Ahli Utama = 50/tahun.",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Jenjang: Ahli Pertama · Predikat: Baik (100%)",
+                  "why": "PermenPANRB 1/2023 tanpa DUPAK"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Koefisien Ahli Pertama = 12,5 × 100% = 12,5/tahun",
+                  "why": "Jika Sangat Baik (150%) = 18,75"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi B",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "12,5 (Opsi B).",
+                  "why": "Kunci sahih: Opsi B"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>RG 2</div><div class='vblock-sub'>Konversi Angka Kredit SKP </div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Koefisien Angka Kredit tahunan Jabfung kategori Keahlian: Ahli Pertama = 12,5/tahun (Baik 100%), Ahli Muda = 25/tahun, Ahli Madya = 37,5/tahun, Ahli Utama = 50/tahun.</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Ahli Pertama (Baik) = 12,5 | Muda = 25 | Madya = 37,5 | Utama = 50 -> B.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi B — 12,5",
+                  "why": "Opsi B ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>RG 2</div><div class='vblock-sub'>Konversi Angka Kredit SKP </div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Koefisien Angka Kredit tahunan Jabfung kategori Keahlian: Ahli Pertama = 12,5/tahun (Baik 100%), Ahli Muda = 25/tahun, Ahli Madya = 37,5/tahun, Ahli Utama = 50/tahun.</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>6,25</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. 6,25 adalah predikat Kurang (50%).</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>B &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>12,5</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. Koefisien Angka Kredit tahunan Ahli Pertama untuk predikat Baik adalah 12,5.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>25,0</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. 25,0 adalah koefisien Ahli Muda.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>37,5</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. 37,5 adalah koefisien Ahli Madya.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>50,0</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. 50,0 adalah koefisien Ahli Utama.</div></div></div>"
+  },
+  {
+    "babId": "regulasi_02",
+    "babCode": "RG 2",
+    "babTitle": "Satu Data (SDI), EPSS & Jabfung Statistisi",
+    "sub": "REGULASI",
+    "id": "MR45",
+    "topic": "Jenjang & Golongan Statistisi Ahli Pertama",
+    "stem": "Menurut PermenPANRB No. 12 Tahun 2022 tentang Jabatan Fungsional Statistisi, Statistisi Ahli Pertama termasuk dalam kategori Keahlian yang menduduki pangkat/golongan ruang ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "II/c dan II/d"
+      },
+      {
+        "key": "B",
+        "text": "III/a dan III/b"
+      },
+      {
+        "key": "C",
+        "text": "III/c dan III/d"
+      },
+      {
+        "key": "D",
+        "text": "IV/a, IV/b, dan IV/c"
+      },
+      {
+        "key": "E",
+        "text": "IV/d dan IV/e"
+      }
+    ],
+    "answer": "B",
+    "humanSummary": "Jenjang Jabfung Statistisi Keahlian: Ahli Pertama (III/a–III/b), Ahli Muda (III/c–III/d), Ahli Madya (IV/a–IV/c), Ahli Utama (IV/d–IV/e).",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Statistisi Ahli Pertama = jenjang pertama kategori Keahlian (S1/D4)",
+                  "why": "PermenPANRB 12/2022"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Ahli Pertama = Golongan III/a (Penata Muda) dan III/b (Penata Muda Tk. I)",
+                  "why": "Kunci Opsi B"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi B",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "III/a dan III/b (Opsi B).",
+                  "why": "Kunci sahih: Opsi B"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>RG 2</div><div class='vblock-sub'>Jenjang & Golongan Statist</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Jenjang Jabfung Statistisi Keahlian: Ahli Pertama (III/a–III/b), Ahli Muda (III/c–III/d), Ahli Madya (IV/a–IV/c), Ahli Utama (IV/d–IV/e).</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Ahli Pertama = III/a–III/b -> B.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi B — III/a dan III/b",
+                  "why": "Opsi B ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>RG 2</div><div class='vblock-sub'>Jenjang & Golongan Statist</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Jenjang Jabfung Statistisi Keahlian: Ahli Pertama (III/a–III/b), Ahli Muda (III/c–III/d), Ahli Madya (IV/a–IV/c), Ahli Utama (IV/d–IV/e).</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>II/c dan II/d</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Golongan II adalah kategori Keterampilan (Asisten Statistisi Terampil/Mahir).</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>B &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>III/a dan III/b</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. Statistisi Ahli Pertama menduduki golongan III/a dan III/b.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>III/c dan III/d</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. III/c–III/d adalah Ahli Muda.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>IV/a, IV/b, dan IV/c</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. IV/a–IV/c adalah Ahli Madya.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>IV/d dan IV/e</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. IV/d–IV/e adalah Ahli Utama.</div></div></div>"
   }
 ]);

@@ -90,7 +90,7 @@
         </a>
         <div class="min-w-0">
           <h1 id="headerTitle" class="font-bold text-sm sm:text-base tracking-tight truncate">Mini TO SKB Statistisi (Steril)</h1>
-          <div id="headerSub" class="text-[11px] text-[var(--muted)] truncate">Bank Khusus SKB · 160 Soal Steril · Target 400+/500</div>
+          <div id="headerSub" class="text-[11px] text-[var(--muted)] truncate">Bank Khusus SKB · 240 Soal Steril · Target 400+/500</div>
         </div>
       </div>
 
@@ -290,10 +290,11 @@
     }
 
     const PRESETS = [
-      { id: "custom",   label: "Custom (1–40)", total: 5,  mins: 5,  desc: "Coba cepat 1–5 soal atau bebas atur jumlah!", isCustom: true },
-      { id: "kilat",    label: "Kilat",         total: 15, mins: 14, mix: { UMUM: 5, PROSES: 4, ANALISIS: 4, REGULASI: 2 },  desc: "5 KU · 4 Proses · 4 Analisis · 2 Regulasi (~56d)" },
-      { id: "harian",   label: "Harian",        total: 25, mins: 23, mix: { UMUM: 9, PROSES: 6, ANALISIS: 6, REGULASI: 4 },  desc: "9 KU · 6 Proses · 6 Analisis · 4 Regulasi (1/4 CAT!)", rec: true },
-      { id: "intensif", label: "Intensif",      total: 40, mins: 36, mix: { UMUM: 14, PROSES: 10, ANALISIS: 10, REGULASI: 6 }, desc: "14 KU · 10 Proses · 10 Analisis · 6 Regulasi" }
+      { id: "custom",   label: "Custom (1–40)", total: 5,   mins: 5,  desc: "Coba cepat 1–5 soal atau bebas atur jumlah!", isCustom: true },
+      { id: "kilat",    label: "Kilat",         total: 15,  mins: 14, mix: { UMUM: 5,  PROSES: 4,  ANALISIS: 4,  REGULASI: 2 },  desc: "5 KU · 4 Proses · 4 Analisis · 2 Regulasi (~56d)" },
+      { id: "harian",   label: "Harian",        total: 25,  mins: 23, mix: { UMUM: 9,  PROSES: 6,  ANALISIS: 6,  REGULASI: 4 },  desc: "9 KU · 6 Proses · 6 Analisis · 4 Regulasi (1/4 CAT!)", rec: true },
+      { id: "intensif", label: "Intensif",      total: 40,  mins: 36, mix: { UMUM: 14, PROSES: 10, ANALISIS: 10, REGULASI: 6 },  desc: "14 KU · 10 Proses · 10 Analisis · 6 Regulasi" },
+      { id: "cat100",   label: "🔥 CAT BKN Penuh", total: 100, mins: 90, mix: { UMUM: 35, PROSES: 25, ANALISIS: 25, REGULASI: 15 }, desc: "100 Soal · 90 Menit (Proporsi Resmi 35/25/25/15 · 54d/soal!)" }
     ];
 
     let phase = "setup"; // setup | exam | review
