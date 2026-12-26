@@ -81,10 +81,20 @@
       <button data-tab="gates" type="button" class="tab-btn px-3.5 py-2 rounded-lg text-[var(--muted)]">4 Stage Gate &amp; Handoff AI</button>
     </div>
 
-    <!-- TAB 1: 50-DAY PLAN -->
+    <!-- TAB 1: PLAN (MODE SAMPINGAN 30 HARI vs MODE FULL 50 HARI) -->
     <section id="sec-plan" class="space-y-4">
+      <div class="rounded-2xl bg-[var(--surface)] border border-[var(--accent)]/40 p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="text-xs font-extrabold uppercase tracking-wide text-[var(--accent)]">Pilih Ritme Belajar SKB Anda</div>
+          <div id="planModeDesc" class="text-xs text-[var(--muted)] mt-0.5">Mode Sampingan 15 mnt/hari cocok untuk Bulan 1 saat fokus utama di SKD; pindah ke Full 50 Hari saat gaspol SKB!</div>
+        </div>
+        <div class="inline-flex p-1 rounded-xl bg-[var(--surface-2)] text-xs font-bold gap-1">
+          <button data-pmode="side30" type="button" class="pmode-btn px-3 py-1.5 rounded-lg transition">🌱 Sampingan 30 Hari (15m/hr)</button>
+          <button data-pmode="full50" type="button" class="pmode-btn px-3 py-1.5 rounded-lg transition">🔥 Full 50 Hari (Gaspol)</button>
+        </div>
+      </div>
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="inline-flex p-1 rounded-xl bg-[var(--surface-2)] text-xs font-semibold gap-1" id="phaseFilterBar">
+        <div class="inline-flex flex-wrap p-1 rounded-xl bg-[var(--surface-2)] text-xs font-semibold gap-1" id="phaseFilterBar">
           <button data-ph="1" type="button" class="ph-btn px-3 py-1.5 rounded-lg bg-[var(--surface)] text-[var(--ink)]">Fase 1: KU Dasar (H1–15)</button>
           <button data-ph="2" type="button" class="ph-btn px-3 py-1.5 rounded-lg text-[var(--muted)]">Fase 2: Proses &amp; Sampling (H16–27)</button>
           <button data-ph="3" type="button" class="ph-btn px-3 py-1.5 rounded-lg text-[var(--muted)]">Fase 3: Indikator &amp; Analisis (H28–39)</button>
@@ -235,6 +245,107 @@
       });
     }
 
+    const SIDE_DAYS = [
+      // MINGGU 1 (H1-7): SEKOLAH DARI NOL & KAMUS (10-15 MNT/HARI)
+      { day: 1, phase: 1, title: "Hari 1 · Kenalan Simbol Yunani & Skala NOIR (~12 mnt)", tasks: [
+        { id: "s1_1", label: "Selesaikan Tangga 0 (Simbol) & Tangga 1 (Skala NOIR) di Sekolah Dari Nol", href: "./Sekolah_Statistika_Dari_Nol.html" },
+        { id: "s1_2", label: "Dengar/baca 5 Flashcard pertama di Kamus Saku sebelum tidur", href: "./Kamus_Visual_Saku_SKB_Statistisi_2026.html" }
+      ]},
+      { day: 2, phase: 1, title: "Hari 2 · Mean, SD, Z-Score & Coba Simulator Hitung (~15 mnt)", tasks: [
+        { id: "s2_1", label: "Selesaikan Tangga 2 (Mean, SD & Z-Score) di Sekolah Dari Nol", href: "./Sekolah_Statistika_Dari_Nol.html" },
+        { id: "s2_2", label: "Coba preset Outlier [2,3,4,5,100] di Simulator Hitung Mini", href: "./Sekolah_Statistika_Dari_Nol.html#lab-hitung" }
+      ]},
+      { day: 3, phase: 1, title: "Hari 3 · Peluang, Bayes & Analogi Cicip Sup (~12 mnt)", tasks: [
+        { id: "s3_1", label: "Selesaikan Tangga 3 (Peluang/Bayes) & Tangga 4 (Sampling/CLT)", href: "./Sekolah_Statistika_Dari_Nol.html" }
+      ]},
+      { day: 4, phase: 1, title: "Hari 4 · Uji Hipotesis & Main Pohon Pilih Uji (~15 mnt)", tasks: [
+        { id: "s4_1", label: "Selesaikan Tangga 5 (Sidang Pengadilan Uji Hipotesis)", href: "./Sekolah_Statistika_Dari_Nol.html" },
+        { id: "s4_2", label: "Coba klik 3 skenario di Pohon Pilih Uji Statistik", href: "./Sekolah_Statistika_Dari_Nol.html#lab-uji" }
+      ]},
+      { day: 5, phase: 1, title: "Hari 5 · Regresi OLS & Dapur Survei BPS (~12 mnt)", tasks: [
+        { id: "s5_1", label: "Selesaikan Tangga 6 (Regresi OLS) & Tangga 7 (GSBPM Katering)", href: "./Sekolah_Statistika_Dari_Nol.html" }
+      ]},
+      { day: 6, phase: 1, title: "Hari 6 · 4 Rumus Wajib Indikator BPS (~15 mnt)", tasks: [
+        { id: "s6_1", label: "Selesaikan Tangga 8 (IHK, TPT, Response Rate, IPM) — Lulus 9/9 Tangga!", href: "./Sekolah_Statistika_Dari_Nol.html" },
+        { id: "s6_2", label: "Coba kalkulator Response Rate, Inflasi & TPT di Simulator Hitung", href: "./Sekolah_Statistika_Dari_Nol.html#lab-hitung" }
+      ]},
+      { day: 7, phase: 1, title: "Hari 7 · Santai: Jelajah Kamus Singkatan BPS & Flashcard (~10 mnt)", tasks: [
+        { id: "s7_1", label: "Baca santai 10 Flashcard (bisa pakai tombol 🔊 Dengarkan) & cek Kamus A–Z", href: "./Kamus_Visual_Saku_SKB_Statistisi_2026.html" }
+      ]},
+      // MINGGU 2 (H8-14): FONDASI STATISTIK DASAR KU 1-3 (15 MNT/HARI)
+      { day: 8, phase: 2, title: "Hari 8 · Bab KU 1 Materi A–Z (Konsep Dasar & Skala NOIR)", tasks: [
+        { id: "s8_1", label: "Baca 5 Pelajaran A–Z Bab KU 1 (fokus kotak Analogi Awam 30 Detik)", href: "./Perpustakaan_Master_SKB_Statistisi_2026.html#umum_01:kitab" }
+      ]},
+      { day: 9, phase: 2, title: "Hari 9 · Latihan Ringan KU 1 (5–10 Soal Tangga 1–2, Tanpa Timer)", tasks: [
+        { id: "s9_1", label: "Kerjakan 5–10 soal pertama Bab KU 1 santai + baca bedah opsi salah", href: "./Perpustakaan_Master_SKB_Statistisi_2026.html#umum_01:learn" }
+      ]},
+      { day: 10, phase: 2, title: "Hari 10 · Bab KU 2 Materi A–Z (Statistika Deskriptif)", tasks: [
+        { id: "s10_1", label: "Baca 5 Pelajaran A–Z Bab KU 2 (Mean, Median, IQR, SD, Skewness)", href: "./Perpustakaan_Master_SKB_Statistisi_2026.html#umum_02:kitab" }
+      ]},
+      { day: 11, phase: 2, title: "Hari 11 · Latihan Ringan KU 2 (5–10 Soal Tangga 1–2)", tasks: [
+        { id: "s11_1", label: "Kerjakan 5–10 soal pertama Bab KU 2 santai", href: "./Perpustakaan_Master_SKB_Statistisi_2026.html#umum_02:learn" }
+      ]},
+      { day: 12, phase: 2, title: "Hari 12 · Bab KU 3 Materi A–Z (Peluang & Distribusi)", tasks: [
+        { id: "s12_1", label: "Baca 5 Pelajaran A–Z Bab KU 3 (Kombinasi, Bayes, Binomial, Poisson, Normal)", href: "./Perpustakaan_Master_SKB_Statistisi_2026.html#umum_03:kitab" }
+      ]},
+      { day: 13, phase: 2, title: "Hari 13 · Latihan Ringan KU 3 (5–10 Soal Tangga 1–2)", tasks: [
+        { id: "s13_1", label: "Kerjakan 5–10 soal pertama Bab KU 3 santai", href: "./Perpustakaan_Master_SKB_Statistisi_2026.html#umum_03:learn" }
+      ]},
+      { day: 14, phase: 2, title: "Hari 14 · Review Santai Minggu 2 (Drill Skala Mode Santai)", tasks: [
+        { id: "s14_1", label: "Drill Refleks Skala NOIR (pilih mode Santai / 3 Menit) + 10 Flashcard", href: "./Drill_Refleks_Statistisi.html?cat=SKALA&min=3" }
+      ]},
+      // MINGGU 3 (H15-21): FONDASI INFERENSIA KU 4-6 (15 MNT/HARI)
+      { day: 15, phase: 3, title: "Hari 15 · Bab KU 4 Materi A–Z (Sampling, CLT & Selang Kepercayaan)", tasks: [
+        { id: "s15_1", label: "Baca 5 Pelajaran A–Z Bab KU 4 (SE = σ/√n, CLT, CI 95%, Slovin)", href: "./Perpustakaan_Master_SKB_Statistisi_2026.html#umum_04:kitab" }
+      ]},
+      { day: 16, phase: 3, title: "Hari 16 · Latihan Ringan KU 4 (5–10 Soal Tangga 1–2)", tasks: [
+        { id: "s16_1", label: "Kerjakan 5–10 soal pertama Bab KU 4 santai", href: "./Perpustakaan_Master_SKB_Statistisi_2026.html#umum_04:learn" }
+      ]},
+      { day: 17, phase: 3, title: "Hari 17 · Bab KU 5 Materi A–Z (Uji Hipotesis & Padanan Non-Parametrik)", tasks: [
+        { id: "s17_1", label: "Baca 5 Pelajaran A–Z Bab KU 5 sambil buka Pohon Pilih Uji Statistik", href: "./Perpustakaan_Master_SKB_Statistisi_2026.html#umum_05:kitab" }
+      ]},
+      { day: 18, phase: 3, title: "Hari 18 · Latihan Ringan KU 5 (5–10 Soal Tangga 1–2)", tasks: [
+        { id: "s18_1", label: "Kerjakan 5–10 soal pertama Bab KU 5 santai", href: "./Perpustakaan_Master_SKB_Statistisi_2026.html#umum_05:learn" }
+      ]},
+      { day: 19, phase: 3, title: "Hari 19 · Bab KU 6 Materi A–Z (Korelasi, Regresi OLS & Angka Indeks)", tasks: [
+        { id: "s19_1", label: "Baca 5 Pelajaran A–Z Bab KU 6 (R², 3 penyakit OLS, Laspeyres/Paasche)", href: "./Perpustakaan_Master_SKB_Statistisi_2026.html#umum_06:kitab" }
+      ]},
+      { day: 20, phase: 3, title: "Hari 20 · Latihan Ringan KU 6 (5–10 Soal Tangga 1–2)", tasks: [
+        { id: "s20_1", label: "Kerjakan 5–10 soal pertama Bab KU 6 santai", href: "./Perpustakaan_Master_SKB_Statistisi_2026.html#umum_06:learn" }
+      ]},
+      { day: 21, phase: 3, title: "Hari 21 · Review Santai Minggu 3 (Drill Pilih Uji & Flashcard UMUM)", tasks: [
+        { id: "s21_1", label: "Drill Refleks Pilih Uji & α/β (3 mnt) + dengar Flashcard kategori UMUM", href: "./Drill_Refleks_Statistisi.html?cat=UJI&min=3" }
+      ]},
+      // MINGGU 4 (H22-30): KENALAN DAPUR BPS, INDIKATOR & REGULASI (15 MNT/HARI)
+      { day: 22, phase: 4, title: "Hari 22 · Bab KK 1 Materi A–Z (GSBPM Fase 1–3 & Valid/Reliabel)", tasks: [
+        { id: "s22_1", label: "Baca 5 Pelajaran A–Z Bab KK 1 (fondasi kerja survei BPS)", href: "./Perpustakaan_Master_SKB_Statistisi_2026.html#proses_01:kitab" }
+      ]},
+      { day: 23, phase: 4, title: "Hari 23 · Bab KK 2 Materi A–Z (Stratified vs Cluster & Galat Survei)", tasks: [
+        { id: "s23_1", label: "Baca 5 Pelajaran A–Z Bab KK 2 (cukup baca & kerjakan Mini-Cek 3 soal)", href: "./Perpustakaan_Master_SKB_Statistisi_2026.html#proses_02:kitab" }
+      ]},
+      { day: 24, phase: 4, title: "Hari 24 · Bab KK 3–4 Ringkas (Response Rate, Imputasi & KBLI)", tasks: [
+        { id: "s24_1", label: "Baca Kartu Contekan PROSES (KK 1–4) di Kamus Visual Saku", href: "./Kamus_Visual_Saku_SKB_Statistisi_2026.html" }
+      ]},
+      { day: 25, phase: 4, title: "Hari 25 · Bab KK 5 Materi A–Z (IHK 2022=100, Inflasi & PDB ADHK)", tasks: [
+        { id: "s25_1", label: "Baca 5 Pelajaran A–Z Bab KK 5 (Indikator Makro Resmi BPS)", href: "./Perpustakaan_Master_SKB_Statistisi_2026.html#analisis_01:kitab" }
+      ]},
+      { day: 26, phase: 4, title: "Hari 26 · Bab KK 6 Materi A–Z (IPM, Kemiskinan P0–P2, Gini & Sakernas)", tasks: [
+        { id: "s26_1", label: "Baca 5 Pelajaran A–Z Bab KK 6 (Indikator Kesejahteraan & TPT)", href: "./Perpustakaan_Master_SKB_Statistisi_2026.html#analisis_02:kitab" }
+      ]},
+      { day: 27, phase: 4, title: "Hari 27 · Bab RG 1 Materi A–Z (UU 16/1997, Sensus 0-3-6 & ROMANTIK)", tasks: [
+        { id: "s27_1", label: "Baca 5 Pelajaran A–Z Bab RG 1 (Kitab Hukum Wajib BPS)", href: "./Perpustakaan_Master_SKB_Statistisi_2026.html#regulasi_01:kitab" }
+      ]},
+      { day: 28, phase: 4, title: "Hari 28 · Bab RG 2 Materi A–Z (Satu Data Indonesia, EPSS & Jabfung)", tasks: [
+        { id: "s28_1", label: "Baca 5 Pelajaran A–Z Bab RG 2 (Perpres 39/2019 & PerBPS 3/2022)", href: "./Perpustakaan_Master_SKB_Statistisi_2026.html#regulasi_02:kitab" }
+      ]},
+      { day: 29, phase: 4, title: "Hari 29 · Cek Pemanasan: 15 Soal Mini TO Kilat Pertama!", tasks: [
+        { id: "s29_1", label: "Coba 1× Mini TO Kilat 15 Soal untuk lihat skor baseline awal Anda (tanpa stres!)", href: "./Mini_TO_Harian.html" }
+      ]},
+      { day: 30, phase: 4, title: "Hari 30 · Lulus Fundamental Bulan 1! Siap Gaspol Full SKB Bulan 2", tasks: [
+        { id: "s30_1", label: "Review Flashcard yang belum hafal & beralih ke Mode Full 50 Hari saat SKD aman!", href: "./Kamus_Visual_Saku_SKB_Statistisi_2026.html" }
+      ]}
+    ];
+
     const GATES = [
       { id: "g1_1", label: "Gate 1 · Selesaikan minimal 1 Mini TO SKB (≥20 soal) untuk skor awal" },
       { id: "g1_2", label: "Gate 2 · Kuasai penuh ≥6 Bab KU Statistik Dasar (≥17/20 Benar & Yakin)" },
@@ -243,7 +354,11 @@
     ];
 
     let curTab = "plan", curPhase = 1, errFilter = "active", toChart = null;
+    let planMode = "side30";
+    try { planMode = localStorage.getItem("skb_stat_plan_mode_v1") || "side30"; } catch {}
     if (location.hash === "#errors") curTab = "errors";
+    if (location.hash === "#sampingan") { curTab = "plan"; planMode = "side30"; }
+    if (location.hash === "#full50") { curTab = "plan"; planMode = "full50"; }
 
     try {
       if (localStorage.getItem("skb_stat_theme_pref") === "dark") {
@@ -270,11 +385,12 @@
 
     function renderAll() {
       const { state, progressMap } = getReconciled();
-      const allTasks = DAYS.flatMap(d => d.tasks);
+      const activeDays = planMode === "side30" ? SIDE_DAYS : DAYS;
+      const allTasks = activeDays.flatMap(d => d.tasks);
       const doneTasks = allTasks.filter(t => state.checkedTasks[t.id]).length;
       const pct = allTasks.length ? Math.round((doneTasks / allTasks.length) * 100) : 0;
       document.getElementById("kpiDays").textContent = `${pct}%`;
-      document.getElementById("kpiTasks").textContent = `${doneTasks} / ${allTasks.length} tugas`;
+      document.getElementById("kpiTasks").textContent = `${doneTasks} / ${allTasks.length} tugas (${planMode === "side30" ? "30 Hr" : "50 Hr"})`;
       const mins = state.verifiedStudyMinutes || 0;
       document.getElementById("kpiTime").textContent = mins >= 60 ? `${Math.floor(mins/60)}j ${mins%60}m` : `${mins} mnt`;
       const activeErrs = (state.errors || []).filter(e => !e.mastered);
@@ -283,6 +399,16 @@
       document.getElementById("kpiGrad").textContent = `${gradErrs.length} lulus otomatis`;
       const bestTo = (state.tryouts || []).reduce((m, x) => Math.max(m, Number(x.total) || 0), 0);
       document.getElementById("kpiTo").textContent = bestTo ? `${bestTo}/500` : "—";
+
+      // Plan mode buttons & phase labels
+      document.querySelectorAll(".pmode-btn").forEach(b => {
+        const act = b.dataset.pmode === planMode;
+        b.className = act ? "pmode-btn px-3 py-1.5 rounded-lg bg-[var(--accent)] text-white shadow-xs transition" : "pmode-btn px-3 py-1.5 rounded-lg text-[var(--muted)] transition";
+      });
+      const phLabels = planMode === "side30"
+        ? ["Minggu 1: Dari Nol (H1–7)", "Minggu 2: KU 1–3 (H8–14)", "Minggu 3: KU 4–6 (H15–21)", "Minggu 4: BPS & Regulasi (H22–30)"]
+        : ["Fase 1: KU Dasar (H1–15)", "Fase 2: Proses & Sampling (H16–27)", "Fase 3: Indikator & Analisis (H28–39)", "Fase 4: Regulasi & Tajam TO (H40–50)"];
+      document.querySelectorAll(".ph-btn").forEach((b, i) => { if (phLabels[i]) b.textContent = phLabels[i]; });
 
       // Tabs visibility
       document.querySelectorAll(".tab-btn").forEach(b => {
@@ -298,7 +424,7 @@
       });
 
       // Render Days
-      const phaseDays = DAYS.filter(d => d.phase === curPhase);
+      const phaseDays = activeDays.filter(d => d.phase === curPhase);
       document.getElementById("daysContainer").innerHTML = phaseDays.map(d => {
         const dDone = d.tasks.filter(t => state.checkedTasks[t.id]).length;
         return `
@@ -447,6 +573,13 @@
       a.download = `Backup_Tracker_SKB_Statistisi_${new Date().toISOString().slice(0,10)}.json`;
       a.click();
     });
+
+    document.querySelectorAll(".pmode-btn").forEach(b => b.addEventListener("click", () => {
+      planMode = b.dataset.pmode;
+      curPhase = 1;
+      try { localStorage.setItem("skb_stat_plan_mode_v1", planMode); } catch {}
+      renderAll();
+    }));
 
     window.addEventListener("skb_stat:cloud-merged", renderAll);
     window.addEventListener("resize", () => { if (toChart) toChart.resize(); });

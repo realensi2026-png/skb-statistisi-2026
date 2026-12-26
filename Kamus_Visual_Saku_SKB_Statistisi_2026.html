@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0d9488" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
-  <title>Kamus Visual Saku SKB Statistisi 2026 — Contekan Dari Nol &amp; 24 Flashcard</title>
+  <title>Kamus Visual Saku SKB Statistisi 2026 — Contekan Dari Nol, 60 Flashcard &amp; Audio</title>
   <script src="./auth_gate.js"></script>
   <script src="./sfx.js"></script>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
@@ -42,15 +42,15 @@
     <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 shadow-sm space-y-3">
       <div class="flex flex-wrap items-center gap-2">
         <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-[var(--primary)] text-white">KAMUS VISUAL SAKU SKB STATISTISI 2026</span>
-        <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-[var(--secondary)] text-[var(--muted-foreground)]">12 Kartu Contekan Inti + 24 Flashcard FR BPS</span>
+        <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-[var(--secondary)] text-[var(--muted-foreground)]">12 Kartu · 60 Flashcard · 42 Singkatan · 🔊 Audio</span>
       </div>
       <div>
         <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Buku Saku Visual Statistisi Ahli Pertama (Bahasa Manusia, Dari Nol)</h1>
-        <p class="text-sm text-[var(--muted-foreground)] mt-1">Buka 5 menit sebelum tidur atau di perjalanan. Seluruh rumus kunci, GSBPM 8 fase, indikator resmi BPS (IHK 2022=100, IPM, P0–P2, Gini, TPT, PDB), hingga UU 16/1997, SDI &amp; EPSS diringkas rapi.</p>
+        <p class="text-sm text-[var(--muted-foreground)] mt-1">Buka atau <strong>dengarkan (🔊 Audio)</strong> 5 menit sebelum tidur sambil fokus SKD. Seluruh simbol, rumus kunci, GSBPM 8 fase, indikator BPS, hingga UU 16/1997, SDI &amp; EPSS diringkas rapi.</p>
       </div>
       <div class="flex flex-wrap gap-2 pt-3 border-t border-[var(--border)] text-sm">
         <button data-tab="cards" type="button" class="tab-btn px-4 py-2 rounded-xl font-bold bg-[var(--primary)] text-white">1. Kartu Contekan Visual (12 Kartu)</button>
-        <button data-tab="flash" type="button" class="tab-btn px-4 py-2 rounded-xl font-semibold border border-[var(--border)] hover:bg-[var(--accent)]">2. Latih Kilat 3 Menit (24 Flashcard)</button>
+        <button data-tab="flash" type="button" class="tab-btn px-4 py-2 rounded-xl font-semibold border border-[var(--border)] hover:bg-[var(--accent)]">2. Latih Kilat 5 Menit (60 Flashcard)</button>
         <button data-tab="glossary" type="button" class="tab-btn px-4 py-2 rounded-xl font-semibold border border-[var(--border)] hover:bg-[var(--accent)]">3. Kamus Singkatan BPS A–Z (42 Istilah)</button>
       </div>
     </header>
@@ -67,10 +67,20 @@
     </section>
 
     <section id="sec-flash" class="hidden space-y-4">
+      <div class="flex flex-wrap justify-center gap-1.5 text-xs">
+        <button data-fcsub="ALL" type="button" class="fcsub-btn px-3 py-1.5 rounded-xl font-bold bg-[var(--primary)] text-white">Semua (60)</button>
+        <button data-fcsub="UMUM" type="button" class="fcsub-btn px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)]">KU · Dasar</button>
+        <button data-fcsub="PROSES" type="button" class="fcsub-btn px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)]">KK · Proses</button>
+        <button data-fcsub="ANALISIS" type="button" class="fcsub-btn px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)]">KK · Indikator</button>
+        <button data-fcsub="REGULASI" type="button" class="fcsub-btn px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)]">Regulasi</button>
+      </div>
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-7 shadow-sm max-w-2xl mx-auto space-y-5">
-        <div class="flex items-center justify-between text-xs sm:text-sm">
-          <span id="fcProgress" class="font-bold text-[var(--primary)]">Kartu 1 / 24</span>
-          <span id="fcScore" class="px-2.5 py-1 rounded-full bg-[var(--success)]/15 text-[var(--success)] font-bold">Hafal: 0 / 24</span>
+        <div class="flex items-center justify-between gap-2 text-xs sm:text-sm">
+          <span id="fcProgress" class="font-bold text-[var(--primary)]">Kartu 1 / 60</span>
+          <div class="flex items-center gap-2">
+            <button id="fcSpeakBtn" type="button" class="px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-bold text-xs transition">🔊 Dengarkan</button>
+            <span id="fcScore" class="px-2.5 py-1 rounded-full bg-[var(--success)]/15 text-[var(--success)] font-bold">Hafal: 0 / 60</span>
+          </div>
         </div>
 
         <div id="fcCard" class="min-h-[210px] p-6 rounded-2xl bg-[var(--background)] border-2 border-[var(--border)] flex flex-col items-center justify-center text-center space-y-4 cursor-pointer hover:border-[var(--primary)] transition">
@@ -249,7 +259,44 @@
       { sub: "REGULASI", q: "Sebutkan 4 cara pengumpulan data resmi menurut Pasal 5 UU No. 16 Tahun 1997!", a: "Sensus, Survei, Kompilasi Produk Administrasi, dan cara lain sesuai perkembangan IPTEK", note: "Wawancara/observasi adalah teknik, bukan 4 cara resmi Pasal 5!" },
       { sub: "REGULASI", q: "Kapan jadwal sensus 10-tahunan BPS untuk SP, ST, dan SE?", a: "SP tahun berakhiran 0 · ST tahun berakhiran 3 · SE tahun berakhiran 6", note: "SP2020, ST2023, SE2026 — amanat UU 16/1997 & PP 51/1999." },
       { sub: "REGULASI", q: "Sebutkan 4 Prinsip Satu Data Indonesia (Perpres No. 39 Tahun 2019)!", a: "Standar Data, Metadata, Interoperabilitas Data, dan Kode Referensi/Data Induk", note: "Pembina Data Statistik = BPS; Walidata = Diskominfo/unit data; Produsen Data = OPD." },
-      { sub: "REGULASI", q: "Berapa jumlah Domain, Aspek, dan Indikator pada EPSS (PerBPS No. 3 Tahun 2022)?", a: "5 Domain · 19 Aspek · 38 Indikator (menghasilkan nilai IPS 1,00–5,00)", note: "Predikat Ps. 18: Kurang <1,8; Cukup 1,8–<2,6; Baik 2,6–<3,5; Sangat Baik 3,5–<4,2; Memuaskan ≥4,2." }
+      { sub: "REGULASI", q: "Berapa jumlah Domain, Aspek, dan Indikator pada EPSS (PerBPS No. 3 Tahun 2022)?", a: "5 Domain · 19 Aspek · 38 Indikator (menghasilkan nilai IPS 1,00–5,00)", note: "Predikat Ps. 18: Kurang <1,8; Cukup 1,8–<2,6; Baik 2,6–<3,5; Sangat Baik 3,5–<4,2; Memuaskan ≥4,2." },
+      // ===== 36 FLASHCARD FUNDAMENTAL TAMBAHAN (TOTAL 60 KARTU ANTI-LUPA!) =====
+      { sub: "UMUM", q: "Apa aturan emas membedakan simbol huruf Yunani (μ, σ) vs huruf Latin (x̄, s)?", a: "Huruf Yunani = Populasi (Parameter); Huruf Latin = Sampel (Statistik)", note: "Ingat pasangan P-P (Populasi-Parameter) dan S-S (Sampel-Statistik)." },
+      { sub: "UMUM", q: "Apa arti simbol Σ (Sigma besar) dan n! (faktorial) dalam statistika?", a: "Σ = Jumlahkan semua; n! = Kalikan mundur sampai 1 (mis. 4! = 4×3×2×1 = 24)", note: "Contoh: Σx berarti x1 + x2 + x3 + seterusnya." },
+      { sub: "UMUM", q: "Apa perbedaan utama Statistika Deskriptif vs Statistika Inferensia?", a: "Deskriptif hanya meringkas data yang ada; Inferensia menggeneralisasi sampel ke populasi", note: "Jika ada p-value, selang kepercayaan (CI), atau uji hipotesis → pasti Inferensia." },
+      { sub: "UMUM", q: "Apa beda data Kuantitatif Diskrit vs Kontinu?", a: "Diskrit = hasil membilang (bulat: 0, 1, 2 anak); Kontinu = hasil mengukur (bisa koma: 54,3 kg)", note: "Jumlah penduduk/rumah tangga = Diskrit; berat, tinggi, luas panen, pendapatan = Kontinu." },
+      { sub: "UMUM", q: "Apa perbedaan Data Panel vs Pooled Cross-Section?", a: "Data Panel mengamati unit yang SAMA berulang antar waktu; Pooled memakai sampel unit BERBEDA tiap tahun", note: "IPM 38 provinsi 2019–2026 = Panel; gabungan sampel rumah tangga Susenas beda responden tiap tahun = Pooled." },
+      { sub: "UMUM", q: "Jika ada 1 nilai ekstrem (outlier) raksasa dalam data pendapatan, ukuran pemusatan mana yang paling tepat?", a: "Median (dan pasangan penyebarannya: IQR)", note: "Median tahan outlier (robust), sedangkan Mean langsung terseret jauh oleh 1 angka raksasa." },
+      { sub: "UMUM", q: "Jika semua data ditambah konstanta +10, apa dampaknya pada Mean dan Simpangan Baku (SD)?", a: "Mean naik +10, sedangkan Simpangan Baku (SD) dan Varians TETAP SAMA", note: "Penambahan konstanta hanya menggeser posisi kurva tanpa mengubah lebar sebarannya." },
+      { sub: "UMUM", q: "Jika semua data dikali 3 (Y = 3X), apa dampaknya pada SD dan Varians?", a: "SD dikali 3, sedangkan Varians dikali 3² = 9", note: "Ingat rumus Y = aX + b → SD baru = |a|·SD, Varians baru = a²·Varians." },
+      { sub: "UMUM", q: "Untuk membandingkan kestabilan dua variabel beda satuan atau beda skala harga, pakai ukuran apa?", a: "Koefisien Variasi (CV = SD ÷ Mean × 100%)", note: "Makin kecil nilai CV, makin stabil/homogen datanya." },
+      { sub: "UMUM", q: "Bagaimana aturan empiris 68–95–99,7% pada Kurva Lonceng Normal?", a: "68% data di ±1 SD, 95% di ±2 SD (±1,96), dan 99,7% di ±3 SD", note: "Z-Score = (X − μ) ÷ σ menyatakan berapa langkah SD suatu nilai dari rata-rata." },
+      { sub: "UMUM", q: "Kapan memakai Permutasi vs Kombinasi?", a: "Permutasi jika urutan/jabatan PENTING (Ketua-Wakil); Kombinasi jika urutan TIDAK penting (tim setara)", note: "Untuk memilih 2 dari 5 orang: Permutasi = 5×4 = 20; Kombinasi = (5×4)÷2 = 10." },
+      { sub: "UMUM", q: "Apa ciri khas Distribusi Binomial vs Distribusi Poisson?", a: "Binomial: n percobaan sukses/gagal (Mean = np); Poisson: cacah kejadian langka per waktu/ruang (Mean = Var = λ)", note: "Keduanya adalah distribusi probabilitas DISKRIT." },
+      { sub: "UMUM", q: "Apa inti Central Limit Theorem (CLT)?", a: "Jika ukuran sampel cukup besar (n ≥ 30), distribusi rata-rata sampel mendekati Normal meski populasi aslinya miring", note: "Standar error rata-rata sampel adalah SE = σ ÷ √n." },
+      { sub: "UMUM", q: "Jika ukuran sampel (n) diperbesar 4 kali lipat, apa yang terjadi pada Standard Error (SE)?", a: "SE mengecil menjadi SETENGAHNYA (÷ 2)", note: "Karena SE = σ / √n, maka √4 = 2. Untuk memotong error setengahnya, sampel harus 4× lipat." },
+      { sub: "UMUM", q: "Apa aturan cepat keputusan uji hipotesis memakai p-value?", a: "Jika p-value < α → TOLAK H0 (Signifikan); Jika p-value ≥ α → GAGAL TOLAK H0", note: "Hafalkan: 'If p is low, H0 must go!' Ingat: p-value BUKAN peluang H0 benar." },
+      { sub: "UMUM", q: "Bagaimana cara menurunkan Galat Tipe I (α) dan Tipe II (β) secara bersamaan?", a: "Memperbesar ukuran sampel (n)", note: "Jika n tetap, memperkecil α justru membuat β membesar (trade-off α vs β)." },
+      { sub: "UMUM", q: "Berapa derajat bebas (df) pada Paired t-test dengan 20 pegawai yang diukur sebelum dan sesudah diklat?", a: "df = 19 (n − 1, dengan n = 20 pasangan)", note: "Jebakan: meski ada 40 angka pengukuran, n yang dipakai adalah jumlah PASANGAN (20)." },
+      { sub: "UMUM", q: "Apa yang wajib dilakukan jika hasil uji One-Way ANOVA signifikan (Tolak H0)?", a: "Melanjutkan ke Uji Post-Hoc (seperti Tukey HSD atau Bonferroni)", note: "ANOVA hanya tahu 'minimal ada 1 pasang kelompok yang beda', belum tahu pasangan mana." },
+      { sub: "UMUM", q: "Jika tabel kontingensi 2×2 memiliki sel dengan frekuensi harapan E < 5, uji Chi-Square diganti apa?", a: "Fisher's Exact Test", note: "Syarat Cochran Chi-Square: tidak ada sel E < 1 dan maksimal 20% sel punya E < 5." },
+      { sub: "UMUM", q: "Apa arti R² = 0,64 pada regresi linear sederhana, dan hubungannya dengan korelasi r?", a: "64% variasi variabel Y dijelaskan oleh X; pada regresi sederhana R² = r² (jika r = −0,8 maka R² = 0,64)", note: "R² selalu bernilai positif antara 0 sampai 1 (0%–100%)." },
+      { sub: "UMUM", q: "Penyakit regresi saat ragam error tidak konstan disebut apa? Dan error antar-waktu saling berkorelasi disebut apa?", a: "Heteroskedastisitas (ragam error tak konstan) & Autokorelasi (dicek pakai Durbin-Watson)", note: "Satu lagi: Multikolinearitas (antar variabel X berkorelasi kuat, dicek pakai VIF > 10)." },
+      { sub: "PROSES", q: "Apa bedanya Unit Sampel, Unit Pelaporan, dan Unit Observasi dalam survei BPS?", a: "Unit Sampel = unit yang diundi (RT); Unit Pelaporan = yang diwawancarai (Ibu); Unit Observasi = objek yang diukur (Balita)", note: "Ketiganya bisa sama atau berbeda tergantung rancangan survei." },
+      { sub: "PROSES", q: "Apa beda Undercoverage vs Overcoverage pada Kerangka Sampel (Sampling Frame)?", a: "Undercoverage = ada unit populasi tidak tercatat di frame; Overcoverage = ada unit tak layak/kosong ikut masuk frame", note: "Penyakit frame lainnya adalah Duplikasi (1 unit tercatat dua kali)." },
+      { sub: "PROSES", q: "Sebutkan kepanjangan dan beda PAPI, CAPI, CAWI, dan CATI!", a: "PAPI = kertas; CAPI = HP/tablet oleh petugas (FASIH); CAWI = isi sendiri di web; CATI = lewat telepon", note: "BPS kini dominan memakai CAPI (aplikasi FASIH) karena validasi otomatis di lapangan." },
+      { sub: "PROSES", q: "Apa fungsi Paradata dan Post Enumeration Survey (PES)?", a: "Paradata = jejak digital wawancara (GPS, durasi klik) untuk kontrol mutu; PES = survei pascasensus cek cakupan/akurasi sensus", note: "Keduanya adalah instrumen Quality Assurance (QA) pengumpulan data BPS." },
+      { sub: "PROSES", q: "Apa perbedaan kode klasifikasi baku BPS: KBLI, KBJI, dan KBKI?", a: "KBLI = Lapangan Usaha/Industri; KBJI = Jabatan/Pekerjaan; KBKI = Komoditas Barang/Jasa", note: "Proses pemberian kode ini dilakukan pada GSBPM Fase 5 (Process - Coding)." },
+      { sub: "PROSES", q: "Apa arti bobot dasar (Design Weight) = 500 pada suatu rumah tangga sampel?", a: "Satu rumah tangga sampel tersebut mewakili 500 rumah tangga di populasi (kebalikan dari peluang terpilih 1/500)", note: "Bobot dasar lalu disesuaikan lagi untuk non-response dan kalibrasi (post-stratification)." },
+      { sub: "ANALISIS", q: "Apa beda Inflasi m-to-m, y-to-d, dan y-on-y?", a: "mtm = vs bulan lalu; ytd = vs Desember tahun lalu; yoy = vs bulan yang SAMA tahun lalu", note: "Penyebut rumus inflasi SELALU IHK periode pembanding (awal)." },
+      { sub: "ANALISIS", q: "Sebutkan 3 pendekatan penghitungan PDB/PDRB BPS dan jumlah Lapangan Usahanya!", a: "Pendekatan Produksi (17 Lapangan Usaha), Pengeluaran (C+I+G+X−M), dan Pendapatan", note: "Prinsip wajib: hanya hitung nilai tambah / barang akhir (anti double-counting)." },
+      { sub: "ANALISIS", q: "Bagaimana kriteria ketimpangan Bank Dunia berdasarkan porsi pengeluaran 40% penduduk terbawah?", a: "< 12% = Ketimpangan Tinggi; 12%–17% = Sedang; > 17% = Ketimpangan Rendah", note: "Makin kecil porsi kue yang dinikmati 40% penduduk termiskin, makin tinggi ketimpangannya." },
+      { sub: "ANALISIS", q: "Mengapa sumbu Y pada Grafik Batang (Bar Chart) WAJIB dimulai dari angka 0?", a: "Agar perbandingan tinggi batang jujur secara proporsional dan tidak mendistorsi/membesar-besarkan selisih kecil", note: "Memotong sumbu Y pada bar chart adalah jebakan visualisasi menyesatkan paling sering keluar!" },
+      { sub: "REGULASI", q: "Sebutkan 3 jenis statistik menurut UU No. 16 Tahun 1997 beserta penyelenggaranya!", a: "Statistik Dasar (BPS), Statistik Sektoral (K/L/Pemda sesuai tupoksi), dan Statistik Khusus (masyarakat/swasta)", note: "Dasar bersifat lintas sektor/makro; Sektoral wajib minta rekomendasi BPS lewat ROMANTIK." },
+      { sub: "REGULASI", q: "Apa isi penting Pasal 21 dan Pasal 25 UU No. 16 Tahun 1997?", a: "Pasal 21 = Jaminan kerahasiaan data individu responden; Pasal 25 = Petugas wajib membawa Surat Tugas resmi", note: "Pasal 26 mengatur hak responden menolak jika petugas tidak membawa surat tugas." },
+      { sub: "REGULASI", q: "Sebutkan 5 unsur Standar Data Statistik menurut PerBPS No. 4 Tahun 2020!", a: "Konsep, Definisi, Klasifikasi, Ukuran, dan Satuan", note: "Kelima unsur ini merupakan bagian dari Prinsip 1 Satu Data Indonesia (Standar Data)." },
+      { sub: "REGULASI", q: "Siapa peran BPS, Diskominfo, dan OPD dalam tata kelola Satu Data Indonesia (Perpres 39/2019)?", a: "BPS = Pembina Data Statistik; Diskominfo = Walidata; OPD/Dinas = Produsen Data", note: "Walidata memeriksa kesesuaian data produsen dengan prinsip SDI sebelum mempublikasikannya." },
+      { sub: "REGULASI", q: "Bagaimana sistem Angka Kredit Jabfung Statistisi Ahli Pertama sejak PermenPANRB No. 1 Tahun 2023?", a: "DUPAK konvensional dihapus; Angka Kredit berasal dari konversi predikat SKP tahunan (Ahli Pertama = 12,5/th untuk Baik)", note: "Statistisi Ahli Pertama berada pada jenjang golongan III/a–III/b (S1/D4)." }
     ];
 
     const GLOSSARY_AZ = [
@@ -298,7 +345,7 @@
     ];
 
     const STORE_KNOWN = "skb_stat_kamus_flash_known_v1";
-    let curTab = "cards", curSub = "ALL", fcIdx = 0, flipped = false;
+    let curTab = "cards", curSub = "ALL", fcSub = "ALL", fcIdx = 0, flipped = false;
     let known = {};
     try {
       known = JSON.parse(localStorage.getItem(STORE_KNOWN) || "{}");
@@ -308,29 +355,74 @@
       }
     } catch {}
 
+    // ===== OFFLINE INDONESIAN AUDIO TTS (DENGARKAN MATERI!) =====
+    let activeSpeakKey = null;
+    function stopSpeech() {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      activeSpeakKey = null;
+    }
+    function speakText(text, key, btnEl) {
+      if (!("speechSynthesis" in window)) { alert("Browser ini belum mendukung suara TTS bawaan."); return; }
+      if (activeSpeakKey === key && window.speechSynthesis.speaking) {
+        stopSpeech();
+        if (btnEl) btnEl.textContent = "🔊 Dengarkan";
+        return;
+      }
+      stopSpeech();
+      document.querySelectorAll("[data-speak-btn]").forEach(b => { b.textContent = "🔊 Dengarkan"; });
+      const clean = (text || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+      const utt = new SpeechSynthesisUtterance(clean);
+      utt.lang = "id-ID";
+      utt.rate = 0.96;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const idVoice = voices.find(v => (v.lang || "").toLowerCase().startsWith("id"));
+      if (idVoice) utt.voice = idVoice;
+      activeSpeakKey = key;
+      if (btnEl) btnEl.textContent = "⏹ Stop";
+      utt.onend = utt.onerror = () => { activeSpeakKey = null; if (btnEl) btnEl.textContent = "🔊 Dengarkan"; };
+      window.speechSynthesis.speak(utt);
+    }
+
     function renderCards() {
       const list = curSub === "ALL" ? VISUAL_CARDS : VISUAL_CARDS.filter(c => c.sub === curSub);
-      document.getElementById("cardsGrid").innerHTML = list.map(c => `
+      document.getElementById("cardsGrid").innerHTML = list.map((c, idx) => `
         <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 shadow-sm space-y-3">
           <div class="flex items-center justify-between gap-2">
             <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[var(--primary)]/12 text-[var(--primary)]">${c.sub} · ${c.tag}</span>
+            <button data-speak-btn="card_${idx}" data-card-idx="${idx}" type="button" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-[11px] font-bold transition">🔊 Dengarkan</button>
           </div>
           <h2 class="font-bold text-base leading-snug">${c.title}</h2>
           ${c.body}
         </article>`).join("");
+      document.querySelectorAll("[data-card-idx]").forEach(btn => btn.addEventListener("click", () => {
+        const c = list[Number(btn.dataset.cardIdx)];
+        speakText(`${c.title}. ${c.body}`, btn.dataset.speakBtn, btn);
+      }));
+    }
+
+    function getFilteredFlashIndices() {
+      return FLASHCARDS.map((item, i) => ({ item, i }))
+        .filter(x => fcSub === "ALL" || x.item.sub === fcSub)
+        .map(x => x.i);
     }
 
     function renderFlash() {
-      const item = FLASHCARDS[fcIdx];
-      const knownCnt = Object.values(known).filter(Boolean).length;
-      document.getElementById("fcProgress").textContent = `Kartu ${fcIdx + 1} / ${FLASHCARDS.length}`;
-      document.getElementById("fcScore").textContent = `Hafal: ${knownCnt} / ${FLASHCARDS.length}`;
-      document.getElementById("fcSubTag").textContent = `${item.sub}${known[fcIdx] ? " · ✓ Hafal" : ""}`;
+      const pool = getFilteredFlashIndices();
+      if (!pool.length) return;
+      if (fcIdx >= pool.length) fcIdx = 0;
+      const realIdx = pool[fcIdx];
+      const item = FLASHCARDS[realIdx];
+      const knownCnt = pool.filter(i => known[i]).length;
+      document.getElementById("fcProgress").textContent = `Kartu ${fcIdx + 1} / ${pool.length}`;
+      document.getElementById("fcScore").textContent = `Hafal: ${knownCnt} / ${pool.length}`;
+      document.getElementById("fcSubTag").textContent = `${item.sub}${known[realIdx] ? " · ✓ Hafal" : ""}`;
       document.getElementById("fcQuestion").textContent = item.q;
       document.getElementById("fcAnswer").textContent = item.a;
       document.getElementById("fcNote").textContent = item.note;
       document.getElementById("fcAnswerBox").classList.toggle("hidden", !flipped);
       document.getElementById("fcHint").classList.toggle("hidden", flipped);
+      const spk = document.getElementById("fcSpeakBtn");
+      if (spk && activeSpeakKey !== "fc") spk.textContent = "🔊 Dengarkan";
     }
 
     function renderGlossary(q = "") {
@@ -374,23 +466,45 @@
       renderCards();
     }));
 
+    document.querySelectorAll(".fcsub-btn").forEach(b => b.addEventListener("click", () => {
+      stopSpeech();
+      fcSub = b.dataset.fcsub;
+      fcIdx = 0; flipped = false;
+      document.querySelectorAll(".fcsub-btn").forEach(x => {
+        const act = x.dataset.fcsub === fcSub;
+        x.className = act ? "fcsub-btn px-3 py-1.5 rounded-xl font-bold bg-[var(--primary)] text-white" : "fcsub-btn px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)]";
+      });
+      renderFlash();
+    }));
+
     const flipFn = () => { flipped = !flipped; renderFlash(); };
     document.getElementById("fcCard").addEventListener("click", flipFn);
     document.getElementById("fcFlipBtn").addEventListener("click", flipFn);
+    document.getElementById("fcSpeakBtn").addEventListener("click", e => {
+      const pool = getFilteredFlashIndices();
+      const item = FLASHCARDS[pool[fcIdx]];
+      const txt = flipped ? `Jawaban: ${item.a}. Catatan: ${item.note}` : `Pertanyaan: ${item.q}`;
+      speakText(txt, "fc", e.currentTarget);
+    });
     document.getElementById("fcKnownBtn").addEventListener("click", () => {
-      known[fcIdx] = true;
+      stopSpeech();
+      const pool = getFilteredFlashIndices();
+      known[pool[fcIdx]] = true;
       try { localStorage.setItem(STORE_KNOWN, JSON.stringify(known)); } catch {}
       if (window.SKB_STAT_SFX) window.SKB_STAT_SFX.ok();
-      fcIdx = (fcIdx + 1) % FLASHCARDS.length; flipped = false; renderFlash();
+      fcIdx = (fcIdx + 1) % pool.length; flipped = false; renderFlash();
     });
     document.getElementById("fcAgainBtn").addEventListener("click", () => {
-      known[fcIdx] = false;
+      stopSpeech();
+      const pool = getFilteredFlashIndices();
+      known[pool[fcIdx]] = false;
       try { localStorage.setItem(STORE_KNOWN, JSON.stringify(known)); } catch {}
-      fcIdx = (fcIdx + 1) % FLASHCARDS.length; flipped = false; renderFlash();
+      fcIdx = (fcIdx + 1) % pool.length; flipped = false; renderFlash();
     });
-    document.getElementById("fcPrevBtn").addEventListener("click", () => { fcIdx = (fcIdx - 1 + FLASHCARDS.length) % FLASHCARDS.length; flipped = false; renderFlash(); });
-    document.getElementById("fcNextBtn").addEventListener("click", () => { fcIdx = (fcIdx + 1) % FLASHCARDS.length; flipped = false; renderFlash(); });
+    document.getElementById("fcPrevBtn").addEventListener("click", () => { stopSpeech(); const pool = getFilteredFlashIndices(); fcIdx = (fcIdx - 1 + pool.length) % pool.length; flipped = false; renderFlash(); });
+    document.getElementById("fcNextBtn").addEventListener("click", () => { stopSpeech(); const pool = getFilteredFlashIndices(); fcIdx = (fcIdx + 1) % pool.length; flipped = false; renderFlash(); });
     document.getElementById("fcResetBtn").addEventListener("click", () => {
+      stopSpeech();
       known = {}; try { localStorage.removeItem(STORE_KNOWN); } catch {}
       fcIdx = 0; flipped = false; renderFlash();
     });
