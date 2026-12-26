@@ -6290,5 +6290,2025 @@ window.SKB_STAT_MINI_BANK_REGISTER("ANALISIS", [
       }
     ],
     "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>Berita Resmi Statistik (BRS)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. BRS adalah siaran pers rilis indikator makro/sosial.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>B &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Survei Kebutuhan Data (SKD)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. SKD mengukur kepuasan pengguna layanan PST dan kualitas data BPS.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>Daerah Dalam Angka (DDA)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. DDA adalah buku publikasi tabel statistik tahunan wilayah.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Survei Biaya Hidup (SBH)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. SBH untuk menyusun diagram timbang IHK.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Sensus Ekonomi (SE)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. SE adalah sensus usaha 10-tahunan (tahun akhir 6).</div></div></div>"
+  },
+  {
+    "babId": "analisis_01",
+    "babCode": "KK 5",
+    "babTitle": "Indikator Makro BPS: Inflasi & PDB",
+    "sub": "ANALISIS",
+    "id": "MA61",
+    "topic": "3 Komponen Inflasi Disagregasi BPS",
+    "stem": "Dalam Berita Resmi Statistik (BRS) Inflasi, BPS menyajikan disagregasi inflasi berdasarkan komponennya menjadi 3 kelompok resmi, yaitu ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Inflasi Inti (Core), Harga Diatur Pemerintah (Administered), dan Harga Bergejolak (Volatile Food)"
+      },
+      {
+        "key": "B",
+        "text": "Inflasi Primer, Sekunder, dan Tersier"
+      },
+      {
+        "key": "C",
+        "text": "Inflasi Desa, Kota, dan Nasional"
+      },
+      {
+        "key": "D",
+        "text": "Inflasi Produksi, Distribusi, dan Konsumsi"
+      },
+      {
+        "key": "E",
+        "text": "Inflasi Ringan, Sedang, dan Hiperinflasi"
+      }
+    ],
+    "answer": "A",
+    "humanSummary": "Disagregasi komponen inflasi resmi BPS terdiri atas 3 komponen: Inflasi Inti (Core), Harga Diatur Pemerintah (Administered Prices, mis. BBM/tarif listrik), dan Harga Bergejolak (Volatile Food, mis. cabai/bawang).",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "3 Komponen Inflasi BPS: Core + Administered + Volatile Food",
+                  "why": "Digunakan BI & Pemerintah untuk kebijakan moneter/fiskal"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Inti, Harga Diatur Pemerintah, dan Harga Bergejolak",
+                  "why": "Kunci Opsi A"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi A",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Inflasi Inti (Core), Harga Diatur Pemerintah (Administered), dan Harga Bergejolak (Volatile Food) (Opsi A).",
+                  "why": "Kunci sahih: Opsi A"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 5</div><div class='vblock-sub'>3 Komponen Inflasi Disagre</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi A &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Disagregasi komponen inflasi resmi BPS terdiri atas 3 komponen: Inflasi Inti (Core), Harga Diatur Pemerintah (Administered Prices, mis. BBM/tarif listrik), dan Harga Bergejolak (Volatile Food, mis. cabai/bawang).</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "3 Komponen Inflasi = Inti (Core), Administered, Volatile -> A.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi A — Inflasi Inti (Core), Harga Diatur Pemerintah (Administered), dan Harga Bergejolak (Volatile Food)",
+                  "why": "Opsi A ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 5</div><div class='vblock-sub'>3 Komponen Inflasi Disagre</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi A &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Disagregasi komponen inflasi resmi BPS terdiri atas 3 komponen: Inflasi Inti (Core), Harga Diatur Pemerintah (Administered Prices, mis. BBM/tarif listrik), dan Harga Bergejolak (Volatile Food, mis. cabai/bawang).</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>A &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Inflasi Inti (Core), Harga Diatur Pemerintah (Administered), dan Harga Bergejolak (Volatile Food)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. Ketiganya adalah 3 komponen disagregasi inflasi resmi BPS.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>Inflasi Primer, Sekunder, dan Tersier</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Bukan nomenklatur komponen inflasi BPS.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>Inflasi Desa, Kota, dan Nasional</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Itu wilayah, bukan komponen inflasi.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Inflasi Produksi, Distribusi, dan Konsumsi</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Itu tahapan rantai pasok.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Inflasi Ringan, Sedang, dan Hiperinflasi</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Itu klasifikasi tingkat keparahan inflasi buku teks.</div></div></div>"
+  },
+  {
+    "babId": "analisis_01",
+    "babCode": "KK 5",
+    "babTitle": "Indikator Makro BPS: Inflasi & PDB",
+    "sub": "ANALISIS",
+    "id": "MA62",
+    "topic": "Hitung Laju Pertumbuhan Ekonomi (PDB ADHK)",
+    "stem": "Diketahui PDRB ADHK Provinsi X tahun 2024 sebesar Rp200 triliun dan tahun 2025 sebesar Rp211 triliun (sementara ADHB naik dari Rp250T ke Rp275T). Laju pertumbuhan ekonomi riil Provinsi X tahun 2025 adalah ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "5,00%"
+      },
+      {
+        "key": "B",
+        "text": "5,21%"
+      },
+      {
+        "key": "C",
+        "text": "5,50%"
+      },
+      {
+        "key": "D",
+        "text": "10,00%"
+      },
+      {
+        "key": "E",
+        "text": "11,00%"
+      }
+    ],
+    "answer": "C",
+    "humanSummary": "Pertumbuhan ekonomi riil WAJIB pakai ADHK: (211 − 200) ÷ 200 × 100% = 11 ÷ 200 × 100% = 5,50% (abaikan jebakan ADHB 10%!).",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "ADHK 2024 = 200 T; ADHK 2025 = 211 T",
+                  "why": "Abaikan angka ADHB (jebakan!)"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Pertumbuhan = (211 − 200) ÷ 200 × 100% = 11/200 × 100% = 5,50%",
+                  "why": "Kunci Opsi C"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi C",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "5,50% (Opsi C).",
+                  "why": "Kunci sahih: Opsi C"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 5</div><div class='vblock-sub'>Hitung Laju Pertumbuhan Ek</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Pertumbuhan ekonomi riil WAJIB pakai ADHK: (211 − 200) ÷ 200 × 100% = 11 ÷ 200 × 100% = 5,50% (abaikan jebakan ADHB 10%!).</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Pakai ADHK: (211−200)/200 × 100% = 5,50% (abaikan ADHB 10%!) -> C.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi C — 5,50%",
+                  "why": "Opsi C ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 5</div><div class='vblock-sub'>Hitung Laju Pertumbuhan Ek</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Pertumbuhan ekonomi riil WAJIB pakai ADHK: (211 − 200) ÷ 200 × 100% = 11 ÷ 200 × 100% = 5,50% (abaikan jebakan ADHB 10%!).</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>5,00%</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. 10/200 = 5%, padahal selisihnya 11.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>5,21%</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. 11/211 = 5,21% salah membagi dengan tahun akhir!</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>C &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>5,50%</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. (211 − 200) ÷ 200 × 100% = 5,50%.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>10,00%</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. 10,00% adalah jebakan menghitung pakai ADHB (25/250)!</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>11,00%</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. 11 adalah selisih triliun, belum dibagi 200.</div></div></div>"
+  },
+  {
+    "babId": "analisis_01",
+    "babCode": "KK 5",
+    "babTitle": "Indikator Makro BPS: Inflasi & PDB",
+    "sub": "ANALISIS",
+    "id": "MA63",
+    "topic": "Prinsip Anti Double-Counting PDB",
+    "stem": "Petani menjual gandum Rp100 juta ke pabrik tepung; pabrik menjual tepung Rp160 juta ke toko roti; toko roti menjual roti ke konsumen akhir Rp250 juta. Kontribusi seluruh rangkaian tersebut ke PDB adalah ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Rp100 juta"
+      },
+      {
+        "key": "B",
+        "text": "Rp160 juta"
+      },
+      {
+        "key": "C",
+        "text": "Rp250 juta"
+      },
+      {
+        "key": "D",
+        "text": "Rp410 juta"
+      },
+      {
+        "key": "E",
+        "text": "Rp510 juta"
+      }
+    ],
+    "answer": "C",
+    "humanSummary": "Untuk mencegah penghitungan ganda (double counting), PDB hanya menghitung nilai barang AKHIR (Rp250 juta) atau menjumlahkan Nilai Tambah tiap tahap (100 + 60 + 90 = Rp250 juta).",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Nilai Tambah: Petani (100) + Pabrik (160−100=60) + Toko (250−160=90)",
+                  "why": "Jumlah Nilai Tambah = Harga Barang Akhir"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "100 + 60 + 90 = Rp250 juta",
+                  "why": "Jangan jumlahkan 100+160+250 = 510 juta!"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi C",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Rp250 juta (Opsi C).",
+                  "why": "Kunci sahih: Opsi C"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 5</div><div class='vblock-sub'>Prinsip Anti Double-Counti</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Untuk mencegah penghitungan ganda (double counting), PDB hanya menghitung nilai barang AKHIR (Rp250 juta) atau menjumlahkan Nilai Tambah tiap tahap (100 + 60 + 90 = Rp250 juta).</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "PDB = Nilai Barang Akhir = Jumlah Nilai Tambah = Rp250 juta -> C.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi C — Rp250 juta",
+                  "why": "Opsi C ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 5</div><div class='vblock-sub'>Prinsip Anti Double-Counti</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Untuk mencegah penghitungan ganda (double counting), PDB hanya menghitung nilai barang AKHIR (Rp250 juta) atau menjumlahkan Nilai Tambah tiap tahap (100 + 60 + 90 = Rp250 juta).</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>Rp100 juta</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Baru nilai tahap pertama saja.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>Rp160 juta</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Baru sampai tahap tepung.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>C &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Rp250 juta</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. Nilai tambah total (100+60+90) sama dengan nilai barang akhir Rp250 juta.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Rp410 juta</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Terjadi double counting.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Rp510 juta</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Rp510 juta adalah jebakan double counting menjumlahkan semua transaksi!</div></div></div>"
+  },
+  {
+    "babId": "analisis_01",
+    "babCode": "KK 5",
+    "babTitle": "Indikator Makro BPS: Inflasi & PDB",
+    "sub": "ANALISIS",
+    "id": "MA64",
+    "topic": "Deflator PDB (Implisit)",
+    "stem": "Jika suatu daerah memiliki PDRB ADHB = Rp330 triliun dan PDRB ADHK = Rp300 triliun pada tahun yang sama, berapakah nilai Indeks Implisit (Deflator PDRB) daerah tersebut?",
+    "options": [
+      {
+        "key": "A",
+        "text": "90,9"
+      },
+      {
+        "key": "B",
+        "text": "100,0"
+      },
+      {
+        "key": "C",
+        "text": "110,0"
+      },
+      {
+        "key": "D",
+        "text": "130,0"
+      },
+      {
+        "key": "E",
+        "text": "30,0"
+      }
+    ],
+    "answer": "C",
+    "humanSummary": "Deflator PDB/PDRB (Indeks Implisit) = (ADHB ÷ ADHK) × 100 = (330 ÷ 300) × 100 = 110,0 (menunjukkan tingkat harga umum naik 10% dibanding tahun dasar).",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "ADHB = 330 T; ADHK = 300 T",
+                  "why": "Deflator = (ADHB / ADHK) × 100"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Deflator = (330 ÷ 300) × 100 = 1,10 × 100 = 110,0",
+                  "why": "Kunci Opsi C"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi C",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "110,0 (Opsi C).",
+                  "why": "Kunci sahih: Opsi C"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 5</div><div class='vblock-sub'>Deflator PDB (Implisit)</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Deflator PDB/PDRB (Indeks Implisit) = (ADHB ÷ ADHK) × 100 = (330 ÷ 300) × 100 = 110,0 (menunjukkan tingkat harga umum naik 10% dibanding tahun dasar).</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Deflator = (ADHB / ADHK) × 100 = (330/300)×100 = 110 -> C.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi C — 110,0",
+                  "why": "Opsi C ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 5</div><div class='vblock-sub'>Deflator PDB (Implisit)</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Deflator PDB/PDRB (Indeks Implisit) = (ADHB ÷ ADHK) × 100 = (330 ÷ 300) × 100 = 110,0 (menunjukkan tingkat harga umum naik 10% dibanding tahun dasar).</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>90,9</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. 90,9 adalah rumus terbalik ADHK/ADHB.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>100,0</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. 100 hanya terjadi jika ADHB = ADHK (tahun dasar).</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>C &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>110,0</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. (330 ÷ 300) × 100 = 110,0.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>130,0</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Bukan 130.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>30,0</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. 30 adalah selisih nominalnya.</div></div></div>"
+  },
+  {
+    "babId": "analisis_01",
+    "babCode": "KK 5",
+    "babTitle": "Indikator Makro BPS: Inflasi & PDB",
+    "sub": "ANALISIS",
+    "id": "MA65",
+    "topic": "Inflasi y-to-d (Year-to-Date)",
+    "stem": "Inflasi tahun kalender atau year-to-date (y-to-d) pada bulan Agustus 2026 dihitung dengan membandingkan IHK Agustus 2026 terhadap IHK pada ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Juli 2026"
+      },
+      {
+        "key": "B",
+        "text": "Agustus 2025"
+      },
+      {
+        "key": "C",
+        "text": "Desember 2025"
+      },
+      {
+        "key": "D",
+        "text": "Januari 2026"
+      },
+      {
+        "key": "E",
+        "text": "Rata-rata IHK tahun 2022"
+      }
+    ],
+    "answer": "C",
+    "humanSummary": "Definisi resmi BPS: Inflasi y-to-d bulan t tahun berjalan selalu dibandingkan terhadap IHK bulan DESEMBER tahun sebelumnya (di sini Desember 2025), BUKAN Januari 2026!",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "mtm = vs bulan lalu (Jul 2026); yoy = vs bln sama th lalu (Agu 2025)",
+                  "why": "Bandingkan 3 definisi"
+                },
+                {
+                  "eq": "ytd = akumulasi sejak akhir tahun lalu → vs DESEMBER 2025",
+                  "why": "Jebakan klasik: sering dikira Januari 2026!"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "y-to-d Agustus 2026 = (IHK Agu 2026 − IHK Des 2025) ÷ IHK Des 2025 × 100%",
+                  "why": "Kunci Opsi C"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi C",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Desember 2025 (Opsi C).",
+                  "why": "Kunci sahih: Opsi C"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 5</div><div class='vblock-sub'>Inflasi y-to-d (Year-to-Da</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Definisi resmi BPS: Inflasi y-to-d bulan t tahun berjalan selalu dibandingkan terhadap IHK bulan DESEMBER tahun sebelumnya (di sini Desember 2025), BUKAN Januari 2026!</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Inflasi y-to-d = selalu dibandingkan dengan DESEMBER tahun lalu -> C.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi C — Desember 2025",
+                  "why": "Opsi C ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 5</div><div class='vblock-sub'>Inflasi y-to-d (Year-to-Da</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Definisi resmi BPS: Inflasi y-to-d bulan t tahun berjalan selalu dibandingkan terhadap IHK bulan DESEMBER tahun sebelumnya (di sini Desember 2025), BUKAN Januari 2026!</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>Juli 2026</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Terhadap Juli 2026 adalah inflasi m-to-m.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>Agustus 2025</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Terhadap Agustus 2025 adalah inflasi y-on-y.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>C &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Desember 2025</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. y-to-d selalu dibandingkan terhadap Desember tahun sebelumnya (Desember 2025).</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Januari 2026</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Ini jebakan paling umum: jika dibanding Januari, inflasi bulan Januari sendiri hilang!</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Rata-rata IHK tahun 2022</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Terhadap 2022=100 adalah angka IHK itu sendiri.</div></div></div>"
+  },
+  {
+    "babId": "analisis_02",
+    "babCode": "KK 6",
+    "babTitle": "IPM, Kemiskinan, Gini & Sakernas",
+    "sub": "ANALISIS",
+    "id": "MA66",
+    "topic": "Hitung Sub-Indeks Kesehatan IPM (UHH)",
+    "stem": "Batas minimum dan maksimum Umur Harapan Hidup (UHH) pada metodologi IPM BPS adalah 20 tahun dan 85 tahun. Jika suatu kota memiliki UHH = 72 tahun, berapakah nilai Indeks Kesehatan kota tersebut?",
+    "options": [
+      {
+        "key": "A",
+        "text": "0,72"
+      },
+      {
+        "key": "B",
+        "text": "0,80"
+      },
+      {
+        "key": "C",
+        "text": "0,85"
+      },
+      {
+        "key": "D",
+        "text": "0,65"
+      },
+      {
+        "key": "E",
+        "text": "0,75"
+      }
+    ],
+    "answer": "B",
+    "humanSummary": "Rumus sub-indeks IPM: I_kes = (UHH − Min) ÷ (Max − Min) = (72 − 20) ÷ (85 − 20) = 52 ÷ 65 = 4/5 = 0,80.",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "UHH = 72; Min = 20; Max = 85 → Rentang = 65",
+                  "why": "Batas baku UNDP/BPS"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "I_kes = (72 − 20) ÷ (85 − 20) = 52 ÷ 65 = 0,80",
+                  "why": "52 = 4×13 dan 65 = 5×13 → 4/5 = 0,80"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi B",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "0,80 (Opsi B).",
+                  "why": "Kunci sahih: Opsi B"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 6</div><div class='vblock-sub'>Hitung Sub-Indeks Kesehata</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Rumus sub-indeks IPM: I_kes = (UHH − Min) ÷ (Max − Min) = (72 − 20) ÷ (85 − 20) = 52 ÷ 65 = 4/5 = 0,80.</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "(72 − 20) / (85 − 20) = 52 / 65 = 4/5 = 0,80 -> B.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi B — 0,80",
+                  "why": "Opsi B ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 6</div><div class='vblock-sub'>Hitung Sub-Indeks Kesehata</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Rumus sub-indeks IPM: I_kes = (UHH − Min) ÷ (Max − Min) = (72 − 20) ÷ (85 − 20) = 52 ÷ 65 = 4/5 = 0,80.</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>0,72</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. 72/100 bukan rumus normalisasi min–max.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>B &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>0,80</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. (72 − 20) ÷ (85 − 20) = 52 ÷ 65 = 0,80.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>0,85</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. 72/85 lupa mengurangi batas minimum 20!</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>0,65</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Perhitungan keliru.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>0,75</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Perhitungan keliru.</div></div></div>"
+  },
+  {
+    "babId": "analisis_02",
+    "babCode": "KK 6",
+    "babTitle": "IPM, Kemiskinan, Gini & Sakernas",
+    "sub": "ANALISIS",
+    "id": "MA67",
+    "topic": "Batas Usia HLS vs RLS pada IPM",
+    "stem": "Pada dimensi Pendidikan IPM metode baru BPS, Harapan Lama Sekolah (HLS) dihitung untuk penduduk usia berapa, dan Rata-rata Lama Sekolah (RLS) dihitung untuk penduduk usia berapa?",
+    "options": [
+      {
+        "key": "A",
+        "text": "HLS untuk usia 7 tahun ke atas; RLS untuk usia 25 tahun ke atas"
+      },
+      {
+        "key": "B",
+        "text": "HLS untuk usia 15 tahun ke atas; RLS untuk usia 18 tahun ke atas"
+      },
+      {
+        "key": "C",
+        "text": "Keduanya dihitung untuk seluruh penduduk usia 0 tahun ke atas"
+      },
+      {
+        "key": "D",
+        "text": "HLS untuk usia 25 tahun ke atas; RLS untuk usia 7 tahun ke atas"
+      },
+      {
+        "key": "E",
+        "text": "HLS untuk usia 5 tahun ke atas; RLS untuk usia 15 tahun ke atas"
+      }
+    ],
+    "answer": "A",
+    "humanSummary": "Ketentuan baku IPM BPS: HLS (Harapan Lama Sekolah) dihitung untuk anak usia 7 tahun ke atas (batas 0–18 tahun), sedangkan RLS (Rata-rata Lama Sekolah) untuk penduduk usia 25 tahun ke atas (batas 0–15 tahun).",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "HLS = usia 7+ (ekspektasi sekolah anak usia masuk SD)",
+                  "why": "Batas 0–18 th"
+                },
+                {
+                  "eq": "RLS = usia 25+ (dianggap sudah menuntaskan pendidikan formal)",
+                  "why": "Batas 0–15 th"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "HLS 7+ dan RLS 25+ → Kunci Opsi A",
+                  "why": "Hafal pasangan 7+ & 25+"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi A",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "HLS untuk usia 7 tahun ke atas; RLS untuk usia 25 tahun ke atas (Opsi A).",
+                  "why": "Kunci sahih: Opsi A"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 6</div><div class='vblock-sub'>Batas Usia HLS vs RLS pada</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi A &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Ketentuan baku IPM BPS: HLS (Harapan Lama Sekolah) dihitung untuk anak usia 7 tahun ke atas (batas 0–18 tahun), sedangkan RLS (Rata-rata Lama Sekolah) untuk penduduk usia 25 tahun ke atas (batas 0–15 tahun).</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "IPM Pendidikan: HLS = usia 7+; RLS = usia 25+ -> A.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi A — HLS untuk usia 7 tahun ke atas; RLS untuk usia 25 tahun ke atas",
+                  "why": "Opsi A ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 6</div><div class='vblock-sub'>Batas Usia HLS vs RLS pada</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi A &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Ketentuan baku IPM BPS: HLS (Harapan Lama Sekolah) dihitung untuk anak usia 7 tahun ke atas (batas 0–18 tahun), sedangkan RLS (Rata-rata Lama Sekolah) untuk penduduk usia 25 tahun ke atas (batas 0–15 tahun).</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>A &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>HLS untuk usia 7 tahun ke atas; RLS untuk usia 25 tahun ke atas</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. HLS dihitung untuk usia 7 tahun ke atas dan RLS untuk usia 25 tahun ke atas.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>HLS untuk usia 15 tahun ke atas; RLS untuk usia 18 tahun ke atas</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Usia 15+ adalah batas usia kerja Sakernas, bukan HLS/RLS.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>Keduanya dihitung untuk seluruh penduduk usia 0 tahun ke atas</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Bukan usia 0+.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>HLS untuk usia 25 tahun ke atas; RLS untuk usia 7 tahun ke atas</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Urutan HLS dan RLS terbalik.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>HLS untuk usia 5 tahun ke atas; RLS untuk usia 15 tahun ke atas</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Batas usia tidak tepat.</div></div></div>"
+  },
+  {
+    "babId": "analisis_02",
+    "babCode": "KK 6",
+    "babTitle": "IPM, Kemiskinan, Gini & Sakernas",
+    "sub": "ANALISIS",
+    "id": "MA68",
+    "topic": "Standar Kalori Garis Kemiskinan Makanan (GKM)",
+    "stem": "Dalam metode Cost of Basic Needs (CBN) BPS, Garis Kemiskinan Makanan (GKM) ditetapkan sebagai nilai pengeluaran minimum kebutuhan makanan yang disetarakan dengan standar energi sebesar ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "1.800 kilokalori per kapita per hari"
+      },
+      {
+        "key": "B",
+        "text": "2.100 kilokalori per kapita per hari"
+      },
+      {
+        "key": "C",
+        "text": "2.500 kilokalori per kapita per hari"
+      },
+      {
+        "key": "D",
+        "text": "2.100 kilokalori per rumah tangga per hari"
+      },
+      {
+        "key": "E",
+        "text": "1.500 kilokalori per kapita per hari"
+      }
+    ],
+    "answer": "B",
+    "humanSummary": "Standar baku GKM BPS (CBN) adalah setara 2.100 kilokalori per KAPITA per HARI (paket 52 jenis komoditas makanan).",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "GKM BPS = 2.100 kkal / kapita / hari",
+                  "why": "Bukan per rumah tangga!"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "2.100 kkal per kapita per hari → Kunci Opsi B",
+                  "why": "Angka langganan FR setiap tahun"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi B",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "2.100 kilokalori per kapita per hari (Opsi B).",
+                  "why": "Kunci sahih: Opsi B"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 6</div><div class='vblock-sub'>Standar Kalori Garis Kemis</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Standar baku GKM BPS (CBN) adalah setara 2.100 kilokalori per KAPITA per HARI (paket 52 jenis komoditas makanan).</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "GKM BPS = 2.100 kkal / kapita / hari -> B.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi B — 2.100 kilokalori per kapita per hari",
+                  "why": "Opsi B ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 6</div><div class='vblock-sub'>Standar Kalori Garis Kemis</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Standar baku GKM BPS (CBN) adalah setara 2.100 kilokalori per KAPITA per HARI (paket 52 jenis komoditas makanan).</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>1.800 kilokalori per kapita per hari</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Standar BPS adalah 2.100 kkal, bukan 1.800.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>B &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>2.100 kilokalori per kapita per hari</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. GKM setara 2.100 kilokalori per kapita per hari.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>2.500 kilokalori per kapita per hari</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Terlalu tinggi dari standar resmi BPS.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>2.100 kilokalori per rumah tangga per hari</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Jebakan satuan: per KAPITA, bukan per rumah tangga!</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>1.500 kilokalori per kapita per hari</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Terlalu rendah.</div></div></div>"
+  },
+  {
+    "babId": "analisis_02",
+    "babCode": "KK 6",
+    "babTitle": "IPM, Kemiskinan, Gini & Sakernas",
+    "sub": "ANALISIS",
+    "id": "MA69",
+    "topic": "Kurva Lorenz & Gini Ratio",
+    "stem": "Jika Kurva Lorenz distribusi pengeluaran suatu provinsi bergerak semakin MENDEKATI garis diagonal 45° (garis pemerataan sempurna) dari tahun 2024 ke 2026, maka dapat disimpulkan bahwa ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Gini Ratio semakin mendekati 1 dan ketimpangan memburuk"
+      },
+      {
+        "key": "B",
+        "text": "Gini Ratio semakin mengecil (mendekati 0) dan pemerataan pengeluaran membaik"
+      },
+      {
+        "key": "C",
+        "text": "Persentase penduduk miskin pasti menjadi 0%"
+      },
+      {
+        "key": "D",
+        "text": "Seluruh penduduk provinsi tersebut kini berpendapatan nol"
+      },
+      {
+        "key": "E",
+        "text": "PDRB provinsi mengalami kontraksi"
+      }
+    ],
+    "answer": "B",
+    "humanSummary": "Makin dekat Kurva Lorenz ke garis diagonal 45°, makin kecil luas area ketimpangan → Gini Ratio makin mendekati 0 (distribusi pengeluaran makin merata).",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Garis 45° = pemerataan sempurna (Gini = 0)",
+                  "why": "Makin jauh dari 45° → Gini mendekati 1"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Kurva Lorenz mendekati 45° → Gini turun mendekati 0 (lebih merata)",
+                  "why": "Kunci Opsi B"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi B",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Gini Ratio semakin mengecil (mendekati 0) dan pemerataan pengeluaran membaik (Opsi B).",
+                  "why": "Kunci sahih: Opsi B"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 6</div><div class='vblock-sub'>Kurva Lorenz & Gini Ratio</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Makin dekat Kurva Lorenz ke garis diagonal 45°, makin kecil luas area ketimpangan → Gini Ratio makin mendekati 0 (distribusi pengeluaran makin merata).</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Lorenz dekat garis 45° = Gini mengecil (mendekati 0) = makin merata -> B.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi B — Gini Ratio semakin mengecil (mendekati 0) dan pemerataan pengeluaran membaik",
+                  "why": "Opsi B ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 6</div><div class='vblock-sub'>Kurva Lorenz & Gini Ratio</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Makin dekat Kurva Lorenz ke garis diagonal 45°, makin kecil luas area ketimpangan → Gini Ratio makin mendekati 0 (distribusi pengeluaran makin merata).</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>Gini Ratio semakin mendekati 1 dan ketimpangan memburuk</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Mendekati 1 terjadi bila kurva makin menjauh/melengkung ke pojok kanan bawah.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>B &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Gini Ratio semakin mengecil (mendekati 0) dan pemerataan pengeluaran membaik</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. Semakin dekat ke garis diagonal 45°, Gini Ratio semakin kecil (pemerataan membaik).</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>Persentase penduduk miskin pasti menjadi 0%</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Gini mengukur ketimpangan relatif, bukan tingkat kemiskinan absolut.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Seluruh penduduk provinsi tersebut kini berpendapatan nol</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Tidak berarti pendapatan nol.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>PDRB provinsi mengalami kontraksi</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Tidak otomatis terkait kontraksi PDRB.</div></div></div>"
+  },
+  {
+    "babId": "analisis_02",
+    "babCode": "KK 6",
+    "babTitle": "IPM, Kemiskinan, Gini & Sakernas",
+    "sub": "ANALISIS",
+    "id": "MA70",
+    "topic": "Konsep Bekerja Sakernas (Minimal 1 Jam)",
+    "stem": "Dalam konsep Sakernas BPS (mengacu standar ILO), seorang penduduk usia 15+ dikategorikan 'Bekerja' apabila selama seminggu terakhir melakukan kegiatan ekonomi dengan maksud memperoleh penghasilan paling sedikit ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "1 jam berturut-turut dalam seminggu terakhir"
+      },
+      {
+        "key": "B",
+        "text": "15 jam dalam seminggu terakhir"
+      },
+      {
+        "key": "C",
+        "text": "35 jam dalam seminggu terakhir"
+      },
+      {
+        "key": "D",
+        "text": "40 jam dalam seminggu terakhir"
+      },
+      {
+        "key": "E",
+        "text": "8 jam setiap hari kerja"
+      }
+    ],
+    "answer": "A",
+    "humanSummary": "Standar ILO/Sakernas BPS: batas minimal kategori 'Bekerja' adalah minimal 1 jam berturut-turut dalam seminggu terakhir (sedangkan 35 jam adalah batas pekerja penuh waktu vs tidak penuh/setengah pengangguran).",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Bekerja = minimal 1 jam berturut-turut dalam seminggu terakhir",
+                  "why": "Standar internasional ILO"
+                },
+                {
+                  "eq": "35 jam = batas pekerja penuh waktu",
+                  "why": "Jebakan paling sering tertukar!"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Minimal 1 jam berturut-turut dalam seminggu → Kunci Opsi A",
+                  "why": "Terverifikasi metodologi Sakernas"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi A",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "1 jam berturut-turut dalam seminggu terakhir (Opsi A).",
+                  "why": "Kunci sahih: Opsi A"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 6</div><div class='vblock-sub'>Konsep Bekerja Sakernas (M</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi A &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Standar ILO/Sakernas BPS: batas minimal kategori 'Bekerja' adalah minimal 1 jam berturut-turut dalam seminggu terakhir (sedangkan 35 jam adalah batas pekerja penuh waktu vs tidak penuh/setengah pengangguran).</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Definisi Bekerja Sakernas = minimal 1 jam berturut-turut seminggu terakhir -> A.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi A — 1 jam berturut-turut dalam seminggu terakhir",
+                  "why": "Opsi A ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 6</div><div class='vblock-sub'>Konsep Bekerja Sakernas (M</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi A &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Standar ILO/Sakernas BPS: batas minimal kategori 'Bekerja' adalah minimal 1 jam berturut-turut dalam seminggu terakhir (sedangkan 35 jam adalah batas pekerja penuh waktu vs tidak penuh/setengah pengangguran).</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>A &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>1 jam berturut-turut dalam seminggu terakhir</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. Batas minimal 'Bekerja' menurut ILO/Sakernas adalah 1 jam berturut-turut dalam seminggu terakhir.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>15 jam dalam seminggu terakhir</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Tidak ada ambang 15 jam.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>35 jam dalam seminggu terakhir</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. 35 jam adalah batas jam kerja penuh waktu (di bawah 35 jam = pekerja tidak penuh).</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>40 jam dalam seminggu terakhir</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. 40 jam adalah jam kerja formal kantor.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>8 jam setiap hari kerja</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Bukan definisi Sakernas.</div></div></div>"
+  },
+  {
+    "babId": "analisis_03",
+    "babCode": "KK 7",
+    "babTitle": "Deret Waktu, Multivariat & Interpretasi",
+    "sub": "ANALISIS",
+    "id": "MA71",
+    "topic": "Simple Moving Average (SMA) Peramalan",
+    "stem": "Data penjualan bulanan (unit) selama 4 bulan terakhir berturut-turut adalah: Jan = 40, Feb = 50, Mar = 45, Apr = 55. Ramalan penjualan bulan Mei menggunakan Simple Moving Average orde 3 (3-Month SMA) adalah ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "45,0 unit"
+      },
+      {
+        "key": "B",
+        "text": "47,5 unit"
+      },
+      {
+        "key": "C",
+        "text": "50,0 unit"
+      },
+      {
+        "key": "D",
+        "text": "52,5 unit"
+      },
+      {
+        "key": "E",
+        "text": "55,0 unit"
+      }
+    ],
+    "answer": "C",
+    "humanSummary": "3-Month SMA merata-ratakan 3 periode paling terakhir (Feb, Mar, Apr): (50 + 45 + 55) ÷ 3 = 150 ÷ 3 = 50,0 unit.",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "3 bulan terakhir: Feb (50), Mar (45), Apr (55)",
+                  "why": "Abaikan Jan (40)!"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "SMA(3) = (50 + 45 + 55) ÷ 3 = 150 ÷ 3 = 50,0 unit",
+                  "why": "Kunci Opsi C"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi C",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "50,0 unit (Opsi C).",
+                  "why": "Kunci sahih: Opsi C"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 7</div><div class='vblock-sub'>Simple Moving Average (SMA</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>3-Month SMA merata-ratakan 3 periode paling terakhir (Feb, Mar, Apr): (50 + 45 + 55) ÷ 3 = 150 ÷ 3 = 50,0 unit.</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "3 bulan terakhir: (50+45+55)/3 = 150/3 = 50 -> C.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi C — 50,0 unit",
+                  "why": "Opsi C ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 7</div><div class='vblock-sub'>Simple Moving Average (SMA</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>3-Month SMA merata-ratakan 3 periode paling terakhir (Feb, Mar, Apr): (50 + 45 + 55) ÷ 3 = 150 ÷ 3 = 50,0 unit.</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>45,0 unit</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. 45 adalah rata-rata 3 bulan pertama (Jan–Mar), salah jendela!</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>47,5 unit</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. 47,5 adalah rata-rata semua 4 bulan.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>C &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>50,0 unit</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. Rata-rata 3 bulan terakhir (50+45+55)/3 = 50,0 unit.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>52,5 unit</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Rata-rata 2 bulan terakhir adalah 50 juga, bukan 52,5.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>55,0 unit</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. 55 adalah metode Naive (ambil bulan terakhir saja).</div></div></div>"
+  },
+  {
+    "babId": "analisis_03",
+    "babCode": "KK 7",
+    "babTitle": "Deret Waktu, Multivariat & Interpretasi",
+    "sub": "ANALISIS",
+    "id": "MA72",
+    "topic": "Ukuran Akurasi Ramalan (MAPE)",
+    "stem": "Untuk membandingkan akurasi peramalan dua deret waktu yang memiliki satuan berbeda (misalnya peramalan jumlah wisatawan dalam ribuan orang vs nilai ekspor dalam jutaan USD), metrik galat ramalan yang paling tepat adalah ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "MSE (Mean Squared Error)"
+      },
+      {
+        "key": "B",
+        "text": "MAE (Mean Absolute Error)"
+      },
+      {
+        "key": "C",
+        "text": "MAPE (Mean Absolute Percentage Error)"
+      },
+      {
+        "key": "D",
+        "text": "Sum of Squared Errors (SSE)"
+      },
+      {
+        "key": "E",
+        "text": "Durbin-Watson"
+      }
+    ],
+    "answer": "C",
+    "humanSummary": "MAPE mengukur rata-rata persentase galat absolut sehingga bebas satuan (scale-independent), cocok untuk membandingkan akurasi peramalan antar deret berbeda satuan.",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "MSE, MAE, SSE bergantung satuan (orang vs USD)",
+                  "why": "Tidak bisa dibanding lintas satuan"
+                },
+                {
+                  "eq": "MAPE dinyatakan dalam % (bebas satuan)",
+                  "why": "Scale-independent"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Banding akurasi lintas satuan = MAPE",
+                  "why": "Kunci Opsi C"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi C",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "MAPE (Mean Absolute Percentage Error) (Opsi C).",
+                  "why": "Kunci sahih: Opsi C"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 7</div><div class='vblock-sub'>Ukuran Akurasi Ramalan (MA</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>MAPE mengukur rata-rata persentase galat absolut sehingga bebas satuan (scale-independent), cocok untuk membandingkan akurasi peramalan antar deret berbeda satuan.</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Banding akurasi ramalan beda satuan = MAPE (persen, bebas satuan) -> C.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi C — MAPE (Mean Absolute Percentage Error)",
+                  "why": "Opsi C ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 7</div><div class='vblock-sub'>Ukuran Akurasi Ramalan (MA</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>MAPE mengukur rata-rata persentase galat absolut sehingga bebas satuan (scale-independent), cocok untuk membandingkan akurasi peramalan antar deret berbeda satuan.</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>MSE (Mean Squared Error)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. MSE bersatuan kuadrat dari data asli.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>MAE (Mean Absolute Error)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. MAE bergantung pada skala/satuan data asli.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>C &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>MAPE (Mean Absolute Percentage Error)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. MAPE berbasis persentase (bebas satuan) sehingga sah membandingkan deret berbeda skala.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Sum of Squared Errors (SSE)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. SSE bergantung ukuran dan jumlah periode.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Durbin-Watson</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Durbin-Watson untuk uji autokorelasi.</div></div></div>"
+  },
+  {
+    "babId": "analisis_03",
+    "babCode": "KK 7",
+    "babTitle": "Deret Waktu, Multivariat & Interpretasi",
+    "sub": "ANALISIS",
+    "id": "MA73",
+    "topic": "Uji Stasioneritas Deret Waktu (ADF Test)",
+    "stem": "Sebelum mengestimasi model ARIMA, peneliti melakukan Augmented Dickey-Fuller (ADF) Test untuk memeriksa apakah deret waktu sudah stasioner. Hipotesis Nol (H₀) pada uji ADF adalah ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Deret waktu sudah stasioner"
+      },
+      {
+        "key": "B",
+        "text": "Deret waktu memiliki akar unit (tidak stasioner), sehingga p-value < α berarti Tolak H₀ (data sudah stasioner!)"
+      },
+      {
+        "key": "C",
+        "text": "Residual berdistribusi Normal sempurna"
+      },
+      {
+        "key": "D",
+        "text": "Tidak ada variasi musiman dalam deret waktu"
+      },
+      {
+        "key": "E",
+        "text": "Semua koefisien AR bernilai nol"
+      }
+    ],
+    "answer": "B",
+    "humanSummary": "Jebakan sering terbalik: pada uji ADF, H₀ = ada akar unit (TIDAK stasioner). Maka kita justru menginginkan p-value < α agar Tolak H₀ → menyimpulkan data SUDAH stasioner!",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Uji ADF: H₀ = memiliki unit root (tidak stasioner)",
+                  "why": "H₁ = stasioner"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "p-value < α → Tolak H₀ → data SUDAH stasioner",
+                  "why": "Kunci Opsi B"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi B",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Deret waktu memiliki akar unit (tidak stasioner), sehingga p-value < α berarti Tolak H₀ (data sudah stasioner!) (Opsi B).",
+                  "why": "Kunci sahih: Opsi B"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 7</div><div class='vblock-sub'>Uji Stasioneritas Deret Wa</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Jebakan sering terbalik: pada uji ADF, H₀ = ada akar unit (TIDAK stasioner). Maka kita justru menginginkan p-value < α agar Tolak H₀ → menyimpulkan data SUDAH stasioner!</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "ADF Test: H₀ = tidak stasioner → p < 0,05 berarti SUDAH stasioner -> B.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi B — Deret waktu memiliki akar unit (tidak stasioner), sehingga p-value < α berarti Tolak H₀ (data sudah stasioner!)",
+                  "why": "Opsi B ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 7</div><div class='vblock-sub'>Uji Stasioneritas Deret Wa</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Jebakan sering terbalik: pada uji ADF, H₀ = ada akar unit (TIDAK stasioner). Maka kita justru menginginkan p-value < α agar Tolak H₀ → menyimpulkan data SUDAH stasioner!</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>Deret waktu sudah stasioner</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. H₀ stasioner adalah uji KPSS, kebalikan dari ADF!</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>B &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Deret waktu memiliki akar unit (tidak stasioner), sehingga p-value < α berarti Tolak H₀ (data sudah stasioner!)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. Pada uji ADF, H₀ adalah adanya unit root (tidak stasioner).</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>Residual berdistribusi Normal sempurna</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Normalitas residual diuji Jarque-Bera/Shapiro-Wilk.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Tidak ada variasi musiman dalam deret waktu</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. ADF menguji stasioneritas akar unit.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Semua koefisien AR bernilai nol</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Bukan hipotesis ADF.</div></div></div>"
+  },
+  {
+    "babId": "analisis_03",
+    "babCode": "KK 7",
+    "babTitle": "Deret Waktu, Multivariat & Interpretasi",
+    "sub": "ANALISIS",
+    "id": "MA74",
+    "topic": "Kriteria Pemilihan Model (AIC / BIC)",
+    "stem": "Dari tiga kandidat model ARIMA untuk meramal inflasi diperoleh nilai AIC masing-masing: Model 1 (AIC = 142,5), Model 2 (AIC = 136,8), dan Model 3 (AIC = 151,2). Model terbaik berdasarkan kriteria AIC adalah ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Model 3 karena nilai AIC-nya paling besar"
+      },
+      {
+        "key": "B",
+        "text": "Model 2 karena nilai AIC-nya paling kecil (136,8)"
+      },
+      {
+        "key": "C",
+        "text": "Model 1 karena berada tepat di tengah"
+      },
+      {
+        "key": "D",
+        "text": "Ketiganya sama baiknya karena AIC > 100"
+      },
+      {
+        "key": "E",
+        "text": "Model dengan parameter terbanyak tanpa melihat AIC"
+      }
+    ],
+    "answer": "B",
+    "humanSummary": "Pada kriteria informasi AIC (Akaike) dan BIC (Bayesian), aturan bakunya adalah 'Smaller is Better': model dengan nilai AIC/BIC terkecil adalah model terbaik (keseimbangan fit dan kesederhanaan).",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Model 1 = 142,5; Model 2 = 136,8; Model 3 = 151,2",
+                  "why": "Aturan AIC/BIC: makin kecil makin baik"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "136,8 terkecil → Model 2 terbaik",
+                  "why": "Kunci Opsi B"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi B",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Model 2 karena nilai AIC-nya paling kecil (136,8) (Opsi B).",
+                  "why": "Kunci sahih: Opsi B"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 7</div><div class='vblock-sub'>Kriteria Pemilihan Model (</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Pada kriteria informasi AIC (Akaike) dan BIC (Bayesian), aturan bakunya adalah 'Smaller is Better': model dengan nilai AIC/BIC terkecil adalah model terbaik (keseimbangan fit dan kesederhanaan).</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "AIC / BIC = makin KECIL makin baik → Model 2 (136,8) -> B.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi B — Model 2 karena nilai AIC-nya paling kecil (136,8)",
+                  "why": "Opsi B ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 7</div><div class='vblock-sub'>Kriteria Pemilihan Model (</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Pada kriteria informasi AIC (Akaike) dan BIC (Bayesian), aturan bakunya adalah 'Smaller is Better': model dengan nilai AIC/BIC terkecil adalah model terbaik (keseimbangan fit dan kesederhanaan).</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>Model 3 karena nilai AIC-nya paling besar</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. AIC besar berarti penalti/error lebih buruk.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>B &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Model 2 karena nilai AIC-nya paling kecil (136,8)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. Model dengan nilai AIC terkecil (136,8) adalah yang terbaik.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>Model 1 karena berada tepat di tengah</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Tidak memilih nilai tengah.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Ketiganya sama baiknya karena AIC > 100</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Nilai absolut AIC selalu dibandingkan relatif antar model (terkecil menang).</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Model dengan parameter terbanyak tanpa melihat AIC</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Parameter terlalu banyak memicu overfitting.</div></div></div>"
+  },
+  {
+    "babId": "analisis_03",
+    "babCode": "KK 7",
+    "babTitle": "Deret Waktu, Multivariat & Interpretasi",
+    "sub": "ANALISIS",
+    "id": "MA75",
+    "topic": "Membaca Confusion Matrix Klasifikasi",
+    "stem": "Model klasifikasi prediksi rumah tangga miskin diuji pada 100 sampel: True Positive (TP) = 35, False Positive (FP) = 15, False Negative (FN) = 5, dan True Negative (TN) = 45. Berapakah Akurasi keseluruhan model tersebut?",
+    "options": [
+      {
+        "key": "A",
+        "text": "70%"
+      },
+      {
+        "key": "B",
+        "text": "75%"
+      },
+      {
+        "key": "C",
+        "text": "80%"
+      },
+      {
+        "key": "D",
+        "text": "85%"
+      },
+      {
+        "key": "E",
+        "text": "90%"
+      }
+    ],
+    "answer": "C",
+    "humanSummary": "Akurasi = (TP + TN) ÷ Total = (35 + 45) ÷ 100 = 80 ÷ 100 = 80%.",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Tebakan benar: TP (35) + TN (45) = 80; Total = 100",
+                  "why": "Akurasi = Benar / Total"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Akurasi = (35 + 45) ÷ 100 = 80%",
+                  "why": "Kunci Opsi C"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi C",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "80% (Opsi C).",
+                  "why": "Kunci sahih: Opsi C"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 7</div><div class='vblock-sub'>Membaca Confusion Matrix K</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Akurasi = (TP + TN) ÷ Total = (35 + 45) ÷ 100 = 80 ÷ 100 = 80%.</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Akurasi = (TP + TN) / Total = (35 + 45) / 100 = 80% -> C.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi C — 80%",
+                  "why": "Opsi C ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 7</div><div class='vblock-sub'>Membaca Confusion Matrix K</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Akurasi = (TP + TN) ÷ Total = (35 + 45) ÷ 100 = 80 ÷ 100 = 80%.</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>70%</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. 35/50 = 70% adalah Precision, bukan Akurasi!</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>75%</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Perhitungan keliru.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>C &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>80%</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. (35 + 45) ÷ 100 = 80%.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>85%</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Perhitungan keliru.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>90%</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Perhitungan keliru.</div></div></div>"
+  },
+  {
+    "babId": "analisis_04",
+    "babCode": "KK 8",
+    "babTitle": "Diseminasi, Visualisasi & Kerahasiaan",
+    "sub": "ANALISIS",
+    "id": "MA76",
+    "topic": "Peta Tematik Wilayah (Choropleth Map)",
+    "stem": "Untuk memvisualisasikan sebaran angka IPM atau persentase kemiskinan di 38 provinsi Indonesia menggunakan gradasi warna gelap-terang pada batas administratif peta Indonesia, jenis visualisasi yang digunakan adalah ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Scatter Plot"
+      },
+      {
+        "key": "B",
+        "text": "Choropleth Map (Peta Tematik Gradasi Warna)"
+      },
+      {
+        "key": "C",
+        "text": "Histogram"
+      },
+      {
+        "key": "D",
+        "text": "Boxplot"
+      },
+      {
+        "key": "E",
+        "text": "Radar Chart"
+      }
+    ],
+    "answer": "B",
+    "humanSummary": "Peta wilayah administratif yang diwarnai bergradasi sesuai besaran nilai indikator statistik (seperti persentase kemiskinan atau IPM per provinsi/kabupaten) disebut Choropleth Map.",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Peta 38 provinsi dengan gradasi warna nilai indikator",
+                  "why": "Visualisasi spasial BPS"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Peta gradasi warna wilayah = Choropleth Map",
+                  "why": "Kunci Opsi B"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi B",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Choropleth Map (Peta Tematik Gradasi Warna) (Opsi B).",
+                  "why": "Kunci sahih: Opsi B"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 8</div><div class='vblock-sub'>Peta Tematik Wilayah (Chor</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Peta wilayah administratif yang diwarnai bergradasi sesuai besaran nilai indikator statistik (seperti persentase kemiskinan atau IPM per provinsi/kabupaten) disebut Choropleth Map.</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Peta gradasi warna per wilayah = Choropleth Map -> B.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi B — Choropleth Map (Peta Tematik Gradasi Warna)",
+                  "why": "Opsi B ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 8</div><div class='vblock-sub'>Peta Tematik Wilayah (Chor</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Peta wilayah administratif yang diwarnai bergradasi sesuai besaran nilai indikator statistik (seperti persentase kemiskinan atau IPM per provinsi/kabupaten) disebut Choropleth Map.</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>Scatter Plot</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Scatter plot untuk 2 variabel numerik pada sumbu X–Y.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>B &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Choropleth Map (Peta Tematik Gradasi Warna)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. Choropleth Map memetakan indikator wilayah melalui gradasi warna.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>Histogram</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Histogram untuk distribusi frekuensi 1 variabel numerik.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Boxplot</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Boxplot untuk ringkasan kuartil dan outlier.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Radar Chart</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Radar chart untuk membandingkan banyak dimensi kategori.</div></div></div>"
+  },
+  {
+    "babId": "analisis_04",
+    "babCode": "KK 8",
+    "babTitle": "Diseminasi, Visualisasi & Kerahasiaan",
+    "sub": "ANALISIS",
+    "id": "MA77",
+    "topic": "Perbedaan Histogram vs Bar Chart",
+    "stem": "Perbedaan visual dan konseptual paling mendasar antara Histogram dengan Diagram Batang (Bar Chart) adalah ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Batang pada Histogram saling MENEMPEL karena menyajikan distribusi data numerik kontinu berkelompok, sedangkan batang pada Bar Chart terpisah celah untuk data kategori"
+      },
+      {
+        "key": "B",
+        "text": "Histogram hanya boleh dibuat dalam bentuk 3D, sedangkan Bar Chart 2D"
+      },
+      {
+        "key": "C",
+        "text": "Bar Chart wajib memakai sumbu X waktu, sedangkan Histogram memakai kategori"
+      },
+      {
+        "key": "D",
+        "text": "Histogram tidak memiliki sumbu Y frekuensi"
+      },
+      {
+        "key": "E",
+        "text": "Tidak ada perbedaan sama sekali antara keduanya"
+      }
+    ],
+    "answer": "A",
+    "humanSummary": "Histogram menampilkan distribusi 1 variabel numerik kontinu sehingga batas kelasnya bersambung (batang menempel tanpa celah), sedangkan Bar Chart membandingkan antar kategori diskrit (batang berjarak).",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Histogram = data numerik kontinu (batang menempel)",
+                  "why": "Menunjukkan bentuk distribusi/skewness"
+                },
+                {
+                  "eq": "Bar Chart = data kategorik (batang terpisah celah)",
+                  "why": "Membandingkan antar kategori"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Batang menempel (numerik kontinu) vs bercelah (kategori) → Kunci Opsi A",
+                  "why": "Terverifikasi kaidah visualisasi"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi A",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Batang pada Histogram saling MENEMPEL karena menyajikan distribusi data numerik kontinu berkelompok, sedangkan batang pada Bar Chart terpisah celah untuk data kategori (Opsi A).",
+                  "why": "Kunci sahih: Opsi A"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 8</div><div class='vblock-sub'>Perbedaan Histogram vs Bar</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi A &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Histogram menampilkan distribusi 1 variabel numerik kontinu sehingga batas kelasnya bersambung (batang menempel tanpa celah), sedangkan Bar Chart membandingkan antar kategori diskrit (batang berjarak).</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Histogram = numerik kontinu (batang nempel); Bar Chart = kategori (bercelah) -> A.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi A — Batang pada Histogram saling MENEMPEL karena menyajikan distribusi data numerik kontinu berkelompok, sedangkan batang pada Bar Chart terpisah celah untuk data kategori",
+                  "why": "Opsi A ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 8</div><div class='vblock-sub'>Perbedaan Histogram vs Bar</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi A &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Histogram menampilkan distribusi 1 variabel numerik kontinu sehingga batas kelasnya bersambung (batang menempel tanpa celah), sedangkan Bar Chart membandingkan antar kategori diskrit (batang berjarak).</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>A &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Batang pada Histogram saling MENEMPEL karena menyajikan distribusi data numerik kontinu berkelompok, sedangkan batang pada Bar Chart terpisah celah untuk data kategori</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. Batang Histogram saling menempel (kontinu), sedangkan Bar Chart terpisah (kategori).</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>Histogram hanya boleh dibuat dalam bentuk 3D, sedangkan Bar Chart 2D</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Grafik 3D justru dihindari karena mendistorsi sudut pandang.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>Bar Chart wajib memakai sumbu X waktu, sedangkan Histogram memakai kategori</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Tren waktu paling tepat memakai Line Chart.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Histogram tidak memiliki sumbu Y frekuensi</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Sumbu Y Histogram adalah frekuensi atau densitas.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Tidak ada perbedaan sama sekali antara keduanya</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Keduanya berbeda fungsi maupun tipe datanya.</div></div></div>"
+  },
+  {
+    "babId": "analisis_04",
+    "babCode": "KK 8",
+    "babTitle": "Diseminasi, Visualisasi & Kerahasiaan",
+    "sub": "ANALISIS",
+    "id": "MA78",
+    "topic": "Top-Coding pada Statistical Disclosure Control",
+    "stem": "Sebelum merilis data mikro Susenas kepada peneliti, BPS mengganti seluruh nilai pendapatan rumah tangga yang berada di atas Rp100 juta/bulan menjadi satu label kategori '≥ Rp100 juta' agar konglomerat di suatu kabupaten tidak dapat dikenali. Teknik SDC ini disebut ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Top-Coding"
+      },
+      {
+        "key": "B",
+        "text": "Cell Suppression"
+      },
+      {
+        "key": "C",
+        "text": "Data Swapping"
+      },
+      {
+        "key": "D",
+        "text": "Imputasi Hot-Deck"
+      },
+      {
+        "key": "E",
+        "text": "Post-Stratification"
+      }
+    ],
+    "answer": "A",
+    "humanSummary": "Memangkas/membatasi nilai ekstrem atas di atas ambang tertentu menjadi satu kategori batas atas ('≥ Rp100 juta') untuk melindungi identitas responden superkaya pada mikrodata disebut Top-Coding.",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Pendapatan > Rp100 juta disatukan ke batas atas '≥ Rp100 juta'",
+                  "why": "Melindungi identitas ekstrem atas di mikrodata"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Pembatasan nilai ekstrem atas pada SDC = Top-Coding",
+                  "why": "Kunci Opsi A"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi A",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Top-Coding (Opsi A).",
+                  "why": "Kunci sahih: Opsi A"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 8</div><div class='vblock-sub'>Top-Coding pada Statistica</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi A &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Memangkas/membatasi nilai ekstrem atas di atas ambang tertentu menjadi satu kategori batas atas ('≥ Rp100 juta') untuk melindungi identitas responden superkaya pada mikrodata disebut Top-Coding.</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Potong nilai ekstrem atas jadi '≥ batas' di SDC = Top-Coding -> A.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi A — Top-Coding",
+                  "why": "Opsi A ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 8</div><div class='vblock-sub'>Top-Coding pada Statistica</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi A &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Memangkas/membatasi nilai ekstrem atas di atas ambang tertentu menjadi satu kategori batas atas ('≥ Rp100 juta') untuk melindungi identitas responden superkaya pada mikrodata disebut Top-Coding.</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>A &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Top-Coding</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. Top-Coding menyamarkan nilai ekstrem atas agar responden unik tidak teridentifikasi.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>Cell Suppression</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Cell suppression menyensor sel tabel agregat (<3 unit).</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>Data Swapping</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Data swapping menukar nilai antar catatan mirip.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Imputasi Hot-Deck</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Hot-Deck adalah imputasi data hilang.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Post-Stratification</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Post-stratification adalah kalibrasi bobot.</div></div></div>"
+  },
+  {
+    "babId": "analisis_04",
+    "babCode": "KK 8",
+    "babTitle": "Diseminasi, Visualisasi & Kerahasiaan",
+    "sub": "ANALISIS",
+    "id": "MA79",
+    "topic": "Prinsip Akses Setara (Simultaneous Release) Diseminasi",
+    "stem": "BPS mengumumkan jadwal rilis Berita Resmi Statistik (BRS) Inflasi tepat setiap hari kerja pertama awal bulan pukul 11.00 WIB melalui Advance Release Calendar (ARC) bagi seluruh pengguna data secara serentak. Prinsip Fundamental Official Statistics PBB yang ditegakkan adalah ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Akses yang setara dan tidak memihak (Impartiality & Equal Access)"
+      },
+      {
+        "key": "B",
+        "text": "Kerahasiaan total terhadap publik"
+      },
+      {
+        "key": "C",
+        "text": "Prioritas eksklusif hanya bagi investor swasta"
+      },
+      {
+        "key": "D",
+        "text": "Pengumpulan data berbasis snowball"
+      },
+      {
+        "key": "E",
+        "text": "Penghapusan metadata metodologi"
+      }
+    ],
+    "answer": "A",
+    "humanSummary": "Advance Release Calendar (ARC) dan rilis serentak menjamin prinsip Impartiality & Equal Access (semua warga, media, akademisi, dan pasar menerima data resmi di saat yang sama tanpa bocoran istimewa).",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Jadwal rilis diumumkan di awal (ARC) & dirilis serentak ke seluruh publik",
+                  "why": "Anti informasi orang dalam"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Prinsip Official Statistics = Impartiality & Equal Access",
+                  "why": "Kunci Opsi A"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi A",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Akses yang setara dan tidak memihak (Impartiality & Equal Access) (Opsi A).",
+                  "why": "Kunci sahih: Opsi A"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 8</div><div class='vblock-sub'>Prinsip Akses Setara (Simu</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi A &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Advance Release Calendar (ARC) dan rilis serentak menjamin prinsip Impartiality & Equal Access (semua warga, media, akademisi, dan pasar menerima data resmi di saat yang sama tanpa bocoran istimewa).</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Rilis serentak terjadwal (ARC) = Impartiality & Equal Access -> A.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi A — Akses yang setara dan tidak memihak (Impartiality & Equal Access)",
+                  "why": "Opsi A ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 8</div><div class='vblock-sub'>Prinsip Akses Setara (Simu</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi A &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Advance Release Calendar (ARC) dan rilis serentak menjamin prinsip Impartiality & Equal Access (semua warga, media, akademisi, dan pasar menerima data resmi di saat yang sama tanpa bocoran istimewa).</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>A &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Akses yang setara dan tidak memihak (Impartiality & Equal Access)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. Rilis serentak terjadwal menjamin akses yang setara dan tidak memihak.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>Kerahasiaan total terhadap publik</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Data agregat justru dibuka untuk publik, yang rahasia adalah data individu.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>Prioritas eksklusif hanya bagi investor swasta</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Melanggar prinsip kesetaraan akses.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Pengumpulan data berbasis snowball</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Tidak terkait snowball.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Penghapusan metadata metodologi</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Metadata justru wajib disertakan saat diseminasi.</div></div></div>"
+  },
+  {
+    "babId": "analisis_04",
+    "babCode": "KK 8",
+    "babTitle": "Diseminasi, Visualisasi & Kerahasiaan",
+    "sub": "ANALISIS",
+    "id": "MA80",
+    "topic": "GSBPM Fase 8 (Evaluate)",
+    "stem": "Setelah seluruh publikasi survei selesai dirilis, tim BPS mengumpulkan umpan balik dari pengguna data, menilai ketepatan jadwal & anggaran pencacahan, lalu menyusun dokumen Rencana Aksi Perbaikan untuk survei tahun depan. Kegiatan ini berada pada GSBPM v5.1 fase ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Fase 5 · Process"
+      },
+      {
+        "key": "B",
+        "text": "Fase 6 · Analyse"
+      },
+      {
+        "key": "C",
+        "text": "Fase 7 · Disseminate"
+      },
+      {
+        "key": "D",
+        "text": "Fase 8 · Evaluate"
+      },
+      {
+        "key": "E",
+        "text": "Fase 1 · Specify Needs"
+      }
+    ],
+    "answer": "D",
+    "humanSummary": "Mengumpulkan masukan evaluasi (8.1), melakukan evaluasi proses bisnis (8.2), dan menyetujui rencana aksi perbaikan (8.3) adalah GSBPM Fase 8 (Evaluate).",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Mengumpulkan masukan + evaluasi proses + susun rencana aksi perbaikan",
+                  "why": "Penutup siklus GSBPM"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "GSBPM Fase 8 (Evaluate) = 8.1 Gather inputs, 8.2 Conduct evaluation, 8.3 Agree action plan",
+                  "why": "Kunci Opsi D"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi D",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Fase 8 · Evaluate (Opsi D).",
+                  "why": "Kunci sahih: Opsi D"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 8</div><div class='vblock-sub'>GSBPM Fase 8 (Evaluate)</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi D &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Mengumpulkan masukan evaluasi (8.1), melakukan evaluasi proses bisnis (8.2), dan menyetujui rencana aksi perbaikan (8.3) adalah GSBPM Fase 8 (Evaluate).</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Kumpul masukan + evaluasi + rencana aksi = Fase 8 (Evaluate) -> D.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi D — Fase 8 · Evaluate",
+                  "why": "Opsi D ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KK 8</div><div class='vblock-sub'>GSBPM Fase 8 (Evaluate)</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi D &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Mengumpulkan masukan evaluasi (8.1), melakukan evaluasi proses bisnis (8.2), dan menyetujui rencana aksi perbaikan (8.3) adalah GSBPM Fase 8 (Evaluate).</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>Fase 5 · Process</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Fase 5 adalah pengolahan data.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>Fase 6 · Analyse</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Fase 6 adalah analisis dan SDC.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>Fase 7 · Disseminate</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Fase 7 adalah rilis dan promosi publikasi.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>D &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Fase 8 · Evaluate</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. Evaluasi proses dan penyusunan action plan perbaikan adalah Fase 8 (Evaluate).</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Fase 1 · Specify Needs</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Fase 1 adalah identifikasi kebutuhan di awal siklus.</div></div></div>"
   }
 ]);

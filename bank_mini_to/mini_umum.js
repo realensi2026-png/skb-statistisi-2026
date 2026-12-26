@@ -7706,5 +7706,3057 @@ window.SKB_STAT_MINI_BANK_REGISTER("UMUM", [
       }
     ],
     "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>105,0</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Akar perkalian bukan 105.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>B &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>110,0</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. √(121 × 100) = 11 × 10 = 110,0.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>110,5</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. 110,5 adalah rata-rata aritmetika (Indeks Drobisch-Bowley), bukan Fisher!</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>115,0</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Terlalu tinggi dari 110.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>121,0</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. 121 adalah nilai I_L saja.</div></div></div>"
+  },
+  {
+    "babId": "umum_01",
+    "babCode": "KU 1",
+    "babTitle": "Konsep Dasar & Skala Data",
+    "sub": "UMUM",
+    "id": "MU76",
+    "topic": "Operasi Matematis Sah pada Skala NOIR",
+    "stem": "Variabel 'Tahun Berdiri Perusahaan' (misal 1995, 2005, 2015) berskala Interval. Pernyataan matematis manakah yang TIDAK SAH dilakukan pada variabel tersebut?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Menghitung selisih lama berdiri antara perusahaan tahun 2005 dan 1995 sebesar 10 tahun"
+      },
+      {
+        "key": "B",
+        "text": "Menghitung rata-rata tahun berdiri seluruh perusahaan dalam sampel"
+      },
+      {
+        "key": "C",
+        "text": "Menyatakan bahwa tahun 2000 bernilai dua kali lipat lebih tua daripada tahun 1000"
+      },
+      {
+        "key": "D",
+        "text": "Mengurutkan perusahaan dari yang paling awal berdiri hingga terbaru"
+      },
+      {
+        "key": "E",
+        "text": "Menentukan tahun berdiri yang paling sering muncul (modus)"
+      }
+    ],
+    "answer": "C",
+    "humanSummary": "Skala Interval tidak memiliki nol mutlak sehingga perbandingan rasio/kelipatan (2×) tidak bermakna sah, sedangkan pengurutan, selisih (±), dan rata-rata sah.",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Tahun kalender = Skala Interval (nol semu)",
+                  "why": "Tahun 0 Masehi bukan awal mula waktu mutlak"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Operasi sah Interval: =, ≠, <, >, +, − (selisih & mean)",
+                  "why": "Operasi × dan ÷ (rasio kelipatan) HARAM di Interval"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi C",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Menyatakan bahwa tahun 2000 bernilai dua kali lipat lebih tua daripada tahun 1000 (Opsi C).",
+                  "why": "Kunci sahih: Opsi C"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 1</div><div class='vblock-sub'>Operasi Matematis Sah pada</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Skala Interval tidak memiliki nol mutlak sehingga perbandingan rasio/kelipatan (2×) tidak bermakna sah, sedangkan pengurutan, selisih (±), dan rata-rata sah.</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Interval (tahun/°C/IQ) = TIDAK SAH perbandingan kelipatan 2× -> C.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi C — Menyatakan bahwa tahun 2000 bernilai dua kali lipat lebih tua daripada tahun 1000",
+                  "why": "Opsi C ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 1</div><div class='vblock-sub'>Operasi Matematis Sah pada</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Skala Interval tidak memiliki nol mutlak sehingga perbandingan rasio/kelipatan (2×) tidak bermakna sah, sedangkan pengurutan, selisih (±), dan rata-rata sah.</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>Menghitung selisih lama berdiri antara perusahaan tahun 2005 dan 1995 sebesar 10 tahun</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Menghitung selisih (±) sah pada skala Interval.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>Menghitung rata-rata tahun berdiri seluruh perusahaan dalam sampel</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Menghitung rata-rata sah pada skala Interval.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>C &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Menyatakan bahwa tahun 2000 bernilai dua kali lipat lebih tua daripada tahun 1000</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. Skala Interval tidak punya nol mutlak sehingga rasio kelipatan 2× tidak sah.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Mengurutkan perusahaan dari yang paling awal berdiri hingga terbaru</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Pengurutan sudah sah sejak skala Ordinal.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Menentukan tahun berdiri yang paling sering muncul (modus)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Modus sudah sah sejak skala Nominal.</div></div></div>"
+  },
+  {
+    "babId": "umum_01",
+    "babCode": "KU 1",
+    "babTitle": "Konsep Dasar & Skala Data",
+    "sub": "UMUM",
+    "id": "MU77",
+    "topic": "Penurunan Skala Pengukuran",
+    "stem": "Seorang analis mengubah data pendapatan rumah tangga (Rupiah) menjadi 3 kelas kategori: Rendah (<Rp2 jt), Menengah (Rp2–5 jt), dan Tinggi (>Rp5 jt). Transformasi skala yang terjadi adalah ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Dari Rasio diturunkan menjadi Ordinal"
+      },
+      {
+        "key": "B",
+        "text": "Dari Interval dinaikkan menjadi Rasio"
+      },
+      {
+        "key": "C",
+        "text": "Dari Ordinal dinaikkan menjadi Rasio"
+      },
+      {
+        "key": "D",
+        "text": "Dari Nominal diturunkan menjadi Ordinal"
+      },
+      {
+        "key": "E",
+        "text": "Dari Rasio diturunkan menjadi Nominal"
+      }
+    ],
+    "answer": "A",
+    "humanSummary": "Pendapatan (Rupiah) berskala Rasio; setelah dikelompokkan menjadi Rendah–Menengah–Tinggi yang berurutan tanpa jarak seragam, skalanya turun menjadi Ordinal.",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Asal: Pendapatan dalam Rupiah (Rasio)",
+                  "why": "Punya nol mutlak"
+                },
+                {
+                  "eq": "Hasil: Rendah < Menengah < Tinggi (Ordinal)",
+                  "why": "Berurutan, jarak tak sama"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Rasio → Ordinal (penurunan skala diperbolehkan, meski kehilangan detail)",
+                  "why": "Kunci Opsi A"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi A",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Dari Rasio diturunkan menjadi Ordinal (Opsi A).",
+                  "why": "Kunci sahih: Opsi A"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 1</div><div class='vblock-sub'>Penurunan Skala Pengukuran</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi A &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Pendapatan (Rupiah) berskala Rasio; setelah dikelompokkan menjadi Rendah–Menengah–Tinggi yang berurutan tanpa jarak seragam, skalanya turun menjadi Ordinal.</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Rupiah (Rasio) → Rendah/Menengah/Tinggi (Ordinal) -> A.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi A — Dari Rasio diturunkan menjadi Ordinal",
+                  "why": "Opsi A ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 1</div><div class='vblock-sub'>Penurunan Skala Pengukuran</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi A &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Pendapatan (Rupiah) berskala Rasio; setelah dikelompokkan menjadi Rendah–Menengah–Tinggi yang berurutan tanpa jarak seragam, skalanya turun menjadi Ordinal.</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>A &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Dari Rasio diturunkan menjadi Ordinal</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. Skala Rasio diturunkan menjadi kategori berurutan (Ordinal).</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>Dari Interval dinaikkan menjadi Rasio</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Pendapatan asalnya Rasio dan arahnya diturunkan, bukan dinaikkan.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>Dari Ordinal dinaikkan menjadi Rasio</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Skala rendah tidak bisa dinaikkan ke skala tinggi.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Dari Nominal diturunkan menjadi Ordinal</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Rupiah bukan skala Nominal.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Dari Rasio diturunkan menjadi Nominal</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Rendah–Menengah–Tinggi memiliki urutan sehingga Ordinal, bukan Nominal.</div></div></div>"
+  },
+  {
+    "babId": "umum_01",
+    "babCode": "KU 1",
+    "babTitle": "Konsep Dasar & Skala Data",
+    "sub": "UMUM",
+    "id": "MU78",
+    "topic": "Statistik sebagai Variabel Acak",
+    "stem": "Mengapa rata-rata sampel (x̄) disebut variabel acak, sedangkan rata-rata populasi (μ) disebut konstanta (parameter tetap) pada suatu titik waktu tertentu?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Karena nilai x̄ dapat berubah-ubah tergantung sampel mana yang terpilih, sedangkan μ bernilai tunggal tetap"
+      },
+      {
+        "key": "B",
+        "text": "Karena μ selalu dihitung dari survei sampel kecil, sedangkan x̄ dari sensus"
+      },
+      {
+        "key": "C",
+        "text": "Karena x̄ hanya berlaku untuk data kualitatif nominal"
+      },
+      {
+        "key": "D",
+        "text": "Karena μ selalu berubah setiap kali peneliti menghitung ulang dari populasi yang sama"
+      },
+      {
+        "key": "E",
+        "text": "Karena x̄ tidak pernah dapat digunakan untuk menduga μ"
+      }
+    ],
+    "answer": "A",
+    "humanSummary": "Nilai statistik sampel (x̄) bervariasi antar-sampel yang mungkin terambil (sampling variability) sehingga merupakan variabel acak, sedangkan parameter populasi (μ) bernilai tetap pada satu waktu.",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Sampel berbeda → menghasilkan x̄ berbeda (variabel acak)",
+                  "why": "Ada sampling variability"
+                },
+                {
+                  "eq": "Populasi tetap → μ bernilai tunggal (konstanta)",
+                  "why": "Parameter sejati"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "x̄ = variabel acak; μ = konstanta tetap",
+                  "why": "Kunci Opsi A"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi A",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Karena nilai x̄ dapat berubah-ubah tergantung sampel mana yang terpilih, sedangkan μ bernilai tunggal tetap (Opsi A).",
+                  "why": "Kunci sahih: Opsi A"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 1</div><div class='vblock-sub'>Statistik sebagai Variabel</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi A &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Nilai statistik sampel (x̄) bervariasi antar-sampel yang mungkin terambil (sampling variability) sehingga merupakan variabel acak, sedangkan parameter populasi (μ) bernilai tetap pada satu waktu.</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "x̄ berubah tiap sampel diganti (acak); μ tetap (konstanta) -> A.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi A — Karena nilai x̄ dapat berubah-ubah tergantung sampel mana yang terpilih, sedangkan μ bernilai tunggal tetap",
+                  "why": "Opsi A ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 1</div><div class='vblock-sub'>Statistik sebagai Variabel</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi A &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Nilai statistik sampel (x̄) bervariasi antar-sampel yang mungkin terambil (sampling variability) sehingga merupakan variabel acak, sedangkan parameter populasi (μ) bernilai tetap pada satu waktu.</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>A &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Karena nilai x̄ dapat berubah-ubah tergantung sampel mana yang terpilih, sedangkan μ bernilai tunggal tetap</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. x̄ bergantung pada sampel acak yang terambil, sedangkan μ bernilai tetap.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>Karena μ selalu dihitung dari survei sampel kecil, sedangkan x̄ dari sensus</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Terbalik: μ dari populasi (sensus), x̄ dari sampel.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>Karena x̄ hanya berlaku untuk data kualitatif nominal</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. x̄ untuk data kuantitatif (Interval/Rasio).</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Karena μ selalu berubah setiap kali peneliti menghitung ulang dari populasi yang sama</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. μ konstan pada populasi dan waktu yang sama.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Karena x̄ tidak pernah dapat digunakan untuk menduga μ</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Justru x̄ adalah penduga utama bagi μ.</div></div></div>"
+  },
+  {
+    "babId": "umum_02",
+    "babCode": "KU 2",
+    "babTitle": "Statistika Deskriptif & Sebaran",
+    "sub": "UMUM",
+    "id": "MU79",
+    "topic": "Panjang Kelas & Tepi Bawah Data Berkelompok",
+    "stem": "Sebuah tabel distribusi frekuensi data bilangan bulat memiliki kelas interval: 50–59, 60–69, 70–79, dan 80–89. Nilai Tepi Bawah (Tb) dan Panjang Kelas (p) untuk kelas 70–79 secara berurutan adalah ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Tb = 70 dan p = 9"
+      },
+      {
+        "key": "B",
+        "text": "Tb = 69,5 dan p = 9"
+      },
+      {
+        "key": "C",
+        "text": "Tb = 69,5 dan p = 10"
+      },
+      {
+        "key": "D",
+        "text": "Tb = 70,5 dan p = 10"
+      },
+      {
+        "key": "E",
+        "text": "Tb = 69,0 dan p = 10"
+      }
+    ],
+    "answer": "C",
+    "humanSummary": "Untuk data bulat, Tepi Bawah Tb = 70 − 0,5 = 69,5 dan Tepi Atas Ta = 79 + 0,5 = 79,5, sehingga panjang kelas p = 79,5 − 69,5 = 10 (BUKAN 79 − 70 = 9!).",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Kelas 70–79 (data bulat): Tb = 70 − 0,5 = 69,5",
+                  "why": "Kurangi 0,5"
+                },
+                {
+                  "eq": "Ta = 79 + 0,5 = 79,5",
+                  "why": "Tambah 0,5"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Panjang kelas p = Ta − Tb = 79,5 − 69,5 = 10",
+                  "why": "Atau langsung 70 − 60 = 10"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi C",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Tb = 69,5 dan p = 10 (Opsi C).",
+                  "why": "Kunci sahih: Opsi C"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 2</div><div class='vblock-sub'>Panjang Kelas & Tepi Bawah</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Untuk data bulat, Tepi Bawah Tb = 70 − 0,5 = 69,5 dan Tepi Atas Ta = 79 + 0,5 = 79,5, sehingga panjang kelas p = 79,5 − 69,5 = 10 (BUKAN 79 − 70 = 9!).</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "70–79 → Tb = 69,5 dan p = 10 (jangan 9!) -> C.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi C — Tb = 69,5 dan p = 10",
+                  "why": "Opsi C ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 2</div><div class='vblock-sub'>Panjang Kelas & Tepi Bawah</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Untuk data bulat, Tepi Bawah Tb = 70 − 0,5 = 69,5 dan Tepi Atas Ta = 79 + 0,5 = 79,5, sehingga panjang kelas p = 79,5 − 69,5 = 10 (BUKAN 79 − 70 = 9!).</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>Tb = 70 dan p = 9</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Lupa mengurangi 0,5 untuk Tb dan salah hitung p = 9.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>Tb = 69,5 dan p = 9</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Panjang kelas 70–79 adalah 10 angka (70,71,...,79), bukan 9.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>C &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Tb = 69,5 dan p = 10</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. Tb = 69,5 dan p = 79,5 − 69,5 = 10.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Tb = 70,5 dan p = 10</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Tb adalah batas bawah dikurangi 0,5, bukan ditambah.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Tb = 69,0 dan p = 10</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Pengurangan 0,5 bukan 1,0.</div></div></div>"
+  },
+  {
+    "babId": "umum_02",
+    "babCode": "KU 2",
+    "babTitle": "Statistika Deskriptif & Sebaran",
+    "sub": "UMUM",
+    "id": "MU80",
+    "topic": "Hitung Varians Sampel Manual Mini",
+    "stem": "Diketahui data sampel acak berukuran n = 4 berupa jumlah dokumen rusak per hari: 4, 6, 8, dan 10. Nilai Varians Sampel (s²) data tersebut adalah ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "5,00"
+      },
+      {
+        "key": "B",
+        "text": "6,00"
+      },
+      {
+        "key": "C",
+        "text": "6,67"
+      },
+      {
+        "key": "D",
+        "text": "8,00"
+      },
+      {
+        "key": "E",
+        "text": "20,00"
+      }
+    ],
+    "answer": "C",
+    "humanSummary": "Mean = (4+6+8+10)/4 = 7. Kuadrat selisih: (−3)²+(−1)²+(1)²+(3)² = 9+1+1+9 = 20. Varians sampel s² = 20 ÷ (4−1) = 20/3 = 6,67.",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Data: 4, 6, 8, 10 (n = 4) → Mean x̄ = 28/4 = 7",
+                  "why": "Rata-rata sampel"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Σ(x − 7)² = (−3)² + (−1)² + 1² + 3² = 9 + 1 + 1 + 9 = 20",
+                  "why": "Jumlah kuadrat deviasi"
+                },
+                {
+                  "eq": "s² = 20 ÷ (4 − 1) = 20 ÷ 3 = 6,67",
+                  "why": "Sampel wajib bagi n − 1 = 3!"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi C",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "6,67 (Opsi C).",
+                  "why": "Kunci sahih: Opsi C"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 2</div><div class='vblock-sub'>Hitung Varians Sampel Manu</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Mean = (4+6+8+10)/4 = 7. Kuadrat selisih: (−3)²+(−1)²+(1)²+(3)² = 9+1+1+9 = 20. Varians sampel s² = 20 ÷ (4−1) = 20/3 = 6,67.</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Σ(x−7)² = 20 → bagi (n−1) = 20/3 = 6,67 (jangan 20/4 = 5!) -> C.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi C — 6,67",
+                  "why": "Opsi C ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 2</div><div class='vblock-sub'>Hitung Varians Sampel Manu</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Mean = (4+6+8+10)/4 = 7. Kuadrat selisih: (−3)²+(−1)²+(1)²+(3)² = 9+1+1+9 = 20. Varians sampel s² = 20 ÷ (4−1) = 20/3 = 6,67.</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>5,00</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. 5,00 = 20/4 adalah jebakan membagi dengan n (populasi)!</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>6,00</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Pembagian 20/3 adalah 6,67, bukan 6,00.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>C &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>6,67</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. Σ(x−x̄)² = 20 dibagi (4−1) = 3 menghasilkan 6,67.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>8,00</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Perhitungan keliru.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>20,00</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. 20,00 adalah jumlah kuadrat sebelum dibagi (n−1).</div></div></div>"
+  },
+  {
+    "babId": "umum_02",
+    "babCode": "KU 2",
+    "babTitle": "Statistika Deskriptif & Sebaran",
+    "sub": "UMUM",
+    "id": "MU81",
+    "topic": "Mean Geometrik Laju Pertumbuhan",
+    "stem": "Produksi padi suatu kabupaten tumbuh +25% pada tahun pertama (faktor 1,25) dan tumbuh +80% pada tahun kedua (faktor 1,80). Rata-rata laju pertumbuhan tahunan yang tepat (Mean Geometrik) adalah ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "45,0%"
+      },
+      {
+        "key": "B",
+        "text": "50,0%"
+      },
+      {
+        "key": "C",
+        "text": "52,5%"
+      },
+      {
+        "key": "D",
+        "text": "55,0%"
+      },
+      {
+        "key": "E",
+        "text": "60,0%"
+      }
+    ],
+    "answer": "B",
+    "humanSummary": "Faktor geometrik = √(1,25 × 1,80) = √2,25 = 1,50 → laju pertumbuhan rata-rata = 1,50 − 1 = 0,50 = 50,0% (BUKAN aritmetika (25%+80%)/2 = 52,5%!).",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "g₁ = +25% (1,25); g₂ = +80% (1,80)",
+                  "why": "Faktor pertumbuhan majemuk"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "GM = √(1,25 × 1,80) − 1 = √2,25 − 1 = 1,50 − 1 = 50,0%",
+                  "why": "Laju majemuk wajib pakai Mean Geometrik"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi B",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "50,0% (Opsi B).",
+                  "why": "Kunci sahih: Opsi B"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 2</div><div class='vblock-sub'>Mean Geometrik Laju Pertum</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Faktor geometrik = √(1,25 × 1,80) = √2,25 = 1,50 → laju pertumbuhan rata-rata = 1,50 − 1 = 0,50 = 50,0% (BUKAN aritmetika (25%+80%)/2 = 52,5%!).</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "√(1,25 × 1,80) = √2,25 = 1,50 → +50% -> B.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi B — 50,0%",
+                  "why": "Opsi B ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 2</div><div class='vblock-sub'>Mean Geometrik Laju Pertum</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Faktor geometrik = √(1,25 × 1,80) = √2,25 = 1,50 → laju pertumbuhan rata-rata = 1,50 − 1 = 0,50 = 50,0% (BUKAN aritmetika (25%+80%)/2 = 52,5%!).</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>45,0%</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Akar 2,25 adalah 1,50, bukan 1,45.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>B &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>50,0%</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. √(1,25 × 1,80) − 1 = 1,50 − 1 = 50,0%.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>52,5%</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. 52,5% adalah jebakan Mean Aritmetika (25+80)/2!</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>55,0%</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Terlalu tinggi dari 50%.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>60,0%</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Terlalu tinggi dari 50%.</div></div></div>"
+  },
+  {
+    "babId": "umum_02",
+    "babCode": "KU 2",
+    "babTitle": "Statistika Deskriptif & Sebaran",
+    "sub": "UMUM",
+    "id": "MU82",
+    "topic": "Kurtosis Leptokurtik vs Platikurtik",
+    "stem": "Hasil analisis deskriptif return saham menunjukkan Excess Kurtosis = +4,2 (Kurtosis = 7,2 > 3). Makna bentuk distribusi tersebut dibandingkan kurva Normal adalah ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Platikurtik (puncak landai dan ekor tipis)"
+      },
+      {
+        "key": "B",
+        "text": "Mesokurtik (identik dengan distribusi Normal)"
+      },
+      {
+        "key": "C",
+        "text": "Leptokurtik (puncak lebih runcing dan ekor lebih tebal sehingga risiko nilai ekstrem lebih tinggi)"
+      },
+      {
+        "key": "D",
+        "text": "Menceng kanan mutlak tanpa nilai negatif"
+      },
+      {
+        "key": "E",
+        "text": "Distribusi seragam sempurna (Uniform)"
+      }
+    ],
+    "answer": "C",
+    "humanSummary": "Kurtosis > 3 (atau Excess Kurtosis > 0) disebut Leptokurtik: puncaknya lebih runcing dan ekornya lebih tebal (fat tails), menandakan peluang nilai ekstrem lebih tinggi dari Normal.",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Kurtosis = 7,2 > 3 (Excess Kurtosis = +4,2 > 0)",
+                  "why": "Acuan Normal: K = 3 (Excess = 0)"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "K > 3 = Leptokurtik (runcing + ekor tebal)",
+                  "why": "K < 3 = Platikurtik; K = 3 = Mesokurtik"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi C",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Leptokurtik (puncak lebih runcing dan ekor lebih tebal sehingga risiko nilai ekstrem lebih tinggi) (Opsi C).",
+                  "why": "Kunci sahih: Opsi C"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 2</div><div class='vblock-sub'>Kurtosis Leptokurtik vs Pl</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Kurtosis > 3 (atau Excess Kurtosis > 0) disebut Leptokurtik: puncaknya lebih runcing dan ekornya lebih tebal (fat tails), menandakan peluang nilai ekstrem lebih tinggi dari Normal.</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Kurtosis > 3 (Excess > 0) = Leptokurtik (runcing + ekor tebal) -> C.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi C — Leptokurtik (puncak lebih runcing dan ekor lebih tebal sehingga risiko nilai ekstrem lebih tinggi)",
+                  "why": "Opsi C ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 2</div><div class='vblock-sub'>Kurtosis Leptokurtik vs Pl</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Kurtosis > 3 (atau Excess Kurtosis > 0) disebut Leptokurtik: puncaknya lebih runcing dan ekornya lebih tebal (fat tails), menandakan peluang nilai ekstrem lebih tinggi dari Normal.</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>Platikurtik (puncak landai dan ekor tipis)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Platikurtik terjadi saat Kurtosis < 3 (Excess < 0).</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>Mesokurtik (identik dengan distribusi Normal)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Mesokurtik terjadi saat Kurtosis = 3 (Excess = 0).</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>C &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Leptokurtik (puncak lebih runcing dan ekor lebih tebal sehingga risiko nilai ekstrem lebih tinggi)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. Excess Kurtosis > 0 adalah Leptokurtik dengan ekor lebih tebal.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Menceng kanan mutlak tanpa nilai negatif</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Kurtosis tidak menentukan arah kemencengan (itu Skewness).</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Distribusi seragam sempurna (Uniform)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Distribusi Uniform bersifat Platikurtik.</div></div></div>"
+  },
+  {
+    "babId": "umum_02",
+    "babCode": "KU 2",
+    "babTitle": "Statistika Deskriptif & Sebaran",
+    "sub": "UMUM",
+    "id": "MU83",
+    "topic": "Perbandingan Z-Score Lintas Ujian",
+    "stem": "Rina mendapat nilai 78 di Ujian A (μ = 70, σ = 4) dan nilai 85 di Ujian B (μ = 75, σ = 10). Secara relatif terhadap peserta lain, di ujian manakah posisi Rina lebih unggul?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Ujian B karena skor mentahnya 85 lebih tinggi dari 78"
+      },
+      {
+        "key": "B",
+        "text": "Ujian A karena Z-score = +2,0 lebih tinggi daripada Ujian B (Z = +1,0)"
+      },
+      {
+        "key": "C",
+        "text": "Sama unggulnya karena keduanya berada di atas rata-rata"
+      },
+      {
+        "key": "D",
+        "text": "Ujian B karena selisihnya +10 poin lebih besar dari +8 poin"
+      },
+      {
+        "key": "E",
+        "text": "Tidak dapat dibandingkan karena standar deviasinya berbeda"
+      }
+    ],
+    "answer": "B",
+    "humanSummary": "Z_A = (78−70)/4 = +2,0 SD; Z_B = (85−75)/10 = +1,0 SD. Karena Z_A > Z_B, posisi relatif Rina jauh lebih unggul di Ujian A.",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Ujian A: Z = (78 − 70) / 4 = +2,0",
+                  "why": "2 SD di atas rata-rata"
+                },
+                {
+                  "eq": "Ujian B: Z = (85 − 75) / 10 = +1,0",
+                  "why": "1 SD di atas rata-rata"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Z_A (+2,0) > Z_B (+1,0) → Lebih unggul di Ujian A",
+                  "why": "Fungsi utama Z-score adalah perbandingan lintas skala"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi B",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Ujian A karena Z-score = +2,0 lebih tinggi daripada Ujian B (Z = +1,0) (Opsi B).",
+                  "why": "Kunci sahih: Opsi B"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 2</div><div class='vblock-sub'>Perbandingan Z-Score Linta</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Z_A = (78−70)/4 = +2,0 SD; Z_B = (85−75)/10 = +1,0 SD. Karena Z_A > Z_B, posisi relatif Rina jauh lebih unggul di Ujian A.</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Z_A = 8/4 = +2,0 > Z_B = 10/10 = +1,0 → Ujian A unggul -> B.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi B — Ujian A karena Z-score = +2,0 lebih tinggi daripada Ujian B (Z = +1,0)",
+                  "why": "Opsi B ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 2</div><div class='vblock-sub'>Perbandingan Z-Score Linta</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Z_A = (78−70)/4 = +2,0 SD; Z_B = (85−75)/10 = +1,0 SD. Karena Z_A > Z_B, posisi relatif Rina jauh lebih unggul di Ujian A.</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>Ujian B karena skor mentahnya 85 lebih tinggi dari 78</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Skor mentah tidak boleh dibanding langsung bila μ dan σ berbeda.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>B &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Ujian A karena Z-score = +2,0 lebih tinggi daripada Ujian B (Z = +1,0)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. Z_A = +2,0 jauh melampaui Z_B = +1,0.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>Sama unggulnya karena keduanya berada di atas rata-rata</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Posisi relatifnya berbeda jauh (persentil ~97,7% vs ~84%).</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Ujian B karena selisihnya +10 poin lebih besar dari +8 poin</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Selisih mentah +10 belum dinormalisasi dengan σ = 10.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Tidak dapat dibandingkan karena standar deviasinya berbeda</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Justru Z-score diciptakan agar skala berbeda bisa dibandingkan.</div></div></div>"
+  },
+  {
+    "babId": "umum_03",
+    "babCode": "KU 3",
+    "babTitle": "Peluang & Distribusi Probabilitas",
+    "sub": "UMUM",
+    "id": "MU84",
+    "topic": "Peluang Kejadian Gabungan (Aturan Penjumlahan)",
+    "stem": "Di suatu kantor BPS, peluang pegawai menguasai Python adalah 0,50, menguasai R adalah 0,40, dan menguasai KEDUANYA adalah 0,20. Berapakah peluang seorang pegawai terpilih acak menguasai Python ATAU R?",
+    "options": [
+      {
+        "key": "A",
+        "text": "0,90"
+      },
+      {
+        "key": "B",
+        "text": "0,70"
+      },
+      {
+        "key": "C",
+        "text": "0,60"
+      },
+      {
+        "key": "D",
+        "text": "0,30"
+      },
+      {
+        "key": "E",
+        "text": "0,20"
+      }
+    ],
+    "answer": "B",
+    "humanSummary": "Aturan penjumlahan peluang tidak saling lepas: P(A ∪ B) = P(A) + P(B) − P(A ∩ B) = 0,50 + 0,40 − 0,20 = 0,70.",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "P(Python) = 0,50; P(R) = 0,40; P(Keduanya) = 0,20",
+                  "why": "Tidak saling lepas (ada irisan)"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "P(Python ∪ R) = 0,50 + 0,40 − 0,20 = 0,70",
+                  "why": "Kurangi irisan 0,20 agar tidak terhitung dua kali!"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi B",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "0,70 (Opsi B).",
+                  "why": "Kunci sahih: Opsi B"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 3</div><div class='vblock-sub'>Peluang Kejadian Gabungan </div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Aturan penjumlahan peluang tidak saling lepas: P(A ∪ B) = P(A) + P(B) − P(A ∩ B) = 0,50 + 0,40 − 0,20 = 0,70.</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "0,50 + 0,40 − 0,20 = 0,70 -> B.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi B — 0,70",
+                  "why": "Opsi B ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 3</div><div class='vblock-sub'>Peluang Kejadian Gabungan </div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Aturan penjumlahan peluang tidak saling lepas: P(A ∪ B) = P(A) + P(B) − P(A ∩ B) = 0,50 + 0,40 − 0,20 = 0,70.</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>0,90</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. 0,90 lupa mengurangi irisan 0,20 (terhitung ganda!).</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>B &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>0,70</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. 0,50 + 0,40 − 0,20 = 0,70.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>0,60</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Pengurangan keliru.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>0,30</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. 0,30 adalah yang hanya menguasai Python saja.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>0,20</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. 0,20 adalah yang menguasai keduanya.</div></div></div>"
+  },
+  {
+    "babId": "umum_03",
+    "babCode": "KU 3",
+    "babTitle": "Peluang & Distribusi Probabilitas",
+    "sub": "UMUM",
+    "id": "MU85",
+    "topic": "Peluang Bersyarat (Conditional Probability)",
+    "stem": "Dari 200 rumah tangga sampel, 80 memiliki internet tetap, dan 60 di antaranya sekaligus memiliki komputer/laptop. Jika diketahui suatu rumah tangga memiliki internet tetap, berapa peluang ia juga memiliki komputer/laptop?",
+    "options": [
+      {
+        "key": "A",
+        "text": "0,30"
+      },
+      {
+        "key": "B",
+        "text": "0,40"
+      },
+      {
+        "key": "C",
+        "text": "0,60"
+      },
+      {
+        "key": "D",
+        "text": "0,75"
+      },
+      {
+        "key": "E",
+        "text": "0,80"
+      }
+    ],
+    "answer": "D",
+    "humanSummary": "P(Komputer | Internet) = n(Komputer ∩ Internet) ÷ n(Internet) = 60 ÷ 80 = 3/4 = 0,75.",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Syarat diketahui: memiliki internet tetap = 80 RT",
+                  "why": "Ruang sampel menyempit jadi 80"
+                },
+                {
+                  "eq": "Punya keduanya (internet & komputer) = 60 RT",
+                  "why": "Pembilang"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "P(K | I) = 60 ÷ 80 = 0,75",
+                  "why": "Jangan dibagi 200 (0,30 adalah peluang gabungan)!"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi D",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "0,75 (Opsi D).",
+                  "why": "Kunci sahih: Opsi D"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 3</div><div class='vblock-sub'>Peluang Bersyarat (Conditi</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi D &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>P(Komputer | Internet) = n(Komputer ∩ Internet) ÷ n(Internet) = 60 ÷ 80 = 3/4 = 0,75.</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "P(K|I) = 60 / 80 = 0,75 -> D.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi D — 0,75",
+                  "why": "Opsi D ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 3</div><div class='vblock-sub'>Peluang Bersyarat (Conditi</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi D &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>P(Komputer | Internet) = n(Komputer ∩ Internet) ÷ n(Internet) = 60 ÷ 80 = 3/4 = 0,75.</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>0,30</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. 0,30 = 60/200 adalah peluang gabungan P(K ∩ I), bukan bersyarat!</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>0,40</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. 0,40 = 80/200 adalah P(I).</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>0,60</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. 60/100 keliru penyebut.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>D &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>0,75</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. P(Komputer | Internet) = 60 ÷ 80 = 0,75.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>0,80</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Perhitungan keliru.</div></div></div>"
+  },
+  {
+    "babId": "umum_03",
+    "babCode": "KU 3",
+    "babTitle": "Peluang & Distribusi Probabilitas",
+    "sub": "UMUM",
+    "id": "MU86",
+    "topic": "Teorema Bayes Kasus Uji Cacat",
+    "stem": "Pabrik memakai Mesin A (60% produksi, tingkat cacat 5%) dan Mesin B (40% produksi, tingkat cacat 10%). Jika 1 produk diambil acak dan ternyata CACAT, berapa peluang produk itu berasal dari Mesin B?",
+    "options": [
+      {
+        "key": "A",
+        "text": "3/7 (~42,9%)"
+      },
+      {
+        "key": "B",
+        "text": "4/7 (~57,1%)"
+      },
+      {
+        "key": "C",
+        "text": "4/10 (40,0%)"
+      },
+      {
+        "key": "D",
+        "text": "1/10 (10,0%)"
+      },
+      {
+        "key": "E",
+        "text": "5/15 (~33,3%)"
+      }
+    ],
+    "answer": "B",
+    "humanSummary": "P(A ∩ Cacat) = 0,60×0,05 = 0,03; P(B ∩ Cacat) = 0,40×0,10 = 0,04; Total P(Cacat) = 0,07. Maka P(B | Cacat) = 0,04 / 0,07 = 4/7 (~57,1%).",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Mesin A cacat = 0,60 × 0,05 = 0,03",
+                  "why": "3% dari total produksi"
+                },
+                {
+                  "eq": "Mesin B cacat = 0,40 × 0,10 = 0,04",
+                  "why": "4% dari total produksi"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Total cacat = 0,03 + 0,04 = 0,07",
+                  "why": "Penyebut Bayes"
+                },
+                {
+                  "eq": "P(B | Cacat) = 0,04 ÷ 0,07 = 4/7 (~57,1%)",
+                  "why": "Kunci Opsi B"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi B",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "4/7 (~57,1%) (Opsi B).",
+                  "why": "Kunci sahih: Opsi B"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 3</div><div class='vblock-sub'>Teorema Bayes Kasus Uji Ca</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>P(A ∩ Cacat) = 0,60×0,05 = 0,03; P(B ∩ Cacat) = 0,40×0,10 = 0,04; Total P(Cacat) = 0,07. Maka P(B | Cacat) = 0,04 / 0,07 = 4/7 (~57,1%).</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "A=0,03, B=0,04 → Total=0,07 → P(B|Cacat) = 4/7 -> B.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi B — 4/7 (~57,1%)",
+                  "why": "Opsi B ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 3</div><div class='vblock-sub'>Teorema Bayes Kasus Uji Ca</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>P(A ∩ Cacat) = 0,60×0,05 = 0,03; P(B ∩ Cacat) = 0,40×0,10 = 0,04; Total P(Cacat) = 0,07. Maka P(B | Cacat) = 0,04 / 0,07 = 4/7 (~57,1%).</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>3/7 (~42,9%)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. 3/7 adalah peluang berasal dari Mesin A.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>B &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>4/7 (~57,1%)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. 0,04 ÷ (0,03 + 0,04) = 4/7 (~57,1%).</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>4/10 (40,0%)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. 40% adalah porsi produksi awal (prior), belum diperbarui bukti cacat.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>1/10 (10,0%)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. 10% adalah P(Cacat | B), terbalik dari P(B | Cacat).</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>5/15 (~33,3%)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Tidak memperhitungkan bobot 60% dan 40%.</div></div></div>"
+  },
+  {
+    "babId": "umum_03",
+    "babCode": "KU 3",
+    "babTitle": "Peluang & Distribusi Probabilitas",
+    "sub": "UMUM",
+    "id": "MU87",
+    "topic": "Distribusi Hipergeometrik vs Binomial",
+    "stem": "Dari kotak berisi 10 kuesioner (3 salah, 7 benar), pengawas mengambil 4 kuesioner sekaligus TANPA pengembalian untuk dicek. Distribusi probabilitas eksak untuk jumlah kuesioner salah yang terambil adalah ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Distribusi Binomial"
+      },
+      {
+        "key": "B",
+        "text": "Distribusi Poisson"
+      },
+      {
+        "key": "C",
+        "text": "Distribusi Hipergeometrik"
+      },
+      {
+        "key": "D",
+        "text": "Distribusi Normal Baku"
+      },
+      {
+        "key": "E",
+        "text": "Distribusi Eksponensial"
+      }
+    ],
+    "answer": "C",
+    "humanSummary": "Penarikan sampel dari populasi terbatas TANPA pengembalian (sehingga peluang sukses berubah tiap tarikan) mengikuti Distribusi Hipergeometrik.",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Populasi kecil N = 10, diambil n = 4 TANPA pengembalian",
+                  "why": "Peluang tidak konstan antar tarikan"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Tanpa pengembalian pada populasi terbatas = Distribusi Hipergeometrik",
+                  "why": "Binomial mensyaratkan dengan pengembalian (independen)"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi C",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Distribusi Hipergeometrik (Opsi C).",
+                  "why": "Kunci sahih: Opsi C"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 3</div><div class='vblock-sub'>Distribusi Hipergeometrik </div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Penarikan sampel dari populasi terbatas TANPA pengembalian (sehingga peluang sukses berubah tiap tarikan) mengikuti Distribusi Hipergeometrik.</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Ambil tanpa pengembalian dari populasi kecil = Hipergeometrik -> C.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi C — Distribusi Hipergeometrik",
+                  "why": "Opsi C ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 3</div><div class='vblock-sub'>Distribusi Hipergeometrik </div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Penarikan sampel dari populasi terbatas TANPA pengembalian (sehingga peluang sukses berubah tiap tarikan) mengikuti Distribusi Hipergeometrik.</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>Distribusi Binomial</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Binomial mensyaratkan peluang sukses p konstan (dengan pengembalian).</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>Distribusi Poisson</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Poisson untuk cacah kejadian langka per interval waktu/ruang.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>C &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Distribusi Hipergeometrik</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. Pengambilan tanpa pengembalian dari populasi terbatas mengikuti Hipergeometrik.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Distribusi Normal Baku</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Jumlah kuesioner bersifat diskrit, bukan Normal kontinu.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Distribusi Eksponensial</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Eksponensial adalah distribusi waktu tunggu kontinu.</div></div></div>"
+  },
+  {
+    "babId": "umum_03",
+    "babCode": "KU 3",
+    "babTitle": "Peluang & Distribusi Probabilitas",
+    "sub": "UMUM",
+    "id": "MU88",
+    "topic": "Distribusi t-Student vs Normal Baku Z",
+    "stem": "Dibandingkan dengan kurva Distribusi Normal Baku Z, ciri khas bentuk kurva Distribusi t-Student pada derajat bebas kecil (misal df = 5) adalah ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Menceng tajam ke kanan dan hanya bernilai positif"
+      },
+      {
+        "key": "B",
+        "text": "Simetris di 0, namun memiliki ekor yang lebih tebal (lebih datar) dan makin mendekati Normal Z saat df membesar"
+      },
+      {
+        "key": "C",
+        "text": "Memiliki rata-rata sama dengan df dan selalu lebih runcing dari Z"
+      },
+      {
+        "key": "D",
+        "text": "Hanya digunakan untuk data berskala nominal"
+      },
+      {
+        "key": "E",
+        "text": "Tidak memiliki ekor kiri (berhenti di angka 0)"
+      }
+    ],
+    "answer": "B",
+    "humanSummary": "Distribusi t-Student simetris di 0 namun berekor lebih tebal (heavy tails) dibanding Z untuk menampung ketidakpastian estimasi s; saat df → ∞, kurva t menyatu dengan Normal Baku Z.",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Distribusi t dipakai saat σ tak diketahui (diganti s sampel)",
+                  "why": "Ketidakpastian tambahan membuat ekor lebih tebal"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "t simetris di 0, ekor lebih tebal dari Z, mendekati Z saat df besar",
+                  "why": "Kunci Opsi B"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi B",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Simetris di 0, namun memiliki ekor yang lebih tebal (lebih datar) dan makin mendekati Normal Z saat df membesar (Opsi B).",
+                  "why": "Kunci sahih: Opsi B"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 3</div><div class='vblock-sub'>Distribusi t-Student vs No</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Distribusi t-Student simetris di 0 namun berekor lebih tebal (heavy tails) dibanding Z untuk menampung ketidakpastian estimasi s; saat df → ∞, kurva t menyatu dengan Normal Baku Z.</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Kurva t = simetris di 0, ekor lebih tebal dari Z, makin mirip Z saat df besar -> B.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi B — Simetris di 0, namun memiliki ekor yang lebih tebal (lebih datar) dan makin mendekati Normal Z saat df membesar",
+                  "why": "Opsi B ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 3</div><div class='vblock-sub'>Distribusi t-Student vs No</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Distribusi t-Student simetris di 0 namun berekor lebih tebal (heavy tails) dibanding Z untuk menampung ketidakpastian estimasi s; saat df → ∞, kurva t menyatu dengan Normal Baku Z.</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>Menceng tajam ke kanan dan hanya bernilai positif</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Menceng kanan dan positif adalah ciri Chi-Square/F, bukan t.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>B &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Simetris di 0, namun memiliki ekor yang lebih tebal (lebih datar) dan makin mendekati Normal Z saat df membesar</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. Kurva t simetris di 0 dengan ekor lebih tebal dan konvergen ke Z saat df besar.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>Memiliki rata-rata sama dengan df dan selalu lebih runcing dari Z</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Rata-rata t adalah 0 (untuk df>1) dan puncaknya lebih rendah/lebar dari Z.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Hanya digunakan untuk data berskala nominal</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Uji t untuk data kuantitatif (Interval/Rasio).</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Tidak memiliki ekor kiri (berhenti di angka 0)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Kurva t terbentang dari −∞ hingga +∞.</div></div></div>"
+  },
+  {
+    "babId": "umum_04",
+    "babCode": "KU 4",
+    "babTitle": "Distribusi Sampling & Estimasi",
+    "sub": "UMUM",
+    "id": "MU89",
+    "topic": "Hitung Selang Kepercayaan 95% Rata-Rata",
+    "stem": "Dari sampel acak n = 100 rumah tangga diperoleh rata-rata belanja x̄ = Rp3.000.000 dengan σ = Rp500.000. Dengan Z_(0,025) = 1,96, Selang Kepercayaan 95% bagi rata-rata populasi μ adalah ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Rp2.902.000 s.d. Rp3.098.000"
+      },
+      {
+        "key": "B",
+        "text": "Rp2.950.000 s.d. Rp3.050.000"
+      },
+      {
+        "key": "C",
+        "text": "Rp2.020.000 s.d. Rp3.980.000"
+      },
+      {
+        "key": "D",
+        "text": "Rp2.990.200 s.d. Rp3.009.800"
+      },
+      {
+        "key": "E",
+        "text": "Rp2.800.000 s.d. Rp3.200.000"
+      }
+    ],
+    "answer": "A",
+    "humanSummary": "SE = 500.000 ÷ √100 = 50.000. Margin of Error = 1,96 × 50.000 = 98.000. Maka CI 95% = 3.000.000 ± 98.000 = [Rp2.902.000, Rp3.098.000].",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "x̄ = 3.000.000, σ = 500.000, n = 100 → SE = 500.000/10 = 50.000",
+                  "why": "Standard Error"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "ME = 1,96 × 50.000 = 98.000",
+                  "why": "Margin of Error 95%"
+                },
+                {
+                  "eq": "3.000.000 ± 98.000 = Rp2.902.000 s.d. Rp3.098.000",
+                  "why": "Kunci Opsi A"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi A",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Rp2.902.000 s.d. Rp3.098.000 (Opsi A).",
+                  "why": "Kunci sahih: Opsi A"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 4</div><div class='vblock-sub'>Hitung Selang Kepercayaan </div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi A &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>SE = 500.000 ÷ √100 = 50.000. Margin of Error = 1,96 × 50.000 = 98.000. Maka CI 95% = 3.000.000 ± 98.000 = [Rp2.902.000, Rp3.098.000].</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "SE = 50 rb → ME = 1,96×50 rb = 98 rb → 2.902.000 – 3.098.000 -> A.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi A — Rp2.902.000 s.d. Rp3.098.000",
+                  "why": "Opsi A ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 4</div><div class='vblock-sub'>Hitung Selang Kepercayaan </div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi A &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>SE = 500.000 ÷ √100 = 50.000. Margin of Error = 1,96 × 50.000 = 98.000. Maka CI 95% = 3.000.000 ± 98.000 = [Rp2.902.000, Rp3.098.000].</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>A &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Rp2.902.000 s.d. Rp3.098.000</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. 3.000.000 ± (1,96 × 50.000) = Rp2.902.000 s.d. Rp3.098.000.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>Rp2.950.000 s.d. Rp3.050.000</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Lupa mengalikan SE dengan 1,96.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>Rp2.020.000 s.d. Rp3.980.000</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Lupa membagi σ dengan √100 = 10.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Rp2.990.200 s.d. Rp3.009.800</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Membagi dengan 100, bukan √100.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Rp2.800.000 s.d. Rp3.200.000</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Memakai pengali 4 yang keliru.</div></div></div>"
+  },
+  {
+    "babId": "umum_04",
+    "babCode": "KU 4",
+    "babTitle": "Distribusi Sampling & Estimasi",
+    "sub": "UMUM",
+    "id": "MU90",
+    "topic": "Ukuran Sampel Proporsi (Kasus Paling Konservatif)",
+    "stem": "Dalam rumus ukuran sampel estimasi proporsi Cochran n = Z²·p(1−p) / e², apabila peneliti sama sekali belum punya gambaran awal nilai proporsi p di populasi, nilai p yang wajib dipilih agar ukuran sampel aman (maksimum) adalah ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "p = 0,10"
+      },
+      {
+        "key": "B",
+        "text": "p = 0,25"
+      },
+      {
+        "key": "C",
+        "text": "p = 0,50"
+      },
+      {
+        "key": "D",
+        "text": "p = 0,75"
+      },
+      {
+        "key": "E",
+        "text": "p = 0,95"
+      }
+    ],
+    "answer": "C",
+    "humanSummary": "Perkalian p(1−p) mencapai nilai maksimum tepat saat p = 0,50 (yaitu 0,5 × 0,5 = 0,25), sehingga menghasilkan ukuran sampel paling konservatif/aman.",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Fungsi p(1−p) maksimum saat p = 0,50 → p(1−p) = 0,25",
+                  "why": "Cek: 0,1×0,9=0,09 < 0,5×0,5=0,25"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Pilih p = 0,50 untuk ukuran sampel konservatif (teraman)",
+                  "why": "Kunci Opsi C"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi C",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "p = 0,50 (Opsi C).",
+                  "why": "Kunci sahih: Opsi C"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 4</div><div class='vblock-sub'>Ukuran Sampel Proporsi (Ka</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Perkalian p(1−p) mencapai nilai maksimum tepat saat p = 0,50 (yaitu 0,5 × 0,5 = 0,25), sehingga menghasilkan ukuran sampel paling konservatif/aman.</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Tidak tahu p awal → selalu pakai p = 0,50 (p(1−p) maks = 0,25) -> C.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi C — p = 0,50",
+                  "why": "Opsi C ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 4</div><div class='vblock-sub'>Ukuran Sampel Proporsi (Ka</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Perkalian p(1−p) mencapai nilai maksimum tepat saat p = 0,50 (yaitu 0,5 × 0,5 = 0,25), sehingga menghasilkan ukuran sampel paling konservatif/aman.</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>p = 0,10</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. 0,1×0,9 = 0,09 menghasilkan sampel terlalu kecil.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>p = 0,25</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. 0,25×0,75 = 0,1875 belum maksimum.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>C &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>p = 0,50</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. p = 0,50 memaksimalkan p(1−p) = 0,25 sehingga sampel paling aman.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>p = 0,75</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. 0,75×0,25 = 0,1875 belum maksimum.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>p = 0,95</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. 0,95×0,05 = 0,0475 sangat underestimate.</div></div></div>"
+  },
+  {
+    "babId": "umum_04",
+    "babCode": "KU 4",
+    "babTitle": "Distribusi Sampling & Estimasi",
+    "sub": "UMUM",
+    "id": "MU91",
+    "topic": "Sifat Estimator Efisien & Konsisten",
+    "stem": "Antara dua estimator tak bias θ̂₁ dan θ̂₂ bagi parameter θ, estimator θ̂₁ dikatakan 'lebih efisien' dibandingkan θ̂₂ apabila ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Var(θ̂₁) < Var(θ̂₂)"
+      },
+      {
+        "key": "B",
+        "text": "Var(θ̂₁) > Var(θ̂₂)"
+      },
+      {
+        "key": "C",
+        "text": "E(θ̂₁) > E(θ̂₂)"
+      },
+      {
+        "key": "D",
+        "text": "θ̂₁ membutuhkan ukuran sampel lebih besar dari θ̂₂"
+      },
+      {
+        "key": "E",
+        "text": "θ̂₁ memiliki lebih banyak outlier"
+      }
+    ],
+    "answer": "A",
+    "humanSummary": "Di antara estimator tak bias, yang paling efisien (Best) adalah yang memiliki varians terkecil: Var(θ̂₁) < Var(θ̂₂).",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Keduanya tak bias: E(θ̂₁) = E(θ̂₂) = θ",
+                  "why": "Sama-sama tepat sasaran"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Efisien = sebaran paling sempit / varians terkecil → Var(θ̂₁) < Var(θ̂₂)",
+                  "why": "Kunci Opsi A"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi A",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Var(θ̂₁) < Var(θ̂₂) (Opsi A).",
+                  "why": "Kunci sahih: Opsi A"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 4</div><div class='vblock-sub'>Sifat Estimator Efisien & </div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi A &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Di antara estimator tak bias, yang paling efisien (Best) adalah yang memiliki varians terkecil: Var(θ̂₁) < Var(θ̂₂).</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Estimator lebih efisien = Varians lebih KECIL -> A.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi A — Var(θ̂₁) < Var(θ̂₂)",
+                  "why": "Opsi A ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 4</div><div class='vblock-sub'>Sifat Estimator Efisien & </div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi A &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Di antara estimator tak bias, yang paling efisien (Best) adalah yang memiliki varians terkecil: Var(θ̂₁) < Var(θ̂₂).</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>A &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Var(θ̂₁) < Var(θ̂₂)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. Efisiensi relatif diukur dari varians yang lebih kecil.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>Var(θ̂₁) > Var(θ̂₂)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Varians lebih besar berarti kurang efisien.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>E(θ̂₁) > E(θ̂₂)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Keduanya tak bias sehingga nilai harapannya sama = θ.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>θ̂₁ membutuhkan ukuran sampel lebih besar dari θ̂₂</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Justru estimator efisien butuh sampel lebih sedikit untuk presisi sama.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>θ̂₁ memiliki lebih banyak outlier</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Outlier bukan ukuran efisiensi estimator.</div></div></div>"
+  },
+  {
+    "babId": "umum_04",
+    "babCode": "KU 4",
+    "babTitle": "Distribusi Sampling & Estimasi",
+    "sub": "UMUM",
+    "id": "MU92",
+    "topic": "Finite Population Correction (FPC)",
+    "stem": "Faktor koreksi populasi terbatas / Finite Population Correction (FPC = √((N−n)/(N−1))) umumnya penting diterapkan dalam menghitung Standard Error apabila fraksi sampel (n/N) ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Kurang dari 1% dengan pengembalian"
+      },
+      {
+        "key": "B",
+        "text": "Melebihi 5% (n/N > 0,05) pada penarikan sampel TANPA pengembalian"
+      },
+      {
+        "key": "C",
+        "text": "Selalu sama dengan 0%"
+      },
+      {
+        "key": "D",
+        "text": "Berlaku hanya jika populasi tak terhingga (N = ∞)"
+      },
+      {
+        "key": "E",
+        "text": "Digunakan pada teknik snowball sampling"
+      }
+    ],
+    "answer": "B",
+    "humanSummary": "FPC mengecilkan Standard Error ketika kita mengambil porsi sampel cukup besar (>5% populasi) secara TANPA pengembalian dari populasi terbatas.",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "FPC = √((N − n) / (N − 1)) < 1",
+                  "why": "Memperkecil SE saat sampel mengambil porsi nyata dari N"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Aturan praktis: terapkan FPC jika n/N > 5% tanpa pengembalian",
+                  "why": "Kunci Opsi B"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi B",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Melebihi 5% (n/N > 0,05) pada penarikan sampel TANPA pengembalian (Opsi B).",
+                  "why": "Kunci sahih: Opsi B"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 4</div><div class='vblock-sub'>Finite Population Correcti</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>FPC mengecilkan Standard Error ketika kita mengambil porsi sampel cukup besar (>5% populasi) secara TANPA pengembalian dari populasi terbatas.</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "FPC diterapkan saat fraksi sampel n/N > 5% tanpa pengembalian -> B.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi B — Melebihi 5% (n/N > 0,05) pada penarikan sampel TANPA pengembalian",
+                  "why": "Opsi B ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 4</div><div class='vblock-sub'>Finite Population Correcti</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>FPC mengecilkan Standard Error ketika kita mengambil porsi sampel cukup besar (>5% populasi) secara TANPA pengembalian dari populasi terbatas.</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>Kurang dari 1% dengan pengembalian</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Dengan pengembalian tidak memakai FPC dan <1% efeknya diabaikan.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>B &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Melebihi 5% (n/N > 0,05) pada penarikan sampel TANPA pengembalian</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. Jika n/N > 5% tanpa pengembalian, FPC memperkecil SE secara nyata.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>Selalu sama dengan 0%</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Jika n/N ≈ 0 maka FPC ≈ 1.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Berlaku hanya jika populasi tak terhingga (N = ∞)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Pada populasi tak terhingga FPC = 1.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Digunakan pada teknik snowball sampling</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Snowball adalah non-probabilitas.</div></div></div>"
+  },
+  {
+    "babId": "umum_05",
+    "babCode": "KU 5",
+    "babTitle": "Uji Hipotesis Parametrik & Non-Parametrik",
+    "sub": "UMUM",
+    "id": "MU93",
+    "topic": "Uji 1-Arah vs 2-Arah (Konversi p-Value)",
+    "stem": "Sebuah software statistik melaporkan p-value dua arah (two-tailed) = 0,072 untuk uji t dengan arah perbedaan sesuai dugaan peneliti. Jika hipotesis peneliti sejak awal adalah uji SATU ARAH (one-tailed) pada α = 5%, berapakah p-value satu arah dan keputusannya?",
+    "options": [
+      {
+        "key": "A",
+        "text": "p = 0,144 → Gagal Tolak H₀"
+      },
+      {
+        "key": "B",
+        "text": "p = 0,036 → Tolak H₀ (Signifikan pada α = 5%)"
+      },
+      {
+        "key": "C",
+        "text": "p = 0,072 → Gagal Tolak H₀"
+      },
+      {
+        "key": "D",
+        "text": "p = 0,018 → Tolak H₀"
+      },
+      {
+        "key": "E",
+        "text": "p = 0,036 → Gagal Tolak H₀"
+      }
+    ],
+    "answer": "B",
+    "humanSummary": "Jika arah perbedaan sampel sesuai dengan H₁ satu arah, p-value 1-arah = ½ × p-value 2-arah = 0,072 ÷ 2 = 0,036. Karena 0,036 < 0,05 → Tolak H₀!",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "p-value 2-arah = 0,072; Arah sampel sesuai H₁ 1-arah",
+                  "why": "Daerah ekor satu sisi"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "p-value 1-arah = 0,072 ÷ 2 = 0,036",
+                  "why": "Setengah dari 2-arah"
+                },
+                {
+                  "eq": "0,036 < 0,05 → Tolak H₀ (Signifikan)",
+                  "why": "Kunci Opsi B"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi B",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "p = 0,036 → Tolak H₀ (Signifikan pada α = 5%) (Opsi B).",
+                  "why": "Kunci sahih: Opsi B"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 5</div><div class='vblock-sub'>Uji 1-Arah vs 2-Arah (Konv</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Jika arah perbedaan sampel sesuai dengan H₁ satu arah, p-value 1-arah = ½ × p-value 2-arah = 0,072 ÷ 2 = 0,036. Karena 0,036 < 0,05 → Tolak H₀!</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "1-arah searah = 0,072 / 2 = 0,036 < 0,05 → Tolak H₀ -> B.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi B — p = 0,036 → Tolak H₀ (Signifikan pada α = 5%)",
+                  "why": "Opsi B ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 5</div><div class='vblock-sub'>Uji 1-Arah vs 2-Arah (Konv</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Jika arah perbedaan sampel sesuai dengan H₁ satu arah, p-value 1-arah = ½ × p-value 2-arah = 0,072 ÷ 2 = 0,036. Karena 0,036 < 0,05 → Tolak H₀!</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>p = 0,144 → Gagal Tolak H₀</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. 0,144 dikali 2, terbalik dari arah konversi.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>B &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>p = 0,036 → Tolak H₀ (Signifikan pada α = 5%)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. 0,072 ÷ 2 = 0,036 < 0,05 sehingga Tolak H₀.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>p = 0,072 → Gagal Tolak H₀</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. 0,072 masih nilai 2-arah.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>p = 0,018 → Tolak H₀</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Dibagi 4 keliru.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>p = 0,036 → Gagal Tolak H₀</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Karena 0,036 < 0,05 keputusannya Tolak H₀.</div></div></div>"
+  },
+  {
+    "babId": "umum_05",
+    "babCode": "KU 5",
+    "babTitle": "Uji Hipotesis Parametrik & Non-Parametrik",
+    "sub": "UMUM",
+    "id": "MU94",
+    "topic": "Hitung Frekuensi Harapan Chi-Square (E_ij)",
+    "stem": "Pada tabel kontingensi 2×2 dari total N = 200 responden, baris 'Perkotaan' berjumlah 120 orang dan kolom 'Menggunakan Internet' berjumlah 150 orang. Berapakah Frekuensi Harapan (E) sel (Perkotaan, Menggunakan Internet) di bawah H₀ independen?",
+    "options": [
+      {
+        "key": "A",
+        "text": "60"
+      },
+      {
+        "key": "B",
+        "text": "75"
+      },
+      {
+        "key": "C",
+        "text": "90"
+      },
+      {
+        "key": "D",
+        "text": "100"
+      },
+      {
+        "key": "E",
+        "text": "120"
+      }
+    ],
+    "answer": "C",
+    "humanSummary": "Rumus frekuensi harapan tabel kontingensi: E_ij = (Total Baris × Total Kolom) ÷ N = (120 × 150) ÷ 200 = 18.000 ÷ 200 = 90.",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Total Baris = 120, Total Kolom = 150, Grand Total N = 200",
+                  "why": "Rumus E = (R × C) / N"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "E = (120 × 150) ÷ 200 = 18.000 ÷ 200 = 90",
+                  "why": "Kunci Opsi C"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi C",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "90 (Opsi C).",
+                  "why": "Kunci sahih: Opsi C"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 5</div><div class='vblock-sub'>Hitung Frekuensi Harapan C</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Rumus frekuensi harapan tabel kontingensi: E_ij = (Total Baris × Total Kolom) ÷ N = (120 × 150) ÷ 200 = 18.000 ÷ 200 = 90.</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "E = (120 × 150) / 200 = 90 -> C.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi C — 90",
+                  "why": "Opsi C ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 5</div><div class='vblock-sub'>Hitung Frekuensi Harapan C</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Rumus frekuensi harapan tabel kontingensi: E_ij = (Total Baris × Total Kolom) ÷ N = (120 × 150) ÷ 200 = 18.000 ÷ 200 = 90.</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>60</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Perhitungan pembagian keliru.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>75</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. 150/2 = 75 tidak memakai proporsi baris 120/200.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>C &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>90</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. (120 × 150) ÷ 200 = 90.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>100</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Perhitungan keliru.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>120</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. 120 adalah total seluruh baris Perkotaan.</div></div></div>"
+  },
+  {
+    "babId": "umum_05",
+    "babCode": "KU 5",
+    "babTitle": "Uji Hipotesis Parametrik & Non-Parametrik",
+    "sub": "UMUM",
+    "id": "MU95",
+    "topic": "Membaca Tabel Output ANOVA (SPSS/R)",
+    "stem": "Output One-Way ANOVA perbandingan upah di 4 provinsi menampilkan: Between Groups (df = 3, MS = 120), Within Groups (df = 76, MS = 24), F = 5,00, Sig. (p-value) = 0,003. Kesimpulan paling tepat pada α = 5% adalah ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Gagal menolak H₀ karena F hitung lebih kecil dari 10"
+      },
+      {
+        "key": "B",
+        "text": "Tolak H₀ (p = 0,003 < 0,05): minimal ada satu pasang provinsi yang rata-rata upahnya berbeda nyata, lalu lanjut Uji Post-Hoc"
+      },
+      {
+        "key": "C",
+        "text": "Seluruh 4 provinsi dipastikan memiliki rata-rata upah yang berbeda satu sama lain tanpa perlu uji lanjut"
+      },
+      {
+        "key": "D",
+        "text": "Total observasi pada penelitian tersebut adalah 76 orang"
+      },
+      {
+        "key": "E",
+        "text": "Uji tidak valid karena MS Between lebih besar dari MS Within"
+      }
+    ],
+    "answer": "B",
+    "humanSummary": "p-value = 0,003 < 0,05 → Tolak H₀: minimal ada satu pasang provinsi berbeda signifikan. Untuk mengetahui pasangan mana yang berbeda, wajib lanjut Uji Post-Hoc (Tukey/Bonferroni). Total N = df1+df2+1 = 80.",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "F = 120/24 = 5,00; p-value = 0,003 < 0,05",
+                  "why": "Signifikan secara statistik"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Tolak H₀ → minimal 1 pasang berbeda → lanjut Uji Post-Hoc",
+                  "why": "ANOVA tidak otomatis berarti semua pasang berbeda"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi B",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Tolak H₀ (p = 0,003 < 0,05): minimal ada satu pasang provinsi yang rata-rata upahnya berbeda nyata, lalu lanjut Uji Post-Hoc (Opsi B).",
+                  "why": "Kunci sahih: Opsi B"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 5</div><div class='vblock-sub'>Membaca Tabel Output ANOVA</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>p-value = 0,003 < 0,05 → Tolak H₀: minimal ada satu pasang provinsi berbeda signifikan. Untuk mengetahui pasangan mana yang berbeda, wajib lanjut Uji Post-Hoc (Tukey/Bonferroni). Total N = df1+df2+1 = 80.</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "p = 0,003 < 0,05 → Tolak H₀ (minimal 1 pasang beda) + wajib Post-Hoc -> B.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi B — Tolak H₀ (p = 0,003 < 0,05): minimal ada satu pasang provinsi yang rata-rata upahnya berbeda nyata, lalu lanjut Uji Post-Hoc",
+                  "why": "Opsi B ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 5</div><div class='vblock-sub'>Membaca Tabel Output ANOVA</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>p-value = 0,003 < 0,05 → Tolak H₀: minimal ada satu pasang provinsi berbeda signifikan. Untuk mengetahui pasangan mana yang berbeda, wajib lanjut Uji Post-Hoc (Tukey/Bonferroni). Total N = df1+df2+1 = 80.</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>Gagal menolak H₀ karena F hitung lebih kecil dari 10</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Keputusan dilihat dari p-value < α, bukan ambang sembarang F < 10.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>B &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Tolak H₀ (p = 0,003 < 0,05): minimal ada satu pasang provinsi yang rata-rata upahnya berbeda nyata, lalu lanjut Uji Post-Hoc</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. p = 0,003 < 0,05 menolak H₀ (minimal 1 pasang beda) dan dilanjutkan Post-Hoc.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>Seluruh 4 provinsi dipastikan memiliki rata-rata upah yang berbeda satu sama lain tanpa perlu uji lanjut</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Menolak H₀ ANOVA belum berarti semua pasangan berbeda.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Total observasi pada penelitian tersebut adalah 76 orang</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Total N = 3 + 76 + 1 = 80 observasi.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Uji tidak valid karena MS Between lebih besar dari MS Within</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. MS Between > MS Within justru tanda ada perbedaan antar kelompok.</div></div></div>"
+  },
+  {
+    "babId": "umum_05",
+    "babCode": "KU 5",
+    "babTitle": "Uji Hipotesis Parametrik & Non-Parametrik",
+    "sub": "UMUM",
+    "id": "MU96",
+    "topic": "Uji Non-Parametrik ≥3 Pengukuran Berulang",
+    "stem": "Sebanyak 15 responden yang SAMA diminta menilai kualitas 4 prototipe dashboard visualisasi BPS (Skala Ordinal 1–10). Uji non-parametrik paling tepat untuk menguji apakah ada perbedaan penilaian antar 4 prototipe tersebut adalah ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Uji Kruskal-Wallis"
+      },
+      {
+        "key": "B",
+        "text": "Uji Friedman"
+      },
+      {
+        "key": "C",
+        "text": "Uji Mann-Whitney U"
+      },
+      {
+        "key": "D",
+        "text": "Uji Wilcoxon Signed-Rank"
+      },
+      {
+        "key": "E",
+        "text": "Uji One-Way ANOVA"
+      }
+    ],
+    "answer": "B",
+    "humanSummary": "≥3 perlakuan/pengukuran berulang pada subjek yang SAMA (15 responden menilai 4 prototipe) dengan skala Ordinal menggunakan Uji Friedman.",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "4 prototipe (≥3) dinilai 15 responden SAMA (berulang)",
+                  "why": "Repeated measures"
+                },
+                {
+                  "eq": "Data skala Ordinal",
+                  "why": "Non-parametrik"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "≥3 pengukuran berulang + Ordinal = Uji Friedman",
+                  "why": "Kruskal-Wallis untuk ≥3 grup independen (orang beda)"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi B",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Uji Friedman (Opsi B).",
+                  "why": "Kunci sahih: Opsi B"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 5</div><div class='vblock-sub'>Uji Non-Parametrik ≥3 Peng</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>≥3 perlakuan/pengukuran berulang pada subjek yang SAMA (15 responden menilai 4 prototipe) dengan skala Ordinal menggunakan Uji Friedman.</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "≥3 ukur berulang pada subjek SAMA + Ordinal = Friedman -> B.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi B — Uji Friedman",
+                  "why": "Opsi B ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 5</div><div class='vblock-sub'>Uji Non-Parametrik ≥3 Peng</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>≥3 perlakuan/pengukuran berulang pada subjek yang SAMA (15 responden menilai 4 prototipe) dengan skala Ordinal menggunakan Uji Friedman.</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>Uji Kruskal-Wallis</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Kruskal-Wallis untuk ≥3 kelompok independen (orang berbeda).</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>B &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Uji Friedman</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. Friedman adalah padanan non-parametrik Repeated Measures ANOVA.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>Uji Mann-Whitney U</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Mann-Whitney untuk 2 kelompok independen.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Uji Wilcoxon Signed-Rank</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Wilcoxon untuk 2 pengukuran berpasangan.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Uji One-Way ANOVA</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. One-Way ANOVA adalah parametrik untuk ≥3 grup independen.</div></div></div>"
+  },
+  {
+    "babId": "umum_05",
+    "babCode": "KU 5",
+    "babTitle": "Uji Hipotesis Parametrik & Non-Parametrik",
+    "sub": "UMUM",
+    "id": "MU97",
+    "topic": "Signifikansi Statistik vs Signifikansi Praktis",
+    "stem": "Dengan sampel sangat besar n = 250.000 rumah tangga, selisih rata-rata pengeluaran Rp3.500/bulan antara dua wilayah menghasilkan p-value = 0,0001. Komentar metodologis paling bijak dari seorang Statistisi Ahli Pertama adalah ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Perbedaan tersebut signifikan secara statistik (p < 0,001) namun perlu dievaluasi signifikansi praktis/substantifnya karena efek Rp3.500 sangat kecil"
+      },
+      {
+        "key": "B",
+        "text": "Karena p < 0,001, dipastikan perbedaan Rp3.500 berdampak besar secara ekonomi"
+      },
+      {
+        "key": "C",
+        "text": "Hasil uji pasti salah hitung karena selisih kecil tidak mungkin menghasilkan p < 0,05"
+      },
+      {
+        "key": "D",
+        "text": "Sampel harus dibuang hingga tersisa 30 orang agar p-value menjadi besar"
+      },
+      {
+        "key": "E",
+        "text": "Data harus diubah ke skala nominal agar signifikan"
+      }
+    ],
+    "answer": "A",
+    "humanSummary": "Pada ukuran sampel raksasa (n = 250.000), Standard Error sangat kecil sehingga selisih mikro sekalipun bisa menghasilkan p < 0,001 (signifikan statistik), meski dampak ekonominya kecil (signifikansi praktis).",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "n = 250.000 → SE sangat kecil → p = 0,0001 (signifikan statistik)",
+                  "why": "Selisih cuma Rp3.500/bulan"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Bedakan Signifikansi Statistik (p < α) vs Signifikansi Praktis (besaran efek)",
+                  "why": "Kunci Opsi A"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi A",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Perbedaan tersebut signifikan secara statistik (p < 0,001) namun perlu dievaluasi signifikansi praktis/substantifnya karena efek Rp3.500 sangat kecil (Opsi A).",
+                  "why": "Kunci sahih: Opsi A"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 5</div><div class='vblock-sub'>Signifikansi Statistik vs </div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi A &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Pada ukuran sampel raksasa (n = 250.000), Standard Error sangat kecil sehingga selisih mikro sekalipun bisa menghasilkan p < 0,001 (signifikan statistik), meski dampak ekonominya kecil (signifikansi praktis).</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "n raksasa + selisih mikro + p<0,001 = Signifikan statistik ≠ otomatis signifikan praktis -> A.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi A — Perbedaan tersebut signifikan secara statistik (p < 0,001) namun perlu dievaluasi signifikansi praktis/substantifnya karena efek Rp3.500 sangat kecil",
+                  "why": "Opsi A ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 5</div><div class='vblock-sub'>Signifikansi Statistik vs </div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi A &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Pada ukuran sampel raksasa (n = 250.000), Standard Error sangat kecil sehingga selisih mikro sekalipun bisa menghasilkan p < 0,001 (signifikan statistik), meski dampak ekonominya kecil (signifikansi praktis).</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>A &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Perbedaan tersebut signifikan secara statistik (p < 0,001) namun perlu dievaluasi signifikansi praktis/substantifnya karena efek Rp3.500 sangat kecil</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. Statistisi wajib membedakan signifikansi statistik dari signifikansi praktis/substantif.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>Karena p < 0,001, dipastikan perbedaan Rp3.500 berdampak besar secara ekonomi</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. p-value kecil tidak mengukur besarnya dampak ekonomi.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>Hasil uji pasti salah hitung karena selisih kecil tidak mungkin menghasilkan p < 0,05</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Pada n sangat besar, selisih kecil memang sangat mudah mendapat p < 0,001.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Sampel harus dibuang hingga tersisa 30 orang agar p-value menjadi besar</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Membuang sampel sah untuk memanipulasi p-value adalah pelanggaran etika.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Data harus diubah ke skala nominal agar signifikan</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Mengubah ke nominal menghilangkan informasi.</div></div></div>"
+  },
+  {
+    "babId": "umum_05",
+    "babCode": "KU 5",
+    "babTitle": "Uji Hipotesis Parametrik & Non-Parametrik",
+    "sub": "UMUM",
+    "id": "MU98",
+    "topic": "Hubungan Kuasa Uji (Power) dan Galat Tipe II (β)",
+    "stem": "Jika suatu pengujian hipotesis memiliki Kuasa Uji (Statistical Power) sebesar 0,85 (85%), berapakah peluang terjadinya Galat Tipe II (β) pada uji tersebut?",
+    "options": [
+      {
+        "key": "A",
+        "text": "0,05 (5%)"
+      },
+      {
+        "key": "B",
+        "text": "0,10 (10%)"
+      },
+      {
+        "key": "C",
+        "text": "0,15 (15%)"
+      },
+      {
+        "key": "D",
+        "text": "0,85 (85%)"
+      },
+      {
+        "key": "E",
+        "text": "0,95 (95%)"
+      }
+    ],
+    "answer": "C",
+    "humanSummary": "Hubungan eksak Kuasa Uji dan Galat Tipe II: Power = 1 − β → β = 1 − 0,85 = 0,15 (15%).",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Power = 1 − β = 0,85",
+                  "why": "Definisi Kuasa Uji"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "β = 1 − 0,85 = 0,15 (15%)",
+                  "why": "Kunci Opsi C"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi C",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "0,15 (15%) (Opsi C).",
+                  "why": "Kunci sahih: Opsi C"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 5</div><div class='vblock-sub'>Hubungan Kuasa Uji (Power)</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Hubungan eksak Kuasa Uji dan Galat Tipe II: Power = 1 − β → β = 1 − 0,85 = 0,15 (15%).</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Power = 1 − β → β = 1 − 0,85 = 0,15 -> C.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi C — 0,15 (15%)",
+                  "why": "Opsi C ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 5</div><div class='vblock-sub'>Hubungan Kuasa Uji (Power)</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Hubungan eksak Kuasa Uji dan Galat Tipe II: Power = 1 − β → β = 1 − 0,85 = 0,15 (15%).</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>0,05 (5%)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. 0,05 umumnya taraf nyata α, bukan β.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>0,10 (10%)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. 1 − 0,85 = 0,15, bukan 0,10.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>C &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>0,15 (15%)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. β = 1 − Power = 1 − 0,85 = 0,15 (15%).</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>0,85 (85%)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. 0,85 adalah Power itu sendiri.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>0,95 (95%)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. 0,95 umumnya tingkat kepercayaan 1 − α.</div></div></div>"
+  },
+  {
+    "babId": "umum_06",
+    "babCode": "KU 6",
+    "babTitle": "Korelasi, Regresi & Angka Indeks",
+    "sub": "UMUM",
+    "id": "MU99",
+    "topic": "Membaca Tabel Output Regresi Berganda (t = b / SE)",
+    "stem": "Output regresi linear berganda menunjukkan variabel Pendidikan (X₁) memiliki koefisien b₁ = 0,48 dan Standard Error SE(b₁) = 0,12. Nilai statistik t-hitung untuk menguji signifikansi parsial X₁ adalah ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "0,06"
+      },
+      {
+        "key": "B",
+        "text": "0,25"
+      },
+      {
+        "key": "C",
+        "text": "2,00"
+      },
+      {
+        "key": "D",
+        "text": "4,00"
+      },
+      {
+        "key": "E",
+        "text": "5,76"
+      }
+    ],
+    "answer": "D",
+    "humanSummary": "Statistik uji t parsial pada tabel output regresi adalah rasio koefisien terhadap Standard Error-nya: t = b ÷ SE(b) = 0,48 ÷ 0,12 = 4,00.",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "b₁ = 0,48; SE(b₁) = 0,12",
+                  "why": "Rumus standar tabel SPSS/R/Stata"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "t = b₁ ÷ SE(b₁) = 0,48 ÷ 0,12 = 4,00",
+                  "why": "Signifikan kuat karena |t| > 2"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi D",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "4,00 (Opsi D).",
+                  "why": "Kunci sahih: Opsi D"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 6</div><div class='vblock-sub'>Membaca Tabel Output Regre</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi D &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Statistik uji t parsial pada tabel output regresi adalah rasio koefisien terhadap Standard Error-nya: t = b ÷ SE(b) = 0,48 ÷ 0,12 = 4,00.</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Output Regresi: t = b / SE = 0,48 / 0,12 = 4,00 -> D.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi D — 4,00",
+                  "why": "Opsi D ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 6</div><div class='vblock-sub'>Membaca Tabel Output Regre</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi D &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Statistik uji t parsial pada tabel output regresi adalah rasio koefisien terhadap Standard Error-nya: t = b ÷ SE(b) = 0,48 ÷ 0,12 = 4,00.</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>0,06</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. 0,48 × 0,12 ≈ 0,0576 (dikalikan, seharusnya dibagi).</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>0,25</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. 0,12 / 0,48 = 0,25 (terbalik!).</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>2,00</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Pembagian 48/12 = 4, bukan 2.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>D &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>4,00</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. t-hitung = b / SE = 0,48 / 0,12 = 4,00.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>5,76</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Salah operasi desimal.</div></div></div>"
+  },
+  {
+    "babId": "umum_06",
+    "babCode": "KU 6",
+    "babTitle": "Korelasi, Regresi & Angka Indeks",
+    "sub": "UMUM",
+    "id": "MU100",
+    "topic": "R² vs Adjusted R² pada Regresi Berganda",
+    "stem": "Mengapa dalam membandingkan kebaikan model (goodness-of-fit) antar dua model regresi berganda dengan jumlah variabel independen (k) yang BERBEDA, statistisi dianjurkan memakai Adjusted R² alih-alih R² biasa?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Karena R² biasa selalu turun setiap kali variabel independen baru ditambahkan"
+      },
+      {
+        "key": "B",
+        "text": "Karena R² biasa selalu naik (atau minimal tetap) setiap kali variabel X baru ditambahkan walau tak relevan, sedangkan Adjusted R² memberi penalti atas penambahan variabel"
+      },
+      {
+        "key": "C",
+        "text": "Karena Adjusted R² selalu bernilai lebih besar dari 1"
+      },
+      {
+        "key": "D",
+        "text": "Karena Adjusted R² tidak membutuhkan asumsi linearitas"
+      },
+      {
+        "key": "E",
+        "text": "Karena R² biasa hanya bisa dihitung pada korelasi Spearman"
+      }
+    ],
+    "answer": "B",
+    "humanSummary": "R² biasa tidak pernah turun bila variabel X terus ditambah (memicu overfitting), sedangkan Adjusted R² memberi penalti derajat bebas sehingga hanya naik jika variabel baru benar-benar memperbaiki model.",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Penambahan X sembarang → R² biasa pasti naik/tetap",
+                  "why": "Rawan overfitting"
+                },
+                {
+                  "eq": "Adjusted R² memberi penalti atas jumlah prediktor k",
+                  "why": "Adil membandingkan model beda jumlah X"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Gunakan Adjusted R² untuk membandingkan model dengan jumlah variabel X berbeda",
+                  "why": "Kunci Opsi B"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi B",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Karena R² biasa selalu naik (atau minimal tetap) setiap kali variabel X baru ditambahkan walau tak relevan, sedangkan Adjusted R² memberi penalti atas penambahan variabel (Opsi B).",
+                  "why": "Kunci sahih: Opsi B"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 6</div><div class='vblock-sub'>R² vs Adjusted R² pada Reg</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>R² biasa tidak pernah turun bila variabel X terus ditambah (memicu overfitting), sedangkan Adjusted R² memberi penalti derajat bebas sehingga hanya naik jika variabel baru benar-benar memperbaiki model.</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Adjusted R² = beri penalti penambahan X tak relevan -> B.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi B — Karena R² biasa selalu naik (atau minimal tetap) setiap kali variabel X baru ditambahkan walau tak relevan, sedangkan Adjusted R² memberi penalti atas penambahan variabel",
+                  "why": "Opsi B ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 6</div><div class='vblock-sub'>R² vs Adjusted R² pada Reg</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>R² biasa tidak pernah turun bila variabel X terus ditambah (memicu overfitting), sedangkan Adjusted R² memberi penalti derajat bebas sehingga hanya naik jika variabel baru benar-benar memperbaiki model.</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>Karena R² biasa selalu turun setiap kali variabel independen baru ditambahkan</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. R² biasa tidak pernah turun saat X ditambah.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>B &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Karena R² biasa selalu naik (atau minimal tetap) setiap kali variabel X baru ditambahkan walau tak relevan, sedangkan Adjusted R² memberi penalti atas penambahan variabel</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. Adjusted R² menghukum penambahan prediktor yang tidak signifikan.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>Karena Adjusted R² selalu bernilai lebih besar dari 1</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Adjusted R² selalu ≤ R² ≤ 1.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Karena Adjusted R² tidak membutuhkan asumsi linearitas</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Tetap bagian dari evaluasi regresi linear.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Karena R² biasa hanya bisa dihitung pada korelasi Spearman</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. R² adalah ukuran regresi OLS.</div></div></div>"
+  },
+  {
+    "babId": "umum_06",
+    "babCode": "KU 6",
+    "babTitle": "Korelasi, Regresi & Angka Indeks",
+    "sub": "UMUM",
+    "id": "MU101",
+    "topic": "Deteksi Autokorelasi (Durbin-Watson)",
+    "stem": "Pada estimasi regresi data deret waktu (time series) 30 tahun, diperoleh nilai statistik Durbin-Watson (DW) = 0,62 (sangat mendekati 0). Indikasi kuat yang muncul pada residual model tersebut adalah ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Tidak ada autokorelasi karena DW < 1"
+      },
+      {
+        "key": "B",
+        "text": "Autokorelasi positif yang kuat pada residual"
+      },
+      {
+        "key": "C",
+        "text": "Autokorelasi negatif yang kuat pada residual"
+      },
+      {
+        "key": "D",
+        "text": "Multikolinearitas sempurna antar variabel X"
+      },
+      {
+        "key": "E",
+        "text": "Residual berdistribusi seragam sempurna"
+      }
+    ],
+    "answer": "B",
+    "humanSummary": "Rentang Durbin-Watson adalah 0–4: mendekati 2 = bebas autokorelasi, mendekati 0 (< dL) = autokorelasi POSITIF, mendekati 4 = autokorelasi NEGATIF.",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Skala DW: 0 (Autokorelasi +) ← 2 (Aman) → 4 (Autokorelasi −)",
+                  "why": "DW = 0,62 sangat dekat ke 0"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "DW = 0,62 → Autokorelasi POSITIF kuat",
+                  "why": "Kunci Opsi B"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi B",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Autokorelasi positif yang kuat pada residual (Opsi B).",
+                  "why": "Kunci sahih: Opsi B"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 6</div><div class='vblock-sub'>Deteksi Autokorelasi (Durb</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Rentang Durbin-Watson adalah 0–4: mendekati 2 = bebas autokorelasi, mendekati 0 (< dL) = autokorelasi POSITIF, mendekati 4 = autokorelasi NEGATIF.</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "DW ≈ 2 aman; DW ≈ 0 = Autokorelasi POSITIF; DW ≈ 4 = Negatif -> B.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi B — Autokorelasi positif yang kuat pada residual",
+                  "why": "Opsi B ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 6</div><div class='vblock-sub'>Deteksi Autokorelasi (Durb</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Rentang Durbin-Watson adalah 0–4: mendekati 2 = bebas autokorelasi, mendekati 0 (< dL) = autokorelasi POSITIF, mendekati 4 = autokorelasi NEGATIF.</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>Tidak ada autokorelasi karena DW < 1</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Bebas autokorelasi terjadi saat DW mendekati 2.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>B &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Autokorelasi positif yang kuat pada residual</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. DW mendekati 0 menunjukkan autokorelasi positif kuat.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>Autokorelasi negatif yang kuat pada residual</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Autokorelasi negatif terjadi saat DW mendekati 4.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Multikolinearitas sempurna antar variabel X</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Multikolinearitas dideteksi dengan VIF.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Residual berdistribusi seragam sempurna</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. DW menguji korelasi serial residual, bukan distribusi seragam.</div></div></div>"
+  },
+  {
+    "babId": "umum_06",
+    "babCode": "KU 6",
+    "babTitle": "Korelasi, Regresi & Angka Indeks",
+    "sub": "UMUM",
+    "id": "MU102",
+    "topic": "Dampak Heteroskedastisitas pada OLS",
+    "stem": "Apabila model regresi OLS mengalami Heteroskedastisitas (ragam error tidak konstan), dampak matematis yang benar terhadap koefisien regresi β̂ adalah ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "β̂ tetap tak bias (unbiased), tetapi tidak lagi efisien (bukan BLUE) dan Standard Error menjadi bias sehingga uji t/F tidak valid"
+      },
+      {
+        "key": "B",
+        "text": "β̂ menjadi sangat bias dan R² berubah menjadi negatif"
+      },
+      {
+        "key": "C",
+        "text": "Seluruh koefisien β̂ otomatis bernilai nol"
+      },
+      {
+        "key": "D",
+        "text": "Persamaan regresi tidak dapat dihitung sama sekali"
+      },
+      {
+        "key": "E",
+        "text": "Nilai VIF otomatis melonjak di atas 100"
+      }
+    ],
+    "answer": "A",
+    "humanSummary": "Pada Heteroskedastisitas, estimator OLS tetap tak bias dan konsisten, tetapi kehilangan sifat varians minimum (tidak efisien/bukan BLUE) dan SE klasik menjadi salah sehingga uji t/F menyesatkan (solusi: Robust SE / WLS).",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Heteroskedastisitas: Var(ε_i) ≠ konstan",
+                  "why": "Melanggar asumsi homoskedastisitas Gauss-Markov"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "β̂ tetap tak bias, tetapi tidak efisien & SE klasik bias (uji t/F tak valid)",
+                  "why": "Solusi: White Robust Standard Error atau WLS"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi A",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "β̂ tetap tak bias (unbiased), tetapi tidak lagi efisien (bukan BLUE) dan Standard Error menjadi bias sehingga uji t/F tidak valid (Opsi A).",
+                  "why": "Kunci sahih: Opsi A"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 6</div><div class='vblock-sub'>Dampak Heteroskedastisitas</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi A &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Pada Heteroskedastisitas, estimator OLS tetap tak bias dan konsisten, tetapi kehilangan sifat varians minimum (tidak efisien/bukan BLUE) dan SE klasik menjadi salah sehingga uji t/F menyesatkan (solusi: Robust SE / WLS).</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Heteroskedastisitas = β̂ tetap tak bias, tapi tak efisien & SE/uji t tak valid -> A.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi A — β̂ tetap tak bias (unbiased), tetapi tidak lagi efisien (bukan BLUE) dan Standard Error menjadi bias sehingga uji t/F tidak valid",
+                  "why": "Opsi A ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 6</div><div class='vblock-sub'>Dampak Heteroskedastisitas</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi A &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Pada Heteroskedastisitas, estimator OLS tetap tak bias dan konsisten, tetapi kehilangan sifat varians minimum (tidak efisien/bukan BLUE) dan SE klasik menjadi salah sehingga uji t/F menyesatkan (solusi: Robust SE / WLS).</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>A &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>β̂ tetap tak bias (unbiased), tetapi tidak lagi efisien (bukan BLUE) dan Standard Error menjadi bias sehingga uji t/F tidak valid</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. OLS tetap unbiased, tetapi tidak efisien dan SE klasik menjadi bias.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>β̂ menjadi sangat bias dan R² berubah menjadi negatif</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Heteroskedastisitas tidak menyebabkan bias pada β̂.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>Seluruh koefisien β̂ otomatis bernilai nol</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Koefisien tetap bisa bernilai tak nol.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Persamaan regresi tidak dapat dihitung sama sekali</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Rumus OLS tetap bisa dihitung.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Nilai VIF otomatis melonjak di atas 100</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. VIF mendeteksi multikolinearitas, bukan heteroskedastisitas.</div></div></div>"
+  },
+  {
+    "babId": "umum_06",
+    "babCode": "KU 6",
+    "babTitle": "Korelasi, Regresi & Angka Indeks",
+    "sub": "UMUM",
+    "id": "MU103",
+    "topic": "Hitung Indeks Harga Laspeyres",
+    "stem": "Harga Beras naik dari Rp10.000 (Q₀ = 20 kg) menjadi Rp12.000 (Q₁ = 15 kg), sedangkan Gula naik dari Rp10.000 (Q₀ = 10 kg) menjadi Rp15.000 (Q₁ = 10 kg). Berapakah Indeks Harga Laspeyres (I_L)?",
+    "options": [
+      {
+        "key": "A",
+        "text": "120,0"
+      },
+      {
+        "key": "B",
+        "text": "125,0"
+      },
+      {
+        "key": "C",
+        "text": "130,0"
+      },
+      {
+        "key": "D",
+        "text": "132,0"
+      },
+      {
+        "key": "E",
+        "text": "135,0"
+      }
+    ],
+    "answer": "C",
+    "humanSummary": "Laspeyres menimbang dengan Q₀: Σ(P₁·Q₀) = 12.000(20) + 15.000(10) = 240.000 + 150.000 = 390.000; Σ(P₀·Q₀) = 10.000(20) + 10.000(10) = 300.000. I_L = (390.000/300.000)×100 = 130,0.",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Bobot Laspeyres = Kuantitas Awal Q₀ (20 kg & 10 kg)",
+                  "why": "Abaikan Q₁!"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Σ(P₀·Q₀) = 200.000 + 100.000 = 300.000",
+                  "why": "Total belanja tahun dasar"
+                },
+                {
+                  "eq": "Σ(P₁·Q₀) = 240.000 + 150.000 = 390.000 → I_L = 390/300 × 100 = 130,0",
+                  "why": "Kunci Opsi C"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi C",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "130,0 (Opsi C).",
+                  "why": "Kunci sahih: Opsi C"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 6</div><div class='vblock-sub'>Hitung Indeks Harga Laspey</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Laspeyres menimbang dengan Q₀: Σ(P₁·Q₀) = 12.000(20) + 15.000(10) = 240.000 + 150.000 = 390.000; Σ(P₀·Q₀) = 10.000(20) + 10.000(10) = 300.000. I_L = (390.000/300.000)×100 = 130,0.</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Pakai Q₀: (240rb+150rb)/(200rb+100rb) × 100 = 390/300 × 100 = 130 -> C.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi C — 130,0",
+                  "why": "Opsi C ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 6</div><div class='vblock-sub'>Hitung Indeks Harga Laspey</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Laspeyres menimbang dengan Q₀: Σ(P₁·Q₀) = 12.000(20) + 15.000(10) = 240.000 + 150.000 = 390.000; Σ(P₀·Q₀) = 10.000(20) + 10.000(10) = 300.000. I_L = (390.000/300.000)×100 = 130,0.</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>120,0</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. 120 hanya kenaikan Beras saja.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>125,0</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Pembagian keliru.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>C &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>130,0</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. (390.000 ÷ 300.000) × 100 = 130,0.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>132,0</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. 132 memakai bobot Q₁ (Paasche = 330/250 × 100 = 132)!</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>135,0</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Rata-rata sederhana (120+150)/2 = 135 bukan Laspeyres.</div></div></div>"
+  },
+  {
+    "babId": "umum_06",
+    "babCode": "KU 6",
+    "babTitle": "Korelasi, Regresi & Angka Indeks",
+    "sub": "UMUM",
+    "id": "MU104",
+    "topic": "Korelasi Pearson vs Korelasi Non-Linear",
+    "stem": "Dua variabel X dan Y memiliki hubungan kuadratik sempurna berbentuk huruf U simetris (Y = X² untuk X dari −5 hingga +5). Nilai koefisien korelasi Pearson (r) antara X dan Y akan mendekati ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "+1,00"
+      },
+      {
+        "key": "B",
+        "text": "−1,00"
+      },
+      {
+        "key": "C",
+        "text": "0,00"
+      },
+      {
+        "key": "D",
+        "text": "+0,50"
+      },
+      {
+        "key": "E",
+        "text": "−0,50"
+      }
+    ],
+    "answer": "C",
+    "humanSummary": "Korelasi Pearson (r) hanya mengukur kekuatan hubungan LINEAR (garis lurus). Hubungan melengkung simetris seperti huruf U (Y = X²) menghasilkan r = 0 meski hubungan fungsionalnya kuat!",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Y = X² simetris kiri (−) dan kanan (+) → saling meniadakan secara linear",
+                  "why": "Pearson hanya menangkap garis lurus"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Korelasi Pearson (r) ≈ 0,00 walau X dan Y berhubungan pasti non-linear",
+                  "why": "Kunci Opsi C"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi C",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "0,00 (Opsi C).",
+                  "why": "Kunci sahih: Opsi C"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 6</div><div class='vblock-sub'>Korelasi Pearson vs Korela</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Korelasi Pearson (r) hanya mengukur kekuatan hubungan LINEAR (garis lurus). Hubungan melengkung simetris seperti huruf U (Y = X²) menghasilkan r = 0 meski hubungan fungsionalnya kuat!</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Pearson r hanya ukur garis LURUS → parabola simetris Y=X² punya r = 0 -> C.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi C — 0,00",
+                  "why": "Opsi C ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 6</div><div class='vblock-sub'>Korelasi Pearson vs Korela</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi C &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Korelasi Pearson (r) hanya mengukur kekuatan hubungan LINEAR (garis lurus). Hubungan melengkung simetris seperti huruf U (Y = X²) menghasilkan r = 0 meski hubungan fungsionalnya kuat!</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>+1,00</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. +1,00 hanya untuk hubungan garis lurus naik sempurna.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>B &bull; SALAH</span><div class='text-sm font-bold'>−1,00</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. −1,00 hanya untuk hubungan garis lurus turun sempurna.</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>C &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>0,00</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. Hubungan kuadratik simetris menghasilkan korelasi linear Pearson = 0.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>+0,50</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Sisi kiri negatif dan kanan positif saling meniadakan tepat ke 0.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>−0,50</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Tidak bernilai −0,50.</div></div></div>"
+  },
+  {
+    "babId": "umum_06",
+    "babCode": "KU 6",
+    "babTitle": "Korelasi, Regresi & Angka Indeks",
+    "sub": "UMUM",
+    "id": "MU105",
+    "topic": "Mengapa Laspeyres Cenderung Overestimate Inflasi",
+    "stem": "Secara teori ekonomi indeks harga, Indeks Laspeyres cenderung melebih-lebihkan (overestimate) kenaikan biaya hidup masyarakat dibandingkan indeks biaya hidup sejati karena ...",
+    "options": [
+      {
+        "key": "A",
+        "text": "Memakai kuantitas periode berjalan Q_t yang terlalu besar"
+      },
+      {
+        "key": "B",
+        "text": "Mengabaikan efek substitusi konsumen (konsumen cenderung beralih ke barang lebih murah saat harga suatu barang melonjak, sementara Laspeyres menahan bobot Q₀ tetap)"
+      },
+      {
+        "key": "C",
+        "text": "Menghilangkan kelompok makanan dari perhitungan"
+      },
+      {
+        "key": "D",
+        "text": "Selalu membagi indeks dengan 100 secara keliru"
+      },
+      {
+        "key": "E",
+        "text": "Hanya menghitung barang-barang yang harganya turun"
+      }
+    ],
+    "answer": "B",
+    "humanSummary": "Karena Laspeyres mengunci keranjang kuantitas awal (Q₀) tetap konstan, ia mengabaikan perilaku konsumen yang mengganti barang mahal dengan barang substitusi lebih murah (substitution bias → overestimate).",
+    "methods": [
+      {
+        "label": "Cara Dasar: Papan Kerja Utuh (A → Z)",
+        "tier": "normal",
+        "speedTag": "~40d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Tahap 1 · Modal Soal & Identifikasi",
+              "color": "blue",
+              "lines": [
+                {
+                  "eq": "Laspeyres mengunci bobot Q₀ (tahun dasar)",
+                  "why": "Tidak mencerminkan pergeseran belanja konsumen"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 2 · Proses Utuh Tanpa Lompat",
+              "color": "amber",
+              "lines": [
+                {
+                  "eq": "Mengabaikan efek substitusi konsumen → cenderung overestimate kenaikan biaya hidup",
+                  "why": "Kunci Opsi B"
+                }
+              ]
+            },
+            {
+              "label": "Tahap 3 · Kesimpulan & Kunci Opsi B",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Mengabaikan efek substitusi konsumen (konsumen cenderung beralih ke barang lebih murah saat harga suatu barang melonjak, sementara Laspeyres menahan bobot Q₀ tetap) (Opsi B).",
+                  "why": "Kunci sahih: Opsi B"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 6</div><div class='vblock-sub'>Mengapa Laspeyres Cenderun</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Karena Laspeyres mengunci keranjang kuantitas awal (Q₀) tetap konstan, ia mengabaikan perilaku konsumen yang mengganti barang mahal dengan barang substitusi lebih murah (substitution bias → overestimate).</div></div>"
+        }
+      },
+      {
+        "label": "Cara Cepat Mentor BPS (<20 Detik)",
+        "tier": "master",
+        "speedTag": "~15d",
+        "fullWork": {
+          "stages": [
+            {
+              "label": "Jurus Kilat & Kunci",
+              "color": "green",
+              "lines": [
+                {
+                  "eq": "Laspeyres kunci Q₀ = abaikan substitusi konsumen → overestimate -> B.",
+                  "why": "Langsung kunci tanpa tersesat pengecoh"
+                },
+                {
+                  "eq": "Kunci: Opsi B — Mengabaikan efek substitusi konsumen (konsumen cenderung beralih ke barang lebih murah saat harga suatu barang melonjak, sementara Laspeyres menahan bobot Q₀ tetap)",
+                  "why": "Opsi B ✓"
+                }
+              ]
+            }
+          ],
+          "visualHtml": "<div class='viz-box'><div class='layer-head lh-viz'>&#128065; Alur Ringkas A&rarr;Z</div><div class='vflow'><div class='vblock vb-blue'><div class='vblock-tag'>1. Modal</div><div class='vblock-val'>KU 6</div><div class='vblock-sub'>Mengapa Laspeyres Cenderun</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-amber'><div class='vblock-tag'>2. Kaidah</div><div class='vblock-val'>Evaluasi Tepat</div><div class='vblock-sub'>Bebas jebakan</div></div><span class='varr-pill'>&rarr;</span><div class='vblock vb-green'><div class='vblock-tag'>3. Kunci</div><div class='vblock-val'>Opsi B &#10003;</div><div class='vblock-sub'>Terverifikasi</div></div></div><div class='vcap'>Karena Laspeyres mengunci keranjang kuantitas awal (Q₀) tetap konstan, ia mengabaikan perilaku konsumen yang mengganti barang mahal dengan barang substitusi lebih murah (substitution bias → overestimate).</div></div>"
+        }
+      }
+    ],
+    "layer2": "<div class='space-y-2'><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>A &bull; SALAH</span><div class='text-sm font-bold'>Memakai kuantitas periode berjalan Q_t yang terlalu besar</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Memakai Q_t adalah Paasche (cenderung underestimate).</div></div><div class='vopt-card vopt-win'><div class='flex items-center gap-2'><span class='vchip vb-green'>B &bull; KUNCI &#10003;</span><div class='text-sm font-bold'>Mengabaikan efek substitusi konsumen (konsumen cenderung beralih ke barang lebih murah saat harga suatu barang melonjak, sementara Laspeyres menahan bobot Q₀ tetap)</div></div><div class='text-xs text-[var(--muted-foreground)]'>Tepat. Penguncian bobot Q₀ mengabaikan substitution bias sehingga overestimate.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>C &bull; SALAH</span><div class='text-sm font-bold'>Menghilangkan kelompok makanan dari perhitungan</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Makanan justru bobot utama IHK.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>D &bull; SALAH</span><div class='text-sm font-bold'>Selalu membagi indeks dengan 100 secara keliru</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Faktor 100 adalah normalisasi tahun dasar.</div></div><div class='vopt-card vopt-lose'><div class='flex items-center gap-2'><span class='vchip vb-red'>E &bull; SALAH</span><div class='text-sm font-bold'>Hanya menghitung barang-barang yang harganya turun</div></div><div class='text-xs text-[var(--muted-foreground)]'>Salah. Semua komoditas paket tetap dihitung.</div></div></div>"
   }
 ]);

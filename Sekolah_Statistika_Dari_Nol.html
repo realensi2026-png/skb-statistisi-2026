@@ -534,7 +534,10 @@
         { id: "zscore", label: "2. Z-Score" },
         { id: "rr", label: "3. Response Rate BPS" },
         { id: "ihk", label: "4. Inflasi IHK" },
-        { id: "tpt", label: "5. TPT & TPAK Sakernas" }
+        { id: "tpt", label: "5. TPT & TPAK" },
+        { id: "ipm", label: "6. IPM Geometric Mean" },
+        { id: "slovin", label: "7. Slovin & SE" },
+        { id: "spss", label: "8. Baca Tabel SPSS/R" }
       ];
       box.innerHTML = `
         <div>
@@ -680,6 +683,116 @@
         };
         ["cTb", "cTp", "cTbak"].forEach(id => document.getElementById(id).addEventListener("input", run));
         run();
+      } else if (curCalc === "ipm") {
+        el.innerHTML = `
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+            <label class="space-y-1"><span class="font-bold text-[var(--muted-foreground)]">UHH (20–85 th)</span><input id="cIpmUhh" type="number" value="72" step="any" class="w-full px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] font-mono text-sm" /></label>
+            <label class="space-y-1"><span class="font-bold text-[var(--muted-foreground)]">HLS 7+ (0–18 th)</span><input id="cIpmHls" type="number" value="13.5" step="any" class="w-full px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] font-mono text-sm" /></label>
+            <label class="space-y-1"><span class="font-bold text-[var(--muted-foreground)]">RLS 25+ (0–15 th)</span><input id="cIpmRls" type="number" value="9.0" step="any" class="w-full px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] font-mono text-sm" /></label>
+            <label class="space-y-1"><span class="font-bold text-[var(--muted-foreground)]">Pengeluaran (jt/th)</span><input id="cIpmExp" type="number" value="12.0" step="any" class="w-full px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] font-mono text-sm" /></label>
+          </div>
+          <div id="cIpmOut"></div>`;
+        const run = () => {
+          const uhh = parseFloat(document.getElementById("cIpmUhh").value), hls = parseFloat(document.getElementById("cIpmHls").value), rls = parseFloat(document.getElementById("cIpmRls").value), exp = parseFloat(document.getElementById("cIpmExp").value);
+          const out = document.getElementById("cIpmOut");
+          if ([uhh, hls, rls, exp].some(v => !Number.isFinite(v) || v <= 0)) { out.innerHTML = `<div class="text-sm text-[var(--warning)]">Masukkan angka positif valid.</div>`; return; }
+          const iKes = Math.max(0.001, Math.min(1, (uhh - 20) / (85 - 20)));
+          const iPend = Math.max(0.001, Math.min(1, ((hls / 18) + (rls / 15)) / 2));
+          // Log normalization (min 1.007436 jt, max 26.572352 jt per BPS standard)
+          const iPeng = Math.max(0.001, Math.min(1, (Math.log(exp * 1e6) - Math.log(1007436)) / (Math.log(26572352) - Math.log(1007436))));
+          const ipm = Math.cbrt(iKes * iPend * iPeng) * 100;
+          const cat = ipm < 60 ? "Rendah (<60)" : ipm < 70 ? "Sedang (60–<70)" : ipm < 80 ? "Tinggi (70–<80)" : "Sangat Tinggi (≥80)";
+          out.innerHTML = `
+            <div class="nb-paper">
+              <div class="nb-row"><div class="nb-math">1. Indeks Kesehatan = (${fmt(uhh)} − 20) ÷ (85 − 20) = ${fmt(iKes, 4)}</div><div class="nb-note">Batas UHH: 20–85 tahun</div></div>
+              <div class="nb-row"><div class="nb-math">2. Indeks Pendidikan = [(${fmt(hls)}/18) + (${fmt(rls)}/15)] ÷ 2 = ${fmt(iPend, 4)}</div><div class="nb-note">HLS 7+ (0–18) &amp; RLS 25+ (0–15)</div></div>
+              <div class="nb-row"><div class="nb-math">3. Indeks Pengeluaran (ln PPP) = ${fmt(iPeng, 4)}</div><div class="nb-note">Batas min–max BPS (logaritma natural)</div></div>
+              <div class="nb-row"><div class="nb-math">4. IPM = ³√(${fmt(iKes,3)} × ${fmt(iPend,3)} × ${fmt(iPeng,3)}) × 100 = <span class="ans-hi">${fmt(ipm, 2)}</span></div><div class="nb-note">Kategori BPS: <strong>${cat}</strong></div></div>
+            </div>`;
+        };
+        ["cIpmUhh", "cIpmHls", "cIpmRls", "cIpmExp"].forEach(id => document.getElementById(id).addEventListener("input", run));
+        run();
+      } else if (curCalc === "slovin") {
+        el.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+            <label class="space-y-1"><span class="font-bold text-[var(--muted-foreground)]">Populasi (N)</span><input id="cSlN" type="number" value="400" class="w-full px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] font-mono text-sm" /></label>
+            <label class="space-y-1"><span class="font-bold text-[var(--muted-foreground)]">Batas Galat e (%)</span><input id="cSlE" type="number" value="10" step="any" class="w-full px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] font-mono text-sm" /></label>
+            <label class="space-y-1"><span class="font-bold text-[var(--muted-foreground)]">Simp. Baku σ (cek SE)</span><input id="cSlS" type="number" value="100" step="any" class="w-full px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] font-mono text-sm" /></label>
+          </div>
+          <div id="cSlOut"></div>`;
+        const run = () => {
+          const N = parseFloat(document.getElementById("cSlN").value), ePct = parseFloat(document.getElementById("cSlE").value), sig = parseFloat(document.getElementById("cSlS").value);
+          const out = document.getElementById("cSlOut");
+          const e = ePct / 100;
+          if (!Number.isFinite(N) || N <= 0 || !Number.isFinite(e) || e <= 0) { out.innerHTML = `<div class="text-sm text-[var(--warning)]">Masukkan N > 0 dan e > 0.</div>`; return; }
+          const nRaw = N / (1 + N * e * e), nCeil = Math.ceil(nRaw);
+          const se = sig / Math.sqrt(nCeil), se4x = sig / Math.sqrt(nCeil * 4);
+          out.innerHTML = `
+            <div class="nb-paper">
+              <div class="nb-row"><div class="nb-math">1. Slovin: n = ${fmt(N,0)} ÷ (1 + ${fmt(N,0)} × ${fmt(e*e, 4)}) = <span class="ans-hi">${fmt(nRaw, 2)} &rarr; ${nCeil} sampel</span></div><div class="nb-note">e = ${ePct}% = ${e} &rarr; e² = ${fmt(e*e, 4)}</div></div>
+              <div class="nb-row"><div class="nb-math">2. Standard Error (SE) = ${fmt(sig)} ÷ √${nCeil} = <span class="sub-hi">${fmt(se, 2)}</span></div><div class="nb-note">Makin besar n, error makin kecil</div></div>
+              <div class="nb-row"><div class="nb-math">3. Jika sampel dinaikkan 4× (${nCeil * 4}): SE = ${fmt(se4x, 2)}</div><div class="nb-note">Tepat SETENGAHNYA (${fmt(se,2)} ÷ 2 = ${fmt(se4x,2)})!</div></div>
+            </div>`;
+        };
+        ["cSlN", "cSlE", "cSlS"].forEach(id => document.getElementById(id).addEventListener("input", run));
+        run();
+      } else if (curCalc === "spss") {
+        const SCENARIOS = [
+          { name: "Kasus 1: Model Sehat (BLUE)", r2: "0,81", adjR2: "0,79", fVal: "42,50", fSig: "0,000", dw: "1,98",
+            rows: [
+              { v: "(Konstanta)", b: "1,20", se: "0,30", t: "4,00", p: "0,001", vif: "—", note: "Intersep saat semua X = 0" },
+              { v: "Pendapatan (X₁)", b: "0,65", se: "0,10", t: "6,50", p: "0,000", vif: "1,35", note: "Signifikan (p < 0,05)! Tiap naik 1 jt, Y naik 0,65 jt. VIF aman (<10)." },
+              { v: "Jml Anggota RT (X₂)", b: "0,22", se: "0,18", t: "1,22", p: "0,228", vif: "1,35", note: "TIDAK signifikan (p = 0,228 ≥ 0,05 → Gagal Tolak H₀)." }
+            ],
+            verdict: "✓ Model layak (F p=0,000 < 0,05), 81% variasi Y dijelaskan X, DW = 1,98 (dekat 2 → bebas autokorelasi), semua VIF < 10 (bebas multikolinearitas)!"
+          },
+          { name: "Kasus 2: Kena Multikolinearitas!", r2: "0,92", adjR2: "0,91", fVal: "88,10", fSig: "0,000", dw: "2,04",
+            rows: [
+              { v: "(Konstanta)", b: "2,10", se: "0,80", t: "2,63", p: "0,012", vif: "—", note: "Intersep model" },
+              { v: "Luas Tanah (X₁)", b: "0,40", se: "0,38", t: "1,05", p: "0,301", vif: "18,40", note: "🚨 BAHAYA VIF = 18,4 (>10)! Kembar dengan X₂ sehingga uji t jadi tak signifikan!" },
+              { v: "Luas Bangunan (X₂)", b: "0,55", se: "0,45", t: "1,22", p: "0,230", vif: "17,90", note: "🚨 BAHAYA VIF = 17,9 (>10)! Solusi: buang salah satu variabel kembar." }
+            ],
+            verdict: "⚠️ Ciri klasik Multikolinearitas: R² tinggi (92%) & Uji F signifikan, TETAPI uji t parsial X₁ & X₂ tidak signifikan dan VIF > 10!"
+          },
+          { name: "Kasus 3: Kena Autokorelasi (Time Series)", r2: "0,74", adjR2: "0,72", fVal: "31,20", fSig: "0,000", dw: "0,58",
+            rows: [
+              { v: "(Konstanta)", b: "5,00", se: "1,25", t: "4,00", p: "0,000", vif: "—", note: "Intersep" },
+              { v: "Suku Bunga (X₁)", b: "−0,80", se: "0,20", t: "−4,00", p: "0,000", vif: "1,10", note: "Tanda minus (−): jika suku bunga naik 1%, Y turun 0,80. (Cek: t = −0,80/0,20 = −4,00!)" }
+            ],
+            verdict: "⚠️ Waspada! Nilai Durbin-Watson (DW) = 0,58 sangat mendekati 0 → terjadi Autokorelasi POSITIF kuat (khas data time series)."
+          }
+        ];
+        let scIdx = 0;
+        const drawSpss = () => {
+          const S = SCENARIOS[scIdx];
+          el.innerHTML = `
+            <div class="flex flex-wrap gap-1.5 text-xs">
+              ${SCENARIOS.map((sc, i) => `<button data-spss="${i}" type="button" class="px-3 py-1.5 rounded-xl font-bold transition ${i === scIdx ? "bg-[var(--primary)] text-white" : "bg-[var(--background)] border border-[var(--border)]"}">${sc.name}</button>`).join("")}
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-[var(--border)]">
+              <table class="w-full text-xs text-left border-collapse">
+                <thead class="bg-[var(--secondary)] font-bold">
+                  <tr><th class="p-2.5">Variabel</th><th class="p-2.5">b (Koef)</th><th class="p-2.5">SE</th><th class="p-2.5">t = b/SE</th><th class="p-2.5">Sig. (p)</th><th class="p-2.5">VIF</th></tr>
+                </thead>
+                <tbody class="divide-y divide-[var(--border)] font-mono">
+                  ${S.rows.map(r => `<tr class="bg-[var(--card)]"><td class="p-2.5 font-sans font-bold">${r.v}</td><td class="p-2.5">${r.b}</td><td class="p-2.5">${r.se}</td><td class="p-2.5 font-bold text-[var(--primary)]">${r.t}</td><td class="p-2.5 font-bold ${parseFloat(r.p.replace(",",".")) < 0.05 ? "text-[var(--success)]" : "text-[var(--warning)]"}">${r.p}</td><td class="p-2.5 font-bold ${parseFloat(r.vif.replace(",",".")) > 10 ? "text-[var(--error)]" : ""}">${r.vif}</td></tr>`).join("")}
+                </tbody>
+              </table>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs text-center">
+              <div class="p-2 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">R² / Adj. R²</div><div class="font-bold">${S.r2} / ${S.adjR2}</div></div>
+              <div class="p-2 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">F-hitung</div><div class="font-bold">${S.fVal}</div></div>
+              <div class="p-2 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">Sig. F</div><div class="font-bold text-[var(--success)]">${S.fSig}</div></div>
+              <div class="p-2 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">Durbin-Watson</div><div class="font-bold">${S.dw}</div></div>
+            </div>
+            <div class="nb-paper">
+              <div class="text-xs font-bold text-[var(--primary)]">TERJEMAHAN BAHASA MANUSIA (CARA BACA CEPAT DI CAT BKN)</div>
+              ${S.rows.map(r => `<div class="nb-row"><div class="nb-math">${r.v}</div><div class="nb-note">${r.note}</div></div>`).join("")}
+            </div>
+            <div class="p-3.5 rounded-xl bg-[var(--success)]/10 border border-[var(--success)]/40 text-sm font-medium">${S.verdict}</div>`;
+          el.querySelectorAll("[data-spss]").forEach(b => b.addEventListener("click", () => { scIdx = Number(b.dataset.spss); drawSpss(); }));
+        };
+        drawSpss();
       }
     }
 
