@@ -55,10 +55,17 @@
       <div class="h-1.5 w-full rounded-full bg-[var(--secondary)] overflow-hidden">
         <div id="progBar" class="h-full bg-[var(--primary)] transition-all duration-300" style="width:0%"></div>
       </div>
+      <div class="flex flex-wrap gap-2 pt-2 border-t border-[var(--border)] text-xs sm:text-sm" id="modeTabs">
+        <button data-mode="tangga" type="button" class="mode-btn px-3.5 py-2 rounded-xl font-bold bg-[var(--primary)] text-white transition">1. 9 Tangga Dari Nol</button>
+        <button data-mode="uji" type="button" class="mode-btn px-3.5 py-2 rounded-xl font-semibold border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] transition">🌳 2. Pohon Pilih Uji Statistik</button>
+        <button data-mode="hitung" type="button" class="mode-btn px-3.5 py-2 rounded-xl font-semibold border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] transition">🧮 3. Simulator Hitung Mini</button>
+      </div>
       <div class="flex flex-wrap gap-1.5 pt-2 border-t border-[var(--border)] text-xs" id="stepTabs"></div>
     </header>
 
     <main id="stageCard" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 shadow-sm space-y-5"></main>
+    <section id="labUjiCard" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 shadow-sm space-y-5"></section>
+    <section id="labHitungCard" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 shadow-sm space-y-5"></section>
 
   </div>
 
@@ -342,7 +349,362 @@
       document.getElementById("themeToggleBtn").textContent = dark ? "Mode Terang" : "Mode Gelap";
       try { localStorage.setItem("skb_stat_theme_pref", dark ? "dark" : "light"); } catch {}
     });
+
+    // ==================== MODE 2: POHON KEPUTUSAN PILIH UJI STATISTIK ====================
+    const UJI_NODES = {
+      start: {
+        step: "Langkah 1 dari 3",
+        q: "Apa tujuan utama yang ditanyakan di soal?",
+        hint: "Pilih sesuai kalimat soal — tidak perlu hafal istilah rumit dulu!",
+        opts: [
+          { label: "Membandingkan rata-rata / peringkat antar 2 atau lebih kelompok", sub: "Misal: upah Kota vs Desa, nilai sebelum vs sesudah, 4 kabupaten", next: "cmp_k" },
+          { label: "Melihat hubungan / keterkaitan / prediksi antar variabel", sub: "Misal: apakah pendidikan berkaitan dengan kerja, atau gaji memengaruhi belanja", next: "rel_type" },
+          { label: "Menguji 1 kelompok saja terhadap angka patokan/target", sub: "Misal: apakah rata-rata waktu entri sampel berbeda dari 15 menit?", next: "one_sigma" }
+        ]
+      },
+      cmp_k: {
+        step: "Langkah 2 dari 4",
+        q: "Ada berapa kelompok (atau waktu pengukuran) yang dibandingkan?",
+        hint: "Hitung jumlah kelompok atau kali pengukuran pada soal.",
+        opts: [
+          { label: "Tepat 2 kelompok / 2 waktu (mis. Kota vs Desa, Sebelum vs Sesudah)", sub: "Pasangan uji keluarga t / Mann-Whitney / Wilcoxon", next: "cmp_2_pair" },
+          { label: "3 kelompok atau lebih (mis. 4 provinsi, 3 metode tanam)", sub: "Jangan pakai uji t berkali-kali! Masuk keluarga ANOVA / Kruskal / Friedman", next: "cmp_3_pair" }
+        ]
+      },
+      cmp_2_pair: {
+        step: "Langkah 3 dari 4",
+        q: "Apakah subjek/orang di kedua kelompok itu BERBEDA atau SAMA?",
+        hint: "Cek apakah orang yang sama diukur dua kali (sebelum & sesudah).",
+        opts: [
+          { label: "Subjek BERBEDA (Independen)", sub: "Misal: 30 petani padi vs 30 petani jagung", next: "cmp_2_ind_dist" },
+          { label: "Subjek SAMA / Berpasangan (Dependen)", sub: "Misal: 25 petugas yang SAMA diukur sebelum & sesudah diklat CAPI", next: "cmp_2_dep_dist" }
+        ]
+      },
+      cmp_3_pair: {
+        step: "Langkah 3 dari 4",
+        q: "Apakah subjek di ≥3 kelompok itu BERBEDA atau SAMA (diukur berulang)?",
+        hint: "Cek apakah responden antar kelompok terpisah atau responden sama diukur di 3+ waktu.",
+        opts: [
+          { label: "Subjek BERBEDA (Independen)", sub: "Misal: perbandingan kepuasan di 4 kabupaten berbeda", next: "cmp_3_ind_dist" },
+          { label: "Subjek SAMA diukur berulang (≥3 waktu/perlakuan)", sub: "Misal: skor 20 peserta yang sama di Bulan 1, Bulan 2, dan Bulan 3", next: "cmp_3_dep_dist" }
+        ]
+      },
+      cmp_2_ind_dist: {
+        step: "Langkah 4 dari 4",
+        q: "Bagaimana sifat datanya?",
+        hint: "Parametrik butuh data angka (Interval/Rasio) & Normal; Non-Parametrik untuk Ordinal / miring parah / sampel kecil.",
+        opts: [
+          { label: "Data Angka (Interval/Rasio) & Berdistribusi Normal", sub: "Jalur Parametrik", res: "t_ind" },
+          { label: "Data Peringkat (Ordinal / Likert) atau Tidak Normal / Outlier Berat", sub: "Jalur Non-Parametrik", res: "mann_whitney" }
+        ]
+      },
+      cmp_2_dep_dist: {
+        step: "Langkah 4 dari 4",
+        q: "Bagaimana sifat selisih datanya?",
+        hint: "Cek apakah soal menyebut selisih berdistribusi Normal atau skala Ordinal/tidak normal.",
+        opts: [
+          { label: "Data Angka (Interval/Rasio) & Selisih Normal", sub: "Jalur Parametrik", res: "t_pair" },
+          { label: "Data Peringkat (Ordinal / Likert) atau Selisih Tidak Normal", sub: "Jalur Non-Parametrik", res: "wilcoxon" }
+        ]
+      },
+      cmp_3_ind_dist: {
+        step: "Langkah 4 dari 4",
+        q: "Bagaimana sifat datanya?",
+        hint: "Jika data angka Normal & varians homogen → Parametrik; jika Ordinal / tidak normal → Non-Parametrik.",
+        opts: [
+          { label: "Data Angka (Interval/Rasio) & Normal", sub: "Jalur Parametrik", res: "anova" },
+          { label: "Data Peringkat (Ordinal / Likert) atau Tidak Normal", sub: "Jalur Non-Parametrik", res: "kruskal" }
+        ]
+      },
+      cmp_3_dep_dist: {
+        step: "Langkah 4 dari 4",
+        q: "Bagaimana sifat datanya?",
+        hint: "Untuk pengukuran berulang ≥3 kali pada subjek yang sama.",
+        opts: [
+          { label: "Data Angka (Interval/Rasio) & Normal", sub: "Jalur Parametrik", res: "rm_anova" },
+          { label: "Data Peringkat (Ordinal / Likert) atau Tidak Normal", sub: "Jalur Non-Parametrik", res: "friedman" }
+        ]
+      },
+      rel_type: {
+        step: "Langkah 2 dari 2",
+        q: "Apa bentuk variabel yang dihubungkan atau diprediksi?",
+        hint: "Lihat skala data X dan Y pada soal.",
+        opts: [
+          { label: "Keduanya Kategori / Tabel Kontingensi (Nominal)", sub: "Misal: Jenis Kelamin vs Status Bekerja (tabel 2×2 atau r×c)", res: "chisq" },
+          { label: "Keduanya Angka Normal — hanya ukur kuat & arah hubungan", sub: "Misal: hubungan suhu dan konsumsi listrik (Interval/Rasio)", res: "pearson" },
+          { label: "Peringkat (Ordinal) atau Data Angka Miring / Ber-outlier", sub: "Misal: hubungan peringkat kepuasan vs peringkat kecepatan", res: "spearman" },
+          { label: "Memprediksi Y (Angka Kontinu) dari satu/lebih X", sub: "Misal: memprediksi pengeluaran RT (Rp) dari pendapatan", res: "ols" },
+          { label: "Memprediksi Y Kategori Biner (Ya/Tidak, Miskin/Tidak = 1/0)", sub: "Misal: peluang rumah tangga masuk kategori miskin", res: "logit" }
+        ]
+      },
+      one_sigma: {
+        step: "Langkah 2 dari 2",
+        q: "Apakah Simpangan Baku Populasi (σ) DIKETAHUI di soal?",
+        hint: "Aturan emas: σ diketahui (atau sampel sangat besar) → Z; σ tidak diketahui (cuma ada s sampel) → t.",
+        opts: [
+          { label: "YA — Simpangan baku populasi (σ) diketahui di soal", sub: "Atau sampel sangat besar dengan σ tersedia", res: "z_one" },
+          { label: "TIDAK — Hanya diketahui simpangan baku sampel (s)", sub: "Kasus paling umum pada sampel kecil/menengah", res: "t_one" }
+        ]
+      }
+    };
+
+    const UJI_RESULTS = {
+      t_ind: { name: "Uji t 2-Sampel Independen (Independent Samples t-test)", tag: "Parametrik · 2 Grup Beda", formula: "Bandingkan x̄₁ − x̄₂ · df = n₁ + n₂ − 2 (pooled) atau Welch jika varians beda", example: "Membandingkan rata-rata upah pekerja Kota vs Desa (orang berbeda, data normal).", trap: "Jangan tertukar dengan Paired t-test! Di sini responden kelompok 1 dan 2 adalah orang yang berbeda." },
+      mann_whitney: { name: "Uji Mann-Whitney U (Wilcoxon Rank-Sum)", tag: "Non-Parametrik · 2 Grup Beda", formula: "Berbasis peringkat (rank) gabungan 2 kelompok independen", example: "Membandingkan skor kepuasan (Likert ordinal) pengunjung PST BPS di 2 kabupaten berbeda.", trap: "Mnemonik anti-ketukar: Mann-Whitney = 2 Mandiri (Independen), sedangkan Wilcoxon Signed-Rank = 2 Sepasang!" },
+      t_pair: { name: "Uji t Berpasangan (Paired Samples t-test)", tag: "Parametrik · 2 Ukur Sama", formula: "t = d̄ ÷ (s_d / √n) · df = n − 1 (n = jumlah pasangan!)", example: "Menguji kecepatan entri 25 petugas yang SAMA sebelum vs sesudah pelatihan CAPI.", trap: "Jebakan df: 25 petugas diukur 2 kali = 50 angka, tapi n pasangan = 25 sehingga df = 24 (bukan 48)!" },
+      wilcoxon: { name: "Uji Wilcoxon Signed-Rank Test", tag: "Non-Parametrik · 2 Ukur Sama", formula: "Berbasis peringkat selisih bertanda (signed rank) pada subjek sama", example: "Membandingkan tingkat kepuasan (Ordinal) responden yang SAMA sebelum vs sesudah layanan baru.", trap: "Sering tertukar dengan Mann-Whitney U. Ingat: ada kata 'sebelum–sesudah pada subjek sama' + Ordinal = Wilcoxon!" },
+      anova: { name: "One-Way ANOVA (Uji F)", tag: "Parametrik · ≥3 Grup Beda", formula: "F = MSB ÷ MSW · df₁ = k − 1, df₂ = N − k", example: "Membandingkan rata-rata hasil panen padi di 4 kecamatan berbeda.", trap: "Jika ANOVA signifikan, itu baru berarti 'minimal 1 pasang beda' — untuk tahu mana yang beda wajib lanjut Uji Post-Hoc (Tukey/Bonferroni)!" },
+      kruskal: { name: "Uji Kruskal-Wallis H", tag: "Non-Parametrik · ≥3 Grup Beda", formula: "Padanan non-parametrik One-Way ANOVA berbasis ranking", example: "Membandingkan skor kepuasan (skala Likert) di 4 kabupaten berbeda.", trap: "Mnemonik: Kruskal = Kelompok ≥3 Mandiri (Independen). Jika berulang pada subjek sama → Friedman!" },
+      rm_anova: { name: "Repeated Measures ANOVA", tag: "Parametrik · ≥3 Ukur Sama", formula: "Analisis ragam untuk ≥3 pengukuran berulang pada subjek yang sama", example: "Mengukur skor 30 peserta yang SAMA pada bulan ke-1, ke-2, dan ke-3 (data normal).", trap: "Jangan gunakan One-Way ANOVA biasa karena pengamatan antar waktu saling berkorelasi (subjek sama)." },
+      friedman: { name: "Uji Friedman", tag: "Non-Parametrik · ≥3 Ukur Sama", formula: "Padanan non-parametrik Repeated Measures ANOVA / Rancangan Blok", example: "Membandingkan penilaian 20 juri yang SAMA terhadap 4 desain infografis (skala ordinal).", trap: "Mnemonik: Friedman = Frekuensi berulang ≥3 pada subjek yang SAMA!" },
+      chisq: { name: "Uji Chi-Square (χ²) Independensi", tag: "Non-Parametrik · 2 Kategori", formula: "χ² = Σ[(O − E)² ÷ E] · df = (r − 1)(c − 1)", example: "Menguji apakah ada hubungan antara Jenjang Pendidikan (SD/SMP/SMA) dengan Status Kerja (Bekerja/Menganggur).", trap: "Jebakan sel kecil: pada tabel 2×2 jika ada frekuensi harapan E < 5, WAJIB ganti ke Fisher's Exact Test!" },
+      pearson: { name: "Korelasi Pearson (r)", tag: "Parametrik · 2 Numerik", formula: "Rentang −1 s.d. +1 (0 = tidak ada hubungan linear)", example: "Mengukur arah & kekuatan hubungan antara jam belajar (jam) dan skor ujian (angka normal).", trap: "Korelasi tinggi (mis. r = 0,90) TIDAK otomatis berarti sebab-akibat (kausalitas)!" },
+      spearman: { name: "Korelasi Peringkat Spearman (ρ)", tag: "Non-Parametrik · Ordinal/Miring", formula: "Korelasi Pearson yang diterapkan pada data peringkat (rank)", example: "Mengukur hubungan peringkat kemiskinan kabupaten dengan peringkat kepuasan layanan.", trap: "Cocok untuk hubungan monotonik (naik terus/turun terus) meski tidak lurus linear." },
+      ols: { name: "Regresi Linear (OLS)", tag: "Prediksi Y Numerik", formula: "Y = a + bX · Cek R² dan asumsi klasik BLUE", example: "Memodelkan pengeluaran rumah tangga (Y, Rp) berdasarkan pendapatan (X, Rp).", trap: "Wajib cek 3 penyakit regresi: Multikolinearitas (VIF > 10), Heteroskedastisitas, dan Autokorelasi (Durbin-Watson)." },
+      logit: { name: "Regresi Logistik (Binary Logit)", tag: "Prediksi Y Biner (0/1)", formula: "Memodelkan log-odds ln(p/(1−p)) = a + bX → interpretasi pakai Odds Ratio (e^b)", example: "Memprediksi peluang rumah tangga miskin (1) vs tidak miskin (0) dari pendidikan & jumlah anak.", trap: "Jangan pakai OLS biasa untuk Y = 0/1 karena hasil tebakan peluang bisa keluar < 0 atau > 1!" },
+      z_one: { name: "Uji Z 1-Sampel", tag: "Parametrik · 1 Grup (σ Tahu)", formula: "Z = (x̄ − μ₀) ÷ (σ / √n)", example: "Menguji apakah rata-rata berat kemasan 50 sampel berbeda dari 500 gram jika σ populasi = 10 gram diketahui.", trap: "Hanya sah jika simpangan baku POPULASI (σ) diketahui (atau pendekatan sampel sangat besar)." },
+      t_one: { name: "Uji t 1-Sampel", tag: "Parametrik · 1 Grup (σ Tak Tahu)", formula: "t = (x̄ − μ₀) ÷ (s / √n) · df = n − 1", example: "Menguji apakah rata-rata waktu wawancara 16 petugas sampel berbeda dari standar 15 menit (hanya ada s sampel).", trap: "Derajat bebas selalu df = n − 1; bandingkan p-value < α untuk menolak H₀." }
+    };
+
+    let ujiTrail = ["start"];
+    let ujiFinal = null;
+
+    function renderUji() {
+      const box = document.getElementById("labUjiCard");
+      if (ujiFinal) {
+        const R = UJI_RESULTS[ujiFinal];
+        box.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-[var(--success)]/15 text-[var(--success)]">✓ HASIL POHON KEPUTUSAN · ${R.tag}</span>
+            <button id="ujiResetBtn" type="button" class="px-3 py-1.5 rounded-xl border border-[var(--border)] text-xs font-bold hover:bg-[var(--accent)]">↺ Ulangi dari Awal</button>
+          </div>
+          <div class="p-4 rounded-2xl bg-[var(--success)]/10 border-2 border-[var(--success)]/45 space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wide text-[var(--success)]">Uji Statistik yang Paling Tepat</div>
+            <h2 class="text-xl font-extrabold">${R.name}</h2>
+          </div>
+          <div class="nb-paper">
+            <div class="nb-row"><div class="nb-math">Rumus / Ciri Kunci</div><div class="nb-note">${R.formula}</div></div>
+            <div class="nb-row"><div class="nb-math">Contoh Kasus BPS</div><div class="nb-note">${R.example}</div></div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[var(--warning)]/10 border border-[var(--warning)]/40 text-sm">
+            <strong>⚠️ Jebakan CAT BKN:</strong> ${R.trap}
+          </div>`;
+        document.getElementById("ujiResetBtn").addEventListener("click", () => { ujiTrail = ["start"]; ujiFinal = null; renderUji(); });
+        return;
+      }
+
+      const curId = ujiTrail[ujiTrail.length - 1];
+      const N = UJI_NODES[curId];
+      box.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-[var(--primary)]/12 text-[var(--primary)]">🌳 POHON PILIH UJI · ${N.step}</span>
+          ${ujiTrail.length > 1 ? `<button id="ujiBackBtn" type="button" class="px-3 py-1.5 rounded-xl border border-[var(--border)] text-xs font-bold hover:bg-[var(--accent)]">&larr; Kembali</button>` : ""}
+        </div>
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold">${N.q}</h2>
+          <p class="text-sm text-[var(--muted-foreground)] mt-1">${N.hint}</p>
+        </div>
+        <div class="space-y-2.5">
+          ${N.opts.map((o, i) => `
+            <button data-uopt="${i}" type="button" class="w-full text-left p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] hover:bg-[var(--accent)]/40 transition">
+              <div class="font-bold text-sm sm:text-[15px]">${o.label}</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${o.sub}</div>
+            </button>`).join("")}
+        </div>`;
+
+      const bb = document.getElementById("ujiBackBtn");
+      if (bb) bb.addEventListener("click", () => { ujiTrail.pop(); renderUji(); });
+      box.querySelectorAll("[data-uopt]").forEach(btn => btn.addEventListener("click", () => {
+        const chosen = N.opts[Number(btn.dataset.uopt)];
+        if (window.SKB_STAT_SFX) window.SKB_STAT_SFX.ok();
+        if (chosen.res) ujiFinal = chosen.res;
+        else ujiTrail.push(chosen.next);
+        renderUji();
+      }));
+    }
+
+    // ==================== MODE 3: SIMULATOR HITUNG MINI LANGKAH-DEMI-LANGKAH ====================
+    let curCalc = "desc";
+    const fmt = (v, d = 2) => Number.isFinite(v) ? Number(v.toFixed(d)).toLocaleString("id-ID", { maximumFractionDigits: d }) : "—";
+
+    function renderHitung() {
+      const box = document.getElementById("labHitungCard");
+      const tabs = [
+        { id: "desc", label: "1. Mean, Varians & SD" },
+        { id: "zscore", label: "2. Z-Score" },
+        { id: "rr", label: "3. Response Rate BPS" },
+        { id: "ihk", label: "4. Inflasi IHK" },
+        { id: "tpt", label: "5. TPT & TPAK Sakernas" }
+      ];
+      box.innerHTML = `
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wide text-[var(--primary)]">🧮 LAB SIMULATOR HITUNG MINI (UBAH ANGKA SENDIRI!)</div>
+          <h2 class="text-lg sm:text-xl font-bold mt-0.5">Lihat Cara Kerja Rumus Langkah-demi-Langkah</h2>
+          <p class="text-sm text-[var(--muted-foreground)] mt-0.5">Ganti angka di kotak input di bawah ini — semua langkah perhitungan otomatis menyesuaikan secara langsung!</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5 text-xs">
+          ${tabs.map(t => `<button data-calc="${t.id}" type="button" class="px-3 py-1.5 rounded-xl font-bold transition ${curCalc === t.id ? "bg-[var(--primary)] text-white" : "bg-[var(--background)] border border-[var(--border)] hover:bg-[var(--accent)]"}">${t.label}</button>`).join("")}
+        </div>
+        <div id="calcBody" class="space-y-4 pt-2 border-t border-[var(--border)]"></div>`;
+
+      box.querySelectorAll("[data-calc]").forEach(b => b.addEventListener("click", () => { curCalc = b.dataset.calc; renderHitung(); }));
+      mountCalcBody();
+    }
+
+    function mountCalcBody() {
+      const el = document.getElementById("calcBody");
+      if (curCalc === "desc") {
+        el.innerHTML = `
+          <div class="space-y-2">
+            <label class="block text-xs font-bold text-[var(--muted-foreground)]">Masukkan 2–10 angka dipisah koma (contoh: 2, 4, 6 atau 12, 15, 15, 18, 20):</label>
+            <div class="flex flex-wrap gap-2">
+              <input id="cDescIn" type="text" value="2, 4, 6" class="flex-1 min-w-[200px] px-3.5 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] font-mono text-sm focus:outline-none focus:border-[var(--primary)]" />
+              <button id="cDescPreset" type="button" class="px-3 py-2 rounded-xl border border-[var(--border)] text-xs font-bold hover:bg-[var(--accent)]">Contoh Outlier [2,3,4,5,100]</button>
+            </div>
+          </div>
+          <div id="cDescOut" class="space-y-3"></div>`;
+        const run = () => {
+          const nums = (document.getElementById("cDescIn").value || "").split(/[\s,;]+/).map(Number).filter(Number.isFinite);
+          const out = document.getElementById("cDescOut");
+          if (nums.length < 2) { out.innerHTML = `<div class="text-sm text-[var(--warning)]">Masukkan minimal 2 angka valid.</div>`; return; }
+          const sorted = [...nums].sort((a, b) => a - b);
+          const n = nums.length;
+          const sum = nums.reduce((a, b) => a + b, 0);
+          const mean = sum / n;
+          const med = n % 2 === 1 ? sorted[(n - 1) / 2] : (sorted[n / 2 - 1] + sorted[n / 2]) / 2;
+          const sqDiffs = nums.map(x => ({ x, d: x - mean, sq: (x - mean) ** 2 }));
+          const sumSq = sqDiffs.reduce((a, b) => a + b.sq, 0);
+          const varS = sumSq / (n - 1), sdS = Math.sqrt(varS);
+          const varP = sumSq / n, sdP = Math.sqrt(varP);
+          out.innerHTML = `
+            <div class="nb-paper">
+              <div class="text-xs font-bold text-[var(--primary)]">LANGKAH HITUNG OTOMATIS (n = ${n} angka)</div>
+              <div class="nb-row"><div class="nb-math">1. Urutkan data: [${sorted.join(", ")}]</div><div class="nb-note">Median (tengah) = <span class="sub-hi">${fmt(med)}</span></div></div>
+              <div class="nb-row"><div class="nb-math">2. Mean (x̄) = ${fmt(sum)} ÷ ${n} = <span class="ans-hi">${fmt(mean)}</span></div><div class="nb-note">Jumlah semua angka dibagi banyaknya data</div></div>
+              <div class="nb-row"><div class="nb-math">3. Jumlah kuadrat selisih Σ(x − x̄)² = ${fmt(sumSq)}</div><div class="nb-note">${sqDiffs.slice(0, 5).map(o => `(${fmt(o.x)}−${fmt(mean)})²=${fmt(o.sq)}`).join(" + ")}${n > 5 ? " + ..." : ""}</div></div>
+              <div class="nb-row"><div class="nb-math">4. Varians Sampel s² = ${fmt(sumSq)} ÷ (${n}−1) = ${fmt(varS)}</div><div class="nb-note">SD Sampel (s) = √${fmt(varS)} = <span class="ans-hi">${fmt(sdS)}</span></div></div>
+              <div class="nb-row"><div class="nb-math">Bandingkan jika Populasi (÷ ${n}): σ² = ${fmt(varP)}</div><div class="nb-note">SD Populasi (σ) = ${fmt(sdP)} (lebih kecil karena penyebut lebih besar!)</div></div>
+            </div>`;
+        };
+        document.getElementById("cDescIn").addEventListener("input", run);
+        document.getElementById("cDescPreset").addEventListener("click", () => { document.getElementById("cDescIn").value = "2, 3, 4, 5, 100"; run(); });
+        run();
+      } else if (curCalc === "zscore") {
+        el.innerHTML = `
+          <div class="grid grid-cols-3 gap-2.5 text-xs">
+            <label class="space-y-1"><span class="font-bold text-[var(--muted-foreground)]">Nilai Anda (X)</span><input id="cZx" type="number" value="85" class="w-full px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] font-mono text-sm" /></label>
+            <label class="space-y-1"><span class="font-bold text-[var(--muted-foreground)]">Rata-rata (μ)</span><input id="cZm" type="number" value="70" class="w-full px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] font-mono text-sm" /></label>
+            <label class="space-y-1"><span class="font-bold text-[var(--muted-foreground)]">Simp. Baku (σ)</span><input id="cZs" type="number" value="10" min="0.01" step="any" class="w-full px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] font-mono text-sm" /></label>
+          </div>
+          <div id="cZout"></div>`;
+        const run = () => {
+          const x = parseFloat(document.getElementById("cZx").value), m = parseFloat(document.getElementById("cZm").value), s = parseFloat(document.getElementById("cZs").value);
+          const out = document.getElementById("cZout");
+          if (!Number.isFinite(x) || !Number.isFinite(m) || !Number.isFinite(s) || s <= 0) { out.innerHTML = `<div class="text-sm text-[var(--warning)]">Pastikan σ > 0.</div>`; return; }
+          const diff = x - m, z = diff / s;
+          const pos = z === 0 ? "tepat di rata-rata" : z > 0 ? `${fmt(Math.abs(z))} langkah SD DI ATAS rata-rata` : `${fmt(Math.abs(z))} langkah SD DI BAWAH rata-rata`;
+          const zone = Math.abs(z) <= 1 ? "Di dalam zona mayoritas 68% (±1 SD)" : Math.abs(z) <= 2 ? "Di dalam zona wajar 95% (±2 SD)" : "Di luar ±2 SD (tergolong nilai tinggi/ekstrem!)";
+          out.innerHTML = `
+            <div class="nb-paper">
+              <div class="nb-row"><div class="nb-math">1. Selisih (X − μ) = ${fmt(x)} − ${fmt(m)} = ${diff >= 0 ? "+" : ""}${fmt(diff)}</div><div class="nb-note">Jarak mentah dari rata-rata</div></div>
+              <div class="nb-row"><div class="nb-math">2. Z = ${fmt(diff)} ÷ ${fmt(s)} = <span class="ans-hi">${z >= 0 ? "+" : ""}${fmt(z)}</span></div><div class="nb-note">Artinya posisi Anda ${pos}</div></div>
+              <div class="nb-row"><div class="nb-math">3. Posisi Kurva Lonceng Normal</div><div class="nb-note">${zone}</div></div>
+            </div>`;
+        };
+        ["cZx", "cZm", "cZs"].forEach(id => document.getElementById(id).addEventListener("input", run));
+        run();
+      } else if (curCalc === "rr") {
+        el.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+            <label class="space-y-1"><span class="font-bold text-[var(--muted-foreground)]">Total Sampel Awal</span><input id="cRtot" type="number" value="1000" class="w-full px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] font-mono text-sm" /></label>
+            <label class="space-y-1"><span class="font-bold text-[var(--muted-foreground)]">Kosong / Non-Eligible</span><input id="cRnon" type="number" value="50" class="w-full px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] font-mono text-sm" /></label>
+            <label class="space-y-1"><span class="font-bold text-[var(--muted-foreground)]">Berhasil Dicacah</span><input id="cRok" type="number" value="855" class="w-full px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] font-mono text-sm" /></label>
+          </div>
+          <div id="cRout"></div>`;
+        const run = () => {
+          const tot = parseFloat(document.getElementById("cRtot").value), non = parseFloat(document.getElementById("cRnon").value), ok = parseFloat(document.getElementById("cRok").value);
+          const out = document.getElementById("cRout");
+          const elig = tot - non;
+          if (!Number.isFinite(elig) || elig <= 0) { out.innerHTML = `<div class="text-sm text-[var(--warning)]">Unit eligible harus > 0.</div>`; return; }
+          const rr = (ok / elig) * 100, trap = (ok / tot) * 100;
+          out.innerHTML = `
+            <div class="nb-paper">
+              <div class="nb-row"><div class="nb-math">1. Unit Eligible = ${fmt(tot,0)} − ${fmt(non,0)} = ${fmt(elig,0)}</div><div class="nb-note">WAJIB buang bangunan kosong/usaha tutup dulu!</div></div>
+              <div class="nb-row"><div class="nb-math">2. Response Rate = (${fmt(ok,0)} ÷ ${fmt(elig,0)}) × 100% = <span class="ans-hi">${fmt(rr)}%</span></div><div class="nb-note">Jawaban resmi BPS ✓</div></div>
+              <div class="nb-row"><div class="nb-math">⚠️ Angka Jebakan CAT: ${fmt(trap)}%</div><div class="nb-note">Ini hasil salah jika lupa membuang ${fmt(non,0)} unit non-eligible!</div></div>
+            </div>`;
+        };
+        ["cRtot", "cRnon", "cRok"].forEach(id => document.getElementById(id).addEventListener("input", run));
+        run();
+      } else if (curCalc === "ihk") {
+        el.innerHTML = `
+          <div class="grid grid-cols-2 gap-2.5 text-xs">
+            <label class="space-y-1"><span class="font-bold text-[var(--muted-foreground)]">IHK Periode Awal (t−1)</span><input id="cI0" type="number" value="105" step="any" class="w-full px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] font-mono text-sm" /></label>
+            <label class="space-y-1"><span class="font-bold text-[var(--muted-foreground)]">IHK Periode Sekarang (t)</span><input id="cI1" type="number" value="107.1" step="any" class="w-full px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] font-mono text-sm" /></label>
+          </div>
+          <div id="cIout"></div>`;
+        const run = () => {
+          const i0 = parseFloat(document.getElementById("cI0").value), i1 = parseFloat(document.getElementById("cI1").value);
+          const out = document.getElementById("cIout");
+          if (!Number.isFinite(i0) || i0 <= 0 || !Number.isFinite(i1)) { out.innerHTML = `<div class="text-sm text-[var(--warning)]">IHK awal harus > 0.</div>`; return; }
+          const diff = i1 - i0, inf = (diff / i0) * 100;
+          const st = inf > 0 ? "INFLASI (harga naik)" : inf < 0 ? "DEFLASI (harga turun)" : "STABIL (0%)";
+          out.innerHTML = `
+            <div class="nb-paper">
+              <div class="nb-row"><div class="nb-math">1. Selisih IHK = ${fmt(i1)} − ${fmt(i0)} = ${diff >= 0 ? "+" : ""}${fmt(diff)}</div><div class="nb-note">Status: <strong>${st}</strong></div></div>
+              <div class="nb-row"><div class="nb-math">2. Laju = (${fmt(diff)} ÷ ${fmt(i0)}) × 100% = <span class="ans-hi">${inf >= 0 ? "+" : ""}${fmt(inf)}%</span></div><div class="nb-note">Penyebut SELALU IHK awal (${fmt(i0)}), bukan IHK akhir!</div></div>
+            </div>`;
+        };
+        ["cI0", "cI1"].forEach(id => document.getElementById(id).addEventListener("input", run));
+        run();
+      } else if (curCalc === "tpt") {
+        el.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+            <label class="space-y-1"><span class="font-bold text-[var(--muted-foreground)]">Bekerja</span><input id="cTb" type="number" value="950" class="w-full px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] font-mono text-sm" /></label>
+            <label class="space-y-1"><span class="font-bold text-[var(--muted-foreground)]">Pengangguran</span><input id="cTp" type="number" value="50" class="w-full px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] font-mono text-sm" /></label>
+            <label class="space-y-1"><span class="font-bold text-[var(--muted-foreground)]">Bukan AK (Pelajar/IRT)</span><input id="cTbak" type="number" value="500" class="w-full px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] font-mono text-sm" /></label>
+          </div>
+          <div id="cTout"></div>`;
+        const run = () => {
+          const b = parseFloat(document.getElementById("cTb").value), p = parseFloat(document.getElementById("cTp").value), bak = parseFloat(document.getElementById("cTbak").value);
+          const out = document.getElementById("cTout");
+          const ak = b + p, uk = ak + bak;
+          if (!Number.isFinite(ak) || ak <= 0 || uk <= 0) { out.innerHTML = `<div class="text-sm text-[var(--warning)]">Angkatan Kerja harus > 0.</div>`; return; }
+          const tpt = (p / ak) * 100, tpak = (ak / uk) * 100, trapTpt = (p / uk) * 100;
+          out.innerHTML = `
+            <div class="nb-paper">
+              <div class="nb-row"><div class="nb-math">1. Angkatan Kerja (AK) = ${fmt(b,0)} + ${fmt(p,0)} = ${fmt(ak,0)}</div><div class="nb-note">Penduduk Usia Kerja 15+ = ${fmt(ak,0)} + ${fmt(bak,0)} = <strong>${fmt(uk,0)}</strong></div></div>
+              <div class="nb-row"><div class="nb-math">2. TPT = (${fmt(p,0)} ÷ ${fmt(ak,0)}) × 100% = <span class="ans-hi">${fmt(tpt)}%</span></div><div class="nb-note">Penyebut TPT = Angkatan Kerja (JANGAN bagi ${fmt(uk,0)} → jebakan ${fmt(trapTpt)}%!)</div></div>
+              <div class="nb-row"><div class="nb-math">3. TPAK = (${fmt(ak,0)} ÷ ${fmt(uk,0)}) × 100% = <span class="sub-hi">${fmt(tpak)}%</span></div><div class="nb-note">Penyebut TPAK = seluruh Penduduk Usia Kerja 15+</div></div>
+            </div>`;
+        };
+        ["cTb", "cTp", "cTbak"].forEach(id => document.getElementById(id).addEventListener("input", run));
+        run();
+      }
+    }
+
+    // ==================== MODE SWITCHER ====================
+    let activeMode = "tangga";
+    function switchMode(m) {
+      activeMode = m;
+      document.querySelectorAll(".mode-btn").forEach(x => {
+        const act = x.dataset.mode === activeMode;
+        x.className = act
+          ? "mode-btn px-3.5 py-2 rounded-xl font-bold bg-[var(--primary)] text-white transition"
+          : "mode-btn px-3.5 py-2 rounded-xl font-semibold border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] transition";
+      });
+      document.getElementById("stepTabs").classList.toggle("hidden", activeMode !== "tangga");
+      document.getElementById("stageCard").classList.toggle("hidden", activeMode !== "tangga");
+      document.getElementById("labUjiCard").classList.toggle("hidden", activeMode !== "uji");
+      document.getElementById("labHitungCard").classList.toggle("hidden", activeMode !== "hitung");
+      if (activeMode === "uji") renderUji();
+      if (activeMode === "hitung") renderHitung();
+    }
+    document.querySelectorAll(".mode-btn").forEach(b => b.addEventListener("click", () => switchMode(b.dataset.mode)));
+
     render();
+    if (location.hash === "#lab-uji") switchMode("uji");
+    else if (location.hash === "#lab-hitung") switchMode("hitung");
   </script>
 </body>
 </html>
