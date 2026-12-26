@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d9488" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <title>Lab Visual Statistika Interaktif — SKB Statistisi Ahli Pertama 2026</title>
+  <script src="./auth_gate.js"></script>
+  <script src="./sfx.js"></script>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --bg: #f6f9f9; --surface: #ffffff; --surface-2: #ebf3f3; --border: #dce6e8;
+      --ink: #0f172a; --muted: #5c6b7a; --accent: #0d9488; --accent-ink: #ffffff;
+      --ok: #059669; --warn: #d97706; --bad: #dc2626; --blue: #2563eb; --purple: #7c3aed;
+    }
+    :root.dark {
+      --bg: #071318; --surface: #0f2027; --surface-2: #162b34; --border: #1f3742;
+      --ink: #f0f7f7; --muted: #94a3b8; --accent: #14b8a6; --accent-ink: #042f2e;
+      --ok: #10b981; --warn: #f59e0b; --bad: #f87171; --blue: #60a5fa; --purple: #a78bfa;
+    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    input[type="range"] { accent-color: var(--accent); }
+    svg text { user-select: none; }
+  </style>
+</head>
+<body class="antialiased min-h-screen text-[15px] leading-relaxed pb-16">
+
+  <header class="sticky top-0 z-30 h-14 bg-[var(--bg)]/90 backdrop-blur-md border-b border-[var(--border)]">
+    <div class="max-w-4xl mx-auto h-full px-3 sm:px-6 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a href="./index.html" aria-label="Beranda" class="w-9 h-9 rounded-xl bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center text-[var(--muted)] hover:text-[var(--ink)] shrink-0 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </a>
+        <div class="min-w-0">
+          <h1 class="font-bold text-sm sm:text-base tracking-tight truncate">🎨 Lab Visual Statistika Interaktif</h1>
+          <div class="text-[11px] text-[var(--muted)] truncate">Geser slider &amp; klik titik — lihat statistika bekerja secara langsung!</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <a href="./Sekolah_Statistika_Dari_Nol.html" class="hidden sm:inline-flex px-3 py-1.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--accent)]">Sekolah Dari Nol</a>
+        <button id="themeBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-xs font-semibold">Gelap</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-3 sm:px-6 pt-5 space-y-5">
+
+    <!-- 5 VISUAL LAB SELECTOR PILLS -->
+    <section class="bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-3.5 sm:p-4 shadow-sm space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[var(--accent)]/12 text-[var(--accent)] uppercase tracking-wide">5 SIMULATOR VISUAL REAL-TIME · 100% OFFLINE</span>
+        <span class="text-xs text-[var(--muted)]">Cocok untuk 0% paham tanpa hafal rumus!</span>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 text-xs font-bold" id="labTabs">
+        <button data-vtab="normal" type="button" class="vtab-btn px-3 py-2.5 rounded-xl bg-[var(--accent)] text-white text-left transition">🔔 1. Kurva Normal &amp; p-Value</button>
+        <button data-vtab="ols" type="button" class="vtab-btn px-3 py-2.5 rounded-xl bg-[var(--bg)] border border-[var(--border)] text-left transition">📈 2. Playground Regresi OLS</button>
+        <button data-vtab="skew" type="button" class="vtab-btn px-3 py-2.5 rounded-xl bg-[var(--bg)] border border-[var(--border)] text-left transition">⚖️ 3. Outlier &amp; Skewness</button>
+        <button data-vtab="lorenz" type="button" class="vtab-btn px-3 py-2.5 rounded-xl bg-[var(--bg)] border border-[var(--border)] text-left transition">🍩 4. Kurva Lorenz &amp; Gini</button>
+        <button data-vtab="distort" type="button" class="vtab-btn px-3 py-2.5 rounded-xl bg-[var(--bg)] border border-[var(--border)] text-left transition">📊 5. Distorsi Sumbu Y</button>
+      </div>
+    </section>
+
+    <!-- ==================== LAB 1: KURVA NORMAL, Z-SCORE & P-VALUE ==================== -->
+    <section id="vsec-normal" class="bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-extrabold">🔔 Kurva Lonceng Normal, Z-Score &amp; Area p-Value</h2>
+          <p class="text-xs sm:text-sm text-[var(--muted)]">Geser nilai <strong>Z</strong> dan lihat luas daerah arsirannya berubah secara langsung!</p>
+        </div>
+        <div class="inline-flex p-0.5 rounded-xl bg-[var(--surface-2)] text-xs font-bold">
+          <button data-nmode="band" type="button" class="nmode-btn px-2.5 py-1.5 rounded-lg bg-[var(--surface)] text-[var(--ink)] shadow-xs">Rentang ±Z (68–95–99,7%)</button>
+          <button data-nmode="two" type="button" class="nmode-btn px-2.5 py-1.5 rounded-lg text-[var(--muted)]">Uji 2-Arah (p-value)</button>
+          <button data-nmode="right" type="button" class="nmode-btn px-2.5 py-1.5 rounded-lg text-[var(--muted)]">Uji 1-Arah Kanan</button>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-[var(--bg)] border border-[var(--border)] p-3 overflow-hidden">
+        <svg id="svgNormal" viewBox="0 0 640 250" class="w-full h-auto block"></svg>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+        <div class="space-y-2">
+          <div class="flex justify-between text-xs font-bold">
+            <span>Geser Nilai Z: <span id="normZVal" class="text-[var(--accent)] font-mono text-sm">1,96</span></span>
+            <span class="text-[var(--muted)]">Rentang: 0,00 s.d. 3,50</span>
+          </div>
+          <input id="normZSlider" type="range" min="0" max="3.5" step="0.02" value="1.96" class="w-full" />
+          <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
+            <button data-zpre="1.00" type="button" class="px-2.5 py-1 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--accent)] hover:text-white transition">±1 SD (68%)</button>
+            <button data-zpre="1.64" type="button" class="px-2.5 py-1 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--accent)] hover:text-white transition">Z = 1,64 (90%)</button>
+            <button data-zpre="1.96" type="button" class="px-2.5 py-1 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--accent)] hover:text-white transition">Z = 1,96 (95%)</button>
+            <button data-zpre="2.58" type="button" class="px-2.5 py-1 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--accent)] hover:text-white transition">Z = 2,58 (99%)</button>
+            <button data-zpre="3.00" type="button" class="px-2.5 py-1 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--accent)] hover:text-white transition">±3 SD (99,7%)</button>
+          </div>
+        </div>
+        <div id="normReadout" class="p-3.5 rounded-xl bg-[var(--bg)] border border-[var(--border)] space-y-1.5 text-sm"></div>
+      </div>
+    </section>
+
+    <!-- ==================== LAB 2: PLAYGROUND REGRESI LINEAR OLS ==================== -->
+    <section id="vsec-ols" class="hidden bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-extrabold">📈 Playground Regresi Linear OLS (Klik Tambah Titik!)</h2>
+          <p class="text-xs sm:text-sm text-[var(--muted)]"><strong>Klik di mana saja</strong> pada kanvas grafik di bawah untuk menaruh titik data baru — lihat garis OLS, <strong>Residual (garis merah)</strong>, <strong>r</strong>, dan <strong>R²</strong> langsung berubah!</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5 text-xs font-bold">
+          <button id="olsPrePos" type="button" class="px-2.5 py-1.5 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--accent)] hover:text-white transition">Positif Kuat</button>
+          <button id="olsPreNeg" type="button" class="px-2.5 py-1.5 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--accent)] hover:text-white transition">Negatif Kuat</button>
+          <button id="olsPreOut" type="button" class="px-2.5 py-1.5 rounded-xl bg-[var(--bad)]/12 text-[var(--bad)] border border-[var(--bad)]/35 hover:bg-[var(--bad)] hover:text-white transition">💥 +1 Outlier Ekstrem</button>
+          <button id="olsClear" type="button" class="px-2.5 py-1.5 rounded-xl border border-[var(--border)] hover:border-[var(--bad)] transition">Reset</button>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-[var(--bg)] border border-[var(--border)] p-2 overflow-hidden">
+        <svg id="svgOls" viewBox="0 0 640 310" class="w-full h-auto block cursor-crosshair"></svg>
+      </div>
+
+      <div id="olsReadout" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center tabular-nums"></div>
+      <div class="p-3 rounded-xl bg-[var(--accent)]/8 border-l-4 border-[var(--accent)] text-xs sm:text-sm">
+        <strong>💡 Intuisi OLS (Ordinary Least Squares):</strong> Garis hijau mencari kemiringan paling optimal agar <strong>jumlah kuadrat panjang garis merah (residual/error)</strong> sekecil mungkin! Coba klik <strong>💥 +1 Outlier Ekstrem</strong> untuk melihat bagaimana 1 titik pencilan langsung menarik garis regresi dan merusak R²!
+      </div>
+    </section>
+
+    <!-- ==================== LAB 3: OUTLIER & SKEWNESS (MEAN VS MEDIAN) ==================== -->
+    <section id="vsec-skew" class="hidden bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-extrabold">⚖️ Simulator Outlier &amp; Kemencengan (Mean vs Median)</h2>
+          <p class="text-xs sm:text-sm text-[var(--muted)]">Ada 9 warga di RT (8 warga gajinya Rp2–6 juta). Geser gaji <strong>Warga ke-9 (Konglomerat)</strong> dan lihat siapa yang terseret!</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5 text-xs font-bold">
+          <button data-skpre="6" type="button" class="px-2.5 py-1.5 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--accent)] hover:text-white transition">Simetris (Rp6 jt)</button>
+          <button data-skpre="45" type="button" class="px-2.5 py-1.5 rounded-xl bg-[var(--warn)]/15 text-[var(--warn)] border border-[var(--warn)]/40 transition">Menceng Kanan (Rp45 jt)</button>
+          <button data-skpre="100" type="button" class="px-2.5 py-1.5 rounded-xl bg-[var(--bad)]/12 text-[var(--bad)] border border-[var(--bad)]/35 transition">Konglomerat (Rp100 jt!)</button>
+        </div>
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="flex justify-between text-xs font-bold">
+          <span>Gaji Warga ke-9: <span id="skewValTxt" class="text-[var(--warn)] font-mono text-sm">Rp45 juta</span></span>
+          <span class="text-[var(--muted)]">8 warga lain: [2, 3, 3, 4, 4, 5, 5, 6] jt</span>
+        </div>
+        <input id="skewSlider" type="range" min="1" max="100" step="1" value="45" class="w-full" />
+      </div>
+
+      <div class="rounded-2xl bg-[var(--bg)] border border-[var(--border)] p-3 overflow-hidden">
+        <svg id="svgSkew" viewBox="0 0 640 210" class="w-full h-auto block"></svg>
+      </div>
+
+      <div id="skewReadout" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-center tabular-nums"></div>
+    </section>
+
+    <!-- ==================== LAB 4: KURVA LORENZ & GINI RATIO ==================== -->
+    <section id="vsec-lorenz" class="hidden bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-extrabold">🍩 Simulator Kurva Lorenz, Gini Ratio &amp; Kriteria Bank Dunia</h2>
+          <p class="text-xs sm:text-sm text-[var(--muted)]">Geser tingkat ketimpangan dan lihat Kurva Lorenz melengkung menjauhi garis pemerataan 45°!</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5 text-xs font-bold">
+          <button data-gpre="1.0" type="button" class="px-2.5 py-1.5 rounded-xl bg-[var(--ok)]/15 text-[var(--ok)]">Merata (0,00)</button>
+          <button data-gpre="2.2" type="button" class="px-2.5 py-1.5 rounded-xl bg-[var(--accent)]/15 text-[var(--accent)]">Mirip RI (~0,38)</button>
+          <button data-gpre="4.5" type="button" class="px-2.5 py-1.5 rounded-xl bg-[var(--bad)]/12 text-[var(--bad)]">Timpang Parah (~0,64)</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+        <div class="rounded-2xl bg-[var(--bg)] border border-[var(--border)] p-3">
+          <svg id="svgLorenz" viewBox="0 0 340 310" class="w-full max-w-[340px] mx-auto h-auto block"></svg>
+        </div>
+        <div class="space-y-4">
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs font-bold">
+              <span>Tingkat Lengkungan Ketimpangan</span>
+              <span id="lorenzGiniBig" class="text-base font-mono text-[var(--accent)]">Gini = 0,38</span>
+            </div>
+            <input id="lorenzSlider" type="range" min="1" max="5.5" step="0.05" value="2.2" class="w-full" />
+          </div>
+          <div id="lorenzReadout" class="space-y-2.5 text-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LAB 5: DISTORSI SUMBU Y (TRUNCATED Y-AXIS) ==================== -->
+    <section id="vsec-distort" class="hidden bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-extrabold">📊 Simulator Distorsi Grafik (Jebakan Pemotongan Sumbu Y)</h2>
+          <p class="text-xs sm:text-sm text-[var(--muted)]">Tingkat literasi <strong>Kabupaten A = 89%</strong> dan <strong>Kabupaten B = 91%</strong> (selisih cuma 2%!). Coba geser pangkal sumbu Y ke atas dan lihat bagaimana mata kita langsung tertipu!</p>
+        </div>
+        <div class="flex gap-1.5 text-xs font-bold">
+          <button data-dpre="0" type="button" class="px-3 py-1.5 rounded-xl bg-[var(--ok)]/15 text-[var(--ok)]">✓ Jujur (Mulai 0%)</button>
+          <button data-dpre="88" type="button" class="px-3 py-1.5 rounded-xl bg-[var(--bad)]/12 text-[var(--bad)]">🚨 Manipulatif (Mulai 88%!)</button>
+        </div>
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="flex justify-between text-xs font-bold">
+          <span>Pangkal Sumbu Y dimulai dari: <span id="distValTxt" class="font-mono text-sm text-[var(--bad)]">88%</span></span>
+          <span class="text-[var(--muted)]">0% (Jujur) &rarr; 88% (Menyesatkan!)</span>
+        </div>
+        <input id="distSlider" type="range" min="0" max="88" step="2" value="88" class="w-full" />
+      </div>
+
+      <div class="rounded-2xl bg-[var(--bg)] border border-[var(--border)] p-3">
+        <svg id="svgDistort" viewBox="0 0 560 240" class="w-full max-w-[560px] mx-auto h-auto block"></svg>
+      </div>
+
+      <div id="distReadout" class="p-3.5 rounded-xl border text-sm"></div>
+    </section>
+
+  </main>
+
+  <script>
+    // Theme init
+    try {
+      if (localStorage.getItem("skb_stat_theme_pref") === "dark") {
+        document.documentElement.classList.add("dark");
+        document.getElementById("themeBtn").textContent = "Terang";
+      }
+    } catch {}
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const dark = document.documentElement.classList.toggle("dark");
+      document.getElementById("themeBtn").textContent = dark ? "Terang" : "Gelap";
+      try { localStorage.setItem("skb_stat_theme_pref", dark ? "dark" : "light"); } catch {}
+    });
+
+    const fmt = (v, d = 2) => Number(v.toFixed(d)).toLocaleString("id-ID", { minimumFractionDigits: d, maximumFractionDigits: d });
+
+    // ==================== TAB SWITCHER ====================
+    let activeVTab = "normal";
+    function switchVTab(t) {
+      activeVTab = t;
+      document.querySelectorAll(".vtab-btn").forEach(b => {
+        const act = b.dataset.vtab === activeVTab;
+        b.className = act
+          ? "vtab-btn px-3 py-2.5 rounded-xl bg-[var(--accent)] text-white text-left transition shadow-xs"
+          : "vtab-btn px-3 py-2.5 rounded-xl bg-[var(--bg)] border border-[var(--border)] hover:border-[var(--accent)] text-left transition";
+      });
+      ["normal","ols","skew","lorenz","distort"].forEach(k => document.getElementById(`vsec-${k}`).classList.toggle("hidden", k !== activeVTab));
+    }
+    document.querySelectorAll(".vtab-btn").forEach(b => b.addEventListener("click", () => switchVTab(b.dataset.vtab)));
+
+    // ==================== LAB 1: NORMAL CURVE & P-VALUE ====================
+    function erf(x) {
+      const sign = x < 0 ? -1 : 1; x = Math.abs(x);
+      const t = 1 / (1 + 0.3275911 * x);
+      const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+      return sign * y;
+    }
+    const normCdf = z => 0.5 * (1 + erf(z / Math.SQRT2));
+    const normPdf = z => Math.exp(-0.5 * z * z) / Math.sqrt(2 * Math.PI);
+
+    let normMode = "band";
+    function drawNormal() {
+      const z = parseFloat(document.getElementById("normZSlider").value);
+      document.getElementById("normZVal").textContent = fmt(z, 2);
+
+      const W = 640, H = 250, padL = 36, padR = 36, baseY = 205, topY = 24, maxPdf = normPdf(0);
+      const xOf = zv => padL + ((zv + 3.8) / 7.6) * (W - padL - padR);
+      const yOf = pv => baseY - (pv / maxPdf) * (baseY - topY);
+
+      function buildAreaPath(zStart, zEnd) {
+        if (zEnd <= zStart) return "";
+        const steps = 70;
+        let d = `M ${xOf(zStart).toFixed(1)} ${baseY}`;
+        for (let i = 0; i <= steps; i++) {
+          const zv = zStart + (zEnd - zStart) * (i / steps);
+          d += ` L ${xOf(zv).toFixed(1)} ${yOf(normPdf(zv)).toFixed(1)}`;
+        }
+        d += ` L ${xOf(zEnd).toFixed(1)} ${baseY} Z`;
+        return d;
+      }
+
+      let curvePath = "";
+      for (let i = 0; i <= 140; i++) {
+        const zv = -3.8 + (7.6 * i) / 140;
+        curvePath += (i === 0 ? "M " : " L ") + `${xOf(zv).toFixed(1)} ${yOf(normPdf(zv)).toFixed(1)}`;
+      }
+
+      let shaded = "";
+      let markers = "";
+      if (normMode === "band") {
+        shaded = `<path d="${buildAreaPath(-z, z)}" fill="#0d9488" opacity="0.28" />`;
+        markers = `
+          <line x1="${xOf(-z)}" y1="${topY}" x2="${xOf(-z)}" y2="${baseY}" stroke="#0d9488" stroke-width="2" stroke-dasharray="5,4"/>
+          <line x1="${xOf(z)}" y1="${topY}" x2="${xOf(z)}" y2="${baseY}" stroke="#0d9488" stroke-width="2" stroke-dasharray="5,4"/>
+          <text x="${xOf(0)}" y="${yOf(normPdf(0)*0.45)}" text-anchor="middle" font-size="16" font-weight="800" fill="#0d9488">${fmt((2*normCdf(z)-1)*100, 1)}%</text>`;
+      } else if (normMode === "two") {
+        shaded = `
+          <path d="${buildAreaPath(-3.8, -z)}" fill="#dc2626" opacity="0.38" />
+          <path d="${buildAreaPath(z, 3.8)}" fill="#dc2626" opacity="0.38" />`;
+        markers = `
+          <line x1="${xOf(-z)}" y1="${topY}" x2="${xOf(-z)}" y2="${baseY}" stroke="#dc2626" stroke-width="2.2"/>
+          <line x1="${xOf(z)}" y1="${topY}" x2="${xOf(z)}" y2="${baseY}" stroke="#dc2626" stroke-width="2.2"/>`;
+      } else {
+        shaded = `<path d="${buildAreaPath(z, 3.8)}" fill="#dc2626" opacity="0.40" />`;
+        markers = `<line x1="${xOf(z)}" y1="${topY}" x2="${xOf(z)}" y2="${baseY}" stroke="#dc2626" stroke-width="2.2"/>`;
+      }
+
+      const ticks = [-3, -2, -1, 0, 1, 2, 3].map(t => `
+        <line x1="${xOf(t)}" y1="${baseY}" x2="${xOf(t)}" y2="${baseY+6}" stroke="currentColor" opacity="0.35"/>
+        <text x="${xOf(t)}" y="${baseY+22}" text-anchor="middle" font-size="11.5" font-weight="${t===0?800:600}" fill="currentColor" opacity="${t===0?0.9:0.65}">${t===0 ? "0 (Mean)" : (t>0 ? "+"+t+" SD" : t+" SD")}</text>`).join("");
+
+      document.getElementById("svgNormal").innerHTML = `
+        <line x1="${padL}" y1="${baseY}" x2="${W-padR}" y2="${baseY}" stroke="currentColor" opacity="0.3" stroke-width="1.5"/>
+        ${shaded}
+        <path d="${curvePath}" fill="none" stroke="currentColor" stroke-width="2.5" opacity="0.88"/>
+        ${markers}
+        ${ticks}`;
+
+      const centerPct = (2 * normCdf(z) - 1) * 100;
+      const pTwo = 2 * (1 - normCdf(z));
+      const pOne = 1 - normCdf(z);
+      const pUse = normMode === "right" ? pOne : pTwo;
+      const sig05 = pUse < 0.05;
+      const sig01 = pUse < 0.01;
+      const rd = document.getElementById("normReadout");
+      if (normMode === "band") {
+        rd.innerHTML = `
+          <div class="font-bold text-[var(--accent)]">Luas Area Tengah (±${fmt(z,2)} SD) = <span class="text-lg font-mono">${fmt(centerPct, 2)}%</span></div>
+          <div class="text-xs text-[var(--muted)]">Sisa 2 ekor luar (kiri + kanan) = <strong>${fmt(100 - centerPct, 2)}%</strong> (masing-masing ${fmt((100-centerPct)/2, 2)}%).</div>
+          <div class="text-xs"><strong>Catatan CAT:</strong> Untuk CI 95%, geser tepat ke <strong>Z = 1,96</strong>; untuk CI 99%, geser ke <strong>Z = 2,58</strong>!</div>`;
+      } else {
+        rd.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-bold">p-value (${normMode === "two" ? "2-Arah" : "1-Arah"}) = <span class="font-mono text-base ${sig05 ? "text-[var(--ok)]" : "text-[var(--warn)]"}">${pUse.toFixed(4)}</span></span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${sig05 ? "bg-[var(--ok)]/15 text-[var(--ok)]" : "bg-[var(--warn)]/15 text-[var(--warn)]"}">${sig05 ? "✓ TOLAK H₀ (α=5%)" : "GAGAL TOLAK H₀ (α=5%)"}</span>
+          </div>
+          <div class="text-xs text-[var(--muted)]">Pada α = 1% (0,01): <strong>${sig01 ? "✓ Tolak H₀ (Sangat Signifikan!)" : "Gagal Tolak H₀"}</strong>.</div>
+          <div class="text-xs">Makin besar nilai Z, makin kecil area ekor merah (<strong>p-value makin kecil</strong> → bukti makin kuat menolak H₀!).</div>`;
+      }
+    }
+    document.getElementById("normZSlider").addEventListener("input", drawNormal);
+    document.querySelectorAll(".nmode-btn").forEach(b => b.addEventListener("click", () => {
+      normMode = b.dataset.nmode;
+      document.querySelectorAll(".nmode-btn").forEach(x => {
+        const act = x.dataset.nmode === normMode;
+        x.className = act ? "nmode-btn px-2.5 py-1.5 rounded-lg bg-[var(--surface)] text-[var(--ink)] shadow-xs" : "nmode-btn px-2.5 py-1.5 rounded-lg text-[var(--muted)]";
+      });
+      drawNormal();
+    }));
+    document.querySelectorAll("[data-zpre]").forEach(b => b.addEventListener("click", () => {
+      document.getElementById("normZSlider").value = b.dataset.zpre;
+      drawNormal();
+    }));
+
+    // ==================== LAB 2: INTERACTIVE OLS REGRESSION PLAYGROUND ====================
+    let olsPts = [
+      {x:1.5,y:2.2},{x:2.5,y:2.8},{x:3.5,y:3.6},{x:4.8,y:4.4},{x:5.8,y:5.1},{x:7.0,y:5.8},{x:8.2,y:6.5},{x:9.0,y:7.1}
+    ];
+    function drawOls() {
+      const W = 640, H = 310, padL = 44, padR = 20, padT = 18, padB = 34;
+      const xPix = x => padL + (x / 10) * (W - padL - padR);
+      const yPix = y => H - padB - (y / 10) * (H - padT - padB);
+
+      const n = olsPts.length;
+      let a = 0, b = 0, r = 0, r2 = 0, sse = 0;
+      if (n >= 2) {
+        const mx = olsPts.reduce((s,p)=>s+p.x,0)/n, my = olsPts.reduce((s,p)=>s+p.y,0)/n;
+        let sxx=0, syy=0, sxy=0;
+        olsPts.forEach(p => { sxx += (p.x-mx)**2; syy += (p.y-my)**2; sxy += (p.x-mx)*(p.y-my); });
+        b = sxx > 1e-9 ? sxy / sxx : 0;
+        a = my - b * mx;
+        r = (sxx > 1e-9 && syy > 1e-9) ? sxy / Math.sqrt(sxx * syy) : 0;
+        r2 = r * r;
+        olsPts.forEach(p => { sse += (p.y - (a + b * p.x)) ** 2; });
+      }
+
+      let grid = "";
+      for (let g = 0; g <= 10; g += 2) {
+        grid += `<line x1="${xPix(g)}" y1="${padT}" x2="${xPix(g)}" y2="${H-padB}" stroke="currentColor" opacity="0.08"/>`;
+        grid += `<text x="${xPix(g)}" y="${H-14}" text-anchor="middle" font-size="10.5" fill="currentColor" opacity="0.55">${g}</text>`;
+        grid += `<line x1="${padL}" y1="${yPix(g)}" x2="${W-padR}" y2="${yPix(g)}" stroke="currentColor" opacity="0.08"/>`;
+        grid += `<text x="${padL-10}" y="${yPix(g)+4}" text-anchor="end" font-size="10.5" fill="currentColor" opacity="0.55">${g}</text>`;
+      }
+
+      let regLine = "", residuals = "";
+      if (n >= 2) {
+        const y0 = a + b * 0, y10 = a + b * 10;
+        regLine = `<line x1="${xPix(0)}" y1="${yPix(y0)}" x2="${xPix(10)}" y2="${yPix(y10)}" stroke="#059669" stroke-width="3" />`;
+        residuals = olsPts.map(p => {
+          const yh = a + b * p.x;
+          return `<line x1="${xPix(p.x)}" y1="${yPix(p.y)}" x2="${xPix(p.x)}" y2="${yPix(yh)}" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="3,2" opacity="0.75"/>`;
+        }).join("");
+      }
+      const dots = olsPts.map(p => `<circle cx="${xPix(p.x)}" cy="${yPix(p.y)}" r="6" fill="#0d9488" stroke="#ffffff" stroke-width="2"/>`).join("");
+
+      document.getElementById("svgOls").innerHTML = `
+        <clipPath id="olsClip"><rect x="${padL}" y="${padT}" width="${W-padL-padR}" height="${H-padT-padB}"/></clipPath>
+        ${grid}
+        <line x1="${padL}" y1="${H-padB}" x2="${W-padR}" y2="${H-padB}" stroke="currentColor" opacity="0.35" stroke-width="1.5"/>
+        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H-padB}" stroke="currentColor" opacity="0.35" stroke-width="1.5"/>
+        <g clip-path="url(#olsClip)">${residuals}${regLine}${dots}</g>
+        <text x="${W/2}" y="${H-2}" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor" opacity="0.65">Variabel X (Klik area grafik untuk tambah titik!)</text>`;
+
+      document.getElementById("olsReadout").innerHTML = `
+        <div class="p-3 rounded-xl bg-[var(--bg)] border border-[var(--border)]"><div class="text-[11px] text-[var(--muted)]">Persamaan Garis OLS</div><div class="font-mono font-extrabold text-sm text-[var(--ok)] mt-0.5">Ŷ = ${fmt(a,2)} ${b>=0?"+":"−"} ${fmt(Math.abs(b),2)}X</div></div>
+        <div class="p-3 rounded-xl bg-[var(--bg)] border border-[var(--border)]"><div class="text-[11px] text-[var(--muted)]">Korelasi Pearson (r)</div><div class="font-mono font-extrabold text-base text-[var(--accent)] mt-0.5">${r>=0?"+":""}${fmt(r,3)}</div></div>
+        <div class="p-3 rounded-xl bg-[var(--bg)] border border-[var(--border)]"><div class="text-[11px] text-[var(--muted)]">Determinasi (R² = r²)</div><div class="font-mono font-extrabold text-base text-[var(--blue)] mt-0.5">${fmt(r2*100,1)}%</div></div>
+        <div class="p-3 rounded-xl bg-[var(--bg)] border border-[var(--border)]"><div class="text-[11px] text-[var(--muted)]">Jumlah Kuadrat Error (SSE)</div><div class="font-mono font-extrabold text-base text-[var(--bad)] mt-0.5">${fmt(sse,2)} (${n} titik)</div></div>`;
+    }
+    document.getElementById("svgOls").addEventListener("click", e => {
+      const svg = e.currentTarget;
+      const rect = svg.getBoundingClientRect();
+      const sx = ((e.clientX - rect.left) / rect.width) * 640;
+      const sy = ((e.clientY - rect.top) / rect.height) * 310;
+      const x = Math.max(0.2, Math.min(9.8, ((sx - 44) / (640 - 64)) * 10));
+      const y = Math.max(0.2, Math.min(9.8, ((310 - 34 - sy) / (310 - 52)) * 10));
+      olsPts.push({ x, y });
+      if (window.SKB_STAT_SFX) window.SKB_STAT_SFX.ok();
+      drawOls();
+    });
+    document.getElementById("olsPrePos").addEventListener("click", () => {
+      olsPts = [{x:1.5,y:2.2},{x:2.5,y:2.8},{x:3.5,y:3.6},{x:4.8,y:4.4},{x:5.8,y:5.1},{x:7.0,y:5.8},{x:8.2,y:6.5},{x:9.0,y:7.1}];
+      drawOls();
+    });
+    document.getElementById("olsPreNeg").addEventListener("click", () => {
+      olsPts = [{x:1.2,y:8.4},{x:2.4,y:7.6},{x:3.6,y:6.4},{x:5.0,y:5.3},{x:6.3,y:4.1},{x:7.7,y:3.2},{x:8.9,y:2.0}];
+      drawOls();
+    });
+    document.getElementById("olsPreOut").addEventListener("click", () => {
+      olsPts.push({ x: 9.2, y: 1.0 });
+      if (window.SKB_STAT_SFX) window.SKB_STAT_SFX.bad();
+      drawOls();
+    });
+    document.getElementById("olsClear").addEventListener("click", () => { olsPts = [{x:2,y:3},{x:8,y:7}]; drawOls(); });
+
+    // ==================== LAB 3: OUTLIER & SKEWNESS ====================
+    const BASE8 = [2, 3, 3, 4, 4, 5, 5, 6];
+    function drawSkew() {
+      const v9 = parseFloat(document.getElementById("skewSlider").value);
+      document.getElementById("skewValTxt").textContent = `Rp${v9} juta`;
+      const arr = [...BASE8, v9].sort((a,b) => a - b);
+      const mean = arr.reduce((s,x)=>s+x,0) / arr.length;
+      const med = arr[4]; // 5th of 9 items
+      const W = 640, H = 210, padL = 36, padR = 36, axisY = 148;
+      const xMax = Math.max(12, v9 + 4);
+      const xOf = v => padL + (v / xMax) * (W - padL - padR);
+
+      // Stack overlapping values nicely
+      const counts = {};
+      const dots = arr.map((v, i) => {
+        counts[v] = (counts[v] || 0) + 1;
+        const cy = axisY - 14 - (counts[v] - 1) * 18;
+        const isOut = v === v9 && v9 > 12;
+        return `<circle cx="${xOf(v)}" cy="${cy}" r="${isOut?9:7}" fill="${isOut?"#dc2626":"#0d9488"}" stroke="#ffffff" stroke-width="2"/>
+                ${isOut ? `<text x="${xOf(v)}" y="${cy-14}" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">Outlier: ${v} jt!</text>` : ""}`;
+      }).join("");
+
+      const skewLabel = mean > med + 0.5 ? "Menceng Kanan (Positif: Mean > Median)" : mean < med - 0.5 ? "Menceng Kiri (Negatif: Mean < Median)" : "Relatif Simetris (Mean ≈ Median)";
+
+      document.getElementById("svgSkew").innerHTML = `
+        <line x1="${padL}" y1="${axisY}" x2="${W-padR}" y2="${axisY}" stroke="currentColor" opacity="0.35" stroke-width="2"/>
+        ${dots}
+        <!-- Median Marker -->
+        <line x1="${xOf(med)}" y1="22" x2="${xOf(med)}" y2="${axisY+14}" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="4,3"/>
+        <rect x="${xOf(med)-44}" y="12" width="88" height="22" rx="6" fill="#2563eb"/>
+        <text x="${xOf(med)}" y="27" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">Median: ${fmt(med,1)}</text>
+        <!-- Mean Marker -->
+        <line x1="${xOf(mean)}" y1="42" x2="${xOf(mean)}" y2="${axisY+14}" stroke="#d97706" stroke-width="2.5"/>
+        <rect x="${Math.min(W-100, Math.max(10, xOf(mean)-44))}" y="${axisY+16}" width="88" height="22" rx="6" fill="#d97706"/>
+        <text x="${Math.min(W-56, Math.max(54, xOf(mean)))}" y="${axisY+31}" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">Mean: ${fmt(mean,1)}</text>
+        <text x="${W-padR}" y="24" text-anchor="end" font-size="11.5" font-weight="800" fill="currentColor" opacity="0.7">${skewLabel}</text>`;
+
+      document.getElementById("skewReadout").innerHTML = `
+        <div class="p-3 rounded-xl bg-[var(--blue)]/10 border border-[var(--blue)]/35"><div class="text-xs font-bold text-[var(--blue)]">MEDIAN (Tahan Outlier)</div><div class="text-xl font-black font-mono mt-0.5">Rp${fmt(med,1)} jt</div><div class="text-[11px] text-[var(--muted)]">Tetap tenang mewakili warga!</div></div>
+        <div class="p-3 rounded-xl bg-[var(--warn)]/12 border border-[var(--warn)]/40"><div class="text-xs font-bold text-[var(--warn)]">MEAN (Sensitif Outlier)</div><div class="text-xl font-black font-mono mt-0.5">Rp${fmt(mean,1)} jt</div><div class="text-[11px] text-[var(--muted)]">${mean > 8 ? "Terseret parah menipu realitas!" : "Masih wajar mewakili warga"}</div></div>
+        <div class="p-3 rounded-xl bg-[var(--bg)] border border-[var(--border)]"><div class="text-xs font-bold text-[var(--muted)]">Bentuk Distribusi</div><div class="text-sm font-extrabold mt-1">${skewLabel}</div></div>`;
+    }
+    document.getElementById("skewSlider").addEventListener("input", drawSkew);
+    document.querySelectorAll("[data-skpre]").forEach(b => b.addEventListener("click", () => {
+      document.getElementById("skewSlider").value = b.dataset.skpre; drawSkew();
+    }));
+
+    // ==================== LAB 4: KURVA LORENZ & GINI RATIO ====================
+    function drawLorenz() {
+      const k = parseFloat(document.getElementById("lorenzSlider").value); // L(p) = p^k
+      // Exact Gini for L(p) = p^k is (k - 1) / (k + 1)!
+      const gini = (k - 1) / (k + 1);
+      const bottom40 = Math.pow(0.4, k) * 100;
+      const top20 = (1 - Math.pow(0.8, k)) * 100;
+      document.getElementById("lorenzGiniBig").textContent = `Gini = ${fmt(gini, 3)}`;
+
+      const padL = 44, padT = 22, sz = 250;
+      const xOf = p => padL + p * sz;
+      const yOf = l => padT + (1 - l) * sz;
+
+      let curve = `M ${xOf(0)} ${yOf(0)}`;
+      for (let i = 1; i <= 50; i++) {
+        const p = i / 50;
+        curve += ` L ${xOf(p).toFixed(1)} ${yOf(Math.pow(p, k)).toFixed(1)}`;
+      }
+      const areaA = `${curve} L ${xOf(0)} ${yOf(0)} Z`;
+      const areaB = `${curve} L ${xOf(1)} ${yOf(0)} Z`;
+
+      document.getElementById("svgLorenz").innerHTML = `
+        <rect x="${padL}" y="${padT}" width="${sz}" height="${sz}" fill="none" stroke="currentColor" opacity="0.22"/>
+        <path d="${areaA}" fill="#dc2626" opacity="0.24"/>
+        <path d="${areaB}" fill="#0d9488" opacity="0.16"/>
+        <line x1="${xOf(0)}" y1="${yOf(0)}" x2="${xOf(1)}" y2="${yOf(1)}" stroke="#059669" stroke-width="2" stroke-dasharray="5,4"/>
+        <path d="${curve}" fill="none" stroke="#dc2626" stroke-width="3"/>
+        <line x1="${xOf(0.4)}" y1="${yOf(0)}" x2="${xOf(0.4)}" y2="${yOf(Math.pow(0.4, k))}" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="3,2"/>
+        <circle cx="${xOf(0.4)}" cy="${yOf(Math.pow(0.4, k))}" r="5" fill="#2563eb"/>
+        <text x="${xOf(0.5)}" y="${padT+sz+24}" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor" opacity="0.7">% Kumulatif Penduduk (0% → 100%)</text>
+        <text x="${xOf(0.46)}" y="${yOf(0.55)}" font-size="12" font-weight="800" fill="#dc2626">Area A</text>
+        <text x="${xOf(0.75)}" y="${yOf(0.12)}" font-size="12" font-weight="800" fill="#0d9488">Area B</text>`;
+
+      const wbCat = bottom40 < 12 ? { t: "Ketimpangan TINGGI (< 12%)", cls: "text-[var(--bad)] bg-[var(--bad)]/12 border-[var(--bad)]/35" }
+        : bottom40 <= 17 ? { t: "Ketimpangan SEDANG (12%–17%)", cls: "text-[var(--warn)] bg-[var(--warn)]/12 border-[var(--warn)]/40" }
+        : { t: "Ketimpangan RENDAH (> 17%)", cls: "text-[var(--ok)] bg-[var(--ok)]/12 border-[var(--ok)]/40" };
+
+      document.getElementById("lorenzReadout").innerHTML = `
+        <div class="p-3.5 rounded-xl border ${wbCat.cls}">
+          <div class="text-xs font-bold uppercase">Kriteria Bank Dunia (40% Penduduk Terbawah)</div>
+          <div class="text-lg font-extrabold mt-0.5">${fmt(bottom40, 1)}% kue pengeluaran &rarr; ${wbCat.t}</div>
+        </div>
+        <div class="p-3 rounded-xl bg-[var(--bg)] border border-[var(--border)] text-xs space-y-1">
+          <div><strong>Rumus Visual:</strong> Gini Ratio = <code>Area A ÷ (Area A + Area B)</code> = <strong>${fmt(gini, 3)}</strong>.</div>
+          <div><strong>Porsi 20% Penduduk Terkaya:</strong> menguasai <strong>${fmt(top20, 1)}%</strong> total pengeluaran!</div>
+          <div><strong>Ingat CAT:</strong> Makin dekat Kurva Lorenz ke garis 45° → Gini makin mendekati <strong>0</strong> (makin merata).</div>
+        </div>`;
+    }
+    document.getElementById("lorenzSlider").addEventListener("input", drawLorenz);
+    document.querySelectorAll("[data-gpre]").forEach(b => b.addEventListener("click", () => {
+      document.getElementById("lorenzSlider").value = b.dataset.gpre; drawLorenz();
+    }));
+
+    // ==================== LAB 5: TRUNCATED Y-AXIS DISTORTION ====================
+    function drawDistort() {
+      const yMin = parseFloat(document.getElementById("distSlider").value);
+      document.getElementById("distValTxt").textContent = `${yMin}%`;
+      const yMax = 94, vA = 89, vB = 91;
+      const W = 560, H = 240, padL = 56, padR = 30, padT = 22, baseY = 198;
+      const hOf = val => Math.max(4, ((val - yMin) / (yMax - yMin)) * (baseY - padT));
+      const hA = hOf(vA), hB = hOf(vB);
+      const visualRatio = hB / hA;
+
+      let yTicks = "";
+      for (let i = 0; i <= 4; i++) {
+        const val = yMin + ((yMax - yMin) * i) / 4;
+        const y = baseY - (i / 4) * (baseY - padT);
+        yTicks += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="currentColor" opacity="0.1"/>
+                   <text x="${padL-8}" y="${y+4}" text-anchor="end" font-size="11" font-weight="600" fill="currentColor" opacity="0.7">${fmt(val,0)}%</text>`;
+      }
+
+      const barColor = yMin > 0 ? "#dc2626" : "#059669";
+      document.getElementById("svgDistort").innerHTML = `
+        ${yTicks}
+        <line x1="${padL}" y1="${baseY}" x2="${W-padR}" y2="${baseY}" stroke="currentColor" opacity="0.4" stroke-width="1.8"/>
+        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${baseY}" stroke="currentColor" opacity="0.4" stroke-width="1.8"/>
+        <!-- Bar A -->
+        <rect x="145" y="${baseY-hA}" width="95" height="${hA}" rx="8" fill="#0d9488" opacity="0.85"/>
+        <text x="192.5" y="${baseY-hA-8}" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor">89%</text>
+        <text x="192.5" y="${baseY+20}" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Kabupaten A</text>
+        <!-- Bar B -->
+        <rect x="325" y="${baseY-hB}" width="95" height="${hB}" rx="8" fill="${barColor}" opacity="0.88"/>
+        <text x="372.5" y="${baseY-hB-8}" text-anchor="middle" font-size="13" font-weight="800" fill="${barColor}">91%</text>
+        <text x="372.5" y="${baseY+20}" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Kabupaten B</text>`;
+
+      const rd = document.getElementById("distReadout");
+      if (yMin === 0) {
+        rd.className = "p-3.5 rounded-xl border bg-[var(--ok)]/10 border-[var(--ok)]/40 text-sm";
+        rd.innerHTML = `<strong class="text-[var(--ok)]">✓ GRAFIK JUJUR (Sumbu Y = 0%):</strong> Ketinggian batang B vs A adalah <strong>${fmt(visualRatio,2)}×</strong> — persis mencerminkan kenyataan bahwa 91% dan 89% nyaris sama!`;
+      } else {
+        rd.className = "p-3.5 rounded-xl border bg-[var(--bad)]/10 border-[var(--bad)]/35 text-sm";
+        rd.innerHTML = `<strong class="text-[var(--bad)]">🚨 GRAFIK MENYESATKAN (Truncated Y-Axis mulai ${yMin}%):</strong> Padahal selisih asli cuma 2% (91% vs 89%), tapi mata Anda melihat batang B tampak <strong>${fmt(visualRatio,2)}× lebih tinggi</strong> dari batang A!`;
+      }
+    }
+    document.getElementById("distSlider").addEventListener("input", drawDistort);
+    document.querySelectorAll("[data-dpre]").forEach(b => b.addEventListener("click", () => {
+      document.getElementById("distSlider").value = b.dataset.dpre; drawDistort();
+    }));
+
+    // Initial render of all 5 labs
+    drawNormal(); drawOls(); drawSkew(); drawLorenz(); drawDistort();
+    if (location.hash === "#ols") switchVTab("ols");
+    else if (location.hash === "#skew") switchVTab("skew");
+    else if (location.hash === "#lorenz") switchVTab("lorenz");
+    else if (location.hash === "#distort") switchVTab("distort");
+  </script>
+</body>
+</html>
